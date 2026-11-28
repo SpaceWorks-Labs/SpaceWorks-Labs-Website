@@ -2,10 +2,10 @@
   "categories": [
     {"slug": "makerspace-management-software", "name": "Makerspace management software",
      "title": "Makerspace management software compared (2026)",
-     "description": "Makerspace management software compared: Space Works, Fabman, Fab Manager, Recursion, MemberMatters and Spacebring on features, pricing and hosting.",
+     "description": "Makerspace management software compared: Space Works, Fabman, Fab Manager, Recursion, MemberMatters, Spacebring, Zipper and MakerOps on features and pricing.",
      "h1": "Makerspace management software, compared",
      "intro": "Makerspace management software runs the day-to-day work of a shared workshop: who may use which machine, what is lent out, what is booked and who is a member. These are the tools most often considered for it, set side by side from their own websites.",
-     "products": ["fabman", "fab-manager", "recursion", "membermatters", "spacebring", "nexudus"],
+     "products": ["fabman", "fab-manager", "recursion", "membermatters", "spacebring", "nexudus", "zipper", "makerops"],
      "features": [0, 1, 2, 3, 4, 5, 6, 7, 8, 10], "guide": "/guides/makerspace-management-software/", "platform": "/platform/"},
     {"slug": "tool-library-software", "name": "Tool library software",
      "title": "Tool library software compared (2026) | Space Works",

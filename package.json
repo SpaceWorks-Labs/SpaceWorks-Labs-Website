@@ -6,7 +6,8 @@
     "build": "$( [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3 ) build.py",
     "test": "$( [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3 ) -m unittest test_build && node test_site.cjs && node test_terminal.cjs",
     "preview": "npm run build && wrangler dev --port 8787",
-    "deploy": "npm run build && wrangler deploy",
+    "deploy": "npm run github:sync && npm run build && wrangler deploy",
+    "github:sync": "python3 scripts/sync_github.py",
     "indexnow": "$( [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3 ) scripts/indexnow.py",
     "docs:sync": "python3 scripts/sync_docs.py",
     "docs:update": "python3 scripts/sync_docs.py --update"

@@ -28,4 +28,13 @@ deployed to Cloudflare Workers Static Assets (`wrangler.jsonc`). `CLAUDE.md` is 
   and the sitemap, `x-default` = English, a footer language switcher and no auto-redirects. Docs stay English and
   say so. Change a fact in English and update every language in the same commit; `keywords` are the local search terms.
 - Favicons: `/favicon.ico` (16, 32, 192 px, packed from `design/icons` at build), the SVG and the 192 px PNG.
+- Machine access is granted by staff per machine or machine type. Space Works has no training, certification or
+  induction feature: never claim one, and comparison pages leave competitors' training features out.
+- Guide sections may add `table_head` and `table` rows (`label`, `href`, `text`); append new sections at the end so
+  existing `s-{i}` heading ids do not shift.
+- Cold-start splash (design/docs/motion.md): home page only, first view of a session. The pre-paint script adds
+  `html.sw-splash` when `<html data-cold-splash>` and `sessionStorage['sw.splash']` is unset; `site.js` flies the box to
+  `[data-sw-logo-target]` (1700 ms open, 520 ms flight, 200 ms fade; 150 ms fade only under reduced motion).
+- GitHub stars and forks come from `content/github.json`, refreshed by `npm run github:sync` (run by `npm run deploy`);
+  the CSP blocks browser calls to the GitHub API, so the counts are baked in at build time.
 - Pin new dependencies to releases at least 7 days old.

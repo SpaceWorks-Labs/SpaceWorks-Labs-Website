@@ -120,6 +120,30 @@
     [
      "¿Quién hace Space Works?",
      "Space Works lo creó Shaan Shoukath, un maker de Kochi (India), y se desarrolla en abierto en GitHub, en SpaceWorks-Labs."
+    ],
+    [
+     "¿Qué hace un software de gestión de makerspaces? ¿Space Works cubre esas funciones?",
+     "Un software de gestión de makerspaces reúne en un solo lugar las tareas diarias de un taller compartido, desde la gestión de socios, equipos y máquinas hasta las reservas y el inventario. Space Works cubre las cuatro áreas con membresías y renovaciones, un registro de máquinas con permisos de uso que concede el personal y una cola de impresión 3D, reservas de salas y recursos, e inventario con préstamo de herramientas por QR y fotos de cada entrega y devolución. Es gratuito y autoalojado, e incluye también eventos, pagos con recibos numerados y una tienda."
+    ],
+    [
+     "¿Es Space Works una alternativa a Zipper o MakerOps?",
+     "Sí. Space Works es una alternativa gratuita y de código abierto que alojas en tu propio servidor, con préstamos, máquinas, reservas, eventos, socios y una tienda. Zipper y MakerOps son suscripciones alojadas: Zipper viene de las reservas de clases y estudios, y MakerOps tiene planes para talleres universitarios e institucionales y vende sus propios controladores de acceso a máquinas. Las comparativas, con fuentes, están en spaceworkslabs.tech/compare (en inglés)."
+    ],
+    [
+     "¿Puede Space Works gestionar eventos y hackatones gratuitos y de pago?",
+     "Sí. Los eventos pueden ser gratuitos o de pago, con tipos de entrada, asientos, complementos, abonos para series y transferencias, aprobaciones y listas de espera, y registro de llegada con código QR, una lista de asistentes sin conexión o una estación con PIN. Los hackatones añaden solicitudes con fases de revisión, equipos, mentores, voluntarios, evaluación del jurado, finalistas, pago de premios y reembolso de gastos de viaje. Después, Space Works recoge opiniones y emite certificados de asistencia y de premios que cualquiera puede verificar."
+    ],
+    [
+     "¿Puede Space Works crear tarjetas de identificación, credenciales y certificados?",
+     "Sí. Card Studio, un diseñador de tarjetas de lienzo libre, crea tarjetas de identificación para socios y personal, tarjetas de identificación para eventos, credenciales de rol, entradas y certificados, con vistas previas, PDF y PNG coincidentes para imprimir. Las tarjetas de socio y los certificados llevan un código QR que abre una página pública de validez o de verificación y, cuando un espacio añade sus datos de acceso de Apple o Google, los socios pueden guardar su tarjeta en Apple Wallet o Google Wallet. Las tarjetas no tienen coste."
+    ],
+    [
+     "¿Cómo envía notificaciones Space Works?",
+     "Cada persona tiene una bandeja de entrada en la aplicación. Cada espacio puede además enviar correo electrónico a través de su propio servidor de correo, SMS a través de Twilio, WhatsApp a través de Twilio o Meta, avisos a Telegram, Slack, Mattermost y Discord, notificaciones push a las apps móviles conectadas y webhooks firmados a otros sistemas. Cada canal se activa por separado, los destinatarios se eligen por rol, por un socio concreto o por la persona afectada, cada persona mantiene sus propias preferencias de notificación y el personal puede editar las plantillas de correo y de chat."
+    ],
+    [
+     "¿Cómo inician sesión las personas en Space Works?",
+     "De serie, con nombre de usuario y contraseña, además de llaves de acceso y una app de autenticación para el inicio de sesión en dos pasos, obligatorio para cualquiera con un rol de personal. Un espacio puede añadir Google, Apple, inicio de sesión único con OpenID Connect como Keycloak, Authentik, Azure AD u Okta, e inicio de sesión por teléfono con códigos SMS. Los inicios de sesión inusuales generan una alerta con un enlace que cierra la sesión de esa persona en todas partes."
     ]
    ],
    "closing_phrase": "Manos a la obra.",
@@ -135,7 +159,9 @@
     "biblioteca de herramientas",
     "inventario con QR",
     "cola de impresión 3D",
-    "software de código abierto"
+    "software de código abierto",
+    "software de gestión de makerspaces",
+    "gestión de socios de makerspace"
    ]
   },
   {
@@ -258,6 +284,30 @@
     [
      "Quem faz o Space Works?",
      "O Space Works foi criado por Shaan Shoukath, um maker de Kochi, na Índia, e é desenvolvido de forma aberta no GitHub, em SpaceWorks-Labs."
+    ],
+    [
+     "O que faz um software de gestão de makerspaces? O Space Works cobre essas funções?",
+     "Um software de gestão de makerspaces reúne em um só lugar as tarefas do dia a dia de uma oficina compartilhada, da gestão de membros, equipamentos e máquinas às reservas e ao inventário. O Space Works cobre as quatro áreas com planos de associação e renovações, cadastro de máquinas com permissões de uso concedidas pela equipe e fila de impressão 3D, reservas de salas e recursos e inventário com empréstimo de ferramentas por QR e registro fotográfico. O software é gratuito e auto-hospedado e também inclui eventos, pagamentos com recibos numerados e uma loja."
+    ],
+    [
+     "O Space Works é uma alternativa ao Zipper ou ao MakerOps?",
+     "Sim. O Space Works é uma alternativa gratuita e de código aberto que você hospeda no seu próprio servidor, com empréstimos, máquinas, reservas, eventos, membros e uma loja. Zipper e MakerOps são assinaturas hospedadas: o Zipper vem das reservas de aulas e estúdios, e o MakerOps tem planos para oficinas universitárias e institucionais e vende seus próprios controladores de acesso a máquinas. As comparações, com fontes, estão em spaceworkslabs.tech/compare (em inglês)."
+    ],
+    [
+     "O Space Works pode gerenciar eventos e hackathons gratuitos e pagos?",
+     "Sim. Os eventos podem ser gratuitos ou pagos, com categorias de ingresso, assentos, complementos, passes para séries e transferências, aprovações e listas de espera, e check-in por QR code, lista de participantes off-line ou estação com PIN. Os hackathons acrescentam inscrições com etapas de avaliação, equipes, mentores, voluntários, julgamento, finalistas, pagamento de prêmios e reembolso de viagens. Depois, o Space Works coleta feedback e emite certificados de participação e de premiação que qualquer pessoa pode verificar."
+    ],
+    [
+     "O Space Works pode criar carteirinhas, crachás e certificados?",
+     "Sim. O Card Studio, um editor de cartões em tela livre, cria carteirinhas de identificação de membros e da equipe, carteirinhas de evento, crachás por função, ingressos e certificados, com prévias, PDFs e PNGs correspondentes para impressão. As carteirinhas de membro e os certificados trazem um QR code que abre uma página pública de validade ou de verificação e, depois que o espaço adiciona suas credenciais da Apple ou do Google, os membros podem guardar a carteirinha na Apple Wallet ou no Google Wallet. Os cartões não têm custo."
+    ],
+    [
+     "Como o Space Works envia notificações?",
+     "Cada pessoa tem uma caixa de entrada no aplicativo. Cada espaço também pode enviar e-mail pelo próprio servidor de e-mail, SMS pelo Twilio, WhatsApp pelo Twilio ou pela Meta, alertas para Telegram, Slack, Mattermost e Discord, notificações push para os aplicativos móveis conectados e webhooks assinados para outros sistemas. Cada canal tem sua própria chave liga/desliga, os destinatários são escolhidos por função, por membro específico ou pela pessoa envolvida, cada pessoa mantém suas próprias preferências de notificação e a equipe pode editar os modelos de e-mail e de chat."
+    ],
+    [
+     "Como as pessoas entram no Space Works?",
+     "Por padrão, com nome de usuário e senha, além de chaves de acesso e um app autenticador para o login em duas etapas, obrigatório para quem tem uma função de equipe. Um espaço pode adicionar Google, Apple, login único via OpenID Connect, como Keycloak, Authentik, Azure AD ou Okta, e login por telefone com códigos SMS. Logins incomuns disparam um alerta com um link que encerra a sessão da pessoa em todos os lugares."
     ]
    ],
    "closing_phrase": "Mãos à obra.",
@@ -273,7 +323,9 @@
     "biblioteca de ferramentas",
     "inventário com QR",
     "fila de impressão 3D",
-    "software de código aberto"
+    "software de código aberto",
+    "software de gestão de makerspaces",
+    "gestão de membros de makerspace"
    ]
   },
   {
@@ -396,6 +448,30 @@
     [
      "Qui développe Space Works ?",
      "Space Works a été créé par Shaan Shoukath, un maker de Kochi, en Inde, et il est développé ouvertement sur GitHub, sous SpaceWorks-Labs."
+    ],
+    [
+     "À quoi sert un logiciel de gestion de makerspace et Space Works répond-il à ces besoins ?",
+     "Un logiciel de gestion de makerspace centralise le fonctionnement quotidien d’un atelier partagé, de la gestion des adhérents, des équipements et des machines aux réservations et à l’inventaire. Space Works couvre ces quatre domaines avec les adhésions et leurs renouvellements, un registre des machines avec des accès accordés par l’équipe et une file d’attente pour l’impression 3D, la réservation de salles et de ressources, ainsi qu’un inventaire avec prêt d’outils par QR et photos à l’appui. Le logiciel est gratuit et auto-hébergé et comprend aussi les événements, les paiements avec reçus numérotés et une boutique."
+    ],
+    [
+     "Space Works est-il une alternative à Zipper ou à MakerOps ?",
+     "Oui. Space Works est une alternative gratuite et open source que vous hébergez sur votre propre serveur, avec prêt d’outils, machines, réservations, événements, adhérents et boutique. Zipper et MakerOps sont des abonnements hébergés : Zipper vient de la réservation de cours et de studios, et MakerOps propose des offres pour les ateliers universitaires et institutionnels et vend ses propres contrôleurs d’accès aux machines. Les comparatifs sourcés sont sur spaceworkslabs.tech/compare (en anglais)."
+    ],
+    [
+     "Space Works peut-il gérer des événements et des hackathons gratuits ou payants ?",
+     "Oui. Les événements peuvent être gratuits ou payants, avec catégories de billets, places, options, pass pour une série et transferts, validations et listes d’attente, et enregistrement par QR code, liste hors ligne ou borne à code PIN. Les hackathons ajoutent des candidatures avec étapes d’évaluation, équipes, mentors, bénévoles, jury, finalistes, versement des prix et remboursement des frais de déplacement. Ensuite, Space Works recueille les avis et délivre des certificats de participation et de prix vérifiables par tous."
+    ],
+    [
+     "Space Works peut-il créer des cartes d’identification, des badges et des certificats ?",
+     "Oui. Card Studio, un éditeur de cartes sur canevas libre, conçoit les cartes d’identification des adhérents et de l’équipe, les cartes d’identification d’événement, les badges de rôle, les billets et les certificats, avec aperçus, PDF et PNG identiques pour l’impression. Les cartes de membre et les certificats portent un QR code qui ouvre une page publique de validité ou de vérification et, dès qu’un lieu ajoute ses identifiants Apple ou Google, les adhérents peuvent garder leur carte dans Apple Wallet ou Google Wallet. Les cartes sont gratuites."
+    ],
+    [
+     "Comment Space Works envoie-t-il les notifications ?",
+     "Chaque personne dispose d’une boîte de réception dans l’application. Chaque lieu peut aussi envoyer des e-mails via son propre serveur de messagerie, des SMS via Twilio, des messages WhatsApp via Twilio ou Meta, des alertes vers Telegram, Slack, Mattermost et Discord, des notifications push vers les applications mobiles connectées et des webhooks signés vers d’autres systèmes. Chaque canal s’active séparément, les destinataires sont choisis par rôle, par adhérent nommé ou selon la personne concernée, chacun garde ses propres préférences de notification et l’équipe peut modifier les modèles d’e-mail et de messagerie."
+    ],
+    [
+     "Comment se connecte-t-on à Space Works ?",
+     "Par défaut avec un nom d’utilisateur et un mot de passe, plus les clés d’accès et une application d’authentification pour la connexion en deux étapes, obligatoire pour toute personne ayant un rôle dans l’équipe. Un lieu peut ajouter Google, Apple, l’authentification unique OpenID Connect comme Keycloak, Authentik, Azure AD ou Okta, et la connexion par téléphone avec codes SMS. Une connexion inhabituelle déclenche une alerte avec un lien qui déconnecte la personne partout."
     ]
    ],
    "closing_phrase": "À vos outils.",
@@ -411,7 +487,9 @@
     "outilthèque",
     "inventaire QR",
     "file d’impression 3D",
-    "logiciel open source"
+    "logiciel open source",
+    "logiciel de gestion de makerspace",
+    "gestion des adhérents de makerspace"
    ]
   },
   {
@@ -534,6 +612,30 @@
     [
      "Wer entwickelt Space Works?",
      "Space Works wurde von Shaan Shoukath gestartet, einem Maker aus Kochi in Indien, und wird offen auf GitHub unter SpaceWorks-Labs entwickelt."
+    ],
+    [
+     "Was leistet eine Makerspace-Verwaltungssoftware und deckt Space Works das ab?",
+     "Eine Makerspace-Verwaltungssoftware bündelt den Alltag einer gemeinsam genutzten Werkstatt, von der Verwaltung der Mitglieder, Geräte und Maschinen bis zu den Buchungen und dem Inventar. Space Works deckt alle vier Bereiche ab und bietet Mitgliedschaften mit Verlängerungen, ein Maschinenverzeichnis mit Freigaben durch das Personal und einer 3D-Druck-Warteschlange, Raum- und Ressourcenbuchungen sowie ein Inventar mit Werkzeugverleih per QR und Fotobelegen. Die kostenlose, selbst gehostete Software umfasst auch Events, Zahlungen mit nummerierten Quittungen und einen Shop."
+    ],
+    [
+     "Ist Space Works eine Alternative zu Zipper oder MakerOps?",
+     "Ja. Space Works ist eine kostenlose, quelloffene Alternative, die Sie auf Ihrem eigenen Server betreiben, mit Werkzeugverleih, Maschinen, Buchungen, Events, Mitgliedern und einem Shop. Zipper und MakerOps sind gehostete Abonnements: Zipper kommt aus der Kurs- und Studiobuchung, MakerOps hat Tarife für Hochschul- und Institutswerkstätten und verkauft eigene Maschinen-Zugangscontroller. Belegte Vergleiche finden Sie unter spaceworkslabs.tech/compare (auf Englisch)."
+    ],
+    [
+     "Kann Space Works kostenlose und kostenpflichtige Events und Hackathons ausrichten?",
+     "Ja. Events können kostenlos oder kostenpflichtig sein, mit Ticketkategorien, Sitzplätzen, Zusatzoptionen, Serienpässen und Ticketübertragungen, Freigaben und Wartelisten sowie Check-in per QR-Code, Offline-Teilnehmerliste oder PIN-Station. Bei Hackathons kommen Bewerbungen mit Prüfstufen, Teams, Mentoren, Freiwillige, Jurybewertung, Finalisten, Preisauszahlungen und Reisekostenerstattungen hinzu. Danach sammelt Space Works Feedback und stellt Teilnahme- und Auszeichnungszertifikate aus, die jeder prüfen kann."
+    ],
+    [
+     "Kann Space Works Ausweise, Badges und Zertifikate erstellen?",
+     "Ja. Card Studio, ein Kartendesigner mit freier Arbeitsfläche, gestaltet Ausweise für Mitglieder und Personal, Event-Ausweise, Rollen-Badges, Tickets und Zertifikate, mit passenden Vorschauen, PDFs und PNGs für den Druck. Mitgliedsausweise und Zertifikate tragen einen QR-Code, der eine öffentliche Gültigkeits- oder Prüfseite öffnet, und sobald ein Space seine Apple- oder Google-Zugangsdaten hinterlegt, können Mitglieder ihren Ausweis in Apple Wallet oder Google Wallet speichern. Für Ausweise fallen keine Gebühren an."
+    ],
+    [
+     "Wie verschickt Space Works Benachrichtigungen?",
+     "Jede Person hat einen Posteingang in der App. Jeder Space kann außerdem E-Mails über den eigenen Mailserver senden, SMS über Twilio, WhatsApp über Twilio oder Meta, Meldungen an Telegram, Slack, Mattermost und Discord, Push-Nachrichten an verbundene Mobile-Apps und signierte Webhooks an andere Systeme. Jeder Kanal lässt sich einzeln schalten, Empfänger wählt man nach Rolle, einzelnem Mitglied oder der betroffenen Person, jede Person behält ihre eigenen Benachrichtigungseinstellungen, und das Personal kann die E-Mail- und Chatvorlagen bearbeiten."
+    ],
+    [
+     "Wie meldet man sich bei Space Works an?",
+     "Standardmäßig mit Benutzername und Passwort, dazu Passkeys und eine Authenticator-App für die zweistufige Anmeldung, die für alle mit einer Personalrolle Pflicht ist. Ein Space kann Google, Apple, Single Sign-on per OpenID Connect wie Keycloak, Authentik, Azure AD oder Okta sowie die Anmeldung per Telefon mit SMS-Codes ergänzen. Ungewöhnliche Anmeldungen lösen eine Warnung mit einem Link aus, der die Person überall abmeldet."
     ]
    ],
    "closing_phrase": "Los geht’s.",
@@ -549,7 +651,9 @@
     "Werkzeugbibliothek",
     "Inventar mit QR-Code",
     "3D-Druck-Warteschlange",
-    "Open-Source-Software"
+    "Open-Source-Software",
+    "Makerspace-Verwaltungssoftware",
+    "Makerspace-Mitgliederverwaltung"
    ]
   },
   {
@@ -672,6 +776,30 @@
     [
      "Chi sviluppa Space Works?",
      "Space Works è stato creato da Shaan Shoukath, un maker di Kochi, in India, ed è sviluppato in modo aperto su GitHub, in SpaceWorks-Labs."
+    ],
+    [
+     "A cosa serve un software di gestione per makerspace? Space Works copre queste funzioni?",
+     "Un software di gestione per makerspace riunisce in un unico posto le attività quotidiane di un laboratorio condiviso, dalla gestione di soci, attrezzature e macchine alle prenotazioni e all’inventario. Space Works copre tutti e quattro gli ambiti con tesseramento e rinnovi, un registro delle macchine con permessi d’uso concessi dallo staff e una coda di stampa 3D, prenotazioni di sale e risorse e un inventario con prestito di attrezzi tramite QR e foto a documentare ogni passaggio. Il software è gratuito e self-hosted e include anche eventi, pagamenti con ricevute numerate e un negozio."
+    ],
+    [
+     "Space Works è un’alternativa a Zipper o MakerOps?",
+     "Sì. Space Works è un’alternativa gratuita e open source che installi sul tuo server, con prestiti, macchine, prenotazioni, eventi, soci e un negozio. Zipper e MakerOps sono abbonamenti in hosting: Zipper nasce dalle prenotazioni di corsi e studi, mentre MakerOps ha piani per laboratori universitari e istituzionali e vende i propri controller di accesso alle macchine. I confronti con le fonti sono su spaceworkslabs.tech/compare (in inglese)."
+    ],
+    [
+     "Space Works può gestire eventi e hackathon gratuiti e a pagamento?",
+     "Sì. Gli eventi possono essere gratuiti o a pagamento, con fasce di biglietti, posti, extra, abbonamenti per serie e trasferimenti, approvazioni e liste d’attesa, e check-in con codice QR, elenco offline o postazione con PIN. Gli hackathon aggiungono candidature con fasi di valutazione, team, mentor, volontari, giuria, finalisti, pagamento dei premi e rimborsi di viaggio. Al termine Space Works raccoglie i feedback ed emette attestati di partecipazione e di premiazione verificabili da chiunque."
+    ],
+    [
+     "Space Works può creare tessere, badge e attestati?",
+     "Sì. Card Studio, un editor di tessere a tela libera, crea tessere identificative per soci e staff, tessere per eventi, badge di ruolo, biglietti e attestati, con anteprime, PDF e PNG corrispondenti per la stampa. Le tessere dei soci e gli attestati riportano un codice QR che apre una pagina pubblica di validità o di verifica e, quando uno spazio aggiunge le proprie credenziali Apple o Google, i soci possono tenere la tessera in Apple Wallet o Google Wallet. Le tessere non hanno costi."
+    ],
+    [
+     "Come invia le notifiche Space Works?",
+     "Ogni persona ha una casella di posta nell’app. Ogni spazio può anche inviare email tramite il proprio server di posta, SMS tramite Twilio, WhatsApp tramite Twilio o Meta, avvisi su Telegram, Slack, Mattermost e Discord, notifiche push alle app mobili collegate e webhook firmati verso altri sistemi. Ogni canale si attiva separatamente, i destinatari si scelgono per ruolo, per singolo socio o in base alla persona interessata, ognuno mantiene le proprie preferenze di notifica e lo staff può modificare i modelli di email e chat."
+    ],
+    [
+     "Come si accede a Space Works?",
+     "Di serie con nome utente e password, più passkey e un’app di autenticazione per l’accesso in due passaggi, obbligatorio per chiunque abbia un ruolo nello staff. Uno spazio può aggiungere Google, Apple, single sign-on OpenID Connect come Keycloak, Authentik, Azure AD od Okta e l’accesso tramite telefono con codici SMS. Gli accessi insoliti fanno scattare un avviso con un link che disconnette la persona ovunque."
     ]
    ],
    "closing_phrase": "Mettiamoci all’opera.",
@@ -687,7 +815,9 @@
     "biblioteca degli attrezzi",
     "inventario con QR",
     "coda di stampa 3D",
-    "software open source"
+    "software open source",
+    "software di gestione per makerspace",
+    "gestione soci makerspace"
    ]
   },
   {
@@ -810,6 +940,30 @@
     [
      "Space Works を作っているのは？",
      "インド・コーチのメイカー、Shaan Shoukath が始めたプロジェクトで、GitHub の SpaceWorks-Labs でオープンに開発されています。"
+    ],
+    [
+     "メイカースペース管理ソフトウェアは何をするもので、Space Worksは対応していますか？",
+     "メイカースペース管理ソフトウェアは、会員管理、機材・機械の管理、予約、在庫管理といった共同作業場の日々の運営をひとつにまとめます。Space Worksはこの4つすべてに対応し、会員プランと更新、スタッフが利用権限を付与できる機械台帳と3Dプリントの待ち行列、部屋や設備の予約、QRによる工具の貸し出しと写真記録ができる在庫管理を提供します。無料のセルフホスト型ソフトウェアで、イベント、番号付き領収書を発行できる決済、ショップも備えています。"
+    ],
+    [
+     "Space WorksはZipperやMakerOpsの代わりになりますか？",
+     "はい。Space Worksは自分のサーバーで動かせる無料のオープンソースの選択肢で、工具の貸し出し、機械、予約、イベント、会員、ショップに対応します。ZipperとMakerOpsはホスト型のサブスクリプションです。Zipperはクラスやスタジオの予約から生まれ、MakerOpsは大学や機関の工房向けの料金プランと独自の機械アクセスコントローラーを提供しています。出典付きの比較は spaceworkslabs.tech/compare（英語）にあります。"
+    ],
+    [
+     "Space Works で無料・有料のイベントやハッカソンを開催できますか？",
+     "はい。イベントは無料でも有料でもよく、チケット区分、座席、追加オプション、シリーズパス、チケットの譲渡、承認制とキャンセル待ち、QRコード・オフライン名簿・PIN端末によるチェックインに対応します。ハッカソンでは、審査段階のある応募、チーム、メンター、ボランティア、審査、ファイナリスト、賞金の支払い、旅費の精算も扱えます。終了後は Space Works がフィードバックを集め、誰でも検証できる参加証明書と受賞証明書を発行します。"
+    ],
+    [
+     "Space Works で ID カード、名札、証明書を作れますか？",
+     "はい。自由なキャンバスでデザインできるカードデザイナー Card Studio で、会員・スタッフの ID カード、イベント用 ID カード、役割別の名札、チケット、証明書を作成でき、印刷用のプレビュー、PDF、PNG も同じ見た目で出力できます。会員カードと証明書には、公開の有効性確認ページまたは検証ページを開く QR コードが入ります。スペースが Apple または Google の認証情報を追加すれば、会員はカードを Apple Wallet や Google Wallet に保存できます。カードに料金はかかりません。"
+    ],
+    [
+     "Space Works はどのように通知を送りますか？",
+     "全員にアプリ内の受信箱があります。さらに各スペースは、自前のメールサーバーからのメール、Twilio 経由の SMS、Twilio または Meta 経由の WhatsApp、Telegram・Slack・Mattermost・Discord へのアラート、接続されたモバイルアプリへのプッシュ通知、他システムへの署名付き Webhook を送れます。チャネルごとに個別にオン・オフでき、受信者は役割、指定した会員、または当事者本人から選べます。各自が自分の通知設定を持ち、スタッフはメールとチャットのテンプレートを編集できます。"
+    ],
+    [
+     "Space Works にはどうやってログインしますか？",
+     "標準ではユーザー名とパスワードでログインし、パスキーと認証アプリによる2段階認証も使えます。2段階認証はスタッフの役割を持つ人には必須です。スペースは Google、Apple、Keycloak・Authentik・Azure AD・Okta などの OpenID Connect によるシングルサインオン、SMS コードによる電話番号ログインを追加できます。普段と異なるログインがあると、本人をすべての場所からログアウトさせるリンク付きのアラートが届きます。"
     ]
    ],
    "closing_phrase": "さあ、ものづくりを。",
@@ -824,7 +978,9 @@
     "工具ライブラリ",
     "QR 在庫管理",
     "3Dプリント 受付",
-    "オープンソース"
+    "オープンソース",
+    "メイカースペース 管理ソフト",
+    "メイカースペース 会員管理"
    ]
   },
   {
@@ -947,6 +1103,30 @@
     [
      "Space Works 由谁开发？",
      "Space Works 由印度科钦的创客 Shaan Shoukath 发起，并在 GitHub 上的 SpaceWorks-Labs 公开开发。"
+    ],
+    [
+     "创客空间管理软件能做什么？Space Works 支持这些功能吗？",
+     "创客空间管理软件把共享工坊的日常运营集中在一个系统里，包括会员管理、设备与机器管理、预约和库存管理。Space Works 支持这四项功能，提供会员方案与续费、由工作人员授予使用权限的设备台账与 3D 打印队列、房间与资源预约，以及支持工具扫码借还和拍照留档的库存管理。这款软件免费且可自托管，还包括活动、带编号收据的支付功能和商店。"
+    ],
+    [
+     "Space Works 可以替代 Zipper 或 MakerOps 吗？",
+     "可以。Space Works 是免费开源、可部署在自己服务器上的选择，涵盖工具借还、设备、预约、活动、会员和商店。Zipper 和 MakerOps 都是托管订阅服务：Zipper 源自课程和工作室预约，MakerOps 面向高校和机构工坊定价，并销售自有的设备门禁控制器。附带来源的对比见 spaceworkslabs.tech/compare（英文）。"
+    ],
+    [
+     "Space Works 能举办免费和付费的活动及黑客松吗？",
+     "可以。活动可以免费也可以收费，支持票档、座位、附加项、系列通票和转让、审批和候补名单，以及通过二维码、离线名单或 PIN 签到站签到。黑客松还包括带评审阶段的报名申请、团队、导师、志愿者、评审打分、决赛入围者、奖金发放和差旅报销。活动结束后，Space Works 会收集反馈，并颁发任何人都可验证的参会证书和获奖证书。"
+    ],
+    [
+     "Space Works 能制作证件卡、胸牌和证书吗？",
+     "可以。Card Studio 是一款自由画布式卡片设计器，可以制作会员和工作人员证件卡、活动证件卡、角色胸牌、门票和证书，并生成一致的预览、PDF 和 PNG 用于打印。会员卡和证书带有二维码，可打开公开的有效性或验证页面；空间添加自己的 Apple 或 Google 凭据后，会员还可以把卡片存入 Apple Wallet 或 Google Wallet。卡片不收取费用。"
+    ],
+    [
+     "Space Works 如何发送通知？",
+     "每个人都有应用内收件箱。每个空间还可以通过自己的邮件服务器发送电子邮件，通过 Twilio 发送短信，通过 Twilio 或 Meta 发送 WhatsApp 消息，向 Telegram、Slack、Mattermost 和 Discord 发送提醒，向已连接的移动应用推送通知，并向其他系统发送签名 Webhook。每个渠道都可单独开关，接收人可按角色、指定会员或相关当事人选择，每个人都保留自己的通知偏好，工作人员还可以编辑邮件和聊天模板。"
+    ],
+    [
+     "如何登录 Space Works？",
+     "默认使用用户名和密码登录，并支持通行密钥和身份验证器应用进行两步验证，拥有工作人员角色的人必须开启。空间可以添加 Google、Apple、基于 OpenID Connect 的单点登录（如 Keycloak、Authentik、Azure AD 或 Okta），以及使用短信验证码的手机登录。出现异常登录时会发送提醒，其中附有可让此人在所有地方退出登录的链接。"
     ]
    ],
    "closing_phrase": "动手做起来。",
@@ -962,7 +1142,8 @@
     "工具图书馆",
     "扫码库存管理",
     "3D 打印排队",
-    "开源软件"
+    "开源软件",
+    "创客空间会员管理"
    ]
   },
   {
@@ -1085,6 +1266,30 @@
     [
      "Space Works कौन बनाता है?",
      "Space Works को कोच्चि, भारत के मेकर Shaan Shoukath ने शुरू किया, और यह GitHub पर SpaceWorks-Labs में खुले तौर पर विकसित होता है।"
+    ],
+    [
+     "मेकरस्पेस मैनेजमेंट सॉफ़्टवेयर क्या करता है और क्या Space Works में ये सुविधाएँ हैं?",
+     "मेकरस्पेस मैनेजमेंट सॉफ़्टवेयर साझा वर्कशॉप के रोज़मर्रा के काम एक ही जगह सँभालता है, जैसे सदस्यों, उपकरणों और मशीनों का प्रबंधन, बुकिंग और इन्वेंटरी। Space Works में ये चारों सुविधाएँ हैं। इसमें सदस्यता और रिन्यूअल, मशीनों का रजिस्टर जिसमें स्टाफ़ इस्तेमाल की अनुमति देता है, 3D प्रिंटिंग की कतार, कमरों और संसाधनों की बुकिंग, और QR से औज़ार उधार देने व फ़ोटो रिकॉर्ड वाली इन्वेंटरी है। यह मुफ़्त, सेल्फ़-होस्टेड सॉफ़्टवेयर है और इसमें इवेंट, नंबर वाली रसीदों के साथ भुगतान और एक दुकान भी है।"
+    ],
+    [
+     "क्या Space Works, Zipper या MakerOps का विकल्प है?",
+     "हाँ। Space Works एक मुफ़्त, ओपन-सोर्स विकल्प है जिसे आप अपने सर्वर पर चलाते हैं, जिसमें औज़ार उधार देना, मशीनें, बुकिंग, इवेंट, सदस्य और एक दुकान शामिल हैं। Zipper और MakerOps होस्टेड सब्सक्रिप्शन हैं: Zipper क्लास और स्टूडियो बुकिंग से आया है, और MakerOps के प्लान विश्वविद्यालय और संस्थागत वर्कशॉप के लिए हैं और वह अपने मशीन एक्सेस कंट्रोलर बेचता है। स्रोतों सहित तुलना spaceworkslabs.tech/compare (अंग्रेज़ी में) पर है।"
+    ],
+    [
+     "क्या Space Works मुफ़्त और पेड इवेंट और हैकाथॉन चला सकता है?",
+     "हाँ। इवेंट मुफ़्त या पेड हो सकते हैं, जिनमें टिकट श्रेणियाँ, सीटें, ऐड-ऑन, सीरीज़ पास और टिकट ट्रांसफ़र, मंज़ूरी और वेटलिस्ट, और QR कोड, ऑफ़लाइन सूची या PIN स्टेशन से चेक-इन शामिल हैं। हैकाथॉन में इसके अलावा समीक्षा चरणों वाले आवेदन, टीमें, मेंटर, वॉलंटियर, जजिंग, फ़ाइनलिस्ट, इनाम का भुगतान और यात्रा ख़र्च की प्रतिपूर्ति भी होती है। बाद में Space Works फ़ीडबैक लेता है और उपस्थिति व पुरस्कार के सर्टिफ़िकेट जारी करता है, जिन्हें कोई भी सत्यापित कर सकता है।"
+    ],
+    [
+     "क्या Space Works आईडी कार्ड, बैज और सर्टिफ़िकेट बना सकता है?",
+     "हाँ। Card Studio, एक फ़्री-कैनवास कार्ड डिज़ाइनर, सदस्यों और स्टाफ़ के आईडी कार्ड, इवेंट आईडी कार्ड, भूमिका बैज, टिकट और सर्टिफ़िकेट बनाता है, साथ में प्रिंट के लिए मेल खाते प्रीव्यू, PDF और PNG भी। मेंबर कार्ड और सर्टिफ़िकेट पर एक QR कोड होता है जो वैधता या सत्यापन का सार्वजनिक पेज खोलता है, और जब कोई स्पेस अपने Apple या Google क्रेडेंशियल जोड़ देता है, तो सदस्य अपना कार्ड Apple Wallet या Google Wallet में रख सकते हैं। कार्ड पर कोई शुल्क नहीं है।"
+    ],
+    [
+     "Space Works सूचनाएँ कैसे भेजता है?",
+     "हर व्यक्ति के पास ऐप में एक इनबॉक्स होता है। हर स्पेस अपने मेल सर्वर से ईमेल, Twilio से SMS, Twilio या Meta से WhatsApp, Telegram, Slack, Mattermost और Discord पर अलर्ट, जुड़े हुए मोबाइल ऐप पर पुश सूचनाएँ और दूसरे सिस्टम को साइन किए हुए वेबहुक भी भेज सकता है। हर चैनल का अपना स्विच है, प्राप्तकर्ता भूमिका, नामित सदस्य या संबंधित व्यक्ति के आधार पर चुने जाते हैं, हर व्यक्ति अपनी सूचना प्राथमिकताएँ ख़ुद तय करता है, और स्टाफ़ ईमेल और चैट टेम्पलेट बदल सकता है।"
+    ],
+    [
+     "लोग Space Works में साइन इन कैसे करते हैं?",
+     "शुरू से ही यूज़रनेम और पासवर्ड से, साथ में दो-चरणीय साइन-इन के लिए पासकी और ऑथेंटिकेटर ऐप, जो स्टाफ़ भूमिका वाले हर व्यक्ति के लिए ज़रूरी है। कोई स्पेस Google, Apple, Keycloak, Authentik, Azure AD या Okta जैसे OpenID Connect सिंगल साइन-ऑन, और SMS कोड वाला फ़ोन साइन-इन जोड़ सकता है। असामान्य साइन-इन पर एक अलर्ट आता है, जिसमें ऐसा लिंक होता है जो उस व्यक्ति को हर जगह से साइन आउट कर देता है।"
     ]
    ],
    "closing_phrase": "चलिए, बनाना शुरू करें।",
@@ -1100,7 +1305,9 @@
     "टूल लाइब्रेरी",
     "QR इन्वेंटरी",
     "3D प्रिंटिंग कतार",
-    "ओपन-सोर्स सॉफ़्टवेयर"
+    "ओपन-सोर्स सॉफ़्टवेयर",
+    "मेकरस्पेस मैनेजमेंट सॉफ़्टवेयर",
+    "मेकरस्पेस सदस्य प्रबंधन"
    ]
   },
   {
@@ -1223,6 +1430,30 @@
     [
      "Siapa yang membuat Space Works?",
      "Space Works dimulai oleh Shaan Shoukath, seorang maker dari Kochi, India, dan dikembangkan secara terbuka di GitHub, di SpaceWorks-Labs."
+    ],
+    [
+     "Apa fungsi software manajemen makerspace, dan apakah Space Works mencakupnya?",
+     "Software manajemen makerspace menangani kegiatan sehari-hari bengkel bersama di satu tempat, mulai dari pengelolaan anggota, peralatan, dan mesin hingga pemesanan dan inventaris. Space Works mencakup keempatnya, dengan keanggotaan dan perpanjangan, daftar mesin dengan izin penggunaan dari staf dan antrean cetak 3D, pemesanan ruangan dan sumber daya, serta inventaris dengan peminjaman alat lewat QR dan bukti foto. Software ini gratis dan self-hosted, serta mencakup acara, pembayaran dengan kuitansi bernomor, dan toko."
+    ],
+    [
+     "Apakah Space Works alternatif untuk Zipper atau MakerOps?",
+     "Ya. Space Works adalah alternatif gratis dan open source yang Anda jalankan di server sendiri, dengan peminjaman alat, mesin, pemesanan, acara, anggota, dan toko. Zipper dan MakerOps adalah langganan yang di-hosting: Zipper berasal dari pemesanan kelas dan studio, sedangkan MakerOps punya paket untuk bengkel universitas dan institusi serta menjual pengendali akses mesinnya sendiri. Perbandingan bersumber ada di spaceworkslabs.tech/compare (dalam bahasa Inggris)."
+    ],
+    [
+     "Bisakah Space Works menjalankan acara dan hackathon gratis maupun berbayar?",
+     "Bisa. Acara bisa gratis atau berbayar, dengan tingkatan tiket, kursi, tambahan, tiket terusan untuk rangkaian acara dan pengalihan tiket, persetujuan dan daftar tunggu, serta check-in dengan kode QR, daftar hadir luring, atau stasiun PIN. Hackathon menambahkan pendaftaran dengan tahap seleksi, tim, mentor, relawan, penjurian, finalis, pembayaran hadiah, dan penggantian biaya perjalanan. Setelahnya Space Works mengumpulkan masukan dan menerbitkan sertifikat kehadiran dan penghargaan yang bisa diverifikasi siapa saja."
+    ],
+    [
+     "Bisakah Space Works membuat kartu identitas, tanda pengenal, dan sertifikat?",
+     "Bisa. Card Studio, desainer kartu dengan kanvas bebas, membuat kartu identitas anggota dan staf, kartu identitas acara, tanda pengenal peran, tiket, dan sertifikat, lengkap dengan pratinjau, PDF, dan PNG yang sama persis untuk dicetak. Kartu anggota dan sertifikat memuat kode QR yang membuka halaman publik untuk cek keabsahan atau verifikasi, dan setelah ruang menambahkan kredensial Apple atau Google-nya, anggota bisa menyimpan kartunya di Apple Wallet atau Google Wallet. Kartu tidak dikenai biaya."
+    ],
+    [
+     "Bagaimana Space Works mengirim notifikasi?",
+     "Setiap orang punya kotak masuk di dalam aplikasi. Setiap ruang juga bisa mengirim email lewat server email sendiri, SMS lewat Twilio, WhatsApp lewat Twilio atau Meta, peringatan ke Telegram, Slack, Mattermost, dan Discord, notifikasi push ke aplikasi seluler yang terhubung, serta webhook bertanda tangan ke sistem lain. Setiap kanal punya sakelar sendiri, penerima dipilih berdasarkan peran, anggota tertentu, atau orang yang bersangkutan, setiap orang menyimpan preferensi notifikasinya sendiri, dan staf bisa menyunting templat email dan chat."
+    ],
+    [
+     "Bagaimana cara masuk ke Space Works?",
+     "Secara bawaan dengan nama pengguna dan kata sandi, ditambah passkey dan aplikasi autentikator untuk masuk dua langkah, yang wajib bagi siapa pun yang memiliki peran staf. Ruang dapat menambahkan Google, Apple, single sign-on OpenID Connect seperti Keycloak, Authentik, Azure AD, atau Okta, serta masuk lewat ponsel dengan kode SMS. Upaya masuk yang tidak biasa memicu peringatan berisi tautan yang mengeluarkan orang tersebut dari semua sesi di mana pun."
     ]
    ],
    "closing_phrase": "Ayo mulai berkarya.",
@@ -1238,7 +1469,9 @@
     "perpustakaan alat",
     "inventaris QR",
     "antrean cetak 3D",
-    "software open source"
+    "software open source",
+    "software manajemen makerspace",
+    "pengelolaan anggota makerspace"
    ]
   },
   {
@@ -1361,6 +1594,30 @@
     [
      "Space Works ആരാണ് നിർമ്മിക്കുന്നത്?",
      "കൊച്ചിയിലെ മേക്കറായ Shaan Shoukath തുടങ്ങിയ Space Works, GitHub-ലെ SpaceWorks-Labs-ൽ തുറന്ന രീതിയിൽ വികസിപ്പിക്കുന്നു."
+    ],
+    [
+     "മേക്കർസ്പേസ് മാനേജ്മെന്റ് സോഫ്റ്റ്‌വെയർ എന്താണ് ചെയ്യുന്നത്? Space Works-ൽ ആ സൗകര്യങ്ങളുണ്ടോ?",
+     "പങ്കിട്ട വർക്ക്ഷോപ്പിലെ ദൈനംദിന ജോലികൾ ഒറ്റയിടത്ത് നടത്താൻ മേക്കർസ്പേസ് മാനേജ്മെന്റ് സോഫ്റ്റ്‌വെയർ സഹായിക്കുന്നു. അംഗങ്ങളെയും ഉപകരണങ്ങളെയും മെഷീനുകളെയും കൈകാര്യം ചെയ്യൽ, ബുക്കിങ്, ഇൻവെന്ററി എന്നിവ ഇതിൽപ്പെടും. ഈ നാല് ജോലികൾക്കുമായി Space Works-ൽ അംഗത്വവും പുതുക്കലും, സ്റ്റാഫ് നൽകുന്ന ഉപയോഗ അനുമതിയുള്ള മെഷീൻ രജിസ്റ്ററും 3D പ്രിന്റ് ക്യൂവും, മുറികളും മറ്റു സൗകര്യങ്ങളും ബുക്ക് ചെയ്യാനുള്ള സംവിധാനവും, QR വഴിയുള്ള ടൂൾ വായ്പയും ഫോട്ടോ തെളിവും ഉൾപ്പെടുന്ന ഇൻവെന്ററിയും ഉണ്ട്. സ്വന്തം സെർവറിൽ സൗജന്യമായി പ്രവർത്തിപ്പിക്കാവുന്ന ഈ സോഫ്റ്റ്‌വെയറിൽ ഇവന്റുകളും നമ്പറിട്ട രസീതോടെയുള്ള പേയ്മെന്റും ഒരു ഷോപ്പും ഉണ്ട്."
+    ],
+    [
+     "Zipper-നോ MakerOps-നോ പകരം Space Works ഉപയോഗിക്കാമോ?",
+     "ഉപയോഗിക്കാം. സ്വന്തം സെർവറിൽ പ്രവർത്തിപ്പിക്കാവുന്ന സൗജന്യ ഓപ്പൺ സോഴ്സ് സോഫ്റ്റ്‌വെയറാണ് Space Works; ടൂൾ വായ്പ, മെഷീനുകൾ, ബുക്കിങ്, ഇവന്റുകൾ, അംഗങ്ങൾ, ഷോപ്പ് എന്നിവയെല്ലാം ഇതിലുണ്ട്. Zipper-ഉം MakerOps-ഉം ഹോസ്റ്റ് ചെയ്ത സബ്സ്ക്രിപ്ഷനുകളാണ്: Zipper ക്ലാസ്, സ്റ്റുഡിയോ ബുക്കിങ്ങിൽ നിന്നാണ് വരുന്നത്; സർവകലാശാലകൾക്കും സ്ഥാപനങ്ങളുടെ വർക്ക്ഷോപ്പുകൾക്കുമുള്ള പ്ലാനുകളും സ്വന്തം മെഷീൻ ആക്സസ് കൺട്രോളറുകളുമാണ് MakerOps നൽകുന്നത്. ഉറവിടങ്ങളോടെയുള്ള താരതമ്യം spaceworkslabs.tech/compare-ൽ (ഇംഗ്ലീഷിൽ) കാണാം."
+    ],
+    [
+     "Space Works-ൽ സൗജന്യവും പണമടച്ചുള്ളതുമായ ഇവന്റുകളും ഹാക്കത്തോണുകളും നടത്താമോ?",
+     "ഉവ്വ്. ഇവന്റുകൾ സൗജന്യമോ പണമടച്ചുള്ളതോ ആകാം; ടിക്കറ്റ് തരങ്ങൾ, സീറ്റുകൾ, ആഡ്-ഓണുകൾ, സീരീസ് പാസുകൾ, ടിക്കറ്റ് കൈമാറ്റം, അംഗീകാരവും വെയ്റ്റ്‌ലിസ്റ്റും, QR കോഡ്, ഓഫ്‌ലൈൻ പട്ടിക അല്ലെങ്കിൽ PIN സ്റ്റേഷൻ വഴിയുള്ള ചെക്ക്-ഇൻ എന്നിവയെല്ലാം ഉണ്ട്. ഹാക്കത്തോണുകൾക്ക് ഇതിനു പുറമെ റിവ്യൂ ഘട്ടങ്ങളുള്ള അപേക്ഷകൾ, ടീമുകൾ, മെന്റർമാർ, വളന്റിയർമാർ, ജഡ്ജിങ്, ഫൈനലിസ്റ്റുകൾ, സമ്മാനത്തുക നൽകൽ, യാത്രാച്ചെലവ് തിരികെ നൽകൽ എന്നിവയുമുണ്ട്. പിന്നീട് Space Works ഫീഡ്ബാക്ക് ശേഖരിക്കുകയും ആർക്കും പരിശോധിച്ചുറപ്പിക്കാവുന്ന പങ്കാളിത്ത, പുരസ്കാര സർട്ടിഫിക്കറ്റുകൾ നൽകുകയും ചെയ്യുന്നു."
+    ],
+    [
+     "Space Works-ന് ഐഡി കാർഡുകളും ബാഡ്ജുകളും സർട്ടിഫിക്കറ്റുകളും ഉണ്ടാക്കാമോ?",
+     "ഉവ്വ്. ഫ്രീ-ക്യാൻവാസ് കാർഡ് ഡിസൈനറായ Card Studio അംഗങ്ങളുടെയും സ്റ്റാഫിന്റെയും ഐഡി കാർഡുകൾ, ഇവന്റ് ഐഡി കാർഡുകൾ, റോൾ ബാഡ്ജുകൾ, ടിക്കറ്റുകൾ, സർട്ടിഫിക്കറ്റുകൾ എന്നിവ തയ്യാറാക്കുന്നു; പ്രിന്റിങ്ങിനായി ഒരേപോലുള്ള പ്രിവ്യൂകളും PDF-കളും PNG-കളും ലഭിക്കും. അംഗത്വ കാർഡുകളിലും സർട്ടിഫിക്കറ്റുകളിലും സാധുതയോ ആധികാരികതയോ കാണിക്കുന്ന പൊതു പേജ് തുറക്കുന്ന QR കോഡ് ഉണ്ട്. സ്പേസ് അതിന്റെ Apple അല്ലെങ്കിൽ Google ക്രെഡൻഷ്യലുകൾ ചേർത്താൽ അംഗങ്ങൾക്ക് കാർഡ് Apple Wallet-ലോ Google Wallet-ലോ സൂക്ഷിക്കാം. കാർഡുകൾക്ക് ഫീസില്ല."
+    ],
+    [
+     "Space Works എങ്ങനെയാണ് അറിയിപ്പുകൾ അയയ്ക്കുന്നത്?",
+     "ഓരോ ആൾക്കും ആപ്പിനുള്ളിൽ ഒരു ഇൻബോക്സ് ഉണ്ട്. കൂടാതെ ഓരോ സ്പേസിനും സ്വന്തം മെയിൽ സെർവർ വഴി ഇമെയിൽ, Twilio വഴി SMS, Twilio അല്ലെങ്കിൽ Meta വഴി WhatsApp, Telegram, Slack, Mattermost, Discord എന്നിവയിലേക്ക് അലേർട്ടുകൾ, കണക്റ്റ് ചെയ്ത മൊബൈൽ ആപ്പുകളിലേക്ക് പുഷ് അറിയിപ്പുകൾ, മറ്റ് സിസ്റ്റങ്ങളിലേക്ക് സൈൻ ചെയ്ത വെബ്‌ഹുക്കുകൾ എന്നിവ അയയ്ക്കാം. ഓരോ ചാനലിനും പ്രത്യേക സ്വിച്ചുണ്ട്; സ്വീകർത്താക്കളെ റോൾ, പേരെടുത്ത അംഗം അല്ലെങ്കിൽ ബന്ധപ്പെട്ട ആൾ എന്ന നിലയിൽ തിരഞ്ഞെടുക്കാം. ഓരോരുത്തർക്കും സ്വന്തം അറിയിപ്പ് മുൻഗണനകൾ സൂക്ഷിക്കാം, സ്റ്റാഫിന് ഇമെയിൽ, ചാറ്റ് ടെംപ്ലേറ്റുകൾ തിരുത്താം."
+    ],
+    [
+     "Space Works-ൽ എങ്ങനെയാണ് സൈൻ ഇൻ ചെയ്യുന്നത്?",
+     "തുടക്കം മുതലേ യൂസർനെയിമും പാസ്‌വേഡും ഉപയോഗിച്ച്, ഒപ്പം ടൂ-സ്റ്റെപ്പ് സൈൻ-ഇന്നിനായി പാസ്‌കീകളും ഓതന്റിക്കേറ്റർ ആപ്പും; സ്റ്റാഫ് റോളുള്ള എല്ലാവർക്കും ടൂ-സ്റ്റെപ്പ് സൈൻ-ഇൻ നിർബന്ധമാണ്. ഒരു സ്പേസിന് Google, Apple, Keycloak, Authentik, Azure AD, Okta പോലുള്ള OpenID Connect സിംഗിൾ സൈൻ-ഓൺ, SMS കോഡ് ഉപയോഗിച്ചുള്ള ഫോൺ സൈൻ-ഇൻ എന്നിവ ചേർക്കാം. അസാധാരണമായ സൈൻ-ഇൻ ഉണ്ടായാൽ, ആ ആളെ എല്ലായിടത്തുനിന്നും സൈൻ ഔട്ട് ചെയ്യുന്ന ലിങ്കോടുകൂടിയ അലേർട്ട് ലഭിക്കും."
     ]
    ],
    "closing_phrase": "നമുക്ക് നിർമ്മിച്ചു തുടങ്ങാം.",
@@ -1376,7 +1633,9 @@
     "ടൂൾ ലൈബ്രറി",
     "QR ഇൻവെന്ററി",
     "3D പ്രിന്റിങ്",
-    "ഓപ്പൺ സോഴ്സ്"
+    "ഓപ്പൺ സോഴ്സ്",
+    "മേക്കർസ്പേസ് മാനേജ്മെന്റ് സോഫ്റ്റ്‌വെയർ",
+    "മേക്കർസ്പേസ് അംഗത്വ മാനേജ്മെന്റ്"
    ]
   }
  ]

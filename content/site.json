@@ -19,14 +19,18 @@
     "features": [
       "Public catalogue, borrow requests and QR check-out with photo evidence at every handover",
       "Machine registry, machine access grants, a service queue with 3D printing, consumables and maintenance",
-      "Events and hackathons with ticketing, offline QR check-in, badges and certificates",
+      "Free or paid events and hackathons with ticket tiers, seats, add-ons, series passes and transfers, offline QR check-in, badges and certificates",
+      "Hackathon applications, teams, mentors, volunteers, judging, finalists, prize payouts and travel reimbursements",
       "Bookable rooms and resources with recurring slots, passes and calendar feeds",
       "Membership plans, renewals, guest passes, member cards and wallet passes",
+      "ID cards from the Card Studio designer: member and staff cards with a public validity check, event ID cards, badges, tickets and verifiable certificates",
       "Presence check-in and display screens that show who is here now",
       "A shop for kits, consumables and merch with desk sales and pickup orders",
       "A permanent payment ledger with a numbered receipt for every payment, credit notes and tax invoices, with or without Stripe or Razorpay",
       "Donations, campaigns, recurring pledges, sponsors and tax-exempt receipts such as India 80G",
       "A vendor-neutral Device Adapter API for printers, label printers, shelf pointers and kiosks",
+      "Notifications in an in-app inbox and by email, SMS, WhatsApp, Telegram, Slack, Mattermost, Discord, app push and signed webhooks",
+      "Sign-in with passwords, passkeys, Google, Apple, OpenID Connect single sign-on or SMS codes, with two-step sign-in for staff",
       "Many makerspaces on one server, a role for every job, an append-only audit log and encrypted backups"
     ]
   },

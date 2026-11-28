@@ -38,7 +38,7 @@
   // The Space Works mark folds shut and opens back on hover and keyboard focus (design/motion/box-open, 2200 ms).
   var boxMarkup = null;
   function withBox(callback) {
-    if (!doc.querySelector('link[href="/assets/box-open.css"]')) {
+    if (!doc.querySelector('link[href^="/assets/box-open.css"]')) {
       var link = doc.createElement('link'); link.rel = 'stylesheet'; link.href = '/assets/box-open.css'; doc.head.appendChild(link);
     }
     if (boxMarkup !== null) { callback(boxMarkup); return; }
@@ -89,6 +89,27 @@
     splash.addEventListener('pointerenter', function (event) { if (event.pointerType !== 'touch') play(); });
     splash.addEventListener('focusin', play);
   });
+
+  // Cold-start splash hand-over (design/docs/motion.md, lib/splash.ts): after the box opens (1700 ms from first paint) it
+  // flies to the header logo (520 ms, cubic-bezier(0.22,1,0.36,1)), then the splash fades (200 ms; 150 ms and no flight
+  // under reduced motion), so the first paint hands over without a jump.
+  var splashScreen = doc.querySelector('[data-splash-screen]');
+  if (splashScreen && !doc.documentElement.classList.contains('sw-splash')) splashScreen = null;
+  if (splashScreen && hasWindow) {
+    var finishSplash = function () { doc.documentElement.classList.remove('sw-splash'); splashScreen.remove(); };
+    var fadeSplash = function (ms) {
+      if (!splashScreen.animate) { finishSplash(); return; }
+      splashScreen.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'linear', fill: 'forwards' }).finished.then(finishSplash, finishSplash);
+    };
+    if (reduced() || !splashScreen.animate) fadeSplash(150);
+    else setTimeout(function () {
+      var art = splashScreen.querySelector('.sw-box'), target = doc.querySelector('[data-sw-logo-target] .sw-logo-box');
+      var from = art.getBoundingClientRect(), to = target ? target.getBoundingClientRect() : null;
+      if (!to || !to.width) { fadeSplash(200); return; }
+      art.animate([{ transform: 'none' }, { transform: 'translate(' + (to.left - from.left) + 'px,' + (to.top - from.top) + 'px) scale(' + (to.width / from.width) + ',' + (to.height / from.height) + ')' }],
+        { duration: 520, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'forwards' }).finished.then(function () { fadeSplash(200); }, finishSplash);
+    }, Math.max(0, 1700 - performance.now()));
+  }
 
   // The box loader, only on the way to the landing page: if the home page takes longer than a moment to arrive.
   var loader = doc.querySelector('[data-page-loader]');

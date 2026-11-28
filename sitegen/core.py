@@ -86,6 +86,7 @@ class Page:
     locale: str = "en_GB"
     alternates: dict = field(default_factory=dict)  # {hreflang: url}; empty means this URL is English only
     ui: dict = field(default_factory=dict)          # chrome strings for a localised page (content/i18n.json "ui")
+    splash: bool = False       # cold-start splash (design/docs/motion.md), first view of a session only
 
     def __post_init__(self):
         if self.lang == "en":

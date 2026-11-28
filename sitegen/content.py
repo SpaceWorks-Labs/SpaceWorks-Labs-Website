@@ -24,6 +24,7 @@ LANGS = load("i18n.json")["languages"]
 DOCS = load("docs.json")
 DOCS_LOCK = load("docs.lock.json")
 DEPLOYMENTS = load("deployments.json")
+GITHUB = _optional("github.json", {})  # stars and forks (scripts/sync_github.py)
 
 
 def area_modules(area):

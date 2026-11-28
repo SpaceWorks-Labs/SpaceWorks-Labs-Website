@@ -4,6 +4,7 @@ from . import blocks as b, schema
 from .brand import box_markup
 from .content import AREAS, PRODUCTS, HARDWARE, MOBILE, FAQ, DEPLOYMENTS
 from .core import ROOT, SITE, e, gh, pill, Page
+from .layout import gh_count_text
 from .icons import icon
 from .pages_i18n import alternates
 from .pages_platform import hub_node
@@ -47,7 +48,7 @@ def hero():
         <h1 id="page-title">Run the space.<br><span>Not the spreadsheets.</span></h1>
         <p class="lead">Lend tools with a scan and a photo, run machines and print queues, host events, take bookings, keep members, sell kits and take donations with a receipt for every payment, all on a server you control.</p>
         <div class="actions">{b.btn("Set up your space", "#install", "emphasis")}{b.btn("Explore the platform", "/platform/", "neutral")}{b.btn("Compare", "/compare/", "ghost")}</div>
-        <p class="hero-note">Free. Self-hosted. Built in a makerspace and used by {e(DEPLOYMENTS["members"])} members.</p>
+        <p class="hero-note">Free. Self-hosted. Built in a makerspace and used by {e(DEPLOYMENTS["members"])} members.{f' <a href="{gh(HUB["repo"])}">{gh_count_text()} on GitHub</a>.' if gh_count_text() else ""}</p>
         <div class="tone-band" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
       </div>
     </div>
@@ -180,7 +181,7 @@ def home():
         app_rows.append({"href": "/mobile/", "title": MOBILE["name"], "text": MOBILE["definition"], "tag": pill("in development"), "meta": "Android and iOS"})
     hw = b.cards([{"href": f"/hardware/{i['slug']}/", "title": i["name"], "text": i["definition"], "tag": pill(i["status"])} for i in HARDWARE["items"][:6]], "cards-3")
     eco = '''<div class="eco-map" aria-label="How the Space Works ecosystem fits together">
-  <div class="eco-core"><p class="eyebrow">Your server</p><h3>Space Works platform</h3><p>Inventory, machines, events, bookings, members, shop, payments and reports in one install.</p>
+  <div class="eco-core"><p class="eyebrow">Your server</p><h3>Space Works platform</h3><p>Inventory, machines, events and hackathons, bookings, members and ID cards, shop, payments, notifications and reports in one install.</p>
     <ul class="chips"><li>Public pages</li><li>Member area</li><li>Staff console</li><li>Kiosk stations</li><li>Display screens</li><li>Android and iOS apps</li></ul></div>
   <div class="eco-side"><p class="eyebrow">Or one job at a time</p><h3>Standalone apps</h3><p>Inventory, Machines, Events, Bookings, Organization and Workspace, each with its own install and database, connected by REST APIs and signed webhooks.</p></div>
   <div class="eco-side"><p class="eyebrow">Your devices</p><h3>Hardware</h3><p>Camera QR scanning, label sheets, card printing, kiosks and the Device Adapter API for printers, label printers and shelf pointers.</p></div>
@@ -192,18 +193,29 @@ def home():
     found = '<div class="tiles">' + "".join(f'<div class="tile"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in foundations) + "</div>"
     facts_rows = [("What it is", "Free, open-source, self-hosted makerspace management software"),
                   ("Made for", "Makerspaces, fab labs, hackerspaces, tool libraries, school and university labs, hardware startups and personal workshops"),
-                  ("Covers", "Inventory and QR tool lending, machines and 3D printing, events, bookings, memberships, presence check-in, a shop, donations, and payments with a numbered receipt for every one"),
+                  ("Covers", "Inventory and QR tool lending, machines and 3D printing, free and paid events and hackathons, bookings, memberships, ID cards, badges and certificates, presence check-in, a shop, donations, notifications by email, SMS, WhatsApp and chat, and payments with a numbered receipt for every one"),
                   ("Runs on", "Your own 64-bit Linux server with Docker Compose, for one makerspace or many"),
                   ("Licence", "AGPL-3.0-or-later, no licence fee and no payment fee"),
                   ("Made by", f'A maker, <a href="{e(SITE["founder"]["url"])}" rel="author">{e(SITE["founder"]["name"])}</a>'),
                   ("Used at", f'<a href="/tinkerspace/">TinkerHub Kochi and TinkerHub Calicut</a>, {e(DEPLOYMENTS["members"])} members'),
-                  ("Source", f'<a href="{gh(HUB["repo"])}">github.com/SpaceWorks-Labs/SpaceWorks</a>')]
+                  ("Source", f'<a href="{gh(HUB["repo"])}">github.com/SpaceWorks-Labs/SpaceWorks</a>' + (f", {gh_count_text()}" if gh_count_text() else ""))]
     summary = b.section("what", "Space Works in one paragraph", f'<p class="lead answer">{e(HUB["definition"])}</p>' + b.facts(facts_rows), eyebrow="What is Space Works?")
     mobile = b.section("mobile", "Take it to the workshop floor", (
         f'<div class="mobile-one"><div><span class="pill pill-info">In development</span><h3>Space Works for Android and iOS</h3>'
         f'<p class="para">{e(MOBILE["definition"])}</p><p class="more">{b.btn("About the mobile app", "/mobile/")}</p></div>'
         f'<ul class="mobile-feats">' + "".join(f'<li><a href="/mobile/{f["slug"]}/"><strong>{e(f["name"])}</strong><span>{e(f["definition"])}</span></a></li>' for f in MOBILE["features"]) + "</ul></div>"),
         eyebrow="One mobile app", alt=True) if MOBILE else ""
+    built_in = b.section("built-in", "Built in, not bolted on", b.cards([
+        {"href": "/platform/events/ticketing/", "title": "Free and paid events", "text": "Free or paid tickets with tiers, seats, add-ons, series passes and transfers, approvals, waitlists and QR, offline or PIN check-in."},
+        {"href": "/platform/events/hackathons/", "title": "Hackathons", "text": "Applications with review stages, teams, mentors, volunteers, judging, finalists, prize payouts and travel reimbursements."},
+        {"href": "/platform/events/certificates-and-badges/", "title": "Certificates and badges", "text": "Attendance and award certificates with a public verification page, event ID cards and role badges printed at the desk."},
+        {"href": "/platform/membership/member-cards/", "title": "ID cards", "text": "Member and staff ID cards from the Card Studio designer, with a QR code that opens a public validity check."},
+        {"href": "/platform/membership/wallet-passes/", "title": "Wallet passes", "text": "Member, programme and event cards in Apple Wallet and Google Wallet, updated when the card changes."},
+        {"href": "/platform/notifications/", "title": "Notifications everywhere", "text": "An in-app inbox, email, SMS, WhatsApp, Telegram, Slack, Mattermost, Discord, app push and signed webhooks, each its own switch."},
+        {"href": "/platform/operations/sign-in-and-security/", "title": "Sign-in and security", "text": "Passwords, passkeys, Google, Apple, OpenID Connect single sign-on and SMS codes, with two-step sign-in for every staff role."},
+        {"href": "/platform/membership/member-profiles/", "title": "Maker profiles", "text": "One profile per member across every space, with projects, skills and verified hackathon results, shown publicly only with consent."},
+        {"href": "/platform/payments/donations-and-sponsors/", "title": "Donations and sponsors", "text": "Campaigns, recurring pledges, a sponsor wall and tax-exempt receipts such as India 80G."}], "cards-3"),
+        eyebrow="Also in every install", intro="Space Works covers the work around the tools too: events and hackathons, cards and certificates, notifications and sign-in, all in the same install.")
     learn = b.section("learn", "Learn it, then run it", b.cards([
         {"href": "/docs/", "title": "Documentation", "text": "Every guide for the platform, the six apps and the mobile apps: getting started, modules, role manuals, self-hosting and APIs.", "tone": "teal"},
         {"href": "/guides/makerspace-management-software/", "title": "What makerspace software should do", "text": "An answer-first guide to makerspace management: what it covers, who it is for and why self-host it.", "tone": "sky"},
@@ -215,6 +227,7 @@ def home():
                       f'<p class="more"><a class="text-link" href="/about/">Why Space Works exists{icon("arrow-right", 18)}</a></p>', eyebrow="The story", alt=True)
     body = [hero(), summary, deployments(), ledger(),
             explorer(),
+            built_in,
             picker(),
             b.section("ecosystem", "One ecosystem, every screen", eco + f'<p class="more"><a class="text-link" href="/ecosystem/">How it all fits together{icon("arrow-right", 18)}</a></p>', eyebrow="Ecosystem", alt=True),
             b.section("apps", "Need one part? Take just that.", b.cards(app_rows, "cards-3"), eyebrow="Standalone apps",
@@ -227,7 +240,7 @@ def home():
             b.section("faq", "Questions, answered", b.faq(FAQ), eyebrow="FAQ", alt=True)]
     page = Page(path="", title="Space Works: open-source makerspace management software",
                 description="Free, open-source, self-hosted makerspace software: QR tool lending, machines and 3D printing, events, bookings, memberships, a shop and hardware.",
-                body="\n".join(body), body_class="home", styles=["/assets/box-open.css"], alternates=alternates())
+                body="\n".join(body), body_class="home", styles=["/assets/box-open.css"], splash=True, alternates=alternates())
     page.graph = [hub_node(), schema.item_list(page.url + "#apps", "Space Works apps", [(p["name"], f"{p['slug']}/") for p in PRODUCTS]),
                   schema.faq(FAQ, page.url)]
     return page

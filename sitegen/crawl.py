@@ -191,7 +191,9 @@ def llms_full():
     out += [_feature_block(i, f"{URL}hardware/{i['slug']}/") + f"Status: {i['status']}. {i.get('status_note', '')}\n" for i in HARDWARE["items"]]
     for g in guides()["guides"]:
         out.append(f"## Guide: {g['name']}\n\nPage: {URL}guides/{g['slug']}/\n\n{g['definition']} {g['summary']}\n"
-                   + "".join(f"\n### {s['heading']}\n\n{s['body']}\n" for s in g.get("sections", [])))
+                   + "".join(f"\n### {s['heading']}\n\n{s['body']}\n"
+                             + "".join(f"- [{r['label']}]({r['href'] if r['href'].startswith('http') else URL + r['href'].lstrip('/')}): {r['text']}\n" for r in s.get("table", []))
+                             for s in g.get("sections", [])))
     return "\n".join(out)
 
 

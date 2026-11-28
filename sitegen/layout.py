@@ -1,14 +1,16 @@
 """The page shell every page shares: head, header, footer and the pre-paint theme script."""
 import base64
 import hashlib
-from .brand import lockup
-from .content import AREAS, PRODUCTS, MOBILE, HARDWARE, DOCS, LANGS
+from .brand import lockup, box_markup
+from .content import AREAS, PRODUCTS, MOBILE, HARDWARE, DOCS, LANGS, GITHUB
 from .core import SITE, URL, e, gh, ld, Page, ORG_ID
 from .icons import icon
 
 # Paints html.dark before first paint (design/docs/theming.md); same storage key as motion/theme-reveal.
-PREPAINT = ("(function(){try{if(localStorage.getItem('makerspace.theme')==='dark'){document.documentElement.classList.add('dark');"
-            "var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.content='#000000';}}catch(_){}})();")
+PREPAINT = ("(function(){var d=document.documentElement;try{if(localStorage.getItem('makerspace.theme')==='dark'){d.classList.add('dark');"
+            "var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.content='#000000';}}catch(_){}"
+            "try{if(d.hasAttribute('data-cold-splash')&&!sessionStorage.getItem('sw.splash')){d.classList.add('sw-splash');"
+            "sessionStorage.setItem('sw.splash','1');}}catch(_){}})();")
 PREPAINT_HASH = "sha256-" + base64.b64encode(hashlib.sha256(PREPAINT.encode()).digest()).decode()
 VERSION = SITE["hub"]["version"]
 ASSET_VERSION = {}
@@ -86,15 +88,29 @@ def theme_toggle():
             f'{icon("moon", 20, "icon only-lt")}{icon("sun", 20, "icon only-dk")}</button>')
 
 
+def gh_count_text():
+    """'16 stars and 2 forks', from content/github.json (scripts/sync_github.py); empty without counts."""
+    if not GITHUB.get("stars"):
+        return ""
+    n = lambda k, one: f'{GITHUB[k]:,} {one}{"" if GITHUB[k] == 1 else "s"}'
+    return f'{n("stars", "star")} and {n("forks", "fork")}'
+
+
+def gh_counts():
+    return f' · <a href="{gh(SITE["hub"]["repo"])}">{gh_count_text()} on GitHub</a>' if gh_count_text() else ""
+
+
 def header(current, ui=None):
     ui = ui or {}
     links = "".join(f'<a href="{h}"{" aria-current=page" if current.startswith(h.strip("/")) and h != "/" and current else ""}>{e(t)}</a>'
                     for t, h in nav_links(ui))
-    links += f'<a href="{gh(SITE["hub"]["repo"])}" class="ext">GitHub{icon("arrow-up-right", 16)}</a>'
+    stars = (f'<span class="gh-stars" aria-hidden="true">★ {GITHUB["stars"]:,}</span><span class="sr-only">, {GITHUB["stars"]:,} stars</span>'
+             if GITHUB.get("stars") else "")
+    links += f'<a href="{gh(SITE["hub"]["repo"])}" class="ext">GitHub{stars}{icon("arrow-up-right", 16)}</a>'
     home, start, menu = ui.get("root", "/"), ui.get("start", "Get started"), ui.get("menu", "Menu")
     return f'''<header class="top" data-header>
   <div class="wrap bar">
-    <a class="brand" href="{home}" aria-label="{e(ui.get("home", "Space Works home"))}">{lockup()}</a>
+    <a class="brand" href="{home}" data-sw-logo-target aria-label="{e(ui.get("home", "Space Works home"))}">{lockup()}</a>
     <nav class="nav" aria-label="Main">{links}</nav>
     <div class="bar-actions">{theme_toggle()}<a class="btn btn-primary btn-sm" href="{home}#install">{e(start)}</a>
       <details class="mobile-menu"><summary aria-label="{e(menu)}">{icon("menu")}<span class="sr-only">{e(menu)}</span></summary>
@@ -153,7 +169,7 @@ def footer(page: Page):
       <p class="foot-tagline">Run the space. Not the spreadsheets.</p>
       <p>Free, open-source software for makerspaces, fab labs, tool libraries and the communities around them.
         Made by a maker, <a href="{SITE["founder"]["url"]}" rel="author">{SITE["founder"]["name"]}</a>.</p>
-      <p class="foot-meta">Space Works {e(VERSION)} · AGPL-3.0-or-later</p></div>
+      <p class="foot-meta">Space Works {e(VERSION)} · AGPL-3.0-or-later{gh_counts()}</p></div>
     {column("Platform", platform)}{column("Apps", apps)}{column("Explore", more)}{column("Docs", docs)}{column("Project", project)}
   </div>
   {lang_nav(page)}
@@ -176,19 +192,26 @@ def crumb_ld(page: Page):
         {"@type": "ListItem", "position": i, "name": n, "item": URL + p} for i, (n, p) in enumerate(trail, 1)]}
 
 
+def splash(page: Page):
+    """The cold-start splash (design/docs/motion.md): the box opens, flies into the header logo, then fades. Hidden
+    unless the pre-paint script marks the first view of a session with html.sw-splash; site.js hands it over."""
+    return (f'<div class="cold-splash" data-splash-screen aria-hidden="true"><div class="sw-box once">{box_markup()}</div></div>\n'
+            if page.splash else "")
+
+
 def render(page: Page):
     from .schema import base_graph
     graph = base_graph(page) + ([crumb_ld(page)] if page.crumbs else []) + page.graph
     scripts = "".join(f'<script src="{asset(s)}" defer></script>' for s in
                       ["/assets/scroll-reveal.js", "/assets/theme-reveal.js", *page.scripts, "/assets/site.js"])
     return f'''<!doctype html>
-<html lang="{page.lang}" data-sw-vt="route" data-sw-nav="forward">
+<html lang="{page.lang}" data-sw-vt="route" data-sw-nav="forward"{" data-cold-splash" if page.splash else ""}>
 <head>
 {head(page)}
 {ld({"@context": "https://schema.org", "@graph": graph})}
 </head>
 <body class="{e(page.body_class)}">
-<a class="skip-link" href="#main">{e(page.ui.get("skip", "Skip to content"))}</a>
+{splash(page)}<a class="skip-link" href="#main">{e(page.ui.get("skip", "Skip to content"))}</a>
 {header(page.path, page.ui)}
 <main id="main" tabindex="-1" data-sw-main>
 {breadcrumbs(page)}

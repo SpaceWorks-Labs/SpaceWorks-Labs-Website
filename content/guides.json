@@ -154,6 +154,21 @@
           "links": [
             {"label": "Space Works at TinkerSpace", "href": "/tinkerspace/"}
           ]
+        },
+        {
+          "heading": "Which makerspace management modules does Space Works cover?",
+          "body": "Space Works covers member management, equipment management, reservations and inventory management, the four functions typically brought together in makerspace management software. It also covers events, payments and a shop. Each space switches on only the areas it uses.",
+          "table_head": ["Module", "What Space Works does"],
+          "table": [
+            {"label": "Member management", "href": "/platform/membership/", "text": "Manages member accounts, membership plans and renewals, guest passes, member cards and presence check-in."},
+            {"label": "Equipment and machine management", "href": "/platform/machines/", "text": "Keeps a machine registry, lets staff grant access per machine or machine type, and manages service requests, the 3D print queue, consumables and maintenance."},
+            {"label": "Reservations and bookings", "href": "/platform/bookings/", "text": "Lets people book rooms and other resources through public self-booking, applies booking rules and can send confirmations with a Google Calendar link and an .ics file."},
+            {"label": "Inventory management and tool lending", "href": "/platform/inventory/", "text": "Tracks stock and records tool loans with QR check-out, issue and return photos, and an audit trail."},
+            {"label": "Stocktake", "href": "/platform/stocktake/", "text": "Lets staff scan items to count stock, review discrepancies and record adjustments in the ledger."},
+            {"label": "Events and hackathons", "href": "/platform/events/", "text": "Publishes events, handles registrations, tickets and QR check-in, and supports hackathon teams, submissions and judging."},
+            {"label": "Payments and receipts", "href": "/platform/payments/", "text": "Records charges and payments in a permanent ledger, issues a numbered receipt for each settled payment, and supports optional online checkout through Stripe or Razorpay."},
+            {"label": "Shop", "href": "/platform/shop/", "text": "Tracks each space's shop catalogue and stock for front-desk sales and online orders for collection."}
+          ]
         }
       ],
       "faqs": [
@@ -168,7 +183,11 @@
         "fab lab and hackerspace software",
         "makerspace software free",
         "how to manage a makerspace",
-        "makerspace vs fab lab vs hackerspace"
+        "makerspace vs fab lab vs hackerspace",
+        "member management software for makerspaces",
+        "makerspace equipment management",
+        "makerspace reservation system",
+        "makerspace inventory management"
       ],
       "related": [
         "self-hosted-open-source-makerspace-software",

@@ -14,10 +14,23 @@ def links(rows):
         for l in rows) + "</p>"
 
 
+def section_table(section):
+    if "table" not in section:
+        return ""
+    head = "".join(f'<th scope="col">{e(label)}</th>' for label in section["table_head"])
+    rows = "".join(
+        f'<tr><th scope="row"><a class="text-link" href="{e(row["href"])}">{e(row["label"])}</a></th>'
+        f'<td>{e(row["text"])}</td></tr>' for row in section["table"])
+    return (f'<div class="table-wrap" tabindex="0" role="region" aria-label="{e(section["heading"])}">'
+            f'<table class="table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
+
+
 def guide_page(g, all_guides):
     by = {x["slug"]: x for x in all_guides}
-    secs = "".join(f'<section class="guide-sec" aria-labelledby="s-{i}"><h2 id="s-{i}">{e(s["heading"])}</h2><p class="para">{e(s["body"])}</p>{links(s.get("links"))}</section>'
-                   for i, s in enumerate(g.get("sections", [])))
+    secs = "".join(
+        f'<section class="guide-sec" aria-labelledby="s-{i}"><h2 id="s-{i}">{e(s["heading"])}</h2>'
+        f'<p class="para">{e(s["body"])}</p>{section_table(s)}{links(s.get("links"))}</section>'
+        for i, s in enumerate(g.get("sections", [])))
     rel = [by[r] for r in g.get("related", []) if r in by][:6]
     body = [b.hero(g["h1"], g["definition"], eyebrow="Guide", para=g.get("summary", ""),
                    actions=b.btn("Install Space Works", "/platform/#install") + b.btn("Explore the platform", "/platform/", "neutral")),

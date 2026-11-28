@@ -540,6 +540,185 @@
           }
         ]
       }
+    },
+    {
+      "slug": "zipper",
+      "name": "Zipper",
+      "url": "https://www.joinzipper.com/business-management-software/makerspaces",
+      "category": "Hosted studio and makerspace booking software",
+      "summary": "Zipper is a hosted platform built first for fitness and wellness studios, with a makerspace edition for equipment and room booking, workshops, memberships and payments. It includes a white-label member app, a website builder and tools for managing leads and automating marketing.",
+      "pricing": "As of 2026-11-28, prices billed annually (about 15% less than monthly billing, which is also offered): Starter is $144 a month (1 admin, 2 instructor seats, up to 150 active clients, 1% platform fee). Studio is $297 a month (3 admin seats, up to 400 active clients, 0% platform fee). Growth is $467 a month (second location, up to 1,000 active clients, API access with an OpenAPI specification, 0% platform fee). Multi, for three or more locations, is priced on request.",
+      "pricing_source": "https://www.joinzipper.com/pricing",
+      "open_source": false,
+      "self_hosted": false,
+      "strengths": [
+        "Zipper offers spot booking for equipment, workstations, rooms and bays, alongside classes, workshops, appointments and events.",
+        "Zipper takes payments for auto-renewing memberships with machine hours, day passes and class packs.",
+        "Zipper gives members a white-label web app they add to their home screen and lets the space build its own website.",
+        "Zipper manages leads and automates email and SMS marketing, with one inbox for email, SMS, Facebook and Instagram.",
+        "Zipper handles waivers and iPad kiosk check-in, and pulls a machine from the booking calendar when it is down for maintenance."
+      ],
+      "differences": [
+        "Space Works is free and open source under AGPL-3.0-or-later and runs on your own server. Zipper sells hosted plans, with a second location on Growth and three or more on Multi. One Space Works install can host many separate spaces at no extra cost.",
+        "Space Works lends tools with a QR scan, an issue photo and a return photo, at the desk or by member self-checkout where a space allows it, and runs 3D printing inside its machine service queue. Zipper books machine time in slots.",
+        "Zipper has a white-label web app members can install from the browser today, and stronger marketing tools, with email and SMS automation and a website builder. Space Works' native iOS and Android apps, with white-label settings for a space's own name, icon and server, are in development; until they reach app stores, members use the web member area and member cards as Apple and Google Wallet passes.",
+        "Zipper supports after-hours booking alongside door-access workflows. Space Works ships no access hardware and offers the Device Adapter API for connecting your own devices.",
+        "Space Works runs events with ticketing, room and resource bookings, memberships and a shop with numbered receipts, and includes its REST API, OpenAPI specification and signed webhooks for free. Zipper offers front-desk point of sale and shows store products on the space's website and lists API access on Growth."
+      ],
+      "best_for": "Makerspaces with paid workshops, bookable workstations and recurring members that want a hosted service with a branded app, a website and built-in marketing.",
+      "sources": [
+        "https://www.joinzipper.com/business-management-software/makerspaces",
+        "https://www.joinzipper.com/pricing",
+        "https://www.joinzipper.com/features",
+        "https://www.joinzipper.com/features/payments",
+        "https://www.joinzipper.com/help-center-article/how-to-add-products-to-your-website"
+      ],
+      "matrix": [
+        "no | paid plans",
+        "no | hosted only",
+        "unknown",
+        "unknown",
+        "unknown | machine slots are booked, no job queue listed",
+        "unknown | works alongside door-access workflows",
+        "yes | classes, workshops and events",
+        "yes | equipment, workstations and rooms",
+        "yes | auto-renewing memberships and day passes",
+        "yes | front-desk point of sale and products on its website",
+        "partial | Growth for two locations, Multi for three or more",
+        "partial | API and OpenAPI specification on Growth"
+      ],
+      "page": {
+        "title": "Zipper alternative: Space Works vs Zipper",
+        "description": "Space Works vs Zipper for makerspaces: compare equipment booking, paid workshops, branded member apps, QR tool lending, machine queues and pricing.",
+        "h1": "Space Works vs Zipper: makerspace booking and operations",
+        "definition": "Zipper is hosted studio management software with a makerspace edition for booking equipment, rooms and workshops and selling memberships, day passes and class packs.",
+        "sections": [
+          {
+            "heading": "What is Zipper?",
+            "body": "Zipper was built for fitness and wellness studios and offers a makerspace edition. Members can book a bay, a workstation or a room, sign up for workshops and events, or reserve time during open-shop hours. The platform also handles appointments, payments, waivers and iPad kiosk check-in. Memberships can renew automatically and include a set number of machine hours."
+          },
+          {
+            "heading": "How do Zipper and Space Works handle machines and tools?",
+            "body": "Zipper lets members reserve machine time themselves and takes equipment off the booking calendar when it is down for maintenance. It supports after-hours bookings alongside door-access workflows. Space Works takes machine job requests in its machine service queue, where 3D printing is one machine type. Tools go out with a QR scan and an issue photo and come back with a return photo, handed over by staff or, where a space allows it, by member self-checkout. Space Works offers the Device Adapter API for connecting your own hardware and ships no access devices."
+          },
+          {
+            "heading": "Which helps a space reach its members?",
+            "body": "Zipper is stronger on marketing: it includes a website builder, automated email and SMS campaigns and one inbox for email, SMS, Facebook and Instagram messages, and members can install its white-label web app from the browser today. Space Works members use a web member area for loans, bookings, tickets and orders, and carry their member card as an Apple or Google Wallet pass. Native Space Works apps for iOS and Android, with white-label settings, are in development and are yet to reach app stores."
+          },
+          {
+            "heading": "What does each tool cost?",
+            "body": "As of 2026-11-28, Zipper charges $144 a month for Starter, $297 for Studio and $467 for Growth when billed annually, which saves about 15% compared with monthly billing. Starter covers up to 150 active clients and carries a 1% platform fee. Studio covers up to 400 active clients and Growth up to 1,000, both with a 0% platform fee. Growth adds a second location and API access, and Multi covers three or more locations on request. Space Works is free under AGPL-3.0-or-later, and you run it on your own server."
+          },
+          {
+            "heading": "What else can each one run?",
+            "body": "Zipper brings workshops, events, room bookings, membership payments and front-desk point of sale and store products on the space's website together in a hosted account, with data export and, on Growth, API access with an OpenAPI specification. Space Works runs ticketed events, room and resource bookings, memberships and a shop with numbered receipts. One Space Works server can host many separate makerspaces. Its REST API has an OpenAPI specification and supports signed webhooks."
+          }
+        ],
+        "verdict": "Choose Zipper if you sell workshops and machine time and want a hosted platform with built-in marketing automation and a branded web app members can install today. Choose Space Works if you lend tools with photo evidence, run machine jobs and 3D prints for members, or want free software you can host for several spaces on one server.",
+        "faqs": [
+          {
+            "q": "How much does Zipper cost?",
+            "a": "As of 2026-11-28, Zipper starts at $144 a month billed annually for up to 150 active clients, with a 1% platform fee. Studio costs $297 a month and Growth costs $467 a month when billed annually. Both have a 0% platform fee."
+          },
+          {
+            "q": "Can makerspace members book equipment in Zipper?",
+            "a": "Yes. Zipper supports spot booking for equipment, workstations, rooms and bays. Staff can take a machine off the booking calendar for maintenance."
+          },
+          {
+            "q": "Can Space Works lend tools as well as take bookings?",
+            "a": "Yes. Space Works handles room and resource bookings and lends tools with QR check-out, an issue photo and a return photo. It also runs a machine service queue that includes 3D printing."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "makerops",
+      "name": "MakerOps",
+      "url": "https://makerops.ai/",
+      "category": "Hosted operations software for makerspaces and academic labs",
+      "summary": "MakerOps is hosted facility and work management software from Atlanticus Innovations, LLC for makerspaces, academic labs and small manufacturing shops. It combines equipment maintenance, machine bookings, QR and NFC loans, stock and purchasing with its own controllers that switch machine power.",
+      "pricing": "Academic institution rates as of 2026-11-28 are $4,800 a year for Starter (10 staff seats, 500 active members, 8 machine-access devices), $11,500 a year for Professional (30 staff seats, unlimited student and patron accounts, 15 devices) and from $24,000 a year for Enterprise. There is a 30-day free trial. Each plan includes usage for its devices; controllers cost $349 each as a one-time purchase, and each device beyond the allowance costs $96 a year.",
+      "pricing_source": "https://makerops.ai/pricing/",
+      "open_source": false,
+      "self_hosted": false,
+      "strengths": [
+        "MakerOps sells its own controller that switches machine power, at $349 per device as of 2026-11-28.",
+        "MakerOps keeps an equipment registry with maintenance schedules, problem reports and a history for each machine.",
+        "MakerOps tracks stock by shelf with low-stock alerts and purchase approvals, and handles store desk checkout.",
+        "MakerOps lends tools and other items with QR codes and NFC tags, due dates and reminders.",
+        "MakerOps offers iOS and Android apps in app stores and supports SAML single sign-on. Every plan includes a REST API and signed webhooks."
+      ],
+      "differences": [
+        "Space Works is free and open source under AGPL-3.0-or-later and can host many separate makerspaces on one server. MakerOps is a paid hosted service where each space is its own workspace with its own plan, reached with one sign-in.",
+        "MakerOps sells controllers that switch machine power. Space Works ships no access hardware and offers the Device Adapter API for connecting your own devices.",
+        "Both products lend tools with QR codes and can take photos at checkout and return; MakerOps makes them optional, while Space Works requires them, and Space Works runs 3D printing inside its machine service queue. MakerOps also scans NFC tags and records machine sessions.",
+        "MakerOps has native apps in the app stores today and lists SAML single sign-on. Space Works offers OIDC single sign-on, passkeys and two-step sign-in for staff, keeps a to-buy list with approvals and issues member cards as Apple and Google Wallet passes, and Space Works Workspace adds purchase requests with approvals and staff rotas. Space Works' native iOS and Android apps are in development.",
+        "Space Works runs ticketed events, membership renewals and a shop with numbered receipts. Both book rooms and resources, and both have a REST API with OpenAPI documentation and signed webhooks."
+      ],
+      "best_for": "Makerspaces, academic labs and small manufacturing shops that want hosted operations software with ready-made machine power controllers and maintenance records.",
+      "sources": [
+        "https://makerops.ai/",
+        "https://makerops.ai/features/",
+        "https://makerops.ai/pricing/",
+        "https://makerops.ai/compare/detailed/"
+      ],
+      "matrix": [
+        "no | paid annual plans, 30-day trial",
+        "no | no self-hosted option listed",
+        "yes | QR codes and NFC tags",
+        "partial | optional photos at checkout and return",
+        "partial | machine bookings and session history, no print queue listed",
+        "yes | own controller, $349 per device",
+        "partial | event sign-ups and tours",
+        "yes | machines, rooms and benches",
+        "unknown | member records and waivers, no membership billing listed",
+        "partial | store desk checkout",
+        "partial | one workspace and plan per space, one sign-in across them",
+        "yes | REST API with OpenAPI docs and signed webhooks"
+      ],
+      "page": {
+        "title": "MakerOps alternative: Space Works vs MakerOps",
+        "description": "Space Works vs MakerOps for makerspaces and academic labs: compare machine power controllers, tool loans, 3D print queues, purchasing and annual costs.",
+        "h1": "Space Works vs MakerOps: workshop operations and machine access",
+        "definition": "MakerOps is hosted operations software for makerspaces and academic labs that covers equipment maintenance, machine bookings, tool lending and inventory, with its own machine power controllers.",
+        "sections": [
+          {
+            "heading": "What is MakerOps?",
+            "body": "MakerOps is built by Atlanticus Innovations, LLC for makerspaces, academic labs and small manufacturing shops. Its equipment registry keeps maintenance schedules, problem reports and a history for each machine. The hosted platform also manages staff schedules, open hours, member roles and waivers, with dashboards, tasks and an audit log. A public catalogue lets visitors sign up for events and request tours."
+          },
+          {
+            "heading": "How do the two handle machines and access?",
+            "body": "MakerOps takes bookings for machines, rooms and benches, records sessions and sells a controller that switches machine power. As of 2026-11-28, each controller costs $349 as a one-time purchase. Space Works supplies the Device Adapter API for connecting devices you provide and ships no access hardware. It runs a machine service queue, with 3D printing as one machine type, for work staff take on for members."
+          },
+          {
+            "heading": "How do lending, stock and sales compare?",
+            "body": "MakerOps lends tools using QR codes and NFC tags, with optional condition photos at checkout and return, due dates and reminders. It tracks stock by shelf, alerts staff when supplies run low, handles purchase approvals and supports store desk checkout. Space Works uses QR check-out and requires an issue photo and a return photo for each loan, whether staff hand it over or a member uses self-checkout. It runs a shop with numbered receipts alongside ticketed events, room and resource bookings and membership renewals."
+          },
+          {
+            "heading": "What does each tool cost?",
+            "body": "As of 2026-11-28, MakerOps' academic rates start at $4,800 a year for Starter with ten staff seats, 500 active members and eight machine-access devices. Professional costs $11,500 a year, and Enterprise starts at $24,000 a year. Controllers cost $349 each, and devices beyond a plan's allowance cost $96 a year each. MakerOps offers a 30-day trial. Space Works is free under AGPL-3.0-or-later, and one server you manage can host many separate makerspaces."
+          },
+          {
+            "heading": "Which apps and integrations can you use today?",
+            "body": "MakerOps has iOS and Android apps in the app stores, lists SAML single sign-on and includes a REST API with OpenAPI documentation and signed webhooks on every plan. Space Works supports OIDC single sign-on, passkeys and social sign-in, with two-step sign-in required for staff, and has a REST API with an OpenAPI specification and signed webhooks. Space Works members use the web member area and wallet passes today, and native iOS and Android apps are in development."
+          }
+        ],
+        "verdict": "Choose MakerOps if your lab needs ready-made machine access controllers or native mobile apps you can install today. Choose Space Works if you want free, self-hosted software with photo evidence for tool loans, machine and print queues, OIDC single sign-on, purchase approvals and several spaces on one server.",
+        "faqs": [
+          {
+            "q": "How much does MakerOps cost for academic institutions?",
+            "a": "As of 2026-11-28, Starter costs $4,800 a year, Professional $11,500 a year and Enterprise starts at $24,000 a year. MakerOps offers a 30-day free trial, and machine controllers cost $349 each as a one-time purchase."
+          },
+          {
+            "q": "Does Space Works sell machine access controllers like MakerOps?",
+            "a": "MakerOps sells its own controllers that switch machine power. Space Works ships no access hardware and provides the Device Adapter API so you can connect your own devices."
+          },
+          {
+            "q": "Can both MakerOps and Space Works lend tools with QR codes?",
+            "a": "Yes. MakerOps supports QR codes and NFC tags, optional photos at checkout and return, and loan reminders. Space Works uses QR check-out and requires a photo at issue and at return."
+          }
+        ]
+      }
     }
   ]
 }

@@ -29,6 +29,36 @@
     "a": "Space Works is a free, open-source (AGPL-3.0-or-later), self-hosted option that covers tool lending with QR scans and photo evidence, machines and 3D print queues, events, bookings, memberships and a shop in one install, and it runs at TinkerHub Kochi and Calicut for more than 1,000 members. Other open-source options include Fab Manager for fab labs and MemberMatters for memberships and access; the Space Works comparison pages set them side by side with sources."
   },
   {
+    "q": "What does makerspace management software do, and does Space Works cover it?",
+    "a": "Makerspace management software runs the day-to-day operations of a shared workshop in one place, from managing members, equipment and machines to handling reservations and inventory. Space Works covers all four with memberships and renewals, a machine registry with staff-granted access and a 3D print queue, room and resource bookings, and inventory with QR tool lending and photo evidence. The free, self-hosted software also includes events, payments with numbered receipts and a shop.",
+    "llms": true
+  },
+  {
+    "q": "Is Space Works an alternative to Zipper or MakerOps?",
+    "a": "Yes. Space Works is a free, open-source alternative you host on your own server, with lending, machines, bookings, events, memberships and a shop. Zipper and MakerOps are hosted subscriptions. Zipper comes from class and studio booking, while MakerOps has plans priced for university and institutional workshops and sells its own machine access controllers. See spaceworkslabs.tech/compare for sourced, side-by-side comparisons.",
+    "llms": true
+  },
+  {
+    "q": "Can Space Works run free and paid events and hackathons?",
+    "a": "Yes. Events can be free or paid, with ticket tiers, seats, add-ons, series passes and transfers, approvals and waitlists, and check-in by QR code, an offline roster or a PIN station. Hackathons add applications with review stages, teams, mentors, volunteers, judging, finalists, prize payouts and travel reimbursements. Afterwards Space Works collects feedback and issues attendance and award certificates that anyone can verify.",
+    "llms": true
+  },
+  {
+    "q": "Can Space Works make ID cards, badges and certificates?",
+    "a": "Yes. Card Studio, a free-canvas card designer, draws member and staff ID cards, event ID cards, role badges, tickets and certificates, with matching previews, PDFs and PNGs for printing. Member cards and certificates carry a QR code that opens a public validity or verification page, and once a space adds its Apple or Google credentials, members can keep their card in Apple Wallet or Google Wallet. Cards carry no fee.",
+    "llms": true
+  },
+  {
+    "q": "How does Space Works send notifications?",
+    "a": "Every person has an in-app inbox. Each space can also send email through its own mail server, SMS through Twilio, WhatsApp through Twilio or Meta, alerts to Telegram, Slack, Mattermost and Discord, push to connected mobile apps and signed webhooks to other systems. Each channel is its own switch, recipients are chosen by role, named member or the person concerned, people keep their own notification preferences, and staff can edit the email and chat templates.",
+    "llms": true
+  },
+  {
+    "q": "How do people sign in to Space Works?",
+    "a": "With a username and password out of the box, plus passkeys and an authenticator app for two-step sign-in, which is required for anyone with a staff role. A space can add Google, Apple, OpenID Connect single sign-on such as Keycloak, Authentik, Azure AD or Okta, and phone sign-in with SMS codes. Unusual sign-ins trigger an alert with a link that signs the person out everywhere.",
+    "llms": true
+  },
+  {
     "q": "What is a good alternative to Fabman, Nexudus or Skedda for a makerspace?",
     "a": "If you want one self-hosted, open-source system with no licence fee, Space Works covers lending, machines, events, bookings and memberships together. Fabman leads on machine access hardware, Nexudus on coworking and Skedda on room booking, so the right choice depends on which job matters most; see spaceworkslabs.tech/compare for a dated, sourced comparison."
   },
