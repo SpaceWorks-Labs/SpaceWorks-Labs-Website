@@ -5,14 +5,16 @@ ORGANIZATION = {
     "@type": "Organization", "@id": ORG_ID, "name": "Space Works",
     "alternateName": ["SpaceWorks", "SpaceWorks Labs", "Space Works Labs"], "url": URL,
     "logo": {"@type": "ImageObject", "url": URL + "brand/icon-512.png", "width": 512, "height": 512},
-    "description": "Free, open-source, self-hosted software for makerspaces, fab labs, tool libraries and communities.",
+    "description": "Free, open-source, self-hosted software for makerspaces, fab labs, hackerspaces, tool libraries, school labs, hardware startups and personal workshops.",
     "sameAs": [SITE["org"], SITE["design"]],
-    "knowsAbout": ["makerspace management", "tool library software", "fab lab software", "self-hosted software"],
+    "knowsAbout": ["makerspace management", "fab lab software", "hackerspace software", "tool library software", "hardware lab inventory", "self-hosted software"],
     "founder": {"@id": URL + "#founder"},
     "foundingLocation": {"@id": URL + "#tinkerspace-kochi"},
 }
 FOUNDER = {"@type": "Person", "@id": URL + "#founder", "name": SITE["founder"]["name"], "url": SITE["founder"]["url"],
-           "sameAs": [SITE["founder"]["url"], SITE["founder"]["github"]], "jobTitle": "Founder, Space Works",
+           "sameAs": [SITE["founder"]["url"], SITE["founder"]["github"]], "jobTitle": "Maker",
+           "description": "The maker who made Space Works.",
+           "knowsAbout": ["makerspace operations", "hardware inventory management", "self-hosted software"],
            "worksFor": {"@id": ORG_ID}, "homeLocation": {"@type": "Place", "name": "Kochi, Kerala, India"}}
 TINKERHUB = {"@type": "Organization", "@id": URL + "#tinkerhub", "name": "TinkerHub", "url": SITE["tinkerhub"]["url"],
              "sameAs": [SITE["tinkerhub"]["github"]]}

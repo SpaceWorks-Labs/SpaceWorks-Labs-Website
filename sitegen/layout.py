@@ -100,7 +100,7 @@ def footer():
     project = [("GitHub", SITE["org"]), ("Releases", gh(SITE["hub"]["repo"], "releases")),
                ("Changelog", gh(SITE["hub"]["repo"], "blob/main/CHANGELOG.md")),
                ("Design system", SITE["design"]), ("Licence (AGPL-3.0)", "https://www.gnu.org/licenses/agpl-3.0.html"),
-               ("Founder: shaans.works", SITE["founder"]["url"]), ("TinkerHub", SITE["tinkerhub"]["url"]),
+               ("Made by " + SITE["founder"]["name"], SITE["founder"]["url"]), ("TinkerHub", SITE["tinkerhub"]["url"]),
                ("For AI tools: llms.txt", "/llms.txt")]
     return f'''<footer class="foot">
   <div class="wrap closing" data-reveal>
@@ -112,7 +112,7 @@ def footer():
     <div class="foot-brand"><a class="brand" href="/" aria-label="Space Works home">{lockup()}</a>
       <p class="foot-tagline">Run the space. Not the spreadsheets.</p>
       <p>Free, open-source software for makerspaces, fab labs, tool libraries and the communities around them.
-        Made in Kochi by <a href="{SITE["tinkerhub"]["url"]}">TinkerHub</a>’s maker community, and founded by <a href="{SITE["founder"]["url"]}" rel="author">Shaan Shoukath</a>.</p>
+        Made by a maker, <a href="{SITE["founder"]["url"]}" rel="author">{SITE["founder"]["name"]}</a>.</p>
       <p class="foot-meta">Space Works {e(VERSION)} · AGPL-3.0-or-later</p></div>
     {column("Platform", platform)}{column("Apps", apps)}{column("Explore", more)}{column("Docs", docs)}{column("Project", project)}
   </div>

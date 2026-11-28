@@ -4,6 +4,10 @@
     "a": "Space Works is free, open-source, self-hosted software for makerspaces, fab labs, hackerspaces, tool libraries and the communities around them. The Space Works platform covers inventory and tool lending, machines and 3D printing, events, bookings, memberships and a shop in one install, and six standalone apps each do one of those jobs on their own."
   },
   {
+    "q": "Who is Space Works for?",
+    "a": "Space Works is for makerspaces, fab labs, hackerspaces, tool libraries, school and university labs, hardware startups and personal workshops: any group that shares tools, machines or space. One install runs a single workbench or many spaces, and you switch on only the areas you need."
+  },
+  {
     "q": "Is Space Works free?",
     "a": "Yes. Every Space Works project is open source under the GNU Affero General Public License v3 or later. There is no licence fee and no fee on payments; you pay only for the server you run it on."
   },
@@ -45,6 +49,6 @@
   },
   {
     "q": "Who makes Space Works?",
-    "a": "Space Works is built in the open by the Space Works community on GitHub (SpaceWorks-Labs). It was founded by Shaan Shoukath in Kochi and runs at TinkerHub Kochi and TinkerHub Calicut for more than 1,000 members."
+    "a": "Space Works is made by a maker, Shaan Shoukath, and built in the open by the Space Works community on GitHub (SpaceWorks-Labs). It runs at TinkerHub Kochi and TinkerHub Calicut for more than 1,000 members."
   }
 ]

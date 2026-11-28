@@ -185,9 +185,11 @@ def home():
                    ("Private by design", "Personal data is encrypted per space, secrets are encrypted at rest, and evidence and the audit log cannot be edited.")]
     found = '<div class="tiles">' + "".join(f'<div class="tile"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in foundations) + "</div>"
     facts_rows = [("What it is", "Free, open-source, self-hosted makerspace management software"),
+                  ("Made for", "Makerspaces, fab labs, hackerspaces, tool libraries, school and university labs, hardware startups and personal workshops"),
                   ("Covers", "Inventory and QR tool lending, machines and 3D printing, events, bookings, memberships, a shop and payments"),
                   ("Runs on", "Your own 64-bit Linux server with Docker Compose, for one makerspace or many"),
                   ("Licence", "AGPL-3.0-or-later, no licence fee and no payment fee"),
+                  ("Made by", f'A maker, <a href="{e(SITE["founder"]["url"])}" rel="author">{e(SITE["founder"]["name"])}</a>'),
                   ("Used at", f'<a href="/tinkerspace/">TinkerHub Kochi and TinkerHub Calicut</a>, {e(DEPLOYMENTS["members"])} members'),
                   ("Source", f'<a href="{gh(HUB["repo"])}">github.com/SpaceWorks-Labs/SpaceWorks</a>')]
     summary = b.section("what", "Space Works in one paragraph", f'<p class="lead answer">{e(HUB["definition"])}</p>' + b.facts(facts_rows), eyebrow="What is Space Works?")

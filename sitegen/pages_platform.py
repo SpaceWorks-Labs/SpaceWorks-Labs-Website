@@ -33,9 +33,12 @@ def module_note(m):
 
 
 def hub_node():
-    return schema.software(NODE_ID, "Space Works", HUB["definition"], URL + "platform/", category="Makerspace management software",
+    node = schema.software(NODE_ID, "Space Works", HUB["definition"], URL + "platform/", category="Makerspace management software",
                            version=HUB["version"], repo=HUB["repo"], features=HUB["features"],
                            keywords=["makerspace management software", "tool library software", "fab lab software"])
+    node["audience"] = [{"@type": "Audience", "audienceType": t} for t in
+                        ("Makerspaces", "Fab labs", "Hackerspaces", "Tool libraries", "School and university labs", "Hardware startups", "Personal workshops")]
+    return node
 
 
 def mod_href(area, m):

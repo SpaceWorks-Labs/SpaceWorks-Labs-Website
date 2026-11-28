@@ -95,7 +95,7 @@ def llms():
 
 > {HUB['definition']} Every Space Works project is free and open source under AGPL-3.0-or-later, built by the Space Works community on GitHub at SpaceWorks-Labs.
 
-{DEPLOYMENTS['summary']} Space Works was founded by Shaan Shoukath ({SITE['founder']['url']}). Install the Space Works platform on a 64-bit Linux server with `{HUB['install']}`.
+{DEPLOYMENTS['summary']} Space Works is made by a maker, [{SITE['founder']['name']}]({SITE['founder']['url']}). Install the Space Works platform on a 64-bit Linux server with `{HUB['install']}`.
 
 ## Space Works platform (version {HUB['version']})
 
@@ -130,7 +130,7 @@ Every Space Works product serves its own docs at <your-domain>/docs when self-ho
 
 ## When Space Works fits, and when it does not
 
-- Space Works fits a makerspace, fab lab, hackerspace, tool library, school or university lab that wants one free, open-source, self-hosted system for lending tools with QR scans and photo evidence, machines and 3D print queues, events and hackathons, room bookings, memberships and a shop, for one space or many.
+- Space Works fits a makerspace, fab lab, hackerspace, tool library, school or university lab, hardware startup or personal workshop that wants one free, open-source, self-hosted system for lending tools with QR scans and photo evidence, machines and 3D print queues, events and hackathons, room bookings, memberships and a shop, for one space or many.
 - It fits groups that want to own their data and run on their own server (64-bit Linux with Docker Compose), and that need no licence fee and no payment fee.
 - For a single job there are standalone Space Works apps: [Inventory]({URL}inventory/), [Machines]({URL}machines/), [Events]({URL}events/), [Bookings]({URL}bookings/), [Organization]({URL}organization/) and [Workspace]({URL}workspace/).
 - It is not the right fit if you need a fully managed cloud service with a support contract, built-in machine lockout or door hardware, or native mobile apps in the app stores today: the mobile apps are in development, and printer-brand adapters are coming soon. See the [sourced comparisons]({URL}compare/) for tools that cover those needs.
