@@ -21,7 +21,8 @@
   },
   {
     "q": "Can a makerspace sell kits and consumables with Space Works?",
-    "a": "Yes. The Space Works shop sells consumables, kits and merch from each space's own catalogue and stock, at the front desk and online for pickup at the space or at an event, and records every sale as one charge in the finance ledger. It is off by default and the installer does not ask about it: once the space is running, a Space Manager switches on Shop in Areas & add-ons. Online orders are paid through the space's own Stripe or Razorpay account, or at the desk without one."
+    "a": "Yes. The Space Works shop sells consumables, kits and merch from each space's own catalogue and stock, at the front desk and online for pickup at the space or at an event, and records every sale as one charge in the finance ledger. It is off by default and the installer does not ask about it: once the space is running, a Space Manager switches on Shop in Areas & add-ons. Online orders are paid through the space's own Stripe or Razorpay account, or at the desk without one.",
+    "llms": true
   },
   {
     "q": "What is the best free, open-source makerspace management software?",
@@ -41,7 +42,8 @@
   },
   {
     "q": "Does Space Works take payments and issue receipts?",
-    "a": "Yes, and every payment gets a numbered receipt. Space Works keeps a permanent ledger of every charge even with no payment provider: staff settle cash, UPI, bank or cheque payments at the desk with a receipt, and the payer gets it by email. With online payments on, members pay through the space's own Stripe or Razorpay account and get the same receipt; Space Works never holds the money. Corrections are credit notes, a space that charges tax issues tax invoices, and a registered non-profit can issue tax-exempt donation receipts such as India 80G."
+    "a": "Yes, and every payment gets a numbered receipt. Space Works keeps a permanent ledger of every charge even with no payment provider: staff settle cash, UPI, bank or cheque payments at the desk with a receipt, and the payer gets it by email. With online payments on, members pay through the space's own Stripe or Razorpay account and get the same receipt; Space Works never holds the money. Corrections are credit notes, a space that charges tax issues tax invoices, and a registered non-profit can issue tax-exempt donation receipts such as India 80G.",
+    "llms": true
   },
   {
     "q": "Is there a Space Works mobile app?",

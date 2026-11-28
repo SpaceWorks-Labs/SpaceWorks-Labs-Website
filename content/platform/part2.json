@@ -1134,6 +1134,67 @@
           "key": "charges.pricing",
           "default": "on",
           "depends": []
+        },
+        {
+          "slug": "donations-and-sponsors",
+          "name": "Donations and sponsors",
+          "title": "Donations, sponsors and tax receipts | Space Works",
+          "description": "Take one-off and recurring donations, run campaigns, thank sponsors on a public wall and issue receipts, including tax-exempt ones such as India 80G.",
+          "h1": "Donations, campaigns and sponsors for makerspaces",
+          "definition": "Donations and sponsors is the set of Space Works features that lets a space take one-off and recurring gifts, run campaigns, recognise sponsors and issue a receipt for every gift, on the same permanent ledger as every other charge.",
+          "summary": "Community spaces run on gifts and sponsorship. Space Works records each gift as one charge in the ledger, so it works with or without online payments, and every gift gets a receipt. A registered non-profit can issue tax-exempt receipts, donors stay anonymous unless they choose to be named, and a Fundraising role lets a volunteer run it all without seeing any other money.",
+          "items": [
+            "A public donation page with suggested amounts, a minimum, and campaigns or funds with goals and dates.",
+            "Gifts from signed-in donors, from guests confirmed by an emailed code, or recorded by staff at the desk.",
+            "Recurring pledges that raise one charge per month, quarter or year; a missed period is skipped and no card is ever stored.",
+            "A receipt for every gift, and tax-exempt receipts such as India 80G when the space's non-profit profile allows it.",
+            "Sponsors with tiers, logos, perk checklists, sponsorship charges and an opt-in sponsor wall.",
+            "Campaign, pledge and sponsor reports that never show a donor's name, contact or PAN."
+          ],
+          "how": [
+            "A Space Manager switches on donations and, if the space is registered, fills in the non-profit profile.",
+            "A donor gives from the donation page, signed in or as a guest, or staff record a gift received in person.",
+            "The gift is paid online through the space's own Stripe or Razorpay account, or offline with an optional I paid claim.",
+            "The donor gets a receipt, or a tax receipt when eligible, and the gift appears in the ledger and campaign reports."
+          ],
+          "roles": [
+            {
+              "name": "Fundraising",
+              "can": "Runs gifts, campaigns, pledges, sponsors, donation refunds and donation reports, and sees no other area's money."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Holds the same authority and sets the non-profit profile and tax exemptions."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can a makerspace take donations with Space Works?",
+              "a": "Yes. Space Works has a public donation page with campaigns, one-off and recurring gifts and desk gifts, and records every gift as a charge with a receipt, with or without online payments."
+            },
+            {
+              "q": "Can Space Works issue tax-exempt donation receipts?",
+              "a": "Yes. A space with a non-profit profile and a valid deductible scheme, such as India 80G, US 501(c)(3) or a UK charity, issues tax receipts; otherwise the receipt says it is not a tax receipt."
+            },
+            {
+              "q": "Are donors shown publicly?",
+              "a": "No. Donors are anonymous unless they opt in to be named, and an 80G donor's PAN is encrypted and shown only as its last four characters."
+            }
+          ],
+          "keywords": [
+            "makerspace donations software",
+            "nonprofit donation receipts",
+            "80G receipt software",
+            "sponsor management for clubs",
+            "recurring donations for community spaces"
+          ],
+          "related": [
+            "charges-and-receipts",
+            "online-payments"
+          ],
+          "key": "finance.donations",
+          "default": "off",
+          "depends": []
         }
       ]
     },

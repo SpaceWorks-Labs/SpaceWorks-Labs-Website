@@ -15,7 +15,7 @@ MODULE_KEYS = {"public_inventory", "request_workflow", "staff_admin", "evidence_
                "member_accounts", "presence", "notifications", "email", "sms", "whatsapp", "telegram", "slack", "mattermost",
                "discord", "webhook", "reports", "analytics", "payments", "mobile", "shop"}
 FEATURE_KEYS = {"membership.guest_passes", "membership.minors", "membership.wallet_passes", "membership.id_programmes",
-                "presence.public_display", "shop.online", "charges.enabled"}
+                "presence.public_display", "shop.online", "charges.enabled", "finance.donations"}
 
 
 def module_status(m):

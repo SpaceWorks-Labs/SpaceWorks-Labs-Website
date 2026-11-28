@@ -22,7 +22,10 @@
       "Events and hackathons with ticketing, offline QR check-in, badges and certificates",
       "Bookable rooms and resources with recurring slots, passes and calendar feeds",
       "Membership plans, renewals, guest passes, member cards and wallet passes",
+      "Presence check-in and display screens that show who is here now",
       "A shop for kits, consumables and merch with desk sales and pickup orders",
+      "A permanent payment ledger with a numbered receipt for every payment, credit notes and tax invoices, with or without Stripe or Razorpay",
+      "Donations, campaigns, recurring pledges, sponsors and tax-exempt receipts such as India 80G",
       "A vendor-neutral Device Adapter API for printers, label printers, shelf pointers and kiosks",
       "Many makerspaces on one server, a role for every job, an append-only audit log and encrypted backups"
     ]

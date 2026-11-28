@@ -45,7 +45,7 @@ def hero():
         <div class="splash" data-splash aria-hidden="true"><div class="sw-box once">{box_markup()}</div></div>
         <p class="eyebrow">Free, open-source makerspace software</p>
         <h1 id="page-title">Run the space.<br><span>Not the spreadsheets.</span></h1>
-        <p class="lead">Lend tools with a scan and a photo, run machines and print queues, host events, take bookings, keep members and sell kits, all on a server you control.</p>
+        <p class="lead">Lend tools with a scan and a photo, run machines and print queues, host events, take bookings, keep members, sell kits and take donations with a receipt for every payment, all on a server you control.</p>
         <div class="actions">{b.btn("Set up your space", "#install", "emphasis")}{b.btn("Explore the platform", "/platform/", "neutral")}{b.btn("Compare", "/compare/", "ghost")}</div>
         <p class="hero-note">Free. Self-hosted. Built in a makerspace and used by {e(DEPLOYMENTS["members"])} members.</p>
         <div class="tone-band" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
@@ -138,7 +138,7 @@ def picker():
               ("chat", "Chat alerts", "Telegram, Slack, Discord, Mattermost, webhooks", False)]
     later = [("/platform/shop/", "Shop", "Kits, consumables and merch at the desk and online for pickup"),
              ("/platform/membership/presence-check-in/", "Presence", "Time-limited check-in and who is here now"),
-             ("/docs/space-works/modules-donations/", "Donations", "A donation page, campaigns, sponsors and receipts")]
+             ("/platform/payments/donations-and-sponsors/", "Donations", "A donation page, campaigns, sponsors and receipts")]
     def box(key, label, small, on, cls="area"):
         return (f'<label class="{cls}"><span class="aname">{e(label)}<small>{e(small)}</small></span>'
                 f'<input type="checkbox" data-area="{key}" data-label="{e(label)}"{" checked" if on else ""}></label>')
@@ -192,7 +192,7 @@ def home():
     found = '<div class="tiles">' + "".join(f'<div class="tile"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in foundations) + "</div>"
     facts_rows = [("What it is", "Free, open-source, self-hosted makerspace management software"),
                   ("Made for", "Makerspaces, fab labs, hackerspaces, tool libraries, school and university labs, hardware startups and personal workshops"),
-                  ("Covers", "Inventory and QR tool lending, machines and 3D printing, events, bookings, memberships, a shop, and payments with a numbered receipt for every one"),
+                  ("Covers", "Inventory and QR tool lending, machines and 3D printing, events, bookings, memberships, presence check-in, a shop, donations, and payments with a numbered receipt for every one"),
                   ("Runs on", "Your own 64-bit Linux server with Docker Compose, for one makerspace or many"),
                   ("Licence", "AGPL-3.0-or-later, no licence fee and no payment fee"),
                   ("Made by", f'A maker, <a href="{e(SITE["founder"]["url"])}" rel="author">{e(SITE["founder"]["name"])}</a>'),

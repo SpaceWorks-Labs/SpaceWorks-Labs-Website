@@ -99,7 +99,7 @@ def llms():
                         [f"- [{k['name']} compared]({URL}compare/{k['slug']}/): {k['intro']}" for k in __import__('sitegen.pages_compare', fromlist=['categories']).categories()] +
                         [f"- [Space Works vs {c['name']}]({URL}compare/{c['slug']}-alternative/): {c['summary']}" for c in cd["competitors"]]) if cd else ""
     mobile = f"- [{MOBILE['name']}]({URL}mobile/): {MOBILE['definition']}\n" if MOBILE else ""
-    faqs = "\n".join(f"- {i['q']} {i['a']}" for i in FAQ[:5])
+    faqs = "\n".join(f"- {i['q']} {i['a']}" for i in FAQ[:5] + [i for i in FAQ[5:] if i.get("llms")])
     langs = "\n".join(f"- [{l['name']}]({URL}{l['code']}/) ({l['hreflang']}): {l['description']}" for l in LANGS)
     return f"""# Space Works
 
