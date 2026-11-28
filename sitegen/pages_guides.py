@@ -24,6 +24,10 @@ def guide_page(g, all_guides):
             f'<div class="wrap guide-body" data-reveal>{secs}</div>']
     if g.get("faqs"):
         body.append(b.section("faq", f"{g['name']}: questions and answers", b.faq(g["faqs"]), eyebrow="FAQ", alt=True))
+    from .pages_compare import categories
+    cat = next((k for k in categories() if k["guide"] == f"/guides/{g['slug']}/"), None)
+    if cat:
+        body.append(b.section("compare", f"{cat['name']}, side by side", f'<p class="para">{e(cat["intro"])}</p><p class="more"><a class="btn btn-primary" href="/compare/{cat["slug"]}/">See the comparison{icon("arrow-right", 18)}</a></p>', eyebrow="Compare"))
     if rel:
         body.append(b.section("related", "Related guides", b.cards([{"href": f"/guides/{r['slug']}/", "title": r["name"], "text": r["definition"]} for r in rel]), eyebrow="Keep reading"))
     page = Page(path=f"guides/{g['slug']}/", title=g["title"], description=g["description"], body="\n".join(body), og_type="article",

@@ -139,6 +139,8 @@ def rewrite_links(html, doc, by_path, lock):
 def title_for(doc):
     short = SHORT.get(doc.product["key"], doc.product["name"].replace("Space Works ", ""))
     head = re.split(r" [—–-] |: ", doc.title)[0] if len(doc.title) > 44 else doc.title
+    if len(f"{doc.title} | {doc.product['name']} docs") < 30:
+        return f"{doc.title}: {doc.section} | {doc.product['name']} docs"[:60]
     for candidate in (f"{doc.title} | {doc.product['name']} docs", f"{doc.title} · {short} docs", f"{head} · {short} docs", doc.title, head):
         if len(candidate) <= 60:
             return candidate
@@ -178,8 +180,8 @@ def doc_page(doc, docs, by_path):
     first = re.search(r"<p>(.*?)</p>", html, re.S)
     desc = doc.meta.get("summary") or (plain(first.group(1)) if first else "")
     desc = clip(desc or f"{doc.title}: {doc.product['name']} documentation.")
-    if len(desc) < 70:
-        desc = clip(f"{desc} Part of the {doc.product['name']} documentation, {doc.section.lower()}.")
+    if len(desc) < 110:
+        desc = clip(f"{desc.rstrip('.…')}. {doc.title} in the {doc.product['name']} documentation: {doc.section.lower()}.")
     source = f"{ORG}/{doc.product['repo']}/blob/{lock['sha']}/{doc.path}"
     idx = docs.index(doc)
     nav = "".join(f'<a class="pager-{k}" href="{d.href}"><span>{label}</span>{e(d.title)}</a>' for k, label, d in
@@ -203,6 +205,16 @@ def doc_page(doc, docs, by_path):
     return page
 
 
+PRODUCT_PAGES = {"space-works": "/platform/", "inventory": "/inventory/", "machines": "/machines/", "events": "/events/", "bookings": "/bookings/",
+                 "organization": "/organization/", "workspace": "/workspace/", "android": "/mobile/", "ios": "/mobile/"}
+
+
+def product_link(product):
+    href = PRODUCT_PAGES.get(product["key"], "/")
+    return (f'<p class="para">These pages are built from the {e(product["repo"])} repository, so they change with the code. For what {e(product["name"])} does and who it is for, '
+            f'start with the <a href="{href}">{e(product["name"])} overview</a>; to install it, follow the install and run section below. Search every product’s docs at <a href="/docs/">all docs</a>.</p>')
+
+
 def summary(d):
     return f"<p>{e(d.meta['summary'])}</p>" if d.meta.get("summary") else ""
 
@@ -217,7 +229,7 @@ def product_index(product, docs):
     lock = DOCS_LOCK[product["key"]]
     body = f'''<div class="wrap docs-layout docs-layout-index">{sidebar(product, docs)}
   <div class="docs-article"><p class="eyebrow">Documentation</p><h1 id="page-title">{e(product["name"])} docs</h1>
-    <p class="lead">{e(product["intro"])}</p><p class="note">{len(docs)} pages from <a href="{ORG}/{product["repo"]}">{e(product["repo"])}</a> at {lock["sha"][:7]}, updated {lock["date"]}.</p>{secs}</div></div>'''
+    <p class="lead">{e(product["intro"])}</p>{product_link(product)}<p class="note">{len(docs)} pages from <a href="{ORG}/{product["repo"]}">{e(product["repo"])}</a> at {lock["sha"][:7]}, updated {lock["date"]}.</p>{secs}</div></div>'''
     title = f"{product['name']} documentation"
     page = Page(path=f"docs/{product['key']}/", title=title if len(title) > 30 else f"{title} and guides", description=clip(f"{product['intro']} {len(docs)} pages, updated {lock['date']}."),
                 body=body, crumbs=[("Docs", "docs/"), (product["name"], f"docs/{product['key']}/")], body_class="docs", lastmod=lock["date"])

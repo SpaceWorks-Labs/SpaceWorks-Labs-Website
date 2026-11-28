@@ -92,7 +92,8 @@ class SiteTest(unittest.TestCase):
         from sitegen.pages_compare import data as compare_data
         cd = compare_data()
         if cd:
-            expected |= {"compare/"} | {f"compare/{c['slug']}-alternative/" for c in cd["competitors"]}
+            from sitegen.pages_compare import categories
+            expected |= {"compare/"} | {f"compare/{c['slug']}-alternative/" for c in cd["competitors"]} | {f"compare/{k['slug']}/" for k in categories()}
         if MOBILE:
             expected |= {"mobile/"} | {f"mobile/{f['slug']}/" for f in MOBILE["features"]}
         self.assertEqual(expected - paths, set())
