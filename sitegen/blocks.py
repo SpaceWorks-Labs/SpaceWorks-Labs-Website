@@ -93,9 +93,9 @@ def facts(rows):
     return '<dl class="facts">' + "".join(f"<div><dt>{e(k)}</dt><dd>{v}</dd></div>" for k, v in rows if v) + "</dl>"
 
 
-def terminal(cmd, label="On a Linux server"):
+def terminal(cmd, label="On a Linux server", copy="Copy command"):
     return f'''<div class="terminal">
-  <div class="terminal-bar"><span>{e(label)}</span><button class="copy" type="button" data-copy-text="{e(cmd)}">{icon("copy", 16)}<span>Copy command</span></button></div>
+  <div class="terminal-bar"><span>{e(label)}</span><button class="copy" type="button" data-copy-text="{e(cmd)}">{icon("copy", 16)}<span>{e(copy)}</span></button></div>
   <pre class="transcript"><code><span class="prompt" aria-hidden="true">$ </span>{e(cmd)}</code></pre>
 </div>'''
 

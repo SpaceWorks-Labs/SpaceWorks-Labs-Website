@@ -2,6 +2,7 @@
 from pathlib import Path
 import re
 import shutil
+import struct
 from .core import DESIGN
 
 SYMBOL_MAX_X = 62.0  # in the 360 x 58 lockup the symbol occupies x <= 61.7; the wordmark starts at 3.7 but spans to 343
@@ -66,6 +67,18 @@ COPIES = {
 }
 
 
+def favicon_ico():
+    """/favicon.ico for browsers and crawlers that only ask for it (Bing among them), packing the design-system
+    16, 32 and 192 px PNGs as PNG entries, which every current browser and Windows reads."""
+    images = [(size, (DESIGN / "icons" / f"icon-{size}.png").read_bytes()) for size in (16, 32, 192)]
+    offset = 6 + 16 * len(images)
+    entries = b""
+    for size, data in images:
+        entries += struct.pack("<BBBBHHII", size % 256, size % 256, 0, 0, 1, 32, len(data), offset)
+        offset += len(data)
+    return struct.pack("<HHH", 0, 1, len(images)) + entries + b"".join(d for _, d in images)
+
+
 def copy_assets(out: Path):
     for folder, names in COPIES.items():
         target = out / ("fonts" if folder == "fonts" else "brand")
@@ -80,5 +93,6 @@ def copy_assets(out: Path):
     shutil.copy2(DESIGN / "motion/theme-reveal/theme-reveal.js", assets / "theme-reveal.js")
     (assets / "box-open.html").write_text(box_markup(), encoding="utf-8")
     (out / "brand/logo-sprite.svg").write_text(logo_sprite(), encoding="utf-8")
+    (out / "favicon.ico").write_bytes(favicon_ico())
     for name in ("patch.svg",):
         shutil.copy2(DESIGN / "mascot" / name, out / "brand" / name)
