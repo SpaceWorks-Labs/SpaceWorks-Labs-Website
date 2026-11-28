@@ -695,6 +695,10 @@
             {
               "q": "What if a Space Works kit request outcome is unclear?",
               "a": "Use Retry the same request while the page still holds it, or check your request history. Do not create a replacement until the first outcome is known."
+            },
+            {
+              "q": "What happens if a Space Works space publishes no kits?",
+              "a": "People request individual items on the same Space Works request form. A kit only shapes a request, so the review, evidence and return workflow is the same either way."
             }
           ],
           "keywords": [
@@ -1111,6 +1115,10 @@
             {
               "q": "Can a device adapter report consumable use to Space Works?",
               "a": "Yes. An adapter reports measured use by consumable key, and Space Works refuses a key the machine type does not list."
+            },
+            {
+              "q": "What happens to consumable profiles without the Machines area?",
+              "a": "Without Machines, Space Works has no machine types, so there are no per-machine consumables or profiles. Inventory consumables keep their own switch."
             }
           ],
           "keywords": [
@@ -1172,6 +1180,10 @@
             {
               "q": "Can Space Works stop people using a machine that is overdue for maintenance?",
               "a": "Yes. A maintenance lockout blocks an overdue machine, and Space Works queue estimates apply the lockout so the machine no longer looks available."
+            },
+            {
+              "q": "What happens with machine maintenance switched off in Space Works?",
+              "a": "Machine schedules, logs, meters, calendar feeds and their work orders are unavailable, and machine repairs stop with them. Space Works keeps the existing records, and item and room upkeep use their own switches."
             }
           ],
           "keywords": [
@@ -1223,6 +1235,10 @@
             {
               "q": "Does Space Works connect to Bambu, Prusa or OctoPrint printers?",
               "a": "Space Works provides the Device Adapter API that printer adapters use. Vendor adapters for specific printer brands are built separately and are not part of Space Works."
+            },
+            {
+              "q": "What happens to the 3D print queue without machine service?",
+              "a": "The print queue goes with it. Without machine service, Space Works removes the public print form, the print tracker and the filament-pool choice, while machines and sessions stay and the data is retained."
             }
           ],
           "keywords": [
@@ -1273,6 +1289,10 @@
             {
               "q": "Can a room booking be tagged for an event this way?",
               "a": "No. Only machine-time bookings carry the Space Works machine event tag. Staff can still link bookings to an event from the event side."
+            },
+            {
+              "q": "What happens to machine event tags if Events is off?",
+              "a": "Members never see This is for an event, because Space Works only offers it where Machines and Events are both on. Machine sessions, bookings and jobs work as usual without a tag."
             }
           ],
           "keywords": [
@@ -1370,6 +1390,10 @@
             {
               "q": "Does Space Works ship shelf pointer hardware?",
               "a": "No. Space Works ships the shelf pointer screens and the adapter contract. A Raspberry Pi or ESP32 adapter that speaks the API drives the actual pointer."
+            },
+            {
+              "q": "What happens without the Space Works Device Adapter API?",
+              "a": "Device routes refuse and the offline scan skips the space, so no adapter can connect. Space Works keeps device identities, bindings, jobs and events, and everything else runs as normal."
             }
           ],
           "keywords": [
@@ -1526,6 +1550,10 @@
             {
               "q": "Do event reimbursements need online payments in Space Works?",
               "a": "No. Space Works event reimbursements depend only on Events. Obligations and payout records live in the core payment ledger, not the online card rail."
+            },
+            {
+              "q": "What happens without the Space Works reimbursements module?",
+              "a": "Travel-support applications, awards and claims are unavailable, while events and ticketing keep their own switches. Existing obligations and payout evidence stay in the core Space Works ledger."
             }
           ],
           "keywords": [
@@ -1596,6 +1624,10 @@
             {
               "q": "Can a submission check flag teams that started early?",
               "a": "With events.submission_integrity on, Space Works shows judges an information chip when a repository has commits from before kickoff. It never disqualifies, hides or scores."
+            },
+            {
+              "q": "What happens to an event with hackathons switched off?",
+              "a": "It runs as a plain Space Works event. Programme actions such as applications, teams and judging refuse, and the hackathon history is retained for when you switch it back on."
             }
           ],
           "keywords": [
@@ -1749,6 +1781,10 @@
             {
               "q": "Do Space Works badges include contact details?",
               "a": "Only what the design prints. A Space Works badge shows email only when the design prints it, and never shows sensitive registration answers."
+            },
+            {
+              "q": "What happens with the certificate designer switched off?",
+              "a": "Editing and previews refuse, but Space Works keeps every certificate already issued. With the badge designer off, badges print in the default layout and saved designs are kept."
             }
           ],
           "keywords": [

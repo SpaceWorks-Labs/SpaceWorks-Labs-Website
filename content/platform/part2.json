@@ -824,6 +824,10 @@
             {
               "q": "How are shop refunds handled?",
               "a": "Shop money in Space Works goes back only through a staff-approved refund case, and cash refunds handed back during a session reduce its expected cash."
+            },
+            {
+              "q": "What happens without the Space Works shop or cash-up?",
+              "a": "With the shop off, Space Works shop routes refuse and orders and stock are kept. With only cash-up off, cash sales continue at the till without an open cash session."
             }
           ],
           "keywords": [
@@ -1110,6 +1114,10 @@
             {
               "q": "How does Space Works round prices?",
               "a": "Space Works rounds half-up to each currency's precision: no decimals for yen and three decimals for KWD, BHD, OMR, JOD and TND."
+            },
+            {
+              "q": "What happens with rate cards switched off in Space Works?",
+              "a": "Only the basic price fields apply: deposit, late fee, room, event and plan prices and the machine-type price. The pricing screens disappear, and Space Works keeps the saved rate cards and item prices."
             }
           ],
           "keywords": [
@@ -1274,6 +1282,10 @@
             {
               "q": "What if my SMTP settings are wrong?",
               "a": "Space Works only uses a space's own SMTP account after it passes a test message; until then the space sends through the platform account if the Space Manager allows it."
+            },
+            {
+              "q": "What happens without the Space Works email module?",
+              "a": "The space sends no ordinary email, and Space Works records that mail as skipped. Password resets, email verification, sign-in security alerts and overdue-loan reminders still send."
             }
           ],
           "keywords": [
@@ -1463,6 +1475,10 @@
             {
               "q": "Do members' names appear in Telegram groups?",
               "a": "Rooms receive only staff wording in Space Works. Member-facing messages go to email and to the member's own linked account, never a shared room."
+            },
+            {
+              "q": "What happens without the Space Works Telegram module?",
+              "a": "No Telegram alerts are sent and Space Works keeps the stored bot token. Request decisions are unaffected, because they are made in the staff console either way."
             }
           ],
           "keywords": [
@@ -1654,6 +1670,10 @@
             {
               "q": "Will my other chat apps still appear if I only use Discord?",
               "a": "No. Each Space Works chat channel is a separate module, so a space using only Discord shows no Slack, Mattermost or Telegram surface."
+            },
+            {
+              "q": "What happens without the Space Works Discord module?",
+              "a": "No Discord alerts are sent and no Discord settings appear for the space. Space Works staff alerts still reach any other channel you have switched on."
             }
           ],
           "keywords": [
@@ -1717,6 +1737,10 @@
             {
               "q": "Do Space Works webhooks include personal data?",
               "a": "No. Version 2 payloads carry event keys and record IDs only, and receivers fetch detail through the API with their own credentials."
+            },
+            {
+              "q": "What happens without the Space Works webhook module?",
+              "a": "Space Works sends no webhooks and shows no webhook settings. The inbound API is unaffected, so your systems can poll for changes instead of being told."
             }
           ],
           "keywords": [
