@@ -95,7 +95,7 @@ def footer():
     if MOBILE:
         apps.append(("Mobile apps", "/mobile/"))
     more = [("Hardware", "/hardware/")] + [(i["name"], f'/hardware/{i["slug"]}/') for i in HARDWARE["items"][:6]]
-    more += [("Ecosystem", "/ecosystem/"), ("Compare", "/compare/"), ("Guides", "/guides/"), ("Design system", "/design-system/"), ("Used at TinkerSpace", "/tinkerspace/"), ("About Space Works", "/about/")]
+    more += [("Ecosystem", "/ecosystem/"), ("Compare", "/compare/"), ("Guides", "/guides/"), ("Design system", "/design-system/"), ("Where it runs", "/tinkerspace/"), ("About Space Works", "/about/")]
     docs = [("All docs", "/docs/")] + [(d["name"].replace("Space Works for ", "").replace("Space Works ", "") if d["key"] != "space-works" else "Platform", f'/docs/{d["key"]}/') for d in DOCS["products"]]
     project = [("GitHub", SITE["org"]), ("Releases", gh(SITE["hub"]["repo"], "releases")),
                ("Changelog", gh(SITE["hub"]["repo"], "blob/main/CHANGELOG.md")),
@@ -112,8 +112,7 @@ def footer():
     <div class="foot-brand"><a class="brand" href="/" aria-label="Space Works home">{lockup()}</a>
       <p class="foot-tagline">Run the space. Not the spreadsheets.</p>
       <p>Free, open-source software for makerspaces, fab labs, tool libraries and the communities around them.
-        Made at <a href="{SITE["tinkerhub"]["tinkerspace"]}">TinkerSpace Kochi</a> by <a href="{SITE["tinkerhub"]["url"]}">TinkerHub</a>’s
-        maker community, and founded by <a href="{SITE["founder"]["url"]}" rel="author">Shaan Shoukath</a>.</p>
+        Made in Kochi by <a href="{SITE["tinkerhub"]["url"]}">TinkerHub</a>’s maker community, and founded by <a href="{SITE["founder"]["url"]}" rel="author">Shaan Shoukath</a>.</p>
       <p class="foot-meta">Space Works {e(VERSION)} · AGPL-3.0-or-later</p></div>
     {column("Platform", platform)}{column("Apps", apps)}{column("Explore", more)}{column("Docs", docs)}{column("Project", project)}
   </div>

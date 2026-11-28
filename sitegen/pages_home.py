@@ -46,7 +46,7 @@ def hero():
         <h1 id="page-title">Run the space.<br><span>Not the spreadsheets.</span></h1>
         <p class="lead">Lend tools with a scan and a photo, run machines and print queues, host events, take bookings, keep members and sell kits, all on a server you control.</p>
         <div class="actions">{b.btn("Set up your space", "#install", "emphasis")}{b.btn("Explore the platform", "/platform/", "neutral")}{b.btn("Compare", "/compare/", "ghost")}</div>
-        <p class="hero-note">Free. Self-hosted. Built in a makerspace and used across TinkerSpace by {e(DEPLOYMENTS["members"])} members.</p>
+        <p class="hero-note">Free. Self-hosted. Built in a makerspace and used by {e(DEPLOYMENTS["members"])} members.</p>
         <div class="tone-band" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
       </div>
     </div>
@@ -65,8 +65,8 @@ def deployments():
     sites = "".join(f'<li><a href="{e(s["url"])}"><img src="/assets/deployments/tinkerspace.png" width="960" height="189" alt="TinkerSpace by TinkerHub" loading="lazy">'
                     f'<span class="dep-name">{e(s["name"])}</span><span class="dep-place">{e(s["place"])}</span></a></li>' for s in DEPLOYMENTS["sites"])
     return f'''<section class="section deployments" aria-labelledby="deployed-title"><div class="wrap dep-inner" data-reveal>
-  <div><p class="eyebrow">Used across TinkerSpace</p><h2 id="deployed-title">Built in a makerspace. Running in two.</h2>
-    <p class="para">{e(DEPLOYMENTS["summary"])}</p><p><a class="text-link" href="/tinkerspace/">How TinkerSpace runs on Space Works{icon("arrow-right", 18)}</a></p></div>
+  <div><p class="eyebrow">Where it runs</p><h2 id="deployed-title">Built in a makerspace. Running in two.</h2>
+    <p class="para">{e(DEPLOYMENTS["home"])}</p><p><a class="text-link" href="/tinkerspace/">How Kochi and Calicut run on Space Works{icon("arrow-right", 18)}</a></p></div>
   <ul class="dep-list">{sites}</ul>
   <p class="dep-metric"><strong>{e(DEPLOYMENTS["members"])}</strong><span>members using Space Works</span></p>
 </div></section>'''
@@ -199,8 +199,8 @@ def home():
         {"href": "/compare/", "title": "Compare makerspace software", "text": "Space Works side by side with other makerspace, fab lab and tool library tools, with sources and dates.", "tone": "orange"},
         {"href": "/design-system/", "title": "The Space Works design system", "text": "One brand, one set of tokens, one box that opens: the system every Space Works product is built from.", "tone": "citron"}], "cards-3"), eyebrow="Docs, guides and comparisons")
     story = b.section("story", "Built in a makerspace. Shared with everyone.",
-                      '<blockquote class="story story-short"><p>I never had to buy every component and tool to learn hardware. I learned on the shared equipment at TinkerSpace by borrowing parts, breaking things and fixing them.</p>'
-                      '<p>If Space Works helps one more space open its doors, someone else gets the start I got.</p><footer>— Shaan, who started Space Works at TinkerSpace Kochi</footer></blockquote>'
+                      '<blockquote class="story story-short"><p>I never had to buy every component and tool to learn hardware. I learned on shared equipment, by borrowing parts, breaking things and fixing them.</p>'
+                      '<p>If Space Works helps one more space open its doors, someone else gets the start I got.</p><footer>— Shaan, who started Space Works</footer></blockquote>'
                       f'<p class="more"><a class="text-link" href="/about/">Why Space Works exists{icon("arrow-right", 18)}</a></p>', eyebrow="The story", alt=True)
     body = [hero(), summary, deployments(), ledger(),
             explorer(),

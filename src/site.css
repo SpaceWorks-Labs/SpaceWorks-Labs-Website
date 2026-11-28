@@ -628,3 +628,10 @@ a.card:hover, a.card[data-tone]:hover { background: rgb(var(--color-hover)); bor
 .area:has(input:checked) { background: rgb(var(--color-accent-soft)); }
 .segmented { border: 0; }
 .ledger { border: 0; background: rgb(var(--color-panel)); box-shadow: inset 0 0 0 1px rgb(var(--color-line)); }
+
+/* Landing page: boxes a shade darker than the page so each block reads clearly. */
+.home .card, .home .tile, .home .area-panel, .home .eco-side, .home .dep-list a, .home .area, .home .entry,
+.home .section-alt .card, .home .section-alt .tile, .home .section-alt .eco-side { background: rgb(var(--color-hover)); }
+.home a.card:hover, .home .tile-link:hover, .home .dep-list a:hover, .home .area:hover { background: rgb(var(--color-line)); }
+.home .area:has(input:checked) { background: rgb(var(--color-accent-soft)); }
+.home .explorer-tabs [role="tab"]:not([aria-selected="true"]) { background: rgb(var(--color-hover)); border-color: transparent; }
