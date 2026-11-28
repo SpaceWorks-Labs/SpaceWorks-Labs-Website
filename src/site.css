@@ -298,6 +298,8 @@ a.card:hover { border-color: rgb(var(--color-accent-ink)); background: rgb(var(-
 .aname { display: grid; font-weight: 600; }
 .aname small { font-weight: 400; color: rgb(var(--color-muted)); font-size: 0.875rem; }
 .area input { width: 24px; height: 24px; accent-color: rgb(var(--color-accent)); flex: none; }
+.area-links { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+a.area { color: inherit; text-decoration: none; }
 
 .eco-map { display: grid; gap: 16px; }
 @media (min-width: 960px) { .eco-map { grid-template-columns: 2fr 1fr 1fr; } }

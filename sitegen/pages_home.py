@@ -136,6 +136,9 @@ def picker():
               ("payments", "Online payments", "Stripe or Razorpay; without it, debts are settled at the desk", False),
               ("reports", "Reports and analytics", "A report for every module, plus finance", True),
               ("chat", "Chat alerts", "Telegram, Slack, Discord, Mattermost, webhooks", False)]
+    later = [("/platform/shop/", "Shop", "Kits, consumables and merch at the desk and online for pickup"),
+             ("/platform/membership/presence-check-in/", "Presence", "Time-limited check-in and who is here now"),
+             ("/docs/space-works/modules-donations/", "Donations", "A donation page, campaigns, sponsors and receipts")]
     def box(key, label, small, on, cls="area"):
         return (f'<label class="{cls}"><span class="aname">{e(label)}<small>{e(small)}</small></span>'
                 f'<input type="checkbox" data-area="{key}" data-label="{e(label)}"{" checked" if on else ""}></label>')
@@ -149,7 +152,9 @@ def picker():
       <div class="segmented" role="group" aria-label="Start from">{"".join(f'<button type="button" data-preset="{v}">{e(t)}</button>' for t, v in presets)}</div>
       <fieldset class="areas"><legend class="small-title">Areas</legend>{"".join(box(*a) for a in areas)}</fieldset>
       <fieldset class="areas"><legend class="small-title">Add to any setup</legend>{"".join(box(*a, cls="area addon") for a in addons)}</fieldset>
-      <p class="note">Personal accounts, backups, notifications and email are always on. Any area can be switched later in settings.</p>
+      <div class="areas"><h3 class="small-title" id="after-install">Switch on after install</h3>
+        <ul class="area-links" aria-labelledby="after-install">{"".join(f'<li><a class="area" href="{h}"><span class="aname">{e(t)}<small>{e(s)}</small></span>{icon("arrow-right", 18)}</a></li>' for h, t, s in later)}</ul></div>
+      <p class="note">Personal accounts, backups, notifications and email are always on. The shop, presence and donations are switched on in Areas &amp; add-ons once your space is running, and any area can be changed later.</p>
     </div>
     <div class="stage">
       <div class="terminal">

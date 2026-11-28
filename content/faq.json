@@ -13,11 +13,15 @@
   },
   {
     "q": "How do I install Space Works?",
-    "a": "On a 64-bit Linux server, run the one-line installer: curl -fsSL https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks/main/install.sh | bash. It asks every question first, changes nothing until you confirm, and runs Space Works with Docker Compose, PostgreSQL, Redis and object storage."
+    "a": "On a 64-bit Linux server, run the one-line installer: curl -fsSL https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks/main/install.sh | bash. It asks every question first, including which areas to switch on (inventory, machines, events, bookings, membership, online payments, reports and chat alerts), changes nothing until you confirm, and runs Space Works with Docker Compose, PostgreSQL, Redis and object storage. The shop, presence check-in and donations are not installer questions: a Space Manager switches them on in Areas & add-ons once the space is running."
   },
   {
     "q": "Should I use the Space Works platform or a standalone app?",
     "a": "Use the Space Works platform if you run a whole makerspace and want inventory, machines, events, bookings, memberships and a shop in one place. If you need one job done, Space Works Inventory, Machines, Events, Bookings, Organization or Workspace each install on their own with their own database and connect to other systems through REST APIs and signed webhooks."
+  },
+  {
+    "q": "Can a makerspace sell kits and consumables with Space Works?",
+    "a": "Yes. The Space Works shop sells consumables, kits and merch from each space's own catalogue and stock, at the front desk and online for pickup at the space or at an event, and records every sale as one charge in the finance ledger. It is off by default and the installer does not ask about it: once the space is running, a Space Manager switches on Shop in Areas & add-ons. Online orders are paid through the space's own Stripe or Razorpay account, or at the desk without one."
   },
   {
     "q": "What is the best free, open-source makerspace management software?",

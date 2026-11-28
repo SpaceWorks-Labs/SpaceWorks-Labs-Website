@@ -94,12 +94,16 @@
     ]
    ],
    "install_title": "Instálalo con un solo comando",
-   "install_intro": "En un servidor Linux de 64 bits, con un usuario con sudo. El instalador hace todas las preguntas primero y no cambia nada hasta que confirmas.",
+   "install_intro": "En un servidor Linux de 64 bits, con un usuario con sudo. El instalador hace todas las preguntas primero y no cambia nada hasta que confirmas. La tienda, la presencia y las donaciones no son preguntas del instalador: se activan después en Áreas y complementos.",
    "faq_title": "Preguntas frecuentes",
    "faq": [
     [
      "¿Qué es Space Works?",
      "Un software gratuito, de código abierto y autoalojado que gestiona el día a día de un makerspace: herramientas, máquinas, eventos, reservas, socios y una tienda."
+    ],
+    [
+     "¿Puede un makerspace vender kits y consumibles con Space Works?",
+     "Sí. La tienda de Space Works vende consumibles, kits y merchandising del catálogo y el stock propios de cada espacio, en el mostrador y en línea para recoger, y registra cada venta como un cobro en el libro contable. Viene desactivada: una vez que el espacio funciona, quien gestiona el espacio la activa en Áreas y complementos."
     ],
     [
      "¿Space Works es gratis?",
@@ -224,12 +228,16 @@
     ]
    ],
    "install_title": "Instale com um único comando",
-   "install_intro": "Em um servidor Linux de 64 bits, com um usuário com sudo. O instalador faz todas as perguntas primeiro e não muda nada até você confirmar.",
+   "install_intro": "Em um servidor Linux de 64 bits, com um usuário com sudo. O instalador faz todas as perguntas primeiro e não muda nada até você confirmar. A loja, a presença e as doações não são perguntas do instalador: são ativadas depois em Áreas e complementos.",
    "faq_title": "Perguntas frequentes",
    "faq": [
     [
      "O que é o Space Works?",
      "Um software gratuito, de código aberto e auto-hospedado que cuida do dia a dia de um makerspace: ferramentas, máquinas, eventos, reservas, membros e uma loja."
+    ],
+    [
+     "Um makerspace pode vender kits e consumíveis com o Space Works?",
+     "Sim. A loja do Space Works vende consumíveis, kits e produtos da marca a partir do catálogo e do estoque de cada espaço, no balcão e on-line para retirada, e registra cada venda como uma cobrança no livro financeiro. Ela vem desativada: com o espaço em funcionamento, quem gerencia o espaço a ativa em Áreas e complementos."
     ],
     [
      "O Space Works é gratuito?",
@@ -354,12 +362,16 @@
     ]
    ],
    "install_title": "Installez-le en une commande",
-   "install_intro": "Sur un serveur Linux 64 bits, avec un utilisateur disposant de sudo. L’installateur pose toutes ses questions d’abord et ne modifie rien avant votre confirmation.",
+   "install_intro": "Sur un serveur Linux 64 bits, avec un utilisateur disposant de sudo. L’installateur pose toutes ses questions d’abord et ne modifie rien avant votre confirmation. La boutique, la présence et les dons ne font pas partie des questions de l’installateur : on les active ensuite dans Domaines et modules.",
    "faq_title": "Questions fréquentes",
    "faq": [
     [
      "Qu’est-ce que Space Works ?",
      "Un logiciel gratuit, open source et auto-hébergé qui gère le quotidien d’un makerspace : outils, machines, événements, réservations, adhérents et boutique."
+    ],
+    [
+     "Un makerspace peut-il vendre des kits et des consommables avec Space Works ?",
+     "Oui. La boutique Space Works vend consommables, kits et produits dérivés depuis le catalogue et le stock propres à chaque lieu, au comptoir et en ligne avec retrait sur place, et enregistre chaque vente comme un paiement dans le registre financier. Elle est désactivée par défaut : une fois le lieu en service, le responsable du lieu l’active dans Domaines et modules."
     ],
     [
      "Space Works est-il gratuit ?",
@@ -484,12 +496,16 @@
     ]
    ],
    "install_title": "Mit einem Befehl installieren",
-   "install_intro": "Auf einem 64-Bit-Linux-Server, als Benutzer mit sudo. Das Installationsprogramm stellt alle Fragen zuerst und ändert nichts, bevor Sie bestätigen.",
+   "install_intro": "Auf einem 64-Bit-Linux-Server, als Benutzer mit sudo. Das Installationsprogramm stellt alle Fragen zuerst und ändert nichts, bevor Sie bestätigen. Shop, Anwesenheit und Spenden gehören nicht zu den Fragen des Installationsprogramms: Sie werden danach unter Bereiche und Add-ons eingeschaltet.",
    "faq_title": "Häufige Fragen",
    "faq": [
     [
      "Was ist Space Works?",
      "Kostenlose, quelloffene und selbst gehostete Software für den Alltag eines Makerspaces: Werkzeuge, Maschinen, Events, Buchungen, Mitglieder und ein Shop."
+    ],
+    [
+     "Kann ein Makerspace mit Space Works Bausätze und Verbrauchsmaterial verkaufen?",
+     "Ja. Der Space-Works-Shop verkauft Verbrauchsmaterial, Bausätze und Merch aus dem eigenen Katalog und Bestand jedes Spaces, am Tresen und online zur Abholung, und verbucht jeden Verkauf als eine Zahlung im Finanzbuch. Er ist standardmäßig aus: Sobald der Space läuft, schaltet die Space-Leitung ihn unter Bereiche und Add-ons ein."
     ],
     [
      "Ist Space Works kostenlos?",
@@ -614,12 +630,16 @@
     ]
    ],
    "install_title": "Installalo con un solo comando",
-   "install_intro": "Su un server Linux a 64 bit, con un utente che ha sudo. L’installer fa tutte le domande prima e non modifica nulla finché non confermi.",
+   "install_intro": "Su un server Linux a 64 bit, con un utente che ha sudo. L’installer fa tutte le domande prima e non modifica nulla finché non confermi. Il negozio, le presenze e le donazioni non sono domande dell’installer: si attivano dopo in Aree e componenti aggiuntivi.",
    "faq_title": "Domande frequenti",
    "faq": [
     [
      "Che cos’è Space Works?",
      "Un software gratuito, open source e self-hosted che gestisce la vita quotidiana di un makerspace: attrezzi, macchine, eventi, prenotazioni, soci e negozio."
+    ],
+    [
+     "Un makerspace può vendere kit e materiali di consumo con Space Works?",
+     "Sì. Il negozio di Space Works vende materiali di consumo, kit e merchandising dal catalogo e dal magazzino di ogni spazio, al banco e online con ritiro, e registra ogni vendita come un addebito nel registro contabile. È disattivato di default: quando lo spazio è operativo, chi gestisce lo spazio lo attiva in Aree e componenti aggiuntivi."
     ],
     [
      "Space Works è gratuito?",
@@ -744,12 +764,16 @@
     ]
    ],
    "install_title": "コマンドひとつでインストール",
-   "install_intro": "64ビットの Linux サーバーで、sudo 権限のあるユーザーで実行します。インストーラーは最初にすべての質問をし、確認するまで何も変更しません。",
+   "install_intro": "64ビットの Linux サーバーで、sudo 権限のあるユーザーで実行します。インストーラーは最初にすべての質問をし、確認するまで何も変更しません。 ショップ、在館チェックイン、寄付はインストーラーでは質問されません。運用開始後に「エリアとアドオン」でオンにします。",
    "faq_title": "よくある質問",
    "faq": [
     [
      "Space Works とは？",
      "メイカースペースの日々の運営を担う、無料・オープンソース・セルフホスト型のソフトウェアです。工具、機械、イベント、予約、会員、ショップを扱います。"
+    ],
+    [
+     "Space Works でキットや消耗品を販売できますか？",
+     "はい。Space Works のショップは、各スペース独自のカタログと在庫から消耗品、キット、グッズを受付カウンターとオンライン（店頭受け取り）で販売し、すべての売上を会計台帳に1件の請求として記録します。初期状態ではオフで、スペースの運用開始後にスペース管理者が「エリアとアドオン」でオンにします。"
     ],
     [
      "Space Works は無料ですか？",
@@ -873,12 +897,16 @@
     ]
    ],
    "install_title": "一条命令完成安装",
-   "install_intro": "在 64 位 Linux 服务器上，以具有 sudo 权限的用户运行。安装程序会先问完所有问题，在你确认之前不会做任何更改。",
+   "install_intro": "在 64 位 Linux 服务器上，以具有 sudo 权限的用户运行。安装程序会先问完所有问题，在你确认之前不会做任何更改。 商店、到场签到和捐赠不在安装程序的问题里：空间运行后，在“区域与附加功能”中开启。",
    "faq_title": "常见问题",
    "faq": [
     [
      "Space Works 是什么？",
      "一款免费、开源、可自托管的软件，负责创客空间的日常运营：工具、设备、活动、预约、会员和商店。"
+    ],
+    [
+     "创客空间能用 Space Works 销售套件和耗材吗？",
+     "可以。Space Works 商店从每个空间自己的目录和库存中销售耗材、套件和周边，支持前台销售和线上下单到店自取，每笔销售都会作为一笔收费记入财务账本。商店默认关闭：空间运行后，由空间管理员在“区域与附加功能”中开启。"
     ],
     [
      "Space Works 免费吗？",
@@ -1003,12 +1031,16 @@
     ]
    ],
    "install_title": "एक कमांड से इंस्टॉल करें",
-   "install_intro": "64-बिट Linux सर्वर पर, sudo वाले यूज़र के रूप में। इंस्टॉलर पहले सारे सवाल पूछता है और आपकी पुष्टि से पहले कुछ नहीं बदलता।",
+   "install_intro": "64-बिट Linux सर्वर पर, sudo वाले यूज़र के रूप में। इंस्टॉलर पहले सारे सवाल पूछता है और आपकी पुष्टि से पहले कुछ नहीं बदलता। दुकान, उपस्थिति और दान इंस्टॉलर के सवालों में नहीं हैं: स्पेस चालू होने के बाद इन्हें एरिया और ऐड-ऑन में चालू किया जाता है।",
    "faq_title": "अक्सर पूछे जाने वाले सवाल",
    "faq": [
     [
      "Space Works क्या है?",
      "मुफ़्त, ओपन-सोर्स और सेल्फ़-होस्टेड सॉफ़्टवेयर जो मेकरस्पेस का रोज़ का काम चलाता है: औज़ार, मशीनें, इवेंट, बुकिंग, सदस्य और दुकान।"
+    ],
+    [
+     "क्या कोई मेकरस्पेस Space Works से किट और कंज़्यूमेबल बेच सकता है?",
+     "हाँ। Space Works की दुकान हर स्पेस के अपने कैटलॉग और स्टॉक से कंज़्यूमेबल, किट और मर्चेंडाइज़ फ़्रंट डेस्क पर और ऑनलाइन पिकअप ऑर्डर से बेचती है, और हर बिक्री को फ़ाइनेंस लेजर में एक चार्ज के रूप में दर्ज करती है। यह शुरू में बंद रहती है: स्पेस चालू होने के बाद स्पेस मैनेजर इसे एरिया और ऐड-ऑन में चालू करते हैं।"
     ],
     [
      "क्या Space Works मुफ़्त है?",
@@ -1133,12 +1165,16 @@
     ]
    ],
    "install_title": "Pasang dengan satu perintah",
-   "install_intro": "Di server Linux 64-bit, sebagai pengguna dengan sudo. Penginstal menanyakan semua hal di awal dan tidak mengubah apa pun sebelum Anda konfirmasi.",
+   "install_intro": "Di server Linux 64-bit, sebagai pengguna dengan sudo. Penginstal menanyakan semua hal di awal dan tidak mengubah apa pun sebelum Anda konfirmasi. Toko, presensi, dan donasi tidak ditanyakan penginstal: semuanya dinyalakan nanti di Area dan add-on.",
    "faq_title": "Pertanyaan umum",
    "faq": [
     [
      "Apa itu Space Works?",
      "Software gratis, open source, dan self-hosted untuk menjalankan keseharian makerspace: alat, mesin, acara, pemesanan, anggota, dan toko."
+    ],
+    [
+     "Bisakah makerspace menjual kit dan bahan habis pakai dengan Space Works?",
+     "Bisa. Toko Space Works menjual bahan habis pakai, kit, dan merchandise dari katalog dan stok milik setiap ruang, di meja depan dan secara online untuk diambil, serta mencatat setiap penjualan sebagai satu tagihan di buku keuangan. Toko mati secara bawaan: setelah ruang berjalan, Space Manager menyalakannya di Area dan add-on."
     ],
     [
      "Apakah Space Works gratis?",
@@ -1263,12 +1299,16 @@
     ]
    ],
    "install_title": "ഒറ്റ കമാൻഡിൽ ഇൻസ്റ്റാൾ ചെയ്യാം",
-   "install_intro": "64-ബിറ്റ് Linux സെർവറിൽ, sudo ഉള്ള യൂസറായി. ഇൻസ്റ്റാളർ എല്ലാ ചോദ്യങ്ങളും ആദ്യം ചോദിക്കും, നിങ്ങൾ ഉറപ്പിക്കുന്നതുവരെ ഒന്നും മാറ്റില്ല.",
+   "install_intro": "64-ബിറ്റ് Linux സെർവറിൽ, sudo ഉള്ള യൂസറായി. ഇൻസ്റ്റാളർ എല്ലാ ചോദ്യങ്ങളും ആദ്യം ചോദിക്കും, നിങ്ങൾ ഉറപ്പിക്കുന്നതുവരെ ഒന്നും മാറ്റില്ല. ഷോപ്പ്, സാന്നിധ്യ ചെക്ക്-ഇൻ, സംഭാവനകൾ എന്നിവ ഇൻസ്റ്റാളർ ചോദിക്കില്ല: സ്പേസ് പ്രവർത്തിച്ചു തുടങ്ങിയ ശേഷം ഏരിയകളും ആഡ്-ഓണുകളും എന്ന ഭാഗത്ത് ഓണാക്കാം.",
    "faq_title": "പതിവ് ചോദ്യങ്ങൾ",
    "faq": [
     [
      "എന്താണ് Space Works?",
      "ഒരു മേക്കർസ്പേസിന്റെ ദൈനംദിന കാര്യങ്ങൾ നടത്തുന്ന സൗജന്യ, ഓപ്പൺ സോഴ്സ് സോഫ്റ്റ്‌വെയർ: ടൂളുകൾ, മെഷീനുകൾ, ഇവന്റുകൾ, ബുക്കിങ്, അംഗങ്ങൾ, ഷോപ്പ്."
+    ],
+    [
+     "Space Works ഉപയോഗിച്ച് ഒരു മേക്കർസ്പേസിന് കിറ്റുകളും ഉപഭോഗവസ്തുക്കളും വിൽക്കാമോ?",
+     "ഉവ്വ്. Space Works ഷോപ്പ് ഓരോ സ്പേസിന്റെയും സ്വന്തം കാറ്റലോഗിൽ നിന്നും സ്റ്റോക്കിൽ നിന്നും ഉപഭോഗവസ്തുക്കളും കിറ്റുകളും മെർച്ചും ഫ്രണ്ട് ഡെസ്കിലും ഓൺലൈനായി പിക്കപ്പിനും വിൽക്കുന്നു, ഓരോ വിൽപ്പനയും ഫിനാൻസ് ലെഡ്ജറിൽ ഒരു ചാർജായി രേഖപ്പെടുത്തുന്നു. തുടക്കത്തിൽ ഇത് ഓഫാണ്: സ്പേസ് പ്രവർത്തിച്ചു തുടങ്ങിയ ശേഷം സ്പേസ് മാനേജർ ഏരിയകളും ആഡ്-ഓണുകളും എന്ന ഭാഗത്ത് ഇത് ഓണാക്കുന്നു."
     ],
     [
      "Space Works സൗജന്യമാണോ?",
