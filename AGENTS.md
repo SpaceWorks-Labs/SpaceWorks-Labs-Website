@@ -27,6 +27,15 @@ deployed to Cloudflare Workers Static Assets (`wrangler.jsonc`). `CLAUDE.md` is 
   /id/ /ml/`, built by `sitegen/pages_i18n.py`), each fully in its language, with reciprocal hreflang in the head
   and the sitemap, `x-default` = English, a footer language switcher and no auto-redirects. Docs stay English and
   say so. Change a fact in English and update every language in the same commit; `keywords` are the local search terms.
+- Country pages: `content/countries.json` holds the worldwide page (`/makerspace-software/`, every country and territory
+  in the Make: Makerspace Directory, names only, no listings copied) and one page per market in its language
+  (`/makerspace-software/<country>/` for English, `/<lang>/<country>/` otherwise, built by `sitegen/pages_countries.py`).
+  Every country page, the home page and every language landing share one reciprocal hreflang cluster with regional codes
+  (`de-AT`, `es-MX`, `en-IN` …; `pages_i18n.alternates`). Each page carries the full hub feature list, local currency, tax,
+  payments (Stripe availability from stripe.com/global, Razorpay only in India) and time zone, verified local networks
+  (`rel="noopener"`, never implying they use Space Works) and an honest language line: the app and docs are English.
+  Never claim GDPR/DSGVO/DPDP compliance; say the duties stay with the organisation. Re-check Stripe and every ecosystem
+  link when you touch the file, and bump `updated`.
 - Favicons: `/favicon.ico` (16, 32, 192 px, packed from `design/icons` at build), the SVG and the 192 px PNG.
 - Machine access is granted by staff per machine or machine type. Space Works has no training, certification or
   induction feature: never claim one, and comparison pages leave competitors' training features out.

@@ -154,7 +154,7 @@ def footer(page: Page):
     if MOBILE:
         apps.append(("Mobile apps", "/mobile/"))
     more = [("Hardware", "/hardware/")] + [(i["name"], f'/hardware/{i["slug"]}/') for i in HARDWARE["items"][:6]]
-    more += [("Ecosystem", "/ecosystem/"), ("Compare", "/compare/"), ("Guides", "/guides/"), ("Design system", "/design-system/"), ("Where it runs", "/tinkerspace/"), ("About Space Works", "/about/")]
+    more += [("Ecosystem", "/ecosystem/"), ("Compare", "/compare/"), ("Guides", "/guides/"), ("Design system", "/design-system/"), ("Makerspace software worldwide", "/makerspace-software/"), ("Where it runs", "/tinkerspace/"), ("About Space Works", "/about/")]
     docs = [("All docs", "/docs/")] + [(d["name"].replace("Space Works for ", "").replace("Space Works ", "") if d["key"] != "space-works" else "Platform", f'/docs/{d["key"]}/') for d in DOCS["products"]]
     project = [("GitHub", SITE["org"]), ("Releases", gh(SITE["hub"]["repo"], "releases")),
                ("Changelog", gh(SITE["hub"]["repo"], "blob/main/CHANGELOG.md")),
@@ -182,15 +182,15 @@ def footer(page: Page):
 def breadcrumbs(page: Page):
     if not page.crumbs:
         return ""
-    trail = [("Home", "")] + page.crumbs
+    trail = [(page.ui.get("crumb", "Home"), page.ui.get("root", "/").lstrip("/"))] + page.crumbs
     items = "".join(
         f'<li><a href="/{p}">{e(n)}</a></li>' if i < len(trail) - 1 else f'<li><span aria-current="page">{e(n)}</span></li>'
         for i, (n, p) in enumerate(trail))
-    return f'<nav class="crumbs wrap" aria-label="Breadcrumb"><ol>{items}</ol></nav>'
+    return f'<nav class="crumbs wrap" aria-label="{e(page.ui.get("crumbs", "Breadcrumb"))}"><ol>{items}</ol></nav>'
 
 
 def crumb_ld(page: Page):
-    trail = [("Space Works", "")] + page.crumbs
+    trail = [("Space Works", page.ui.get("root", "/").lstrip("/"))] + page.crumbs
     return {"@type": "BreadcrumbList", "@id": page.url + "#breadcrumb", "itemListElement": [
         {"@type": "ListItem", "position": i, "name": n, "item": URL + p} for i, (n, p) in enumerate(trail, 1)]}
 

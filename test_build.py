@@ -118,6 +118,50 @@ class SiteTest(unittest.TestCase):
             for english in ("Skip to content", "Get started", "Run the space", "Questions, answered", "Copy command"):
                 self.assertNotIn(english, html, f'{l["code"]}: {english}')
 
+    def test_country_pages_share_one_reciprocal_hreflang_cluster(self):
+        from sitegen.pages_i18n import COUNTRIES, alternates, country_path
+        cluster = alternates()
+        self.assertEqual(len(cluster), 1 + 10 + len(COUNTRIES["pages"]) + 1)
+        for url in cluster.values():
+            html = self.html[url.removeprefix(URL)]
+            for code, other in cluster.items():
+                self.assertIn(f'<link rel="alternate" hreflang="{code}" href="{other}">', html, f"{url}: {code}")
+        sitemap = (DIST / "sitemap.xml").read_text()
+        for p in COUNTRIES["pages"]:
+            self.assertIn(f'hreflang="{p["hreflang"]}" href="{URL}{country_path(p)}"/>', sitemap)
+
+    def test_country_pages_are_local_complete_and_honest(self):
+        from sitegen.pages_i18n import COUNTRIES, country_path
+        from sitegen.core import SITE
+        countries = {c["code"]: c for c in COUNTRIES["countries"]}
+        llms = (DIST / "llms.txt").read_text()
+        for p in COUNTRIES["pages"]:
+            path, html = country_path(p), self.html[country_path(p)]
+            page = next(x for x in self.pages if x.path == path)
+            self.assertIn(f'<html lang="{p["hreflang"]}"', html, path)
+            self.assertIn(f'<meta property="og:locale" content="{p["locale"]}">', html, path)
+            if p["lang"] != "zh":
+                self.assertTrue(30 <= len(page.title) <= 60, f"{path}: {page.title}")
+                self.assertTrue(120 <= len(page.description) <= 160, f"{path}: {page.description}")
+            graph = json.loads(parse(html).ld[0])["@graph"]
+            app = next(n for n in graph if n["@type"] == "SoftwareApplication")
+            self.assertEqual(app["offers"]["priceCurrency"], countries[p["country"]]["currency"], path)
+            self.assertEqual(app["areaServed"]["identifier"], p["country"], path)
+            self.assertEqual(len(app["featureList"]), len(SITE["hub"]["features"]), path)
+            self.assertIn("FAQPage", {n["@type"] for n in graph}, path)
+            self.assertIn('id="install"', html, path)
+            main = html.split("<main", 1)[1].split("</main>", 1)[0]
+            self.assertNotRegex(main, r"(?i)\b(training|induction|certification)\b", path)
+            for x in p["ecosystem"]:
+                self.assertIn(f'href="{x["url"]}" rel="noopener"', html, path)
+            if p["lang"] != "en":
+                for english in ("Skip to content", "Get started", "Questions, answered", "Copy command", "Everything in one install"):
+                    self.assertNotIn(english, html, f"{path}: {english}")
+            self.assertIn(f"{URL}{path}", llms)
+        world = self.html["makerspace-software/"]
+        self.assertEqual(world.count("<tr>") - 1, len(COUNTRIES["countries"]))
+        self.assertEqual(len({c["code"] for c in COUNTRIES["countries"]}), len(COUNTRIES["countries"]))
+
     def test_every_product_area_module_hardware_and_doc_has_a_page(self):
         paths = {p.path for p in self.pages}
         expected = {"", "platform/", "apps/", "hardware/", "ecosystem/", "tinkerspace/", "docs/", "guides/", "design-system/", "about/", "platform/modules/"}

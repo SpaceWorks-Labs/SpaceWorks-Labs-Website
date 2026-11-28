@@ -1,0 +1,3289 @@
+{
+ "updated": "2026-11-28",
+ "stripe_checked": "2026-11-28",
+ "source": {
+  "name": "Make: Makerspace Directory",
+  "url": "https://makerspace.com/directory/"
+ },
+ "languages": {
+  "en": {
+   "labels": {
+    "currency": "Currency",
+    "tax": "Tax",
+    "online": "Online payments",
+    "desk": "Desk payments",
+    "time": "Time zone",
+    "data": "Data protection",
+    "language": "Language"
+   },
+   "facts_title": "Space Works, set up for your country",
+   "features_title": "Everything in one install",
+   "features_eyebrow": "The full platform",
+   "platform_link": "Explore the platform",
+   "eco_eyebrow": "The local maker scene",
+   "eco_note": "Independent organisations, listed so you can find your local community. None of them is affiliated with Space Works.",
+   "who_title": "Who it is for",
+   "install_title": "Install it with one command",
+   "install_intro": "On a 64-bit Linux server, as a user with sudo. The installer asks every question first and changes nothing until you confirm.",
+   "faq_title": "Questions, answered",
+   "others_title": "Space Works in other countries",
+   "world_link": "Every country with makerspaces",
+   "world_crumb": "Makerspace software worldwide",
+   "cta": "Set up your space",
+   "cta2": "Read the docs",
+   "landing_title": "",
+   "landing_eyebrow": "",
+   "world_title": "Makerspace software for every country | Space Works",
+   "world_description": "Free, open-source makerspace software for 81 countries and territories, with local pages in nine languages and the currency, tax and payments for each.",
+   "world_eyebrow": "Space Works worldwide",
+   "world_h1": "Makerspace software for every country",
+   "world_lead": "Space Works is free, open-source, self-hosted makerspace software that runs in any country. The Make: Makerspace Directory lists makerspaces in 81 countries and territories; this page shows how Space Works handles the currency and payments in each, with 27 local pages in the language people search in.",
+   "world_note": "One install, any currency, any time zone, and a numbered receipt for every payment.",
+   "world_faq": [
+    [
+     "Which countries can use Space Works?",
+     "Every country. Space Works is self-hosted, so you run it on your own Linux server or with a host you choose, wherever you are. Each space sets its own currency, tax and time zone, and there is no licence fee, no per-member price and no fee on payments."
+    ],
+    [
+     "Which currencies does Space Works support?",
+     "Any currency. Each space and each membership term sets its own currency, amounts are stored with three decimals and rounded to each currency's precision, such as no subunit for yen and three decimals for the Kuwaiti dinar, and reports never add currencies together."
+    ],
+    [
+     "Can members pay online in my country?",
+     "Online checkout uses the space's own Stripe account where Stripe serves businesses, or Razorpay in India, with no platform fee. Everywhere else, and always as an option, staff settle cash, bank transfer or card-terminal payments at the desk with a numbered receipt."
+    ],
+    [
+     "Is Space Works available in my language?",
+     "The Space Works website has pages in English, Spanish, Portuguese, French, German, Italian, Japanese, Chinese, Hindi, Indonesian and Malayalam. The app and docs are in English today, and notification texts can be translated per member."
+    ],
+    [
+     "How many countries have makerspaces?",
+     "At least 81. The Make: Makerspace Directory, a community-curated list at makerspace.com, lists makerspaces in 81 countries and territories as of November 2026, led by the United States, Canada, the United Kingdom, Germany and India. Other directories, such as fablabs.io for fab labs, list more."
+    ]
+   ],
+   "updated": "Updated 28 November 2026"
+  },
+  "de": {
+   "labels": {
+    "currency": "Währung",
+    "tax": "Steuer",
+    "online": "Online-Zahlungen",
+    "desk": "Zahlungen am Tresen",
+    "time": "Zeitzone",
+    "data": "Datenschutz",
+    "language": "Sprache"
+   },
+   "facts_title": "Space Works, eingerichtet für Ihr Land",
+   "features_title": "Alles in einer Installation",
+   "features_eyebrow": "Die ganze Plattform",
+   "platform_link": "Die Plattform (Seiten auf Englisch)",
+   "eco_eyebrow": "Die Maker-Szene vor Ort",
+   "eco_note": "Unabhängige Organisationen, damit Sie Ihre Community vor Ort finden. Keine davon ist mit Space Works verbunden.",
+   "who_title": "Für wen",
+   "faq_title": "Häufige Fragen",
+   "others_title": "Space Works in anderen Ländern",
+   "world_link": "Alle Länder mit Makerspaces (Englisch)",
+   "landing_title": "Space Works in Ihrem Land",
+   "landing_eyebrow": "Deutschland, Österreich, Schweiz",
+   "features": [
+    "Öffentlicher Katalog, Ausleihanfragen und Ausgabe per QR mit Fotobeleg bei jeder Übergabe",
+    "Maschinenverzeichnis, Maschinenfreigaben, eine Auftragswarteschlange mit 3D-Druck, Verbrauchsmaterial und Wartung",
+    "Kostenlose oder kostenpflichtige Events und Hackathons mit Ticketkategorien, Sitzplätzen, Zusatzoptionen, Serienpässen und Übertragungen, QR-Check-in auch offline, Namensschildern und Zertifikaten",
+    "Hackathon-Bewerbungen, Teams, Mentoren, Freiwillige, Jurybewertung, Finalisten, Preisauszahlungen und Reisekostenerstattungen",
+    "Buchbare Räume und Ressourcen mit wiederkehrenden Terminen, Pässen und Kalender-Feeds",
+    "Mitgliedschaftstarife, Verlängerungen, Gästepässe, Mitgliedsausweise und Wallet-Pässe",
+    "Ausweise aus dem Card Studio: Mitglieder- und Personalausweise mit öffentlicher Gültigkeitsprüfung, Event-Ausweise, Badges, Tickets und prüfbare Zertifikate",
+    "Anwesenheits-Check-in und Bildschirme, die zeigen, wer gerade da ist",
+    "Ein Shop für Bausätze, Verbrauchsmaterial und Merch mit Verkauf am Tresen und Abholbestellungen",
+    "Ein dauerhaftes Zahlungsjournal mit nummerierter Quittung für jede Zahlung, Gutschriften und Rechnungen, mit oder ohne Stripe oder Razorpay",
+    "Spenden, Kampagnen, wiederkehrende Zusagen, Sponsoren und Spendenquittungen",
+    "Eine herstellerneutrale Device Adapter API für Drucker, Etikettendrucker, Regalanzeiger und Kiosks",
+    "Benachrichtigungen im Posteingang der App und per E-Mail, SMS, WhatsApp, Telegram, Slack, Mattermost, Discord, App-Push und signierten Webhooks",
+    "Anmeldung mit Passwort, Passkeys, Google, Apple, Single Sign-on per OpenID Connect oder SMS-Code, mit zweistufiger Anmeldung für das Personal",
+    "Viele Makerspaces auf einem Server, eine Rolle für jede Aufgabe, ein unveränderliches Audit-Log und verschlüsselte Backups"
+   ],
+   "crumbs": "Brotkrümelpfad",
+   "updated": "Aktualisiert am 28. November 2026"
+  },
+  "es": {
+   "labels": {
+    "currency": "Moneda",
+    "tax": "Impuesto",
+    "online": "Pagos en línea",
+    "desk": "Pagos en mostrador",
+    "time": "Zona horaria",
+    "data": "Protección de datos",
+    "language": "Idioma"
+   },
+   "facts_title": "Space Works, configurado para tu país",
+   "features_title": "Todo en una sola instalación",
+   "features_eyebrow": "La plataforma completa",
+   "platform_link": "La plataforma (páginas en inglés)",
+   "eco_eyebrow": "La comunidad maker local",
+   "eco_note": "Organizaciones independientes, para que encuentres tu comunidad local. Ninguna está vinculada a Space Works.",
+   "who_title": "Para quién",
+   "faq_title": "Preguntas frecuentes",
+   "others_title": "Space Works en otros países",
+   "world_link": "Todos los países con makerspaces (en inglés)",
+   "landing_title": "Space Works en tu país",
+   "landing_eyebrow": "España y América Latina",
+   "features": [
+    "Catálogo público, solicitudes de préstamo y entrega por QR con foto en cada traspaso",
+    "Registro de máquinas, permisos de uso por máquina, una cola de trabajos con impresión 3D, consumibles y mantenimiento",
+    "Eventos y hackatones gratuitos o de pago con tipos de entrada, asientos, extras, abonos y transferencias, check-in por QR sin conexión, acreditaciones y certificados",
+    "Postulaciones a hackatones, equipos, mentores, voluntarios, evaluación del jurado, finalistas, pago de premios y reembolso de viajes",
+    "Salas y recursos reservables con franjas recurrentes, bonos y calendarios suscribibles",
+    "Planes de socios, renovaciones, pases de invitado, carnés de socio y pases para el wallet",
+    "Credenciales del diseñador Card Studio: carnés de socios y personal con verificación pública, acreditaciones de eventos, insignias, entradas y certificados verificables",
+    "Registro de presencia y pantallas que muestran quién está en el espacio",
+    "Una tienda de kits, consumibles y merchandising con venta en mostrador y pedidos para recoger",
+    "Un registro permanente de pagos con un recibo numerado para cada pago, notas de crédito y facturas, con o sin Stripe o Razorpay",
+    "Donaciones, campañas, aportes recurrentes, patrocinadores y recibos de donación",
+    "Una Device Adapter API independiente del fabricante para impresoras, impresoras de etiquetas, indicadores de estantería y quioscos",
+    "Notificaciones en la bandeja de la app y por correo, SMS, WhatsApp, Telegram, Slack, Mattermost, Discord, push y webhooks firmados",
+    "Acceso con contraseña, passkeys, Google, Apple, inicio de sesión único OpenID Connect o código por SMS, con verificación en dos pasos para el personal",
+    "Muchos makerspaces en un servidor, un rol para cada tarea, un registro de auditoría inalterable y copias de seguridad cifradas"
+   ],
+   "crumbs": "Ruta de navegación",
+   "updated": "Actualizado el 28 de noviembre de 2026"
+  },
+  "fr": {
+   "labels": {
+    "currency": "Monnaie",
+    "tax": "Taxe",
+    "online": "Paiements en ligne",
+    "desk": "Paiements au comptoir",
+    "time": "Fuseau horaire",
+    "data": "Protection des données",
+    "language": "Langue"
+   },
+   "facts_title": "Space Works, configuré pour votre pays",
+   "features_title": "Tout dans une seule installation",
+   "features_eyebrow": "La plateforme complète",
+   "platform_link": "La plateforme (pages en anglais)",
+   "eco_eyebrow": "La scène maker locale",
+   "eco_note": "Organisations indépendantes, pour trouver votre communauté locale. Aucune n’est liée à Space Works.",
+   "who_title": "Pour qui",
+   "faq_title": "Questions fréquentes",
+   "others_title": "Space Works dans d’autres pays",
+   "world_link": "Tous les pays qui ont des makerspaces (en anglais)",
+   "landing_title": "Space Works dans votre pays",
+   "landing_eyebrow": "France et Belgique",
+   "features": [
+    "Catalogue public, demandes d’emprunt et sortie par QR avec photo à chaque remise",
+    "Registre des machines, autorisations par machine, file d’attente des travaux avec impression 3D, consommables et maintenance",
+    "Événements et hackathons gratuits ou payants avec catégories de billets, places, options, pass de série et transferts, enregistrement QR hors ligne, badges et certificats",
+    "Candidatures aux hackathons, équipes, mentors, bénévoles, jury, finalistes, versement des prix et remboursement des déplacements",
+    "Salles et ressources réservables avec créneaux récurrents, pass et flux de calendrier",
+    "Formules d’adhésion, renouvellements, pass invités, cartes de membre et cartes pour le wallet",
+    "Cartes du designer Card Studio : cartes de membre et d’équipe avec vérification publique, badges d’événement, billets et certificats vérifiables",
+    "Pointage de présence et écrans qui affichent qui est sur place",
+    "Une boutique de kits, consommables et goodies avec vente au comptoir et retrait des commandes",
+    "Un journal permanent des paiements avec un reçu numéroté pour chaque paiement, des avoirs et des factures, avec ou sans Stripe ou Razorpay",
+    "Dons, campagnes, engagements récurrents, sponsors et reçus de dons",
+    "Une Device Adapter API indépendante des fabricants pour imprimantes, imprimantes d’étiquettes, indicateurs d’étagère et bornes",
+    "Notifications dans la boîte de réception de l’app et par e-mail, SMS, WhatsApp, Telegram, Slack, Mattermost, Discord, push et webhooks signés",
+    "Connexion par mot de passe, passkeys, Google, Apple, authentification unique OpenID Connect ou code SMS, avec double authentification pour l’équipe",
+    "Plusieurs makerspaces sur un serveur, un rôle pour chaque tâche, un journal d’audit inaltérable et des sauvegardes chiffrées"
+   ],
+   "crumbs": "Fil d’Ariane",
+   "updated": "Mis à jour le 28 novembre 2026"
+  },
+  "pt": {
+   "labels": {
+    "currency": "Moeda",
+    "tax": "Imposto",
+    "online": "Pagamentos online",
+    "desk": "Pagamentos no balcão",
+    "time": "Fuso horário",
+    "data": "Proteção de dados",
+    "language": "Idioma"
+   },
+   "facts_title": "Space Works, configurado para o seu país",
+   "features_title": "Tudo em uma só instalação",
+   "features_eyebrow": "A plataforma completa",
+   "platform_link": "A plataforma (páginas em inglês)",
+   "eco_eyebrow": "A comunidade maker local",
+   "eco_note": "Organizações independentes, para encontrar sua comunidade local. Nenhuma tem ligação com o Space Works.",
+   "who_title": "Para quem",
+   "faq_title": "Perguntas frequentes",
+   "others_title": "Space Works em outros países",
+   "world_link": "Todos os países com makerspaces (em inglês)",
+   "landing_title": "Space Works no seu país",
+   "landing_eyebrow": "Brasil e Portugal",
+   "features": [
+    "Catálogo público, pedidos de empréstimo e retirada por QR com foto em cada entrega",
+    "Cadastro de máquinas, autorizações por máquina, uma fila de trabalhos com impressão 3D, consumíveis e manutenção",
+    "Eventos e hackathons gratuitos ou pagos com tipos de ingresso, lugares, adicionais, passes de série e transferências, check-in por QR offline, crachás e certificados",
+    "Inscrições em hackathons, equipes, mentores, voluntários, avaliação do júri, finalistas, pagamento de prêmios e reembolso de viagens",
+    "Salas e recursos reserváveis com horários recorrentes, passes e feeds de calendário",
+    "Planos de associação, renovações, passes de convidado, cartões de membro e passes para a carteira digital",
+    "Credenciais do Card Studio: cartões de membros e equipe com verificação pública, crachás de eventos, ingressos e certificados verificáveis",
+    "Registro de presença e telas que mostram quem está no espaço",
+    "Uma loja de kits, consumíveis e merch com venda no balcão e pedidos para retirada",
+    "Um registro permanente de pagamentos com um recibo numerado para cada pagamento, notas de crédito e faturas, com ou sem Stripe ou Razorpay",
+    "Doações, campanhas, contribuições recorrentes, patrocinadores e recibos de doação",
+    "Uma Device Adapter API independente de fabricante para impressoras, impressoras de etiquetas, indicadores de prateleira e quiosques",
+    "Notificações na caixa de entrada da app e por e-mail, SMS, WhatsApp, Telegram, Slack, Mattermost, Discord, push e webhooks assinados",
+    "Login com senha, passkeys, Google, Apple, login único OpenID Connect ou código por SMS, com verificação em duas etapas para a equipe",
+    "Vários makerspaces em um servidor, um papel para cada tarefa, um registro de auditoria imutável e backups criptografados"
+   ],
+   "crumbs": "Trilha de navegação",
+   "updated": "Atualizado em 28 de novembro de 2026"
+  },
+  "it": {
+   "labels": {
+    "currency": "Valuta",
+    "tax": "Imposta",
+    "online": "Pagamenti online",
+    "desk": "Pagamenti al banco",
+    "time": "Fuso orario",
+    "data": "Protezione dei dati",
+    "language": "Lingua"
+   },
+   "facts_title": "Space Works, configurato per l’Italia",
+   "features_title": "Tutto in un’unica installazione",
+   "features_eyebrow": "La piattaforma completa",
+   "platform_link": "La piattaforma (pagine in inglese)",
+   "eco_eyebrow": "La scena maker locale",
+   "eco_note": "Organizzazioni indipendenti, per trovare la tua comunità locale. Nessuna è collegata a Space Works.",
+   "who_title": "Per chi",
+   "faq_title": "Domande frequenti",
+   "others_title": "Space Works in altri paesi",
+   "world_link": "Tutti i paesi con makerspace (in inglese)",
+   "landing_title": "Space Works in Italia",
+   "landing_eyebrow": "Italia",
+   "features": [
+    "Catalogo pubblico, richieste di prestito e consegna con QR e foto a ogni passaggio di mano",
+    "Registro delle macchine, autorizzazioni per macchina, una coda dei lavori con stampa 3D, materiali di consumo e manutenzione",
+    "Eventi e hackathon gratuiti o a pagamento con tipi di biglietto, posti, extra, abbonamenti e trasferimenti, check-in QR anche offline, badge e attestati",
+    "Candidature agli hackathon, team, mentor, volontari, valutazione della giuria, finalisti, pagamento dei premi e rimborsi di viaggio",
+    "Sale e risorse prenotabili con fasce ricorrenti, pass e feed di calendario",
+    "Piani di iscrizione, rinnovi, pass ospite, tessere socio e pass per il wallet",
+    "Tessere dal designer Card Studio: tessere per soci e staff con verifica pubblica, badge per eventi, biglietti e attestati verificabili",
+    "Registrazione delle presenze e schermi che mostrano chi è presente",
+    "Un negozio di kit, materiali di consumo e merchandising con vendita al banco e ordini con ritiro",
+    "Un registro permanente dei pagamenti con una ricevuta numerata per ogni pagamento, note di credito e fatture, con o senza Stripe o Razorpay",
+    "Donazioni, campagne, contributi ricorrenti, sponsor e ricevute per le donazioni",
+    "Una Device Adapter API indipendente dal produttore per stampanti, stampanti di etichette, indicatori di scaffale e chioschi",
+    "Notifiche nella casella dell’app e via e-mail, SMS, WhatsApp, Telegram, Slack, Mattermost, Discord, push e webhook firmati",
+    "Accesso con password, passkey, Google, Apple, single sign-on OpenID Connect o codice SMS, con verifica in due passaggi per lo staff",
+    "Molti makerspace su un server, un ruolo per ogni compito, un registro di audit inalterabile e backup cifrati"
+   ],
+   "crumbs": "Percorso di navigazione",
+   "updated": "Aggiornato il 28 novembre 2026"
+  },
+  "id": {
+   "labels": {
+    "currency": "Mata uang",
+    "tax": "Pajak",
+    "online": "Pembayaran online",
+    "desk": "Pembayaran di meja",
+    "time": "Zona waktu",
+    "data": "Perlindungan data",
+    "language": "Bahasa"
+   },
+   "facts_title": "Space Works, diatur untuk Indonesia",
+   "features_title": "Semuanya dalam satu instalasi",
+   "features_eyebrow": "Platform lengkap",
+   "platform_link": "Platform (halaman berbahasa Inggris)",
+   "eco_eyebrow": "Komunitas maker lokal",
+   "eco_note": "Organisasi independen, agar Anda dapat menemukan komunitas lokal. Tidak ada yang berafiliasi dengan Space Works.",
+   "who_title": "Untuk siapa",
+   "faq_title": "Pertanyaan umum",
+   "others_title": "Space Works di negara lain",
+   "world_link": "Semua negara yang memiliki makerspace (bahasa Inggris)",
+   "landing_title": "Space Works di Indonesia",
+   "landing_eyebrow": "Indonesia",
+   "features": [
+    "Katalog publik, permintaan pinjam, dan serah terima lewat QR dengan foto di setiap serah terima",
+    "Daftar mesin, izin akses per mesin, antrean pekerjaan dengan cetak 3D, bahan habis pakai, dan perawatan",
+    "Acara dan hackathon gratis atau berbayar dengan jenis tiket, kursi, tambahan, tiket seri, dan pemindahan tiket, check-in QR luring, tanda pengenal, dan sertifikat",
+    "Pendaftaran hackathon, tim, mentor, relawan, penjurian, finalis, pembayaran hadiah, dan penggantian biaya perjalanan",
+    "Ruang dan sumber daya yang bisa dipesan dengan jadwal berulang, paket, dan feed kalender",
+    "Paket keanggotaan, perpanjangan, pass tamu, kartu anggota, dan pass dompet digital",
+    "Kartu dari desainer Card Studio: kartu anggota dan staf dengan cek keabsahan publik, kartu acara, lencana, tiket, dan sertifikat yang dapat diverifikasi",
+    "Check-in kehadiran dan layar yang menampilkan siapa yang sedang ada di ruang",
+    "Toko untuk kit, bahan habis pakai, dan merchandise dengan penjualan di meja dan pesanan ambil sendiri",
+    "Buku besar pembayaran permanen dengan kuitansi bernomor untuk setiap pembayaran, nota kredit, dan faktur, dengan atau tanpa Stripe atau Razorpay",
+    "Donasi, kampanye, janji donasi rutin, sponsor, dan kuitansi donasi",
+    "Device Adapter API yang netral vendor untuk printer, printer label, penunjuk rak, dan kios",
+    "Notifikasi di kotak masuk aplikasi dan lewat email, SMS, WhatsApp, Telegram, Slack, Mattermost, Discord, push aplikasi, dan webhook bertanda tangan",
+    "Masuk dengan kata sandi, passkey, Google, Apple, single sign-on OpenID Connect, atau kode SMS, dengan verifikasi dua langkah untuk staf",
+    "Banyak makerspace dalam satu server, peran untuk setiap tugas, log audit yang tidak bisa diubah, dan cadangan terenkripsi"
+   ],
+   "crumbs": "Navigasi remah roti",
+   "updated": "Diperbarui 28 November 2026"
+  },
+  "zh": {
+   "labels": {
+    "currency": "货币",
+    "tax": "税",
+    "online": "在线支付",
+    "desk": "柜台收款",
+    "time": "时区",
+    "data": "数据保护",
+    "language": "语言"
+   },
+   "facts_title": "为中国配置的 Space Works",
+   "features_title": "一次安装，全部功能",
+   "features_eyebrow": "完整平台",
+   "platform_link": "平台（英文页面）",
+   "eco_eyebrow": "本地创客生态",
+   "eco_note": "以下为独立机构，供你寻找本地社区参考，均与 Space Works 无关联。",
+   "who_title": "适用对象",
+   "faq_title": "常见问题",
+   "others_title": "其他国家的 Space Works",
+   "world_link": "所有有创客空间的国家（英文）",
+   "landing_title": "中国的 Space Works",
+   "landing_eyebrow": "中国",
+   "features": [
+    "公开目录、借用申请，以及每次交接都有照片留证的二维码借出",
+    "设备登记、按设备授权、含 3D 打印的公平任务队列、耗材与维护",
+    "免费或付费的活动与黑客松：票种、座位、加购项、系列通票与转让，离线二维码签到、胸牌与证书",
+    "黑客松报名、团队、导师、志愿者、评审、决赛入围、奖金发放与差旅报销",
+    "可预约的房间与资源，支持循环时段、通票和日历订阅",
+    "会员方案、续费、访客通行证、会员卡与电子钱包卡",
+    "Card Studio 卡片设计器：可公开验证的会员卡与员工卡、活动证件、徽章、门票和可验证的证书",
+    "到场签到，以及显示谁在现场的展示屏",
+    "售卖套件、耗材和周边的商店，支持柜台销售与自提订单",
+    "永久的收款台账：每笔付款都有编号收据，支持红字凭证和发票，可用或不用 Stripe、Razorpay",
+    "捐赠、筹款活动、定期认捐、赞助商与捐赠收据",
+    "与厂商无关的 Device Adapter API，连接打印机、标签打印机、货架指示器和自助终端",
+    "通过应用内收件箱、电子邮件、短信、WhatsApp、Telegram、Slack、Mattermost、Discord、应用推送和签名 Webhook 发送通知",
+    "支持密码、通行密钥、Google、Apple、OpenID Connect 单点登录或短信验证码登录，员工必须两步验证",
+    "一台服务器运行多个创客空间，每项工作都有对应角色，只增不改的审计日志和加密备份"
+   ],
+   "crumbs": "面包屑导航",
+   "updated": "更新于 2026 年 11 月 28 日"
+  },
+  "hi": {
+   "labels": {
+    "currency": "मुद्रा",
+    "tax": "कर",
+    "online": "ऑनलाइन भुगतान",
+    "desk": "काउंटर पर भुगतान",
+    "time": "समय क्षेत्र",
+    "data": "डेटा सुरक्षा",
+    "language": "भाषा"
+   },
+   "facts_title": "भारत के लिए तैयार Space Works",
+   "features_title": "एक इंस्टॉल में सब कुछ",
+   "features_eyebrow": "पूरा प्लेटफ़ॉर्म",
+   "platform_link": "प्लेटफ़ॉर्म (पेज अंग्रेज़ी में)",
+   "eco_eyebrow": "भारत का मेकर इकोसिस्टम",
+   "eco_note": "ये स्वतंत्र संस्थाएँ हैं, ताकि आप अपना स्थानीय समुदाय ढूँढ सकें। इनमें से कोई भी Space Works से जुड़ी नहीं है।",
+   "who_title": "किसके लिए",
+   "faq_title": "अक्सर पूछे जाने वाले सवाल",
+   "others_title": "दूसरे देशों में Space Works",
+   "world_link": "मेकरस्पेस वाले सभी देश (अंग्रेज़ी)",
+   "landing_title": "भारत में Space Works",
+   "landing_eyebrow": "भारत",
+   "features": [
+    "सार्वजनिक कैटलॉग, उधार अनुरोध और हर हैंडओवर पर फ़ोटो के साथ QR से औज़ार देना",
+    "मशीन रजिस्टर, हर मशीन के लिए अनुमति, 3D प्रिंटिंग वाली काम की कतार, उपभोग्य सामग्री और रखरखाव",
+    "मुफ़्त या सशुल्क इवेंट और हैकाथॉन: टिकट श्रेणियाँ, सीटें, ऐड-ऑन, सीरीज़ पास और ट्रांसफ़र, ऑफ़लाइन QR चेक-इन, बैज और प्रमाणपत्र",
+    "हैकाथॉन आवेदन, टीमें, मेंटर, वॉलंटियर, जजिंग, फ़ाइनलिस्ट, पुरस्कार भुगतान और यात्रा प्रतिपूर्ति",
+    "बुक किए जा सकने वाले कमरे और संसाधन, दोहराए जाने वाले स्लॉट, पास और कैलेंडर फ़ीड के साथ",
+    "सदस्यता प्लान, नवीनीकरण, अतिथि पास, सदस्य कार्ड और वॉलेट पास",
+    "Card Studio डिज़ाइनर से कार्ड: सार्वजनिक वैधता जाँच वाले सदस्य और स्टाफ़ कार्ड, इवेंट आईडी कार्ड, बैज, टिकट और सत्यापन योग्य प्रमाणपत्र",
+    "उपस्थिति चेक-इन और डिस्प्ले स्क्रीन, जो दिखाती हैं कि अभी कौन मौजूद है",
+    "किट, उपभोग्य सामग्री और मर्चेंडाइज़ के लिए दुकान, काउंटर बिक्री और पिकअप ऑर्डर के साथ",
+    "भुगतान का स्थायी लेजर: हर भुगतान की क्रमांकित रसीद, क्रेडिट नोट और टैक्स इनवॉइस, Stripe या Razorpay के साथ या उनके बिना",
+    "दान, अभियान, आवर्ती संकल्प, प्रायोजक और 80G जैसी कर-छूट रसीदें",
+    "प्रिंटर, लेबल प्रिंटर, शेल्फ़ पॉइंटर और कियॉस्क के लिए वेंडर-न्यूट्रल Device Adapter API",
+    "ऐप इनबॉक्स और ईमेल, SMS, WhatsApp, Telegram, Slack, Mattermost, Discord, ऐप पुश और साइन किए गए वेबहुक से सूचनाएँ",
+    "पासवर्ड, पासकी, Google, Apple, OpenID Connect सिंगल साइन-ऑन या SMS कोड से साइन-इन, स्टाफ़ के लिए दो-चरणीय साइन-इन",
+    "एक सर्वर पर कई मेकरस्पेस, हर काम के लिए एक भूमिका, केवल जोड़ा जा सकने वाला ऑडिट लॉग और एन्क्रिप्टेड बैकअप"
+   ],
+   "crumbs": "ब्रेडक्रंब नेविगेशन",
+   "updated": "28 नवंबर 2026 को अपडेट किया गया"
+  },
+  "ml": {
+   "labels": {
+    "currency": "കറൻസി",
+    "tax": "നികുതി",
+    "online": "ഓൺലൈൻ പേയ്‌മെന്റ്",
+    "desk": "കൗണ്ടറിലെ പേയ്‌മെന്റ്",
+    "time": "സമയമേഖല",
+    "data": "ഡാറ്റ സംരക്ഷണം",
+    "language": "ഭാഷ"
+   },
+   "facts_title": "ഇന്ത്യയ്ക്കായി ഒരുക്കിയ Space Works",
+   "features_title": "ഒറ്റ ഇൻസ്റ്റാളിൽ എല്ലാം",
+   "features_eyebrow": "പൂർണ പ്ലാറ്റ്‌ഫോം",
+   "platform_link": "പ്ലാറ്റ്‌ഫോം (പേജുകൾ ഇംഗ്ലീഷിൽ)",
+   "eco_eyebrow": "കേരളത്തിലെയും ഇന്ത്യയിലെയും മേക്കർ സമൂഹം",
+   "eco_note": "ഇവ സ്വതന്ത്ര സ്ഥാപനങ്ങളാണ്, നിങ്ങളുടെ പ്രാദേശിക സമൂഹത്തെ കണ്ടെത്താൻ. ഇവയിലൊന്നും Space Works-മായി ബന്ധപ്പെട്ടതല്ല.",
+   "who_title": "ആർക്കുവേണ്ടി",
+   "faq_title": "പതിവു ചോദ്യങ്ങൾ",
+   "others_title": "മറ്റു രാജ്യങ്ങളിൽ Space Works",
+   "world_link": "മേക്കർസ്പേസുകളുള്ള എല്ലാ രാജ്യങ്ങളും (ഇംഗ്ലീഷ്)",
+   "landing_title": "ഇന്ത്യയിൽ Space Works",
+   "landing_eyebrow": "ഇന്ത്യ",
+   "features": [
+    "പൊതു കാറ്റലോഗ്, കടം വാങ്ങാനുള്ള അപേക്ഷകൾ, ഓരോ കൈമാറ്റത്തിലും ഫോട്ടോ തെളിവോടെ QR വഴി ഉപകരണം നൽകൽ",
+    "മെഷീൻ രജിസ്റ്റർ, ഓരോ മെഷീനിനും ഉപയോഗാനുമതി, 3D പ്രിന്റിങ് ഉൾപ്പെടുന്ന ജോലി ക്യൂ, ഉപഭോഗ വസ്തുക്കൾ, അറ്റകുറ്റപ്പണി",
+    "സൗജന്യമോ പണമടച്ചോ ഉള്ള ഇവന്റുകളും ഹാക്കത്തണുകളും: ടിക്കറ്റ് തരങ്ങൾ, സീറ്റുകൾ, ആഡ്-ഓണുകൾ, സീരീസ് പാസുകൾ, കൈമാറ്റം, ഓഫ്‌ലൈൻ QR ചെക്ക്-ഇൻ, ബാഡ്ജുകൾ, സർട്ടിഫിക്കറ്റുകൾ",
+    "ഹാക്കത്തൺ അപേക്ഷകൾ, ടീമുകൾ, മെന്റർമാർ, വോളണ്ടിയർമാർ, ജഡ്ജിങ്, ഫൈനലിസ്റ്റുകൾ, സമ്മാനത്തുക വിതരണം, യാത്രാച്ചെലവ് തിരികെ നൽകൽ",
+    "ആവർത്തിക്കുന്ന സ്ലോട്ടുകളും പാസുകളും കലണ്ടർ ഫീഡുകളും ഉള്ള, ബുക്ക് ചെയ്യാവുന്ന മുറികളും വിഭവങ്ങളും",
+    "അംഗത്വ പ്ലാനുകൾ, പുതുക്കൽ, ഗസ്റ്റ് പാസുകൾ, അംഗത്വ കാർഡുകൾ, വാലറ്റ് പാസുകൾ",
+    "Card Studio ഡിസൈനറിൽ നിന്നുള്ള കാർഡുകൾ: പൊതുവായി സാധുത പരിശോധിക്കാവുന്ന അംഗ, സ്റ്റാഫ് കാർഡുകൾ, ഇവന്റ് ഐഡി കാർഡുകൾ, ബാഡ്ജുകൾ, ടിക്കറ്റുകൾ, പരിശോധിക്കാവുന്ന സർട്ടിഫിക്കറ്റുകൾ",
+    "ഹാജർ ചെക്ക്-ഇൻ, ഇപ്പോൾ ആരൊക്കെ ഇവിടെയുണ്ടെന്ന് കാണിക്കുന്ന ഡിസ്‌പ്ലേ സ്ക്രീനുകൾ",
+    "കിറ്റുകൾ, ഉപഭോഗ വസ്തുക്കൾ, മെർച്ച് എന്നിവയ്ക്കുള്ള ഷോപ്പ്, കൗണ്ടർ വിൽപനയും പിക്കപ്പ് ഓർഡറുകളും",
+    "പേയ്‌മെന്റുകളുടെ സ്ഥിരമായ ലെഡ്ജർ: ഓരോ പേയ്‌മെന്റിനും നമ്പറിട്ട രസീത്, ക്രെഡിറ്റ് നോട്ടുകൾ, ടാക്സ് ഇൻവോയ്സുകൾ, Stripe-ഓ Razorpay-ഓ ഉപയോഗിച്ചോ അല്ലാതെയോ",
+    "സംഭാവനകൾ, ക്യാമ്പെയ്‌നുകൾ, ആവർത്തന വാഗ്ദാനങ്ങൾ, സ്പോൺസർമാർ, 80G പോലുള്ള നികുതിയിളവ് രസീതുകൾ",
+    "പ്രിന്ററുകൾ, ലേബൽ പ്രിന്ററുകൾ, ഷെൽഫ് പോയിന്ററുകൾ, കിയോസ്കുകൾ എന്നിവയ്ക്കുള്ള വെണ്ടർ-ന്യൂട്രൽ Device Adapter API",
+    "ആപ്പ് ഇൻബോക്സ്, ഇമെയിൽ, SMS, WhatsApp, Telegram, Slack, Mattermost, Discord, ആപ്പ് പുഷ്, ഒപ്പിട്ട വെബ്‌ഹുക്കുകൾ എന്നിവയിലൂടെ അറിയിപ്പുകൾ",
+    "പാസ്‌വേഡ്, പാസ്‌കീ, Google, Apple, OpenID Connect സിംഗിൾ സൈൻ-ഓൺ, SMS കോഡ് എന്നിവ വഴി സൈൻ-ഇൻ, സ്റ്റാഫിന് രണ്ട്-ഘട്ട സൈൻ-ഇൻ",
+    "ഒരു സെർവറിൽ പല മേക്കർസ്പേസുകൾ, ഓരോ ജോലിക്കും ഒരു റോൾ, മാറ്റാനാകാത്ത ഓഡിറ്റ് ലോഗ്, എൻക്രിപ്റ്റ് ചെയ്ത ബാക്കപ്പുകൾ"
+   ],
+   "crumbs": "ബ്രെഡ്ക്രംബ് നാവിഗേഷൻ",
+   "updated": "2026 നവംബർ 28-ന് പുതുക്കിയത്"
+  }
+ },
+ "countries": [
+  {
+   "name": "United States",
+   "code": "US",
+   "region": "North America",
+   "currency": "USD",
+   "stripe": "yes"
+  },
+  {
+   "name": "Canada",
+   "code": "CA",
+   "region": "North America",
+   "currency": "CAD",
+   "stripe": "yes"
+  },
+  {
+   "name": "United Kingdom",
+   "code": "GB",
+   "region": "Europe",
+   "currency": "GBP",
+   "stripe": "yes"
+  },
+  {
+   "name": "Germany",
+   "code": "DE",
+   "region": "Europe",
+   "currency": "EUR",
+   "stripe": "yes"
+  },
+  {
+   "name": "India",
+   "code": "IN",
+   "region": "Asia",
+   "currency": "INR",
+   "stripe": "preview"
+  },
+  {
+   "name": "Spain",
+   "code": "ES",
+   "region": "Europe",
+   "currency": "EUR",
+   "stripe": "yes"
+  },
+  {
+   "name": "Austria",
+   "code": "AT",
+   "region": "Europe",
+   "currency": "EUR",
+   "stripe": "yes"
+  },
+  {
+   "name": "Netherlands",
+   "code": "NL",
+   "region": "Europe",
+   "currency": "EUR",
+   "stripe": "yes"
+  },
+  {
+   "name": "Sweden",
+   "code": "SE",
+   "region": "Europe",
+   "currency": "SEK",
+   "stripe": "yes"
+  },
+  {
+   "name": "Mexico",
+   "code": "MX",
+   "region": "Latin America and the Caribbean",
+   "currency": "MXN",
+   "stripe": "yes"
+  },
+  {
+   "name": "Australia",
+   "code": "AU",
+   "region": "Oceania",
+   "currency": "AUD",
+   "stripe": "yes"
+  },
+  {
+   "name": "Belgium",
+   "code": "BE",
+   "region": "Europe",
+   "currency": "EUR",
+   "stripe": "yes"
+  },
+  {
+   "name": "Türkiye",
+   "code": "TR",
+   "region": "Middle East",
+   "currency": "TRY",
+   "stripe": "no"
+  },
+  {
+   "name": "Norway",
+   "code": "NO",
+   "region": "Europe",
+   "currency": "NOK",
+   "stripe": "yes"
+  },
+  {
+   "name": "Switzerland",
+   "code": "CH",
+   "region": "Europe",
+   "currency": "CHF",
+   "stripe": "yes"
+  },
+  {
+   "name": "Israel",
+   "code": "IL",
+   "region": "Middle East",
+   "currency": "ILS",
+   "stripe": "no"
+  },
+  {
+   "name": "Denmark",
+   "code": "DK",
+   "region": "Europe",
+   "currency": "DKK",
+   "stripe": "yes"
+  },
+  {
+   "name": "New Zealand",
+   "code": "NZ",
+   "region": "Oceania",
+   "currency": "NZD",
+   "stripe": "yes"
+  },
+  {
+   "name": "Indonesia",
+   "code": "ID",
+   "region": "Asia",
+   "currency": "IDR",
+   "stripe": "preview"
+  },
+  {
+   "name": "Colombia",
+   "code": "CO",
+   "region": "Latin America and the Caribbean",
+   "currency": "COP",
+   "stripe": "no"
+  },
+  {
+   "name": "Ukraine",
+   "code": "UA",
+   "region": "Europe",
+   "currency": "UAH",
+   "stripe": "no"
+  },
+  {
+   "name": "China",
+   "code": "CN",
+   "region": "Asia",
+   "currency": "CNY",
+   "stripe": "no"
+  },
+  {
+   "name": "France",
+   "code": "FR",
+   "region": "Europe",
+   "currency": "EUR",
+   "stripe": "yes"
+  },
+  {
+   "name": "South Africa",
+   "code": "ZA",
+   "region": "Africa",
+   "currency": "ZAR",
+   "stripe": "extended"
+  },
+  {
+   "name": "Italy",
+   "code": "IT",
+   "region": "Europe",
+   "currency": "EUR",
+   "stripe": "yes"
+  },
+  {
+   "name": "Argentina",
+   "code": "AR",
+   "region": "Latin America and the Caribbean",
+   "currency": "ARS",
+   "stripe": "no"
+  },
+  {
+   "name": "Nigeria",
+   "code": "NG",
+   "region": "Africa",
+   "currency": "NGN",
+   "stripe": "extended"
+  },
+  {
+   "name": "Taiwan",
+   "code": "TW",
+   "region": "Asia",
+   "currency": "TWD",
+   "stripe": "no"
+  },
+  {
+   "name": "Lebanon",
+   "code": "LB",
+   "region": "Middle East",
+   "currency": "LBP",
+   "stripe": "no"
+  },
+  {
+   "name": "Ireland",
+   "code": "IE",
+   "region": "Europe",
+   "currency": "EUR",
+   "stripe": "yes"
+  },
+  {
+   "name": "Chile",
+   "code": "CL",
+   "region": "Latin America and the Caribbean",
+   "currency": "CLP",
+   "stripe": "no"
+  },
+  {
+   "name": "Malaysia",
+   "code": "MY",
+   "region": "Asia",
+   "currency": "MYR",
+   "stripe": "yes"
+  },
+  {
+   "name": "Croatia",
+   "code": "HR",
+   "region": "Europe",
+   "currency": "EUR",
+   "stripe": "yes"
+  },
+  {
+   "name": "Slovakia",
+   "code": "SK",
+   "region": "Europe",
+   "currency": "EUR",
+   "stripe": "yes"
+  },
+  {
+   "name": "Uruguay",
+   "code": "UY",
+   "region": "Latin America and the Caribbean",
+   "currency": "UYU",
+   "stripe": "no"
+  },
+  {
+   "name": "Greece",
+   "code": "GR",
+   "region": "Europe",
+   "currency": "EUR",
+   "stripe": "yes"
+  },
+  {
+   "name": "Sri Lanka",
+   "code": "LK",
+   "region": "Asia",
+   "currency": "LKR",
+   "stripe": "no"
+  },
+  {
+   "name": "Portugal",
+   "code": "PT",
+   "region": "Europe",
+   "currency": "EUR",
+   "stripe": "yes"
+  },
+  {
+   "name": "Czechia",
+   "code": "CZ",
+   "region": "Europe",
+   "currency": "CZK",
+   "stripe": "yes"
+  },
+  {
+   "name": "Vietnam",
+   "code": "VN",
+   "region": "Asia",
+   "currency": "VND",
+   "stripe": "no"
+  },
+  {
+   "name": "Finland",
+   "code": "FI",
+   "region": "Europe",
+   "currency": "EUR",
+   "stripe": "yes"
+  },
+  {
+   "name": "Egypt",
+   "code": "EG",
+   "region": "Africa",
+   "currency": "EGP",
+   "stripe": "no"
+  },
+  {
+   "name": "Guatemala",
+   "code": "GT",
+   "region": "Latin America and the Caribbean",
+   "currency": "GTQ",
+   "stripe": "no"
+  },
+  {
+   "name": "Poland",
+   "code": "PL",
+   "region": "Europe",
+   "currency": "PLN",
+   "stripe": "yes"
+  },
+  {
+   "name": "Bosnia and Herzegovina",
+   "code": "BA",
+   "region": "Europe",
+   "currency": "BAM",
+   "stripe": "no"
+  },
+  {
+   "name": "Pakistan",
+   "code": "PK",
+   "region": "Asia",
+   "currency": "PKR",
+   "stripe": "no"
+  },
+  {
+   "name": "Iraq",
+   "code": "IQ",
+   "region": "Middle East",
+   "currency": "IQD",
+   "stripe": "no"
+  },
+  {
+   "name": "Kyrgyzstan",
+   "code": "KG",
+   "region": "Asia",
+   "currency": "KGS",
+   "stripe": "no"
+  },
+  {
+   "name": "Kosovo",
+   "code": "XK",
+   "region": "Europe",
+   "currency": "EUR",
+   "stripe": "no"
+  },
+  {
+   "name": "Iceland",
+   "code": "IS",
+   "region": "Europe",
+   "currency": "ISK",
+   "stripe": "no"
+  },
+  {
+   "name": "Luxembourg",
+   "code": "LU",
+   "region": "Europe",
+   "currency": "EUR",
+   "stripe": "yes"
+  },
+  {
+   "name": "Haiti",
+   "code": "HT",
+   "region": "Latin America and the Caribbean",
+   "currency": "HTG",
+   "stripe": "no"
+  },
+  {
+   "name": "Albania",
+   "code": "AL",
+   "region": "Europe",
+   "currency": "ALL",
+   "stripe": "no"
+  },
+  {
+   "name": "Hungary",
+   "code": "HU",
+   "region": "Europe",
+   "currency": "HUF",
+   "stripe": "yes"
+  },
+  {
+   "name": "Serbia",
+   "code": "RS",
+   "region": "Europe",
+   "currency": "RSD",
+   "stripe": "no"
+  },
+  {
+   "name": "Azerbaijan",
+   "code": "AZ",
+   "region": "Asia",
+   "currency": "AZN",
+   "stripe": "no"
+  },
+  {
+   "name": "Liechtenstein",
+   "code": "LI",
+   "region": "Europe",
+   "currency": "CHF",
+   "stripe": "yes"
+  },
+  {
+   "name": "Kenya",
+   "code": "KE",
+   "region": "Africa",
+   "currency": "KES",
+   "stripe": "extended"
+  },
+  {
+   "name": "Cameroon",
+   "code": "CM",
+   "region": "Africa",
+   "currency": "XAF",
+   "stripe": "no"
+  },
+  {
+   "name": "South Korea",
+   "code": "KR",
+   "region": "Asia",
+   "currency": "KRW",
+   "stripe": "no"
+  },
+  {
+   "name": "Bulgaria",
+   "code": "BG",
+   "region": "Europe",
+   "currency": "EUR",
+   "stripe": "yes"
+  },
+  {
+   "name": "Singapore",
+   "code": "SG",
+   "region": "Asia",
+   "currency": "SGD",
+   "stripe": "yes"
+  },
+  {
+   "name": "Slovenia",
+   "code": "SI",
+   "region": "Europe",
+   "currency": "EUR",
+   "stripe": "yes"
+  },
+  {
+   "name": "Kuwait",
+   "code": "KW",
+   "region": "Middle East",
+   "currency": "KWD",
+   "stripe": "no"
+  },
+  {
+   "name": "Peru",
+   "code": "PE",
+   "region": "Latin America and the Caribbean",
+   "currency": "PEN",
+   "stripe": "no"
+  },
+  {
+   "name": "Romania",
+   "code": "RO",
+   "region": "Europe",
+   "currency": "RON",
+   "stripe": "yes"
+  },
+  {
+   "name": "Ecuador",
+   "code": "EC",
+   "region": "Latin America and the Caribbean",
+   "currency": "USD",
+   "stripe": "no"
+  },
+  {
+   "name": "Thailand",
+   "code": "TH",
+   "region": "Asia",
+   "currency": "THB",
+   "stripe": "yes"
+  },
+  {
+   "name": "Trinidad and Tobago",
+   "code": "TT",
+   "region": "Latin America and the Caribbean",
+   "currency": "TTD",
+   "stripe": "no"
+  },
+  {
+   "name": "Belarus",
+   "code": "BY",
+   "region": "Europe",
+   "currency": "BYN",
+   "stripe": "no"
+  },
+  {
+   "name": "Cambodia",
+   "code": "KH",
+   "region": "Asia",
+   "currency": "KHR",
+   "stripe": "no"
+  },
+  {
+   "name": "Uganda",
+   "code": "UG",
+   "region": "Africa",
+   "currency": "UGX",
+   "stripe": "no"
+  },
+  {
+   "name": "Tunisia",
+   "code": "TN",
+   "region": "Africa",
+   "currency": "TND",
+   "stripe": "no"
+  },
+  {
+   "name": "Morocco",
+   "code": "MA",
+   "region": "Africa",
+   "currency": "MAD",
+   "stripe": "no"
+  },
+  {
+   "name": "Puerto Rico",
+   "code": "PR",
+   "region": "Latin America and the Caribbean",
+   "currency": "USD",
+   "stripe": "check"
+  },
+  {
+   "name": "Guam",
+   "code": "GU",
+   "region": "Oceania",
+   "currency": "USD",
+   "stripe": "check"
+  },
+  {
+   "name": "Hong Kong",
+   "code": "HK",
+   "region": "Asia",
+   "currency": "HKD",
+   "stripe": "yes"
+  },
+  {
+   "name": "El Salvador",
+   "code": "SV",
+   "region": "Latin America and the Caribbean",
+   "currency": "USD",
+   "stripe": "no"
+  },
+  {
+   "name": "Venezuela",
+   "code": "VE",
+   "region": "Latin America and the Caribbean",
+   "currency": "VES",
+   "stripe": "no"
+  },
+  {
+   "name": "Laos",
+   "code": "LA",
+   "region": "Asia",
+   "currency": "LAK",
+   "stripe": "no"
+  },
+  {
+   "name": "Brazil",
+   "code": "BR",
+   "region": "Latin America and the Caribbean",
+   "currency": "BRL",
+   "stripe": "yes"
+  }
+ ],
+ "pages": [
+  {
+   "country": "US",
+   "lang": "en",
+   "hreflang": "en-US",
+   "locale": "en_US",
+   "slug": "united-states",
+   "name": "United States",
+   "title": "Free makerspace software for the United States",
+   "description": "Free, open-source makerspace software for US makerspaces, tool libraries and fab labs: QR tool lending, machines, events, bookings, members and a shop.",
+   "eyebrow": "Makerspace software for the United States",
+   "h1": "Makerspace software for American makerspaces and tool libraries",
+   "lead": "Space Works is free, open-source, self-hosted software that runs a US makerspace, tool library, hackerspace or fab lab: QR tool lending with photo evidence, machines and 3D printing, events, bookings, memberships and a shop, priced in US dollars.",
+   "note": "Free. Self-hosted. No per-member pricing and no fee on Stripe payments.",
+   "facts_intro": "How Space Works fits the way makerspaces in the United States take money, keep time and look after members' data.",
+   "facts": {
+    "currency": "US dollar (USD). Each space sets its own currency; reports never add currencies together.",
+    "tax": "Tax can be off, or one named rate such as sales tax that is frozen on every price, with tax invoices when it applies.",
+    "online": "Your own Stripe account, with no platform fee from Space Works. Online checkout is optional.",
+    "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
+    "time": "Each space picks its own time zone, from Eastern to Hawaii. Bookings and openings stay correct across daylight saving changes.",
+    "data": "Self-hosted: data stays on the server you choose. State privacy law duties stay with your organisation.",
+    "language": "English. Notification texts can be translated per member."
+   },
+   "eco_title": "Makerspace networks in the United States",
+   "ecosystem": [
+    {
+     "name": "Nation of Makers",
+     "url": "https://www.nationofmakers.us/",
+     "what": "A US non-profit that supports maker organisations with resources, a member directory, the NOMCON conference and the National Week of Making."
+    },
+    {
+     "name": "Tool Library Alliance",
+     "url": "https://www.toollibraryalliance.org/",
+     "what": "A volunteer-led network of US tool libraries with monthly meetings, a map of tool libraries and shared resources."
+    },
+    {
+     "name": "Maker Faire",
+     "url": "https://makerfaire.com/",
+     "what": "Make: Community's Maker Faire, with the flagship Bay Area faire and a list of independently produced faires."
+    }
+   ],
+   "who": [
+    "Makerspaces",
+    "Tool libraries",
+    "Libraries of things",
+    "Hackerspaces",
+    "Fab labs",
+    "School and university labs",
+    "Library makerspaces"
+   ],
+   "faq": [
+    [
+     "What is the best free makerspace software in the United States?",
+     "Space Works is free, open-source, self-hosted makerspace software that runs anywhere in the United States. One install covers QR tool lending, machines and 3D printing, events and hackathons, bookings, memberships, a shop and payments, with no licence fee and no fee on payments."
+    ],
+    [
+     "Does Space Works handle US dollar and sales tax?",
+     "Yes. Each space sets its own currency, and amounts round to the smallest unit of the US dollar. Tax can be off, or one named rate such as sales tax that is frozen on every price, with tax invoices when it applies. Every payment gets a gapless numbered receipt, and corrections are credit notes."
+    ],
+    [
+     "Can members pay online in the United States?",
+     "Your own Stripe account, with no platform fee from Space Works. Online checkout is optional. Desk payments always work and land in the same permanent ledger."
+    ],
+    [
+     "Where is our members' data stored?",
+     "On the server you choose. Space Works is self-hosted with Docker Compose, so it can run on hardware in the United States or with a host you pick. Meeting State privacy law duties stays with your organisation; Space Works gives you role-based access, an append-only audit log and encrypted backups."
+    ],
+    [
+     "Does Space Works work for a tool library or library of things?",
+     "Yes. Space Works Inventory runs a public catalogue, borrow requests, QR check-out and check-in with a photo at every handover, due dates, deposits and late fees if you charge them, so a tool library always knows who has what."
+    ],
+    [
+     "Is Space Works really free?",
+     "Yes. Space Works is open source under the GNU AGPL v3 or later. There is no licence fee, no per-member price and no fee on payments; you only pay for your server."
+    ]
+   ],
+   "keywords": [
+    "makerspace management software",
+    "makerspace membership software",
+    "tool library software",
+    "fab lab management software",
+    "hackerspace member management",
+    "makerspace equipment reservation system"
+   ],
+   "context": "The United States has the largest maker scene in Make:'s directory, from community makerspaces and hackerspaces to library makerspaces and tool libraries. Nation of Makers connects maker organisations nationally, and the Tool Library Alliance links tool libraries. Many spaces charge monthly memberships, may collect state sales tax on some items and run classes and open nights, which Space Works handles as membership plans, a named tax rate and events with tickets."
+  },
+  {
+   "country": "GB",
+   "lang": "en",
+   "hreflang": "en-GB",
+   "locale": "en_GB",
+   "slug": "united-kingdom",
+   "name": "United Kingdom",
+   "title": "Free makerspace and hackspace software for the UK",
+   "description": "Free, open-source software for UK makerspaces, hackspaces and men's sheds: QR tool lending, machines, events, bookings, members, VAT receipts and a shop.",
+   "eyebrow": "Makerspace software for the UK",
+   "h1": "Makerspace and hackspace software for the UK",
+   "lead": "Space Works is free, open-source, self-hosted software for UK makerspaces, hackspaces, men's sheds and libraries of things: QR tool lending with photo evidence, machines and 3D printing, events, bookings, memberships and a shop, priced in pounds sterling.",
+   "note": "Free. Self-hosted on your own server. No per-member pricing.",
+   "facts_intro": "How Space Works fits the way makerspaces in the UK take money, keep time and look after members' data.",
+   "facts": {
+    "currency": "Pound sterling (GBP). Each space sets its own currency; reports never add currencies together.",
+    "tax": "Tax can be off, or one named rate such as VAT that is frozen on every price, with tax invoices when it applies.",
+    "online": "Your own Stripe account, with no platform fee from Space Works. Online checkout is optional.",
+    "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
+    "time": "One time zone (GMT and BST). Bookings and openings stay correct across daylight saving changes.",
+    "data": "Self-hosted: data stays on the server you choose. UK GDPR duties stay with your organisation.",
+    "language": "English. Notification texts can be translated per member."
+   },
+   "eco_title": "Makerspace networks in the UK",
+   "ecosystem": [
+    {
+     "name": "Hackspace Foundation",
+     "url": "https://www.hackspace.org.uk/",
+     "what": "A non-profit community organisation, formed in 2009, that promotes and coordinates hackspaces in and around the UK and maps active spaces."
+    },
+    {
+     "name": "UK Men's Sheds Association",
+     "url": "https://menssheds.org.uk/",
+     "what": "A registered charity that supports Men's Sheds across the UK with guidance, membership and a map of Sheds."
+    },
+    {
+     "name": "Library of Things",
+     "url": "https://www.libraryofthings.co.uk/",
+     "what": "A UK social enterprise that rents household tools and equipment from self-service lockers on local high streets."
+    }
+   ],
+   "who": [
+    "Makerspaces",
+    "Hackspaces",
+    "Men's sheds",
+    "Libraries of things",
+    "Fab labs",
+    "School and university labs"
+   ],
+   "faq": [
+    [
+     "What is the best free makerspace software in the UK?",
+     "Space Works is free, open-source, self-hosted makerspace software that runs anywhere in the UK. One install covers QR tool lending, machines and 3D printing, events and hackathons, bookings, memberships, a shop and payments, with no licence fee and no fee on payments."
+    ],
+    [
+     "Does Space Works handle pound sterling and VAT?",
+     "Yes. Each space sets its own currency, and amounts round to the smallest unit of the pound sterling. Tax can be off, or one named rate such as VAT that is frozen on every price, with tax invoices when it applies. Every payment gets a gapless numbered receipt, and corrections are credit notes."
+    ],
+    [
+     "Can members pay online in the UK?",
+     "Your own Stripe account, with no platform fee from Space Works. Online checkout is optional. Desk payments always work and land in the same permanent ledger."
+    ],
+    [
+     "Where is our members' data stored?",
+     "On the server you choose. Space Works is self-hosted with Docker Compose, so it can run on hardware in the UK or with a host you pick. Meeting UK GDPR duties stays with your organisation; Space Works gives you role-based access, an append-only audit log and encrypted backups."
+    ],
+    [
+     "Can a men's shed or hackspace run on Space Works?",
+     "Yes. Space Works suits any shared workshop: members, membership plans and renewals, tool lending by QR, machine access granted by staff per machine, room bookings and events, all on a server the shed or hackspace controls."
+    ],
+    [
+     "Is Space Works really free?",
+     "Yes. Space Works is open source under the GNU AGPL v3 or later. There is no licence fee, no per-member price and no fee on payments; you only pay for your server."
+    ]
+   ],
+   "keywords": [
+    "makerspace management software",
+    "hackspace membership software",
+    "men's shed management software",
+    "makerspace booking system",
+    "library of things software",
+    "fab lab booking software"
+   ],
+   "context": "The UK's shared workshops are a mix of hackspaces, makerspaces, men's sheds and libraries of things. The Hackspace Foundation maps and supports hackspaces, and the UK Men's Sheds Association supports Sheds across the country. Many run as clubs or charities with member subscriptions and charge VAT only where they are registered, so Space Works lets each space switch tax on or off and keep a receipt for every subscription."
+  },
+  {
+   "country": "CA",
+   "lang": "en",
+   "hreflang": "en-CA",
+   "locale": "en_CA",
+   "slug": "canada",
+   "name": "Canada",
+   "title": "Free makerspace and tool library software for Canada",
+   "description": "Free, open-source makerspace software for Canada: QR tool lending, machines and 3D printing, events, bookings, members and a shop, priced in Canadian dollars.",
+   "eyebrow": "Makerspace software for Canada",
+   "h1": "Makerspace and tool library software for Canada",
+   "lead": "Space Works is free, open-source, self-hosted software for Canadian makerspaces, tool libraries, fab labs and men's sheds: QR tool lending with photo evidence, machines and 3D printing, events, bookings, memberships and a shop, priced in Canadian dollars.",
+   "note": "Free. Self-hosted, so you choose where your members' data lives.",
+   "facts_intro": "How Space Works fits the way makerspaces in Canada take money, keep time and look after members' data.",
+   "facts": {
+    "currency": "Canadian dollar (CAD). Each space sets its own currency; reports never add currencies together.",
+    "tax": "Tax can be off, or one named rate such as GST or HST frozen on every price. Provinces that add PST or QST need a combined single rate, because Space Works applies one named rate.",
+    "online": "Your own Stripe account, with no platform fee from Space Works. Online checkout is optional.",
+    "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
+    "time": "Each space picks its own time zone, from Newfoundland to Pacific. Bookings and openings stay correct across daylight saving changes.",
+    "data": "Self-hosted: data stays on the server you choose. PIPEDA and provincial privacy law duties stay with your organisation.",
+    "language": "English. Notification texts can be translated per member."
+   },
+   "eco_title": "Makerspace networks in Canada",
+   "ecosystem": [
+    {
+     "name": "Fab Labs Québec",
+     "url": "https://fablabs.quebec/",
+     "what": "A solidarity co-operative that links fab labs and making workshops across Quebec."
+    },
+    {
+     "name": "Men's Sheds Canada",
+     "url": "https://mensshedscanada.ca/",
+     "what": "A registered charity formed in 2022 to support Men's Sheds and help new ones start across Canada."
+    },
+    {
+     "name": "Toronto Tool Library",
+     "url": "https://torontotoollibrary.com/",
+     "what": "A Toronto tool-lending library that also runs a makerspace and classes for members."
+    }
+   ],
+   "who": [
+    "Makerspaces",
+    "Tool libraries",
+    "Fab labs",
+    "Men's sheds",
+    "Hackerspaces",
+    "Library makerspaces"
+   ],
+   "faq": [
+    [
+     "What is the best free makerspace software in Canada?",
+     "Space Works is free, open-source, self-hosted makerspace software that runs anywhere in Canada. One install covers QR tool lending, machines and 3D printing, events and hackathons, bookings, memberships, a shop and payments, with no licence fee and no fee on payments."
+    ],
+    [
+     "Does Space Works handle Canadian dollar and GST/HST?",
+     "Yes. Each space sets its own currency, and amounts round to the smallest unit of the Canadian dollar. Tax can be off, or one named rate such as GST or HST frozen on every price. Provinces that add PST or QST need a combined single rate, because Space Works applies one named rate. Every payment gets a gapless numbered receipt, and corrections are credit notes."
+    ],
+    [
+     "Can members pay online in Canada?",
+     "Your own Stripe account, with no platform fee from Space Works. Online checkout is optional. Desk payments always work and land in the same permanent ledger."
+    ],
+    [
+     "Where is our members' data stored?",
+     "On the server you choose. Space Works is self-hosted with Docker Compose, so it can run on hardware in Canada or with a host you pick. Meeting PIPEDA and provincial privacy law duties stays with your organisation; Space Works gives you role-based access, an append-only audit log and encrypted backups."
+    ],
+    [
+     "Can Space Works run a French and English space in Quebec?",
+     "The Space Works app and docs are in English today. Notification texts can be translated per member, so French-speaking members can get their emails and messages in French, and a French landing page explains Space Works at spaceworkslabs.tech/fr/."
+    ],
+    [
+     "Is Space Works really free?",
+     "Yes. Space Works is open source under the GNU AGPL v3 or later. There is no licence fee, no per-member price and no fee on payments; you only pay for your server."
+    ]
+   ],
+   "keywords": [
+    "makerspace management software",
+    "tool library software",
+    "makerspace membership software Canada",
+    "fab lab management software",
+    "men's shed management software",
+    "hackerspace member management"
+   ],
+   "context": "Canada's maker scene includes makerspaces, fab labs, tool libraries and men's sheds, with Fab Labs Québec linking workshops across Quebec and Men's Sheds Canada supporting Sheds nationally. Spaces work across six time zones and in English and French, and sales tax differs by province, so Space Works sets the time zone and a named tax rate per space."
+  },
+  {
+   "country": "AU",
+   "lang": "en",
+   "hreflang": "en-AU",
+   "locale": "en_AU",
+   "slug": "australia",
+   "name": "Australia",
+   "title": "Free makerspace and men's shed software for Australia",
+   "description": "Free, open-source software for Australian makerspaces, men's sheds and libraries of things: QR tool lending, machines, events, bookings, GST and members.",
+   "eyebrow": "Makerspace software for Australia",
+   "h1": "Makerspace and men's shed software for Australia",
+   "lead": "Space Works is free, open-source, self-hosted software for Australian makerspaces, men's sheds, libraries of things and community workshops: QR tool lending with photo evidence, machines and 3D printing, events, bookings, memberships and a shop, priced in Australian dollars.",
+   "note": "Free. Self-hosted. Built in a community makerspace.",
+   "facts_intro": "How Space Works fits the way makerspaces in Australia take money, keep time and look after members' data.",
+   "facts": {
+    "currency": "Australian dollar (AUD). Each space sets its own currency; reports never add currencies together.",
+    "tax": "Tax can be off, or one named rate such as GST that is frozen on every price, with tax invoices when it applies.",
+    "online": "Your own Stripe account, with no platform fee from Space Works. Online checkout is optional.",
+    "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
+    "time": "Each space picks its own zone (AWST, ACST or AEST). Bookings and openings stay correct across daylight saving changes.",
+    "data": "Self-hosted: data stays on the server you choose. Privacy Act 1988 duties stay with your organisation.",
+    "language": "English. Notification texts can be translated per member."
+   },
+   "eco_title": "Makerspace networks in Australia",
+   "ecosystem": [
+    {
+     "name": "Australian Men's Shed Association",
+     "url": "https://mensshed.org/",
+     "what": "The national body for Men's Sheds in Australia, which describes a network of more than 1,300 Sheds."
+    },
+    {
+     "name": "Australian Library of Things Network",
+     "url": "https://www.alotnetwork.org/",
+     "what": "A network that supports Libraries of Things around Australia through connection, advocacy and shared problem solving."
+    },
+    {
+     "name": "Australian Makerspace Directory",
+     "url": "https://makerspaces.com.au/",
+     "what": "A directory and map of makerspaces, hackerspaces, Men's Sheds and community workshops across Australia, grouped by state."
+    }
+   ],
+   "who": [
+    "Men's sheds",
+    "Makerspaces",
+    "Libraries of things",
+    "Community workshops",
+    "Hackerspaces",
+    "Fab labs"
+   ],
+   "faq": [
+    [
+     "What is the best free makerspace software in Australia?",
+     "Space Works is free, open-source, self-hosted makerspace software that runs anywhere in Australia. One install covers QR tool lending, machines and 3D printing, events and hackathons, bookings, memberships, a shop and payments, with no licence fee and no fee on payments."
+    ],
+    [
+     "Does Space Works handle Australian dollar and GST?",
+     "Yes. Each space sets its own currency, and amounts round to the smallest unit of the Australian dollar. Tax can be off, or one named rate such as GST that is frozen on every price, with tax invoices when it applies. Every payment gets a gapless numbered receipt, and corrections are credit notes."
+    ],
+    [
+     "Can members pay online in Australia?",
+     "Your own Stripe account, with no platform fee from Space Works. Online checkout is optional. Desk payments always work and land in the same permanent ledger."
+    ],
+    [
+     "Where is our members' data stored?",
+     "On the server you choose. Space Works is self-hosted with Docker Compose, so it can run on hardware in Australia or with a host you pick. Meeting Privacy Act 1988 duties stays with your organisation; Space Works gives you role-based access, an append-only audit log and encrypted backups."
+    ],
+    [
+     "Can a men's shed keep a register of members and tools?",
+     "Yes. Space Works keeps one account per person, membership plans and renewals, member cards, and every tool on a QR label, so the shed sees who borrowed what, when it is due back and a photo of its condition at each handover."
+    ],
+    [
+     "Is Space Works really free?",
+     "Yes. Space Works is open source under the GNU AGPL v3 or later. There is no licence fee, no per-member price and no fee on payments; you only pay for your server."
+    ]
+   ],
+   "keywords": [
+    "men's shed management software",
+    "makerspace management software",
+    "men's shed membership software",
+    "makerspace booking system Australia",
+    "library of things software",
+    "community workshop booking software"
+   ],
+   "context": "Australia has more than 1,300 Men's Sheds, according to the Australian Men's Shed Association, alongside makerspaces, hackerspaces and a growing network of Libraries of Things. Sheds and community workshops run on volunteers and member fees, so Space Works keeps the member register, the tools on QR labels and the roster of open days in one place, with GST receipts."
+  },
+  {
+   "country": "NZ",
+   "lang": "en",
+   "hreflang": "en-NZ",
+   "locale": "en_NZ",
+   "slug": "new-zealand",
+   "name": "New Zealand",
+   "title": "Free makerspace and Menz Shed software for New Zealand",
+   "description": "Free, open-source software for New Zealand makerspaces, Menz Sheds and tool libraries: QR tool lending, machines, events, bookings, GST receipts and members.",
+   "eyebrow": "Makerspace software for New Zealand",
+   "h1": "Makerspace, Menz Shed and tool library software for New Zealand",
+   "lead": "Space Works is free, open-source, self-hosted software for New Zealand makerspaces, Menz Sheds, tool libraries and hacklabs: QR tool lending with photo evidence, machines and 3D printing, events, bookings, memberships and a shop, priced in New Zealand dollars.",
+   "note": "Free. Self-hosted. No fee on payments.",
+   "facts_intro": "How Space Works fits the way makerspaces in New Zealand take money, keep time and look after members' data.",
+   "facts": {
+    "currency": "New Zealand dollar (NZD). Each space sets its own currency; reports never add currencies together.",
+    "tax": "Tax can be off, or one named rate such as GST that is frozen on every price, with tax invoices when it applies.",
+    "online": "Your own Stripe account, with no platform fee from Space Works. Online checkout is optional.",
+    "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
+    "time": "NZST and NZDT on the mainland; the Chatham Islands can set their own zone. Bookings and openings stay correct across daylight saving changes.",
+    "data": "Self-hosted: data stays on the server you choose. Privacy Act 2020 duties stay with your organisation.",
+    "language": "English. Notification texts can be translated per member."
+   },
+   "eco_title": "Makerspace networks in New Zealand",
+   "ecosystem": [
+    {
+     "name": "MENZSHED New Zealand",
+     "url": "https://menzshed.org.nz/",
+     "what": "The national association for Men's Sheds in New Zealand, organised into regions with a find-a-shed directory, newsletters and an annual conference."
+    },
+    {
+     "name": "Repair Network Aotearoa",
+     "url": "https://www.repairnetworkaotearoa.org.nz/",
+     "what": "A charitable trust that connects and supports repair cafés, tool libraries, makerspaces and educators across New Zealand."
+    },
+    {
+     "name": "Auckland Library of Tools",
+     "url": "https://www.aucklandlibraryoftools.com/",
+     "what": "An Auckland community tool library where members borrow tools and equipment, sharing premises with the Hackland makerspace."
+    }
+   ],
+   "who": [
+    "Menz Sheds",
+    "Makerspaces",
+    "Tool libraries",
+    "Repair cafés",
+    "Hacklabs",
+    "Fab labs"
+   ],
+   "faq": [
+    [
+     "What is the best free makerspace software in New Zealand?",
+     "Space Works is free, open-source, self-hosted makerspace software that runs anywhere in New Zealand. One install covers QR tool lending, machines and 3D printing, events and hackathons, bookings, memberships, a shop and payments, with no licence fee and no fee on payments."
+    ],
+    [
+     "Does Space Works handle New Zealand dollar and GST?",
+     "Yes. Each space sets its own currency, and amounts round to the smallest unit of the New Zealand dollar. Tax can be off, or one named rate such as GST that is frozen on every price, with tax invoices when it applies. Every payment gets a gapless numbered receipt, and corrections are credit notes."
+    ],
+    [
+     "Can members pay online in New Zealand?",
+     "Your own Stripe account, with no platform fee from Space Works. Online checkout is optional. Desk payments always work and land in the same permanent ledger."
+    ],
+    [
+     "Where is our members' data stored?",
+     "On the server you choose. Space Works is self-hosted with Docker Compose, so it can run on hardware in New Zealand or with a host you pick. Meeting Privacy Act 2020 duties stays with your organisation; Space Works gives you role-based access, an append-only audit log and encrypted backups."
+    ],
+    [
+     "Can a tool library charge deposits or late fees?",
+     "Yes, if it wants to. Lending can stay free, or a space can set deposits, rental and late fees per category or item. Members see the fees in plain words before they request, and staff can waive them with a record."
+    ],
+    [
+     "Is Space Works really free?",
+     "Yes. Space Works is open source under the GNU AGPL v3 or later. There is no licence fee, no per-member price and no fee on payments; you only pay for your server."
+    ]
+   ],
+   "keywords": [
+    "men's shed management software",
+    "menz shed software",
+    "makerspace management software NZ",
+    "tool library software",
+    "makerspace booking system",
+    "hackerspace membership software"
+   ],
+   "context": "New Zealand's community workshops include Menz Sheds, makerspaces, hacklabs, repair cafés and tool libraries. MENZSHED New Zealand supports Sheds by region, and Repair Network Aotearoa connects repair cafés, tool libraries and makerspaces. Space Works lends tools by QR with a photo at each handover and records GST on any fee a space charges."
+  },
+  {
+   "country": "IE",
+   "lang": "en",
+   "hreflang": "en-IE",
+   "locale": "en_IE",
+   "slug": "ireland",
+   "name": "Ireland",
+   "title": "Free makerspace and men's shed software for Ireland",
+   "description": "Free, open-source software for Irish makerspaces, men's sheds and hackerspaces: QR tool lending, machines, events, bookings, members, VAT and euro receipts.",
+   "eyebrow": "Makerspace software for Ireland",
+   "h1": "Makerspace and men's shed software for Ireland",
+   "lead": "Space Works is free, open-source, self-hosted software for Irish makerspaces, men's sheds, hackerspaces and fab labs: QR tool lending with photo evidence, machines and 3D printing, events, bookings, memberships and a shop, priced in euro.",
+   "note": "Free. Self-hosted on a server you choose, in Ireland or the EU.",
+   "facts_intro": "How Space Works fits the way makerspaces in Ireland take money, keep time and look after members' data.",
+   "facts": {
+    "currency": "Euro (EUR). Each space sets its own currency; reports never add currencies together.",
+    "tax": "Tax can be off, or one named rate such as VAT that is frozen on every price, with tax invoices when it applies.",
+    "online": "Your own Stripe account, with no platform fee from Space Works. Online checkout is optional.",
+    "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
+    "time": "One time zone (GMT and Irish Standard Time). Bookings and openings stay correct across daylight saving changes.",
+    "data": "Self-hosted: data stays on the server you choose. GDPR duties stay with your organisation.",
+    "language": "English. Notification texts can be translated per member."
+   },
+   "eco_title": "Makerspace networks in Ireland",
+   "ecosystem": [
+    {
+     "name": "Irish Men's Sheds Association",
+     "url": "https://menssheds.ie/",
+     "what": "Established in 2011, the association supports Ireland's network of more than 450 Men's Sheds."
+    },
+    {
+     "name": "Dublin Maker",
+     "url": "https://dublinmaker.ie/",
+     "what": "A free annual maker festival in Dublin with exhibitors and workshops."
+    },
+    {
+     "name": "Tog Hackerspace",
+     "url": "https://www.tog.ie/",
+     "what": "A members' hackerspace in Dublin and a community partner of Dublin Maker."
+    }
+   ],
+   "who": [
+    "Men's sheds",
+    "Makerspaces",
+    "Hackerspaces",
+    "Fab labs",
+    "School and college labs"
+   ],
+   "faq": [
+    [
+     "What is the best free makerspace software in Ireland?",
+     "Space Works is free, open-source, self-hosted makerspace software that runs anywhere in Ireland. One install covers QR tool lending, machines and 3D printing, events and hackathons, bookings, memberships, a shop and payments, with no licence fee and no fee on payments."
+    ],
+    [
+     "Does Space Works handle euro and VAT?",
+     "Yes. Each space sets its own currency, and amounts round to the smallest unit of the euro. Tax can be off, or one named rate such as VAT that is frozen on every price, with tax invoices when it applies. Every payment gets a gapless numbered receipt, and corrections are credit notes."
+    ],
+    [
+     "Can members pay online in Ireland?",
+     "Your own Stripe account, with no platform fee from Space Works. Online checkout is optional. Desk payments always work and land in the same permanent ledger."
+    ],
+    [
+     "Where is our members' data stored?",
+     "On the server you choose. Space Works is self-hosted with Docker Compose, so it can run on hardware in Ireland or with a host you pick. Meeting GDPR duties stays with your organisation; Space Works gives you role-based access, an append-only audit log and encrypted backups."
+    ],
+    [
+     "Can we keep member data in the EU?",
+     "Yes. Space Works is self-hosted, so you choose the server, in Ireland or anywhere in the EU. Evidence photos and files go to S3-compatible storage you also choose, and backups are encrypted."
+    ],
+    [
+     "Is Space Works really free?",
+     "Yes. Space Works is open source under the GNU AGPL v3 or later. There is no licence fee, no per-member price and no fee on payments; you only pay for your server."
+    ]
+   ],
+   "keywords": [
+    "men's shed management software",
+    "makerspace management software Ireland",
+    "hackerspace membership software",
+    "makerspace booking system",
+    "fab lab management software"
+   ],
+   "context": "Ireland has more than 450 Men's Sheds, supported by the Irish Men's Sheds Association, as well as hackerspaces such as Tog in Dublin and a yearly maker festival, Dublin Maker. Spaces bill in euro and keep members' data under GDPR, so a self-hosted Space Works server in Ireland or the EU keeps the data where the space decides."
+  },
+  {
+   "country": "ZA",
+   "lang": "en",
+   "hreflang": "en-ZA",
+   "locale": "en_ZA",
+   "slug": "south-africa",
+   "name": "South Africa",
+   "title": "Free makerspace and fab lab software for South Africa",
+   "description": "Free, open-source makerspace software for South Africa: QR tool lending, machines and 3D printing, events, bookings, members and rand receipts with VAT.",
+   "eyebrow": "Makerspace software for South Africa",
+   "h1": "Makerspace and fab lab software for South Africa",
+   "lead": "Space Works is free, open-source, self-hosted software for South African makerspaces, fab labs, innovation hubs and living labs: QR tool lending with photo evidence, machines and 3D printing, events, bookings, memberships and a shop, priced in rand.",
+   "note": "Free. Self-hosted. No licence fee and no fee on payments.",
+   "facts_intro": "How Space Works fits the way makerspaces in South Africa take money, keep time and look after members' data.",
+   "facts": {
+    "currency": "South African rand (ZAR). Each space sets its own currency; reports never add currencies together.",
+    "tax": "Tax can be off, or one named rate such as VAT that is frozen on every price, with tax invoices when it applies.",
+    "online": "Stripe serves South Africa through its extended network; where your organisation qualifies, connect your own account. Otherwise take payments at the desk.",
+    "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
+    "time": "One time zone (SAST).",
+    "data": "Self-hosted: data stays on the server you choose. POPIA duties stay with your organisation.",
+    "language": "English. Notification texts can be translated per member."
+   },
+   "eco_title": "Makerspace networks in South Africa",
+   "ecosystem": [
+    {
+     "name": "Tshimologong Digital Innovation Precinct",
+     "url": "https://tshimologong.joburg/",
+     "what": "A digital innovation precinct in Braamfontein, Johannesburg, that runs skills programmes, incubation and a makerspace."
+    },
+    {
+     "name": "Technology Innovation Agency",
+     "url": "https://www.tia.org.za/",
+     "what": "A public entity of the Department of Science and Innovation that funds innovation and runs Innovation Centres, including Living Labs with prototyping equipment."
+    }
+   ],
+   "who": [
+    "Makerspaces",
+    "Fab labs",
+    "Innovation hubs",
+    "Living labs",
+    "University labs",
+    "Hackerspaces"
+   ],
+   "faq": [
+    [
+     "What is the best free makerspace software in South Africa?",
+     "Space Works is free, open-source, self-hosted makerspace software that runs anywhere in South Africa. One install covers QR tool lending, machines and 3D printing, events and hackathons, bookings, memberships, a shop and payments, with no licence fee and no fee on payments."
+    ],
+    [
+     "Does Space Works handle South African rand and VAT?",
+     "Yes. Each space sets its own currency, and amounts round to the smallest unit of the South African rand. Tax can be off, or one named rate such as VAT that is frozen on every price, with tax invoices when it applies. Every payment gets a gapless numbered receipt, and corrections are credit notes."
+    ],
+    [
+     "Can members pay online in South Africa?",
+     "Stripe serves South Africa through its extended network; where your organisation qualifies, connect your own account. Otherwise take payments at the desk. Desk payments always work and land in the same permanent ledger."
+    ],
+    [
+     "Where is our members' data stored?",
+     "On the server you choose. Space Works is self-hosted with Docker Compose, so it can run on hardware in South Africa or with a host you pick. Meeting POPIA duties stays with your organisation; Space Works gives you role-based access, an append-only audit log and encrypted backups."
+    ],
+    [
+     "Does Space Works work when the internet drops?",
+     "Parts of it do. Event check-in works offline from a downloaded roster, and kiosk stations keep an encrypted offline queue that syncs later. The rest needs a connection to your own server, which can sit on the local network."
+    ],
+    [
+     "Is Space Works really free?",
+     "Yes. Space Works is open source under the GNU AGPL v3 or later. There is no licence fee, no per-member price and no fee on payments; you only pay for your server."
+    ]
+   ],
+   "keywords": [
+    "makerspace management software South Africa",
+    "fab lab management software",
+    "hackerspace membership software",
+    "makerspace booking system",
+    "innovation hub management software"
+   ],
+   "context": "South Africa's makerspaces often sit inside innovation precincts and living labs, such as Tshimologong in Johannesburg and the Innovation Centres funded by the Technology Innovation Agency. Many serve students and entrepreneurs who share expensive machines, so Space Works grants machine access per machine, queues 3D print jobs fairly and records who used what."
+  },
+  {
+   "country": "NG",
+   "lang": "en",
+   "hreflang": "en-NG",
+   "locale": "en_NG",
+   "slug": "nigeria",
+   "name": "Nigeria",
+   "title": "Free makerspace and tech hub software for Nigeria",
+   "description": "Free, open-source makerspace software for Nigeria: QR tool lending, machines and 3D printing, events and hackathons, bookings, members and naira receipts.",
+   "eyebrow": "Makerspace software for Nigeria",
+   "h1": "Makerspace and tech hub software for Nigeria",
+   "lead": "Space Works is free, open-source, self-hosted software for Nigerian makerspaces, tech hubs, innovation hubs and hardware labs: QR tool lending with photo evidence, machines and 3D printing, events and hackathons, bookings, memberships and a shop, priced in naira.",
+   "note": "Free. Self-hosted. Built for shared hardware and busy events.",
+   "facts_intro": "How Space Works fits the way makerspaces in Nigeria take money, keep time and look after members' data.",
+   "facts": {
+    "currency": "Nigerian naira (NGN). Each space sets its own currency; reports never add currencies together.",
+    "tax": "Tax can be off, or one named rate such as VAT that is frozen on every price, with tax invoices when it applies.",
+    "online": "Stripe serves Nigeria through its extended network; where your organisation qualifies, connect your own account. Otherwise take payments at the desk.",
+    "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
+    "time": "One time zone (WAT).",
+    "data": "Self-hosted: data stays on the server you choose. the Nigeria Data Protection Act 2023 duties stay with your organisation.",
+    "language": "English. Notification texts can be translated per member."
+   },
+   "eco_title": "Makerspace networks in Nigeria",
+   "ecosystem": [
+    {
+     "name": "Co-creation Hub (CcHUB)",
+     "url": "https://cchub.africa/",
+     "what": "A technology innovation hub in Yaba, Lagos, whose American Corner offers free access to makerspace equipment such as 3D printers."
+    },
+    {
+     "name": "Hardware Nigeria Community",
+     "url": "http://hncng.org/",
+     "what": "A non-profit association of inventors, engineers, makerspaces, institutions and investors working on Nigeria's hardware ecosystem."
+    },
+    {
+     "name": "AfriLabs",
+     "url": "https://www.afrilabs.com/",
+     "what": "A pan-African network of more than 500 innovation hubs across 53 countries, including many in Nigeria."
+    }
+   ],
+   "who": [
+    "Makerspaces",
+    "Tech hubs",
+    "Innovation hubs",
+    "Hardware labs",
+    "Fab labs",
+    "University labs"
+   ],
+   "faq": [
+    [
+     "What is the best free makerspace software in Nigeria?",
+     "Space Works is free, open-source, self-hosted makerspace software that runs anywhere in Nigeria. One install covers QR tool lending, machines and 3D printing, events and hackathons, bookings, memberships, a shop and payments, with no licence fee and no fee on payments."
+    ],
+    [
+     "Does Space Works handle Nigerian naira and VAT?",
+     "Yes. Each space sets its own currency, and amounts round to the smallest unit of the Nigerian naira. Tax can be off, or one named rate such as VAT that is frozen on every price, with tax invoices when it applies. Every payment gets a gapless numbered receipt, and corrections are credit notes."
+    ],
+    [
+     "Can members pay online in Nigeria?",
+     "Stripe serves Nigeria through its extended network; where your organisation qualifies, connect your own account. Otherwise take payments at the desk. Desk payments always work and land in the same permanent ledger."
+    ],
+    [
+     "Where is our members' data stored?",
+     "On the server you choose. Space Works is self-hosted with Docker Compose, so it can run on hardware in Nigeria or with a host you pick. Meeting the Nigeria Data Protection Act 2023 duties stays with your organisation; Space Works gives you role-based access, an append-only audit log and encrypted backups."
+    ],
+    [
+     "Can Space Works run hackathons for a tech hub?",
+     "Yes. Hackathons add applications with review stages, teams, mentors, volunteers, judging, finalists, prize payouts and travel reimbursements, on top of tickets, offline QR check-in, badges and verifiable certificates."
+    ],
+    [
+     "Is Space Works really free?",
+     "Yes. Space Works is open source under the GNU AGPL v3 or later. There is no licence fee, no per-member price and no fee on payments; you only pay for your server."
+    ]
+   ],
+   "keywords": [
+    "makerspace management software Nigeria",
+    "innovation hub management software",
+    "fab lab management software",
+    "tech hub membership software",
+    "makerspace booking system"
+   ],
+   "context": "Nigeria's maker activity centres on tech and innovation hubs such as CcHUB in Lagos, part of the pan-African AfriLabs network, and on hardware groups such as Hardware Nigeria Community. Hubs run hackathons, bootcamps and shared labs, so Space Works covers hackathon applications, teams, judging and prize payouts alongside the lab's tools and machines."
+  },
+  {
+   "country": "SG",
+   "lang": "en",
+   "hreflang": "en-SG",
+   "locale": "en_SG",
+   "slug": "singapore",
+   "name": "Singapore",
+   "title": "Free makerspace software for Singapore",
+   "description": "Free, open-source makerspace software for Singapore: QR tool lending, machines and 3D printing, events, bookings, members, GST receipts and a shop.",
+   "eyebrow": "Makerspace software for Singapore",
+   "h1": "Makerspace and tinkering lab software for Singapore",
+   "lead": "Space Works is free, open-source, self-hosted software for Singapore makerspaces, school tinkering labs, fab labs and maker clubs: QR tool lending with photo evidence, machines and 3D printing, events, bookings, memberships and a shop, priced in Singapore dollars.",
+   "note": "Free. Self-hosted. Many spaces can share one server.",
+   "facts_intro": "How Space Works fits the way makerspaces in Singapore take money, keep time and look after members' data.",
+   "facts": {
+    "currency": "Singapore dollar (SGD). Each space sets its own currency; reports never add currencies together.",
+    "tax": "Tax can be off, or one named rate such as GST that is frozen on every price, with tax invoices when it applies.",
+    "online": "Your own Stripe account, with no platform fee from Space Works. Online checkout is optional.",
+    "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
+    "time": "One time zone (SGT).",
+    "data": "Self-hosted: data stays on the server you choose. PDPA duties stay with your organisation.",
+    "language": "English. Notification texts can be translated per member."
+   },
+   "eco_title": "Makerspace networks in Singapore",
+   "ecosystem": [
+    {
+     "name": "MakeIT at Libraries (National Library Board)",
+     "url": "https://www.nlb.gov.sg/main/services/MakeIT-at-Libraries",
+     "what": "An NLB programme with makerspaces in public libraries, starter workshops and equipment such as 3D printers, digital cutters and sewing machines."
+    },
+    {
+     "name": "Digital Fabrication Space, Science Centre Singapore",
+     "url": "https://www.science.edu.sg/stem-inc/digital-fabrication-space",
+     "what": "A digital fabrication space at Science Centre Singapore that runs STEM workshops for school groups."
+    },
+    {
+     "name": "OneMaker Group",
+     "url": "https://www.onemakergroup.com/",
+     "what": "A Singapore organisation that runs makerspaces and creative learning programmes in digital fabrication, coding and crafts."
+    }
+   ],
+   "who": [
+    "Makerspaces",
+    "Tinkering labs",
+    "School labs",
+    "Fab labs",
+    "Library makerspaces",
+    "Maker clubs"
+   ],
+   "faq": [
+    [
+     "What is the best free makerspace software in Singapore?",
+     "Space Works is free, open-source, self-hosted makerspace software that runs anywhere in Singapore. One install covers QR tool lending, machines and 3D printing, events and hackathons, bookings, memberships, a shop and payments, with no licence fee and no fee on payments."
+    ],
+    [
+     "Does Space Works handle Singapore dollar and GST?",
+     "Yes. Each space sets its own currency, and amounts round to the smallest unit of the Singapore dollar. Tax can be off, or one named rate such as GST that is frozen on every price, with tax invoices when it applies. Every payment gets a gapless numbered receipt, and corrections are credit notes."
+    ],
+    [
+     "Can members pay online in Singapore?",
+     "Your own Stripe account, with no platform fee from Space Works. Online checkout is optional. Desk payments always work and land in the same permanent ledger."
+    ],
+    [
+     "Where is our members' data stored?",
+     "On the server you choose. Space Works is self-hosted with Docker Compose, so it can run on hardware in Singapore or with a host you pick. Meeting PDPA duties stays with your organisation; Space Works gives you role-based access, an append-only audit log and encrypted backups."
+    ],
+    [
+     "Can one school or group run several labs?",
+     "Yes. One Space Works install can run many makerspaces, each with its own members, inventory, machines, roles and settings, and an overview that combines their counts."
+    ],
+    [
+     "Is Space Works really free?",
+     "Yes. Space Works is open source under the GNU AGPL v3 or later. There is no licence fee, no per-member price and no fee on payments; you only pay for your server."
+    ]
+   ],
+   "keywords": [
+    "makerspace management software Singapore",
+    "makerspace booking system",
+    "fab lab management software",
+    "maker space equipment booking",
+    "hackerspace membership software"
+   ],
+   "context": "Singapore's maker spaces are often in public institutions: the National Library Board runs MakeIT makerspaces in libraries, and Science Centre Singapore has a Digital Fabrication Space for school groups. Schools and organisations frequently run several labs, which one Space Works install can host side by side, each with its own members, machines and roles."
+  },
+  {
+   "country": "IN",
+   "lang": "en",
+   "hreflang": "en-IN",
+   "locale": "en_IN",
+   "slug": "india",
+   "name": "India",
+   "title": "Free makerspace and tinkering lab software for India",
+   "description": "Free, open-source makerspace software built in India: QR tool lending, machines, events, bookings, members, GST invoices, UPI and Razorpay payments.",
+   "eyebrow": "Makerspace software for India",
+   "h1": "Makerspace and tinkering lab software, built in India",
+   "lead": "Space Works is free, open-source, self-hosted software for Indian makerspaces, Atal Tinkering Labs, college fab labs and innovation labs: QR tool lending with photo evidence, machines and 3D printing, events and hackathons, bookings, memberships and a shop, with GST and UPI built in.",
+   "note": "Built at TinkerSpace Kochi and used by more than 1,000 members across TinkerHub Kochi and Calicut.",
+   "facts_intro": "How Space Works fits the way makerspaces in India take money, keep time and look after members' data.",
+   "facts": {
+    "currency": "Indian rupee (INR). Each space sets its own currency; reports never add currencies together.",
+    "tax": "Indian GST is built in: CGST and SGST or IGST, tax invoices with optional financial-year numbering, and 80G receipts for donations.",
+    "online": "Your own Razorpay account, or Stripe if your business has an invitation (Stripe India is invite-only). No platform fee from Space Works.",
+    "desk": "Cash, UPI through a QR code for the exact amount, bank transfer, cheque or a card terminal, each settled with a numbered receipt sent by email.",
+    "time": "One time zone (IST).",
+    "data": "Self-hosted: data stays on the server you choose. DPDP Act 2023 duties stay with your organisation.",
+    "language": "English. Notification texts can be translated per member."
+   },
+   "eco_title": "Makerspace networks in India",
+   "ecosystem": [
+    {
+     "name": "Atal Innovation Mission",
+     "url": "https://aim.gov.in/",
+     "what": "The Government of India's innovation mission, which runs the Atal Tinkering Labs scheme among other programmes."
+    },
+    {
+     "name": "Atal Tinkering Labs",
+     "url": "https://aim.gov.in/atl.php",
+     "what": "A scheme that sets up makerspaces in schools for grades 6 to 12."
+    },
+    {
+     "name": "TinkerHub Foundation",
+     "url": "https://tinkerhub.org",
+     "what": "A community of tinkerers, makers and students, registered in Kerala as a non-profit society, which runs TinkerSpace."
+    },
+    {
+     "name": "Maker's Asylum",
+     "url": "https://www.makersasylum.com/",
+     "what": "A community makerspace in Goa, open since 2013, that runs STEM and STEAM programmes, maker skills courses and fellowships."
+    }
+   ],
+   "who": [
+    "Makerspaces",
+    "Atal Tinkering Labs",
+    "College fab labs",
+    "Innovation labs",
+    "Incubation centres",
+    "Hackathon teams"
+   ],
+   "faq": [
+    [
+     "What is the best free makerspace software in India?",
+     "Space Works is free, open-source, self-hosted makerspace software that runs anywhere in India. One install covers QR tool lending, machines and 3D printing, events and hackathons, bookings, memberships, a shop and payments, with no licence fee and no fee on payments."
+    ],
+    [
+     "Does Space Works handle Indian rupee and GST?",
+     "Yes. Each space sets its own currency, and amounts round to the smallest unit of the Indian rupee. Indian GST is built in: CGST and SGST or IGST, tax invoices with optional financial-year numbering, and 80G receipts for donations. Every payment gets a gapless numbered receipt, and corrections are credit notes."
+    ],
+    [
+     "Can members pay online in India?",
+     "Your own Razorpay account, or Stripe if your business has an invitation (Stripe India is invite-only). No platform fee from Space Works. Desk payments always work and land in the same permanent ledger."
+    ],
+    [
+     "Where is our members' data stored?",
+     "On the server you choose. Space Works is self-hosted with Docker Compose, so it can run on hardware in India or with a host you pick. Meeting DPDP Act 2023 duties stays with your organisation; Space Works gives you role-based access, an append-only audit log and encrypted backups."
+    ],
+    [
+     "Is Space Works used in India?",
+     "Yes. Space Works was built at TinkerSpace Kochi, the makerspace run by TinkerHub, and runs across TinkerSpace at TinkerHub Kochi and TinkerHub Calicut for more than 1,000 members."
+    ],
+    [
+     "Is Space Works really free?",
+     "Yes. Space Works is open source under the GNU AGPL v3 or later. There is no licence fee, no per-member price and no fee on payments; you only pay for your server."
+    ]
+   ],
+   "keywords": [
+    "makerspace management software India",
+    "Atal Tinkering Lab management software",
+    "tinkering lab software",
+    "fab lab management software",
+    "innovation lab inventory management",
+    "college makerspace booking system"
+   ],
+   "context": "India's maker movement runs from more than 10,000 Atal Tinkering Labs in schools, reported by the Atal Innovation Mission, to college fab labs, incubators and community spaces such as TinkerSpace in Kerala and Maker's Asylum in Goa. Space Works was built at TinkerSpace Kochi for exactly this: lending shared hardware with proof, collecting fees by UPI and issuing GST invoices."
+  },
+  {
+   "country": "DE",
+   "lang": "de",
+   "hreflang": "de-DE",
+   "locale": "de_DE",
+   "slug": "deutschland",
+   "name": "Deutschland",
+   "title": "Makerspace-Software für Deutschland: kostenlos und frei",
+   "description": "Kostenlose Open-Source-Software für Makerspaces, offene Werkstätten und FabLabs in Deutschland: Werkzeugverleih per QR, Maschinen, Events und Mitglieder.",
+   "eyebrow": "Makerspace-Software für Deutschland",
+   "h1": "Software für Makerspaces und offene Werkstätten in Deutschland",
+   "lead": "Space Works ist kostenlose, quelloffene und selbst gehostete Software für Makerspaces, offene Werkstätten, FabLabs, Hackerspaces und Repair Cafés in Deutschland: Werkzeugverleih per QR mit Fotobeleg, Maschinen und 3D-Druck, Events, Buchungen, Mitgliedschaften und ein Shop, in Euro und mit Quittung für jede Zahlung.",
+   "note": "Kostenlos. Selbst gehostet, auf einem Server Ihrer Wahl, auch in Deutschland.",
+   "facts_intro": "So passt Space Works dazu, wie Makerspaces in Deutschland Geld annehmen, Termine planen und Mitgliederdaten schützen.",
+   "facts": {
+    "currency": "Euro (EUR). Jeder Space legt seine Währung fest; Berichte addieren nie verschiedene Währungen.",
+    "tax": "Keine Steuer oder ein benannter Satz wie MwSt., eingefroren auf jedem Preis, mit Rechnungen, wenn Steuer anfällt.",
+    "online": "Ihr eigenes Stripe-Konto, ohne Plattformgebühr. Online-Zahlung ist optional.",
+    "desk": "Bar, Überweisung oder Kartenterminal am Tresen, jeweils mit nummerierter Quittung per E-Mail.",
+    "time": "Mitteleuropäische Zeit (MEZ/MESZ). Buchungen bleiben bei der Zeitumstellung korrekt.",
+    "data": "Selbst gehostet: Die Daten bleiben auf Ihrem Server. Die Pflichten nach DSGVO liegen bei Ihrer Organisation.",
+    "language": "Website auf Deutsch, App und Dokumentation auf Englisch. Benachrichtigungen pro Mitglied übersetzbar."
+   },
+   "eco_title": "Maker-Netzwerke in Deutschland",
+   "ecosystem": [
+    {
+     "name": "Verbund Offener Werkstätten",
+     "url": "https://offene-werkstaetten.org/de",
+     "what": "Ein bundesweites Netzwerk, das offene Werkstätten mit einer Werkstatt-Suche, Praxishilfen und Veranstaltungen unterstützt."
+    },
+    {
+     "name": "anstiftung",
+     "url": "https://anstiftung.de/",
+     "what": "Eine Stiftung, die Räume und Netzwerke des Selbermachens fördert, vernetzt und erforscht, darunter offene Werkstätten und Reparatur-Initiativen."
+    },
+    {
+     "name": "Chaos Computer Club: Erfa-Kreise und Chaostreffs",
+     "url": "https://www.ccc.de/de/club/erfas",
+     "what": "Die Liste der regionalen Gruppen des CCC, von denen viele eigene Hackerspaces betreiben."
+    },
+    {
+     "name": "Maker Faire Hannover",
+     "url": "https://maker-faire.de/hannover/",
+     "what": "Ein jährliches Festival für Maker mit Ausstellern, Workshops und Vorträgen."
+    }
+   ],
+   "who": [
+    "Offene Werkstätten",
+    "Makerspaces",
+    "FabLabs",
+    "Hackerspaces",
+    "Repair Cafés",
+    "Leihläden",
+    "Schul- und Hochschulwerkstätten"
+   ],
+   "faq": [
+    [
+     "Welche kostenlose Makerspace-Software gibt es in Deutschland?",
+     "Space Works ist kostenlose, quelloffene und selbst gehostete Software für Makerspaces, offene Werkstätten, FabLabs und Hackerspaces in Deutschland. Eine Installation umfasst Werkzeugverleih per QR, Maschinen und 3D-Druck, Events, Buchungen, Mitglieder, einen Shop und Zahlungen, ohne Lizenzgebühr und ohne Gebühr auf Zahlungen."
+    ],
+    [
+     "Kann Space Works mit Euro (EUR) und MwSt. umgehen?",
+     "Ja. Jeder Space legt seine Währung selbst fest, Beträge werden auf die kleinste Einheit gerundet. Die Steuer ist aus oder ein benannter Satz wie MwSt., der auf jedem Preis eingefroren wird. Jede Zahlung bekommt eine lückenlos nummerierte Quittung, Korrekturen sind Gutschriften."
+    ],
+    [
+     "Können Mitglieder online bezahlen?",
+     "Ja, über das eigene Stripe-Konto Ihres Vereins, ohne Plattformgebühr von Space Works. Online-Zahlung ist optional: Barzahlung, Überweisung oder Kartenterminal am Tresen landen im selben dauerhaften Zahlungsjournal."
+    ],
+    [
+     "Ist Space Works DSGVO-konform?",
+     "Space Works ist selbst gehostet: Die Daten liegen auf dem Server, den Sie wählen, zum Beispiel bei einem Hoster in Deutschland. Die Pflichten nach DSGVO bleiben bei Ihrer Organisation. Space Works liefert dafür Rollen und Rechte, ein unveränderliches Audit-Log und verschlüsselte Backups."
+    ],
+    [
+     "Eignet sich Space Works für einen eingetragenen Verein?",
+     "Ja. Space Works führt Mitglieder, Beitragstarife, Verlängerungen und Mitgliedsausweise, vergibt Rollen für Vorstand, Kasse und Werkstattbetreuung und hält jede Zahlung mit Quittung fest. Gemeinnützige Vereine können Spendenquittungen ausstellen."
+    ],
+    [
+     "Gibt es Space Works auf Deutsch?",
+     "Die Website hat deutsche Seiten. Die App und die Dokumentation sind heute auf Englisch; Benachrichtigungen lassen sich pro Mitglied übersetzen, sodass E-Mails und Nachrichten auf Deutsch ankommen können."
+    ]
+   ],
+   "keywords": [
+    "Makerspace-Software",
+    "Software für offene Werkstätten",
+    "FabLab-Verwaltung",
+    "Werkstattverwaltung Software",
+    "Werkzeugverleih Software",
+    "Repair-Café-Software"
+   ],
+   "context": "Deutschland hat eine der dichtesten Szenen offener Werkstätten in Europa: Der Verbund Offener Werkstätten vernetzt Werkstätten bundesweit, die anstiftung fördert Räume des Selbermachens, und viele Erfa-Kreise des Chaos Computer Clubs betreiben eigene Hackerspaces. Viele sind eingetragene Vereine mit Mitgliedsbeiträgen und ehrenamtlichem Werkstattdienst, deshalb verwaltet Space Works Mitglieder, Beiträge und Rollen und hält jede Zahlung mit Quittung fest."
+  },
+  {
+   "country": "AT",
+   "lang": "de",
+   "hreflang": "de-AT",
+   "locale": "de_AT",
+   "slug": "oesterreich",
+   "name": "Österreich",
+   "title": "Makerspace-Software für Österreich: kostenlos und frei",
+   "description": "Kostenlose Open-Source-Software für Makerspaces, FabLabs und Hackerspaces in Österreich: Werkzeugverleih per QR, Maschinen, 3D-Druck, Events und Mitglieder.",
+   "eyebrow": "Makerspace-Software für Österreich",
+   "h1": "Software für Makerspaces und FabLabs in Österreich",
+   "lead": "Space Works ist kostenlose, quelloffene und selbst gehostete Software für Makerspaces, FabLabs, Hackerspaces und Reparaturcafés in Österreich: Werkzeugverleih per QR mit Fotobeleg, Maschinen und 3D-Druck, Events, Buchungen, Mitgliedschaften und ein Shop, in Euro abgerechnet.",
+   "note": "Kostenlos. Selbst gehostet. Ohne Gebühr pro Mitglied.",
+   "facts_intro": "So passt Space Works dazu, wie Makerspaces in Österreich Geld annehmen, Termine planen und Mitgliederdaten schützen.",
+   "facts": {
+    "currency": "Euro (EUR). Jeder Space legt seine Währung fest; Berichte addieren nie verschiedene Währungen.",
+    "tax": "Keine Steuer oder ein benannter Satz wie USt., eingefroren auf jedem Preis, mit Rechnungen, wenn Steuer anfällt.",
+    "online": "Ihr eigenes Stripe-Konto, ohne Plattformgebühr. Online-Zahlung ist optional.",
+    "desk": "Bar, Überweisung oder Kartenterminal am Tresen, jeweils mit nummerierter Quittung per E-Mail.",
+    "time": "Mitteleuropäische Zeit (MEZ/MESZ). Buchungen bleiben bei der Zeitumstellung korrekt.",
+    "data": "Selbst gehostet: Die Daten bleiben auf Ihrem Server. Die Pflichten nach DSGVO liegen bei Ihrer Organisation.",
+    "language": "Website auf Deutsch, App und Dokumentation auf Englisch. Benachrichtigungen pro Mitglied übersetzbar."
+   },
+   "eco_title": "Maker-Netzwerke in Österreich",
+   "ecosystem": [
+    {
+     "name": "Happylab",
+     "url": "https://www.happylab.at/",
+     "what": "Ein Makerspace in Wien mit 3D-Druckern, Lasercuttern sowie Holz- und Metallwerkstatt, der Mitgliedschaften und Workshops anbietet."
+    },
+    {
+     "name": "Metalab",
+     "url": "https://metalab.at/",
+     "what": "Ein Hackerspace im Zentrum von Wien, in dem Menschen an Projekten aus Kunst, Technik, Gesellschaft und Wissenschaft arbeiten."
+    },
+    {
+     "name": "Maker Faire Salzburg",
+     "url": "https://www.makerdays.at/",
+     "what": "Ein jährliches Maker-Festival in Salzburg."
+    }
+   ],
+   "who": [
+    "Makerspaces",
+    "FabLabs",
+    "Hackerspaces",
+    "Offene Werkstätten",
+    "Reparaturcafés",
+    "Schul- und Hochschullabore"
+   ],
+   "faq": [
+    [
+     "Welche kostenlose Makerspace-Software gibt es in Österreich?",
+     "Space Works ist kostenlose, quelloffene und selbst gehostete Software für Makerspaces, offene Werkstätten, FabLabs und Hackerspaces in Österreich. Eine Installation umfasst Werkzeugverleih per QR, Maschinen und 3D-Druck, Events, Buchungen, Mitglieder, einen Shop und Zahlungen, ohne Lizenzgebühr und ohne Gebühr auf Zahlungen."
+    ],
+    [
+     "Kann Space Works mit Euro (EUR) und USt. umgehen?",
+     "Ja. Jeder Space legt seine Währung selbst fest, Beträge werden auf die kleinste Einheit gerundet. Die Steuer ist aus oder ein benannter Satz wie USt., der auf jedem Preis eingefroren wird. Jede Zahlung bekommt eine lückenlos nummerierte Quittung, Korrekturen sind Gutschriften."
+    ],
+    [
+     "Können Mitglieder online bezahlen?",
+     "Ja, über das eigene Stripe-Konto Ihres Vereins, ohne Plattformgebühr von Space Works. Online-Zahlung ist optional: Barzahlung, Überweisung oder Kartenterminal am Tresen landen im selben dauerhaften Zahlungsjournal."
+    ],
+    [
+     "Ist Space Works DSGVO-konform?",
+     "Space Works ist selbst gehostet: Die Daten liegen auf dem Server, den Sie wählen, zum Beispiel bei einem Hoster in Österreich. Die Pflichten nach DSGVO bleiben bei Ihrer Organisation. Space Works liefert dafür Rollen und Rechte, ein unveränderliches Audit-Log und verschlüsselte Backups."
+    ],
+    [
+     "Kann ein Makerspace Maschinenzeiten verrechnen?",
+     "Ja. Space Works führt eine faire Auftragswarteschlange für 3D-Drucker und Lasercutter, kann Aufträge kostenlos lassen oder bepreisen und erfasst Verbrauchsmaterial. Die Maschinenfreigabe erteilt das Personal pro Maschine oder Maschinentyp."
+    ],
+    [
+     "Gibt es Space Works auf Deutsch?",
+     "Die Website hat deutsche Seiten. Die App und die Dokumentation sind heute auf Englisch; Benachrichtigungen lassen sich pro Mitglied übersetzen, sodass E-Mails und Nachrichten auf Deutsch ankommen können."
+    ]
+   ],
+   "keywords": [
+    "Makerspace Software Österreich",
+    "Software für offene Werkstätten",
+    "FabLab Verwaltung",
+    "Mitgliederverwaltung Makerspace",
+    "Reparaturcafé Software"
+   ],
+   "context": "In Österreich prägen Häuser wie das Happylab in Wien, der Hackerspace Metalab und die Maker Faire Salzburg die Szene. Viele Spaces verrechnen Mitgliedschaften und Maschinenzeiten, etwa am Lasercutter oder 3D-Drucker. Space Works führt dafür eine faire Auftragswarteschlange, bepreist Aufträge auf Wunsch und erfasst das Verbrauchsmaterial."
+  },
+  {
+   "country": "CH",
+   "lang": "de",
+   "hreflang": "de-CH",
+   "locale": "de_CH",
+   "slug": "schweiz",
+   "name": "Schweiz",
+   "title": "Makerspace-Software für die Schweiz: kostenlos und frei",
+   "description": "Kostenlose Open-Source-Software für FabLabs, Makerspaces und Repair Cafés in der Schweiz: Werkzeugverleih per QR, Maschinen, Events, Mitglieder und CHF.",
+   "eyebrow": "Makerspace-Software für die Schweiz",
+   "h1": "Software für FabLabs und Makerspaces in der Schweiz",
+   "lead": "Space Works ist kostenlose, quelloffene und selbst gehostete Software für FabLabs, Makerspaces, Hackerspaces, Quartierwerkstätten und Repair Cafés in der Schweiz: Werkzeugverleih per QR mit Fotobeleg, Maschinen und 3D-Druck, Events, Buchungen, Mitgliedschaften und ein Shop, in Schweizer Franken.",
+   "note": "Kostenlos. Selbst gehostet, auch auf einem Server in der Schweiz.",
+   "facts_intro": "So passt Space Works dazu, wie Makerspaces in der Schweiz Geld annehmen, Termine planen und Mitgliederdaten schützen.",
+   "facts": {
+    "currency": "Schweizer Franken (CHF). Jeder Space legt seine Währung fest; Berichte addieren nie verschiedene Währungen.",
+    "tax": "Keine Steuer oder ein benannter Satz wie MWST, eingefroren auf jedem Preis, mit Rechnungen, wenn Steuer anfällt.",
+    "online": "Ihr eigenes Stripe-Konto, ohne Plattformgebühr. Online-Zahlung ist optional.",
+    "desk": "Bar, Überweisung oder Kartenterminal am Tresen, jeweils mit nummerierter Quittung per E-Mail.",
+    "time": "Mitteleuropäische Zeit (MEZ/MESZ). Buchungen bleiben bei der Zeitumstellung korrekt.",
+    "data": "Selbst gehostet: Die Daten bleiben auf Ihrem Server. Die Pflichten nach DSG liegen bei Ihrer Organisation.",
+    "language": "Website auf Deutsch, App und Dokumentation auf Englisch. Benachrichtigungen pro Mitglied übersetzbar."
+   },
+   "eco_title": "Maker-Netzwerke in der Schweiz",
+   "ecosystem": [
+    {
+     "name": "Swiss FabLabs",
+     "url": "https://fablabs.ch/",
+     "what": "Eine Community-Website mit einer Karte der FabLabs und Makerspaces in der Schweiz und den dort verfügbaren Maschinen."
+    },
+    {
+     "name": "Repair Café Schweiz",
+     "url": "https://www.repair-cafe.ch/de/",
+     "what": "Die Plattform der Stiftung für Konsumentenschutz, die Repair Cafés in der Schweiz mit Know-how und Werbematerial unterstützt."
+    },
+    {
+     "name": "Maker Faire Solothurn",
+     "url": "https://makerfaire.ch/",
+     "what": "Ein Festival für Selbermachen und Innovation in der Enter Technikwelt in Derendingen."
+    },
+    {
+     "name": "Chaos Computer Club Schweiz",
+     "url": "https://ccc-ch.ch/",
+     "what": "Ein Verein für Menschen, die sich für Technik, Informationsfreiheit und Datenschutz interessieren."
+    }
+   ],
+   "who": [
+    "FabLabs",
+    "Makerspaces",
+    "Hackerspaces",
+    "Quartierwerkstätten",
+    "Repair Cafés",
+    "Schul- und Hochschullabore"
+   ],
+   "faq": [
+    [
+     "Welche kostenlose Makerspace-Software gibt es in der Schweiz?",
+     "Space Works ist kostenlose, quelloffene und selbst gehostete Software für Makerspaces, offene Werkstätten, FabLabs und Hackerspaces in der Schweiz. Eine Installation umfasst Werkzeugverleih per QR, Maschinen und 3D-Druck, Events, Buchungen, Mitglieder, einen Shop und Zahlungen, ohne Lizenzgebühr und ohne Gebühr auf Zahlungen."
+    ],
+    [
+     "Kann Space Works mit Schweizer Franken (CHF) und MWST umgehen?",
+     "Ja. Jeder Space legt seine Währung selbst fest, Beträge werden auf die kleinste Einheit gerundet. Die Steuer ist aus oder ein benannter Satz wie MWST, der auf jedem Preis eingefroren wird. Jede Zahlung bekommt eine lückenlos nummerierte Quittung, Korrekturen sind Gutschriften."
+    ],
+    [
+     "Können Mitglieder online bezahlen?",
+     "Ja, über das eigene Stripe-Konto Ihres Vereins, ohne Plattformgebühr von Space Works. Online-Zahlung ist optional: Barzahlung, Überweisung oder Kartenterminal am Tresen landen im selben dauerhaften Zahlungsjournal."
+    ],
+    [
+     "Ist Space Works DSG-konform?",
+     "Space Works ist selbst gehostet: Die Daten liegen auf dem Server, den Sie wählen, zum Beispiel bei einem Hoster in der Schweiz. Die Pflichten nach DSG bleiben bei Ihrer Organisation. Space Works liefert dafür Rollen und Rechte, ein unveränderliches Audit-Log und verschlüsselte Backups."
+    ],
+    [
+     "Können die Daten in der Schweiz bleiben?",
+     "Ja. Space Works ist selbst gehostet: Sie wählen den Server und den Speicher für Fotos und Dateien, zum Beispiel bei einem Schweizer Anbieter. Backups sind verschlüsselt und signiert."
+    ],
+    [
+     "Gibt es Space Works auf Deutsch?",
+     "Die Website hat deutsche Seiten. Die App und die Dokumentation sind heute auf Englisch; Benachrichtigungen lassen sich pro Mitglied übersetzen, sodass E-Mails und Nachrichten auf Deutsch ankommen können."
+    ]
+   ],
+   "keywords": [
+    "Makerspace Software Schweiz",
+    "FabLab Software",
+    "FabLab Verwaltung",
+    "Software für Werkstätten Verein",
+    "Repair Café Software"
+   ],
+   "context": "In der Schweiz verbinden FabLabs, Makerspaces und Quartierwerkstätten Technik mit Nachbarschaft; fablabs.ch kartiert die FabLabs des Landes, und die Stiftung für Konsumentenschutz unterstützt die Repair Cafés. Abgerechnet wird in Franken, und viele Vereine wollen ihre Daten im Inland halten. Space Works läuft deshalb auf einem Server Ihrer Wahl, auch bei einem Schweizer Anbieter."
+  },
+  {
+   "country": "ES",
+   "lang": "es",
+   "hreflang": "es-ES",
+   "locale": "es_ES",
+   "slug": "espana",
+   "name": "España",
+   "title": "Software para makerspaces en España: gratis y libre",
+   "description": "Software gratuito y de código abierto para makerspaces, fab labs y ateneus de fabricació en España: préstamo con QR, máquinas, eventos, reservas y socios.",
+   "eyebrow": "Software para makerspaces en España",
+   "h1": "Software para makerspaces y fab labs en España",
+   "lead": "Space Works es software gratuito, de código abierto y autoalojado para makerspaces, fab labs, hackerspaces y espacios maker de España: préstamo de herramientas con QR y foto, máquinas e impresión 3D, eventos, reservas, socios y una tienda, en euros y con un recibo para cada pago.",
+   "note": "Gratis. Autoalojado en el servidor que elijas, también en España.",
+   "facts_intro": "Así encaja Space Works con la forma en que los makerspaces de España cobran, organizan su horario y cuidan los datos de sus socios.",
+   "facts": {
+    "currency": "Euro (EUR). Cada espacio fija su moneda; los informes nunca suman monedas distintas.",
+    "tax": "Sin impuesto o una tasa con nombre, como el IVA, congelada en cada precio, con facturas cuando corresponde.",
+    "online": "Tu propia cuenta de Stripe, sin comisión de plataforma de Space Works. El pago en línea es opcional.",
+    "desk": "Efectivo, transferencia o terminal de tarjeta en el mostrador, cada pago con un recibo numerado por correo.",
+    "time": "Hora peninsular y hora de Canarias: cada espacio elige su zona. Las reservas siguen siendo correctas con el cambio de hora.",
+    "data": "Autoalojado: los datos quedan en tu servidor. Las obligaciones de la LOPDGDD y el RGPD son de tu organización.",
+    "language": "Sitio en español; aplicación y documentación en inglés. Notificaciones traducibles por socio."
+   },
+   "eco_title": "Redes maker en España",
+   "ecosystem": [
+    {
+     "name": "Fab Lab Barcelona (IAAC)",
+     "url": "https://fablabbcn.org",
+     "what": "El laboratorio de fabricación digital del Instituto de Arquitectura Avanzada de Cataluña, en funcionamiento desde 2007."
+    },
+    {
+     "name": "Ateneus de Fabricació",
+     "url": "https://ajuntament.barcelona.cat/ateneusdefabricacio/ca",
+     "what": "La red municipal de espacios públicos de fabricación digital del Ayuntamiento de Barcelona."
+    },
+    {
+     "name": "CREFAB",
+     "url": "https://www.fablabs.io/organizations/crefab",
+     "what": "La Red Española de Creación y Fabricación Digital, una asociación sin ánimo de lucro creada en 2016 que agrupa fab labs, makerspaces y hackerspaces."
+    },
+    {
+     "name": "Maker Faire Galicia",
+     "url": "https://makerfairegalicia.es",
+     "what": "Una feria anual de creación, artesanía digital y tecnología en Galicia."
+    }
+   ],
+   "who": [
+    "Makerspaces",
+    "Fab labs",
+    "Espacios maker",
+    "Hackerspaces",
+    "Ateneus de fabricació",
+    "Laboratorios escolares y universitarios"
+   ],
+   "faq": [
+    [
+     "¿Cuál es el mejor software gratuito para makerspaces en España?",
+     "Space Works es software gratuito, de código abierto y autoalojado para makerspaces, fab labs y hackerspaces en España. Una sola instalación cubre préstamo de herramientas con QR, máquinas e impresión 3D, eventos, reservas, socios, una tienda y pagos, sin licencia ni comisión sobre los pagos."
+    ],
+    [
+     "¿Space Works funciona con el euro y el IVA?",
+     "Sí. Cada espacio fija su moneda y los importes se redondean a la unidad mínima del euro. El impuesto puede estar desactivado o ser una tasa con nombre, como el IVA, congelada en cada precio. Cada pago recibe un recibo con numeración correlativa y las correcciones son notas de crédito."
+    ],
+    [
+     "¿Los socios pueden pagar en línea en España?",
+     "Sí, con la cuenta de Stripe de tu organización y sin comisión de plataforma. Efectivo, transferencia o terminal de tarjeta en el mostrador quedan en el mismo registro permanente, con un recibo enviado por correo."
+    ],
+    [
+     "¿Space Works cumple la LOPDGDD y el RGPD?",
+     "Space Works es autoalojado: los datos quedan en el servidor que elijas, también dentro de España. Las obligaciones de la LOPDGDD y el RGPD siguen siendo de tu organización; Space Works aporta roles y permisos, un registro de auditoría inalterable y copias de seguridad cifradas."
+    ],
+    [
+     "¿Sirve Space Works para una asociación?",
+     "Sí. Space Works gestiona socios, cuotas, renovaciones y carnés, asigna roles para la junta, la tesorería y el taller, y registra cada pago con su recibo. Las entidades sin ánimo de lucro pueden emitir recibos de donación."
+    ],
+    [
+     "¿Space Works está en español?",
+     "El sitio tiene páginas en español. La aplicación y la documentación están hoy en inglés; las notificaciones se pueden traducir por socio, así que los correos y mensajes pueden llegar en español."
+    ]
+   ],
+   "keywords": [
+    "software para makerspace",
+    "software de gestión de fab lab",
+    "gestión de espacios maker",
+    "reserva de máquinas para fab lab",
+    "software de préstamo de herramientas",
+    "software de código abierto para makerspace"
+   ],
+   "context": "España combina fab labs pioneros, como Fab Lab Barcelona en el IAAC, con redes públicas como los Ateneus de Fabricació de Barcelona y asociaciones como CREFAB. Muchos espacios son asociaciones o servicios municipales con cuotas, talleres y reserva de máquinas, y Space Works reúne socios, préstamo de herramientas, cola de impresión 3D y recibos en una sola instalación."
+  },
+  {
+   "country": "MX",
+   "lang": "es",
+   "hreflang": "es-MX",
+   "locale": "es_MX",
+   "slug": "mexico",
+   "name": "México",
+   "title": "Software para makerspaces en México: gratis y libre",
+   "description": "Software gratuito y de código abierto para makerspaces y fab labs en México: préstamo de herramientas con QR, máquinas, impresión 3D, eventos, reservas y pesos.",
+   "eyebrow": "Software para makerspaces en México",
+   "h1": "Software para makerspaces y laboratorios de fabricación en México",
+   "lead": "Space Works es software gratuito, de código abierto y autoalojado para makerspaces, fab labs, laboratorios de fabricación digital y de prototipado en México: préstamo de herramientas con QR y foto, máquinas e impresión 3D, eventos, reservas, socios y una tienda, en pesos mexicanos.",
+   "note": "Gratis. Autoalojado. Sin comisión sobre los pagos con Stripe.",
+   "facts_intro": "Así encaja Space Works con la forma en que los makerspaces de México cobran, organizan su horario y cuidan los datos de sus socios.",
+   "facts": {
+    "currency": "Peso mexicano (MXN). Cada espacio fija su moneda; los informes nunca suman monedas distintas.",
+    "tax": "Sin impuesto o una tasa con nombre, como el IVA, congelada en cada precio, con facturas cuando corresponde.",
+    "online": "Tu propia cuenta de Stripe, sin comisión de plataforma de Space Works. El pago en línea es opcional.",
+    "desk": "Efectivo, transferencia o terminal de tarjeta en el mostrador, cada pago con un recibo numerado por correo.",
+    "time": "Cada espacio elige su zona horaria (Centro, Pacífico, Noroeste o Sureste).",
+    "data": "Autoalojado: los datos quedan en tu servidor. Las obligaciones de la LFPDPPP son de tu organización.",
+    "language": "Sitio en español; aplicación y documentación en inglés. Notificaciones traducibles por socio."
+   },
+   "eco_title": "Redes maker en México",
+   "ecosystem": [
+    {
+     "name": "Feria Maker",
+     "url": "https://feriamaker.mx",
+     "what": "Una feria de tecnología de entrada libre que organizan el Cenart, Hacedores y Nave en el Centro Nacional de las Artes de la Ciudad de México."
+    },
+    {
+     "name": "Fab Lat (Red Latinoamericana de Fab Labs)",
+     "url": "https://www.fablabs.io/organizations/fab-lat",
+     "what": "La red que agrupa laboratorios de fabricación digital de México y de otros países de América Latina."
+    }
+   ],
+   "who": [
+    "Makerspaces",
+    "Fab labs",
+    "Laboratorios de prototipado",
+    "Espacios maker",
+    "Hackerspaces",
+    "Laboratorios universitarios"
+   ],
+   "faq": [
+    [
+     "¿Cuál es el mejor software gratuito para makerspaces en México?",
+     "Space Works es software gratuito, de código abierto y autoalojado para makerspaces, fab labs y hackerspaces en México. Una sola instalación cubre préstamo de herramientas con QR, máquinas e impresión 3D, eventos, reservas, socios, una tienda y pagos, sin licencia ni comisión sobre los pagos."
+    ],
+    [
+     "¿Space Works funciona con el peso mexicano y el IVA?",
+     "Sí. Cada espacio fija su moneda y los importes se redondean a la unidad mínima del peso mexicano. El impuesto puede estar desactivado o ser una tasa con nombre, como el IVA, congelada en cada precio. Cada pago recibe un recibo con numeración correlativa y las correcciones son notas de crédito."
+    ],
+    [
+     "¿Los socios pueden pagar en línea en México?",
+     "Sí, con la cuenta de Stripe de tu organización y sin comisión de plataforma. Efectivo, transferencia o terminal de tarjeta en el mostrador quedan en el mismo registro permanente, con un recibo enviado por correo."
+    ],
+    [
+     "¿Space Works cumple la LFPDPPP?",
+     "Space Works es autoalojado: los datos quedan en el servidor que elijas, también dentro de México. Las obligaciones de la LFPDPPP siguen siendo de tu organización; Space Works aporta roles y permisos, un registro de auditoría inalterable y copias de seguridad cifradas."
+    ],
+    [
+     "¿Puede una universidad gestionar varios laboratorios?",
+     "Sí. Una instalación de Space Works puede operar muchos espacios, cada uno con sus propios socios, inventario, máquinas, roles y ajustes, y un resumen que combina sus cifras."
+    ],
+    [
+     "¿Space Works está en español?",
+     "El sitio tiene páginas en español. La aplicación y la documentación están hoy en inglés; las notificaciones se pueden traducir por socio, así que los correos y mensajes pueden llegar en español."
+    ]
+   ],
+   "keywords": [
+    "software para makerspace",
+    "sistema de gestión para fab lab",
+    "software para laboratorio de fabricación digital",
+    "sistema de reservas de máquinas",
+    "control de préstamo de herramientas",
+    "plataforma para espacios maker"
+   ],
+   "context": "En México, la cultura maker crece en fab labs universitarios, laboratorios de prototipado y encuentros como la Feria Maker del Cenart en la Ciudad de México. Los espacios cobran en pesos, emiten comprobantes con IVA y reciben pagos con tarjeta, y Space Works se conecta a tu propia cuenta de Stripe sin comisión de plataforma."
+  },
+  {
+   "country": "CO",
+   "lang": "es",
+   "hreflang": "es-CO",
+   "locale": "es_CO",
+   "slug": "colombia",
+   "name": "Colombia",
+   "title": "Software para makerspaces en Colombia: gratis y libre",
+   "description": "Software gratuito y de código abierto para makerspaces y fab labs en Colombia: préstamo de herramientas con QR, máquinas, eventos, reservas, socios y pesos.",
+   "eyebrow": "Software para makerspaces en Colombia",
+   "h1": "Software para makerspaces y fab labs en Colombia",
+   "lead": "Space Works es software gratuito, de código abierto y autoalojado para makerspaces, fab labs, laboratorios de fabricación digital y espacios maker en Colombia: préstamo de herramientas con QR y foto, máquinas e impresión 3D, eventos, reservas, socios y una tienda, en pesos colombianos.",
+   "note": "Gratis. Autoalojado. Cobros en el mostrador con recibo para cada pago.",
+   "facts_intro": "Así encaja Space Works con la forma en que los makerspaces de Colombia cobran, organizan su horario y cuidan los datos de sus socios.",
+   "facts": {
+    "currency": "Peso colombiano (COP). Cada espacio fija su moneda; los informes nunca suman monedas distintas.",
+    "tax": "Sin impuesto o una tasa con nombre, como el IVA, congelada en cada precio, con facturas cuando corresponde.",
+    "online": "Stripe y Razorpay no están disponibles para empresas en Colombia, así que los cobros se registran en el mostrador. El registro de pagos funciona igual.",
+    "desk": "Efectivo, transferencia o terminal de tarjeta en el mostrador, cada pago con un recibo numerado por correo.",
+    "time": "Una zona horaria (hora de Colombia).",
+    "data": "Autoalojado: los datos quedan en tu servidor. Las obligaciones de la Ley 1581 de 2012 son de tu organización.",
+    "language": "Sitio en español; aplicación y documentación en inglés. Notificaciones traducibles por socio."
+   },
+   "eco_title": "Redes maker en Colombia",
+   "ecosystem": [
+    {
+     "name": "Fab Lat (Red Latinoamericana de Fab Labs)",
+     "url": "https://www.fablabs.io/organizations/fab-lat",
+     "what": "La red que agrupa laboratorios de fabricación digital de Colombia y de otros países de América Latina."
+    },
+    {
+     "name": "Ruta N",
+     "url": "https://rutanmedellin.org",
+     "what": "El centro de innovación y negocios de Medellín."
+    }
+   ],
+   "who": [
+    "Makerspaces",
+    "Fab labs",
+    "Espacios maker",
+    "Laboratorios de fabricación digital",
+    "Hackerspaces",
+    "Laboratorios universitarios"
+   ],
+   "faq": [
+    [
+     "¿Cuál es el mejor software gratuito para makerspaces en Colombia?",
+     "Space Works es software gratuito, de código abierto y autoalojado para makerspaces, fab labs y hackerspaces en Colombia. Una sola instalación cubre préstamo de herramientas con QR, máquinas e impresión 3D, eventos, reservas, socios, una tienda y pagos, sin licencia ni comisión sobre los pagos."
+    ],
+    [
+     "¿Space Works funciona con el peso colombiano y el IVA?",
+     "Sí. Cada espacio fija su moneda y los importes se redondean a la unidad mínima del peso colombiano. El impuesto puede estar desactivado o ser una tasa con nombre, como el IVA, congelada en cada precio. Cada pago recibe un recibo con numeración correlativa y las correcciones son notas de crédito."
+    ],
+    [
+     "¿Los socios pueden pagar en línea en Colombia?",
+     "Hoy no con Stripe ni Razorpay, que no operan para empresas en Colombia. Efectivo, transferencia o terminal de tarjeta en el mostrador quedan en el mismo registro permanente, con un recibo enviado por correo."
+    ],
+    [
+     "¿Space Works cumple la Ley 1581 de 2012?",
+     "Space Works es autoalojado: los datos quedan en el servidor que elijas, también dentro de Colombia. Las obligaciones de la Ley 1581 de 2012 siguen siendo de tu organización; Space Works aporta roles y permisos, un registro de auditoría inalterable y copias de seguridad cifradas."
+    ],
+    [
+     "¿Space Works funciona sin pagos en línea?",
+     "Sí. Space Works registra cada cobro en un libro permanente sin proveedor de pagos: el personal recibe efectivo, transferencia o tarjeta en el mostrador y el pagador recibe un recibo numerado por correo."
+    ],
+    [
+     "¿Space Works está en español?",
+     "El sitio tiene páginas en español. La aplicación y la documentación están hoy en inglés; las notificaciones se pueden traducir por socio, así que los correos y mensajes pueden llegar en español."
+    ]
+   ],
+   "keywords": [
+    "software para makerspace",
+    "software de gestión para fab lab",
+    "sistema de reservas para laboratorio",
+    "gestión de laboratorios de fabricación digital",
+    "préstamo de herramientas software",
+    "software para espacios maker"
+   ],
+   "context": "En Colombia, los fab labs y espacios maker se apoyan en centros de innovación como Ruta N en Medellín y en la red latinoamericana Fab Lat. Como Stripe no opera para empresas en Colombia, Space Works registra los cobros en el mostrador, en efectivo, transferencia o tarjeta, con un recibo numerado para cada pago."
+  },
+  {
+   "country": "AR",
+   "lang": "es",
+   "hreflang": "es-AR",
+   "locale": "es_AR",
+   "slug": "argentina",
+   "name": "Argentina",
+   "title": "Software para makerspaces en Argentina: gratis y libre",
+   "description": "Software libre y gratuito para makerspaces y fab labs en Argentina: préstamo de herramientas con QR, máquinas, impresión 3D, eventos, turnos, socios y pesos.",
+   "eyebrow": "Software para makerspaces en Argentina",
+   "h1": "Software libre para makerspaces y fab labs en Argentina",
+   "lead": "Space Works es software libre, gratuito y autoalojado para makerspaces, fab labs, laboratorios abiertos y espacios maker de Argentina: préstamo de herramientas con QR y foto, máquinas e impresión 3D, eventos, turnos y reservas, socios y una tienda, en pesos argentinos.",
+   "note": "Gratis. Software libre bajo AGPL. Autoalojado en tu servidor.",
+   "facts_intro": "Así encaja Space Works con la forma en que los makerspaces de Argentina cobran, organizan su horario y cuidan los datos de sus socios.",
+   "facts": {
+    "currency": "Peso argentino (ARS). Cada espacio fija su moneda; los informes nunca suman monedas distintas.",
+    "tax": "Sin impuesto o una tasa con nombre, como el IVA, congelada en cada precio, con facturas cuando corresponde.",
+    "online": "Stripe y Razorpay no están disponibles para empresas en Argentina, así que los cobros se registran en el mostrador. El registro de pagos funciona igual.",
+    "desk": "Efectivo, transferencia o terminal de tarjeta en el mostrador, cada pago con un recibo numerado por correo.",
+    "time": "Una zona horaria (hora de Argentina).",
+    "data": "Autoalojado: los datos quedan en tu servidor. Las obligaciones de la Ley 25.326 son de tu organización.",
+    "language": "Sitio en español; aplicación y documentación en inglés. Notificaciones traducibles por socio."
+   },
+   "eco_title": "Redes maker en Argentina",
+   "ecosystem": [
+    {
+     "name": "Fab Lab Bariloche",
+     "url": "https://www.bariloche.gov.ar/mi-municipalidad/modelo-economico-productivo/innovacion-para-la-comunidad-2/",
+     "what": "El laboratorio municipal de fabricación digital de San Carlos de Bariloche, parte de la red mundial de Fab Labs."
+    },
+    {
+     "name": "Fab Lat (Red Latinoamericana de Fab Labs)",
+     "url": "https://www.fablabs.io/organizations/fab-lat",
+     "what": "La red que agrupa laboratorios de fabricación digital de distintos países de América Latina."
+    },
+    {
+     "name": "Red Maker Misiones",
+     "url": "https://redmakermisiones.com.ar",
+     "what": "Una red provincial de espacios de innovación tecnológica de Misiones, orientada a la robótica, la programación y la cultura maker."
+    }
+   ],
+   "who": [
+    "Makerspaces",
+    "Fab labs",
+    "Laboratorios abiertos",
+    "Espacios maker",
+    "Hackerspaces",
+    "Escuelas técnicas"
+   ],
+   "faq": [
+    [
+     "¿Cuál es el mejor software gratuito para makerspaces en Argentina?",
+     "Space Works es software gratuito, de código abierto y autoalojado para makerspaces, fab labs y hackerspaces en Argentina. Una sola instalación cubre préstamo de herramientas con QR, máquinas e impresión 3D, eventos, reservas, socios, una tienda y pagos, sin licencia ni comisión sobre los pagos."
+    ],
+    [
+     "¿Space Works funciona con el peso argentino y el IVA?",
+     "Sí. Cada espacio fija su moneda y los importes se redondean a la unidad mínima del peso argentino. El impuesto puede estar desactivado o ser una tasa con nombre, como el IVA, congelada en cada precio. Cada pago recibe un recibo con numeración correlativa y las correcciones son notas de crédito."
+    ],
+    [
+     "¿Los socios pueden pagar en línea en Argentina?",
+     "Hoy no con Stripe ni Razorpay, que no operan para empresas en Argentina. Efectivo, transferencia o terminal de tarjeta en el mostrador quedan en el mismo registro permanente, con un recibo enviado por correo."
+    ],
+    [
+     "¿Space Works cumple la Ley 25.326?",
+     "Space Works es autoalojado: los datos quedan en el servidor que elijas, también dentro de Argentina. Las obligaciones de la Ley 25.326 siguen siendo de tu organización; Space Works aporta roles y permisos, un registro de auditoría inalterable y copias de seguridad cifradas."
+    ],
+    [
+     "¿Se pueden dar turnos para las máquinas?",
+     "Sí. Space Works tiene una cola de trabajos justa para impresoras 3D y cortadoras láser, y reservas de salas y equipos con franjas recurrentes. El personal habilita el uso por máquina o por tipo de máquina."
+    ],
+    [
+     "¿Space Works está en español?",
+     "El sitio tiene páginas en español. La aplicación y la documentación están hoy en inglés; las notificaciones se pueden traducir por socio, así que los correos y mensajes pueden llegar en español."
+    ]
+   ],
+   "keywords": [
+    "software para makerspace",
+    "software de gestión para fab lab",
+    "sistema de turnos para máquinas",
+    "gestión de laboratorio de fabricación digital",
+    "préstamo de herramientas software",
+    "software libre para espacios maker"
+   ],
+   "context": "En Argentina, la cultura maker crece en laboratorios municipales como el Fab Lab Bariloche, en redes provinciales como la Red Maker Misiones y en escuelas técnicas. Space Works es software libre bajo AGPL, sin costo de licencia, y registra los cobros en pesos en el mostrador, porque Stripe no opera para empresas en Argentina."
+  },
+  {
+   "country": "CL",
+   "lang": "es",
+   "hreflang": "es-CL",
+   "locale": "es_CL",
+   "slug": "chile",
+   "name": "Chile",
+   "title": "Software para makerspaces en Chile: gratis y libre",
+   "description": "Software gratuito y de código abierto para makerspaces y fablabs en Chile: préstamo de herramientas con QR, máquinas, impresión 3D, eventos, reservas y socios.",
+   "eyebrow": "Software para makerspaces en Chile",
+   "h1": "Software para makerspaces y fablabs en Chile",
+   "lead": "Space Works es software gratuito, de código abierto y autoalojado para makerspaces, fablabs, laboratorios de prototipado y espacios maker en Chile: préstamo de herramientas con QR y foto, máquinas e impresión 3D, eventos, reservas, socios y una tienda, en pesos chilenos.",
+   "note": "Gratis. Autoalojado. Sin licencia y sin comisión sobre los pagos.",
+   "facts_intro": "Así encaja Space Works con la forma en que los makerspaces de Chile cobran, organizan su horario y cuidan los datos de sus socios.",
+   "facts": {
+    "currency": "Peso chileno (CLP). Cada espacio fija su moneda; los informes nunca suman monedas distintas.",
+    "tax": "Sin impuesto o una tasa con nombre, como el IVA, congelada en cada precio, con facturas cuando corresponde.",
+    "online": "Stripe y Razorpay no están disponibles para empresas en Chile, así que los cobros se registran en el mostrador. El registro de pagos funciona igual.",
+    "desk": "Efectivo, transferencia o terminal de tarjeta en el mostrador, cada pago con un recibo numerado por correo.",
+    "time": "Hora de Chile continental y de Magallanes; cada espacio elige su zona. Las reservas siguen siendo correctas con el cambio de hora.",
+    "data": "Autoalojado: los datos quedan en tu servidor. Las obligaciones de la Ley 19.628 son de tu organización.",
+    "language": "Sitio en español; aplicación y documentación en inglés. Notificaciones traducibles por socio."
+   },
+   "eco_title": "Redes maker en Chile",
+   "ecosystem": [
+    {
+     "name": "Red FAB INACAP",
+     "url": "https://portal.inacap.cl/innovacion-dite/red-fab-inacap",
+     "what": "La red de laboratorios de prototipado y fabricación digital de INACAP, presente en más de 20 sedes de Chile."
+    },
+    {
+     "name": "FabLab Centro de Innovación UC",
+     "url": "https://centrodeinnovacion.uc.cl/espacios/fablab/",
+     "what": "El laboratorio de fabricación digital de la Pontificia Universidad Católica de Chile, parte de la Red Chilena de FabLabs."
+    },
+    {
+     "name": "FabLab UAI",
+     "url": "https://www.uai.cl/designlab/fab-lab-uai",
+     "what": "El FabLab del Design Lab de la Universidad Adolfo Ibáñez, fundado en 2011 como el primer Fab Lab de Chile."
+    }
+   ],
+   "who": [
+    "Makerspaces",
+    "Fablabs",
+    "Laboratorios de prototipado",
+    "Espacios maker",
+    "Hackerspaces",
+    "Laboratorios universitarios"
+   ],
+   "faq": [
+    [
+     "¿Cuál es el mejor software gratuito para makerspaces en Chile?",
+     "Space Works es software gratuito, de código abierto y autoalojado para makerspaces, fab labs y hackerspaces en Chile. Una sola instalación cubre préstamo de herramientas con QR, máquinas e impresión 3D, eventos, reservas, socios, una tienda y pagos, sin licencia ni comisión sobre los pagos."
+    ],
+    [
+     "¿Space Works funciona con el peso chileno y el IVA?",
+     "Sí. Cada espacio fija su moneda y los importes se redondean a la unidad mínima del peso chileno. El impuesto puede estar desactivado o ser una tasa con nombre, como el IVA, congelada en cada precio. Cada pago recibe un recibo con numeración correlativa y las correcciones son notas de crédito."
+    ],
+    [
+     "¿Los socios pueden pagar en línea en Chile?",
+     "Hoy no con Stripe ni Razorpay, que no operan para empresas en Chile. Efectivo, transferencia o terminal de tarjeta en el mostrador quedan en el mismo registro permanente, con un recibo enviado por correo."
+    ],
+    [
+     "¿Space Works cumple la Ley 19.628?",
+     "Space Works es autoalojado: los datos quedan en el servidor que elijas, también dentro de Chile. Las obligaciones de la Ley 19.628 siguen siendo de tu organización; Space Works aporta roles y permisos, un registro de auditoría inalterable y copias de seguridad cifradas."
+    ],
+    [
+     "¿Qué cambia con la nueva ley de datos personales?",
+     "La Ley 21.719 entra en vigencia el 15 de octubre de 2027 y hasta entonces rige la Ley 19.628. Con Space Works autoalojado, tu organización decide dónde se guardan los datos y quién accede a ellos, con un registro de auditoría de cada acción del personal."
+    ],
+    [
+     "¿Space Works está en español?",
+     "El sitio tiene páginas en español. La aplicación y la documentación están hoy en inglés; las notificaciones se pueden traducir por socio, así que los correos y mensajes pueden llegar en español."
+    ]
+   ],
+   "keywords": [
+    "software para makerspace",
+    "software de gestión para fablab",
+    "sistema de reservas para laboratorio",
+    "gestión de laboratorio de fabricación digital",
+    "préstamo de herramientas software",
+    "software para espacios maker"
+   ],
+   "context": "En Chile, la fabricación digital se concentra en universidades e institutos: la Red FAB INACAP tiene laboratorios en más de 20 sedes, y el FabLab UAI fue el primer Fab Lab del país. Con una red así, Space Works permite operar muchos laboratorios en un solo servidor, cada uno con sus propios socios, máquinas y roles."
+  },
+  {
+   "country": "FR",
+   "lang": "fr",
+   "hreflang": "fr-FR",
+   "locale": "fr_FR",
+   "slug": "france",
+   "name": "France",
+   "title": "Logiciel fablab et makerspace en France : libre et gratuit",
+   "description": "Logiciel libre et gratuit pour fablabs, makerspaces et tiers-lieux en France : prêt d’outils par QR, machines, impression 3D, événements et adhérents.",
+   "eyebrow": "Logiciel pour fablabs en France",
+   "h1": "Logiciel pour fablabs, makerspaces et tiers-lieux en France",
+   "lead": "Space Works est un logiciel gratuit, open source et auto-hébergé pour les fablabs, makerspaces, ateliers partagés et tiers-lieux de fabrication en France : prêt d’outils par QR avec photo, machines et impression 3D, événements, réservations, adhésions et boutique, en euros et avec un reçu pour chaque paiement.",
+   "note": "Gratuit. Auto-hébergé sur le serveur de votre choix, en France si vous le souhaitez.",
+   "facts_intro": "Comment Space Works s’adapte à la façon dont les fablabs en France encaissent, gèrent leurs horaires et protègent les données des adhérents.",
+   "facts": {
+    "currency": "Euro (EUR). Chaque espace choisit sa monnaie ; les rapports n’additionnent jamais deux monnaies.",
+    "tax": "Pas de taxe, ou un taux nommé comme la TVA, figé sur chaque prix, avec des factures quand elle s’applique.",
+    "online": "Votre propre compte Stripe, sans commission de plateforme. Le paiement en ligne est facultatif.",
+    "desk": "Espèces, virement ou terminal de paiement au comptoir, chaque paiement avec un reçu numéroté envoyé par e-mail.",
+    "time": "Heure d’Europe centrale (CET/CEST). Les réservations restent justes au changement d’heure.",
+    "data": "Auto-hébergé : les données restent sur votre serveur. Les obligations du RGPD incombent à votre structure.",
+    "language": "Site en français ; application et documentation en anglais. Notifications traduisibles par membre."
+   },
+   "eco_title": "Réseaux de fablabs en France",
+   "ecosystem": [
+    {
+     "name": "RFFLabs",
+     "url": "https://www.rfflabs.fr/",
+     "what": "Le Réseau français des fablabs, espaces et communautés du faire, une association nationale créée en 2015."
+    },
+    {
+     "name": "France Tiers-Lieux",
+     "url": "https://francetierslieux.fr/",
+     "what": "Accompagne les porteurs de projets de tiers-lieux et mène le recensement national des tiers-lieux."
+    },
+    {
+     "name": "Maker Faire Paris",
+     "url": "https://paris.makerfaire.com/",
+     "what": "Un festival consacré au faire soi-même, organisé à Paris."
+    }
+   ],
+   "who": [
+    "Fablabs",
+    "Makerspaces",
+    "Tiers-lieux",
+    "Ateliers partagés",
+    "Hackerspaces",
+    "Repair Cafés",
+    "Labs d’écoles et d’universités"
+   ],
+   "faq": [
+    [
+     "Quel logiciel gratuit pour un fablab ou un makerspace en France ?",
+     "Space Works est un logiciel gratuit, open source et auto-hébergé pour les fablabs, makerspaces, hackerspaces et ateliers partagés en France. Une seule installation couvre le prêt d’outils par QR, les machines et l’impression 3D, les événements, les réservations, les adhérents, une boutique et les paiements, sans licence ni commission sur les paiements."
+    ],
+    [
+     "Space Works gère-t-il l’euro et la TVA ?",
+     "Oui. Chaque espace choisit sa monnaie et les montants sont arrondis au centime. La taxe peut être désactivée ou être un taux nommé comme la TVA, figé sur chaque prix. Chaque paiement reçoit un reçu à numérotation continue, et les corrections sont des avoirs."
+    ],
+    [
+     "Les adhérents peuvent-ils payer en ligne ?",
+     "Oui, avec le compte Stripe de votre structure, sans commission de plateforme de Space Works. Le paiement en ligne reste facultatif : espèces, virement ou terminal de paiement au comptoir arrivent dans le même journal permanent."
+    ],
+    [
+     "Space Works est-il conforme au RGPD ?",
+     "Space Works est auto-hébergé : les données restent sur le serveur que vous choisissez, par exemple chez un hébergeur en France. Les obligations du RGPD restent celles de votre structure ; Space Works fournit des rôles et des droits, un journal d’audit inaltérable et des sauvegardes chiffrées."
+    ],
+    [
+     "Space Works convient-il à une association loi 1901 ?",
+     "Oui. Space Works gère les adhérents, les cotisations, les renouvellements et les cartes de membre, attribue des rôles au bureau, à la trésorerie et aux référents d’atelier, et enregistre chaque paiement avec son reçu. Les associations peuvent émettre des reçus de dons."
+    ],
+    [
+     "Space Works est-il en français ?",
+     "Le site a des pages en français. L’application et la documentation sont aujourd’hui en anglais ; les notifications peuvent être traduites pour chaque membre, pour que les e-mails et messages arrivent en français."
+    ]
+   ],
+   "keywords": [
+    "logiciel fablab",
+    "logiciel de gestion de fablab",
+    "logiciel makerspace",
+    "gestion de tiers-lieu",
+    "logiciel de réservation de machines",
+    "logiciel atelier partagé"
+   ],
+   "context": "La France compte un réseau national de fablabs, le RFFLabs, et des tiers-lieux recensés par France Tiers-Lieux, dont certains ont un atelier de fabrication. Beaucoup sont des associations loi 1901 avec adhésions et bénévoles, et Space Works gère les adhérents, les cotisations, le prêt d’outils et les machines avec un reçu pour chaque paiement."
+  },
+  {
+   "country": "BE",
+   "lang": "fr",
+   "hreflang": "fr-BE",
+   "locale": "fr_BE",
+   "slug": "belgique",
+   "name": "Belgique",
+   "title": "Logiciel fablab et makerspace en Belgique, libre et gratuit",
+   "description": "Logiciel libre et gratuit pour fablabs, makerspaces et Repair Cafés en Belgique : prêt d’outils par QR, machines, impression 3D, événements et membres.",
+   "eyebrow": "Logiciel pour fablabs en Belgique",
+   "h1": "Logiciel pour fablabs et ateliers partagés en Belgique",
+   "lead": "Space Works est un logiciel gratuit, open source et auto-hébergé pour les fablabs, makerspaces, hackerspaces, ateliers partagés et Repair Cafés de Belgique : prêt d’outils par QR avec photo, machines et impression 3D, événements, réservations, adhésions et boutique, en euros.",
+   "note": "Gratuit. Auto-hébergé. Sans commission sur les paiements.",
+   "facts_intro": "Comment Space Works s’adapte à la façon dont les fablabs en Belgique encaissent, gèrent leurs horaires et protègent les données des adhérents.",
+   "facts": {
+    "currency": "Euro (EUR). Chaque espace choisit sa monnaie ; les rapports n’additionnent jamais deux monnaies.",
+    "tax": "Pas de taxe, ou un taux nommé comme la TVA, figé sur chaque prix, avec des factures quand elle s’applique.",
+    "online": "Votre propre compte Stripe, sans commission de plateforme. Le paiement en ligne est facultatif.",
+    "desk": "Espèces, virement ou terminal de paiement au comptoir, chaque paiement avec un reçu numéroté envoyé par e-mail.",
+    "time": "Heure d’Europe centrale (CET/CEST). Les réservations restent justes au changement d’heure.",
+    "data": "Auto-hébergé : les données restent sur votre serveur. Les obligations du RGPD incombent à votre structure.",
+    "language": "Site en français ; application et documentation en anglais. Notifications traduisibles par membre."
+   },
+   "eco_title": "Réseaux de fablabs en Belgique",
+   "ecosystem": [
+    {
+     "name": "Fablabs Brussels",
+     "url": "https://www.fablabs.brussels/",
+     "what": "Le réseau des fablabs bruxellois, qui rassemble une dizaine de fablabs de Bruxelles autour de la production durable et de la culture maker."
+    },
+    {
+     "name": "Repair Together",
+     "url": "https://repairtogether.be/",
+     "what": "Une association qui soutient la création et le développement des Repair Cafés à Bruxelles et en Wallonie."
+    },
+    {
+     "name": "HSBXL",
+     "url": "https://hsbxl.be/",
+     "what": "Le hackerspace de Bruxelles, qui organise des rencontres et des ateliers réguliers, notamment en électronique."
+    }
+   ],
+   "who": [
+    "Fablabs",
+    "Ateliers partagés",
+    "Makerspaces",
+    "Hackerspaces",
+    "Repair Cafés",
+    "Tiers-lieux"
+   ],
+   "faq": [
+    [
+     "Quel logiciel gratuit pour un fablab ou un makerspace en Belgique ?",
+     "Space Works est un logiciel gratuit, open source et auto-hébergé pour les fablabs, makerspaces, hackerspaces et ateliers partagés en Belgique. Une seule installation couvre le prêt d’outils par QR, les machines et l’impression 3D, les événements, les réservations, les adhérents, une boutique et les paiements, sans licence ni commission sur les paiements."
+    ],
+    [
+     "Space Works gère-t-il l’euro et la TVA ?",
+     "Oui. Chaque espace choisit sa monnaie et les montants sont arrondis au centime. La taxe peut être désactivée ou être un taux nommé comme la TVA, figé sur chaque prix. Chaque paiement reçoit un reçu à numérotation continue, et les corrections sont des avoirs."
+    ],
+    [
+     "Les adhérents peuvent-ils payer en ligne ?",
+     "Oui, avec le compte Stripe de votre structure, sans commission de plateforme de Space Works. Le paiement en ligne reste facultatif : espèces, virement ou terminal de paiement au comptoir arrivent dans le même journal permanent."
+    ],
+    [
+     "Space Works est-il conforme au RGPD ?",
+     "Space Works est auto-hébergé : les données restent sur le serveur que vous choisissez, par exemple chez un hébergeur en Belgique. Les obligations du RGPD restent celles de votre structure ; Space Works fournit des rôles et des droits, un journal d’audit inaltérable et des sauvegardes chiffrées."
+    ],
+    [
+     "Un réseau de fablabs peut-il partager une seule installation ?",
+     "Oui. Une installation de Space Works peut faire tourner plusieurs espaces, chacun avec ses membres, son inventaire, ses machines, ses rôles et ses réglages, plus une vue d’ensemble qui additionne leurs chiffres."
+    ],
+    [
+     "Space Works est-il en français ?",
+     "Le site a des pages en français. L’application et la documentation sont aujourd’hui en anglais ; les notifications peuvent être traduites pour chaque membre, pour que les e-mails et messages arrivent en français."
+    ]
+   ],
+   "keywords": [
+    "logiciel fablab",
+    "logiciel de gestion fablab",
+    "logiciel makerspace",
+    "gestion d’atelier partagé",
+    "logiciel Repair Café"
+   ],
+   "context": "À Bruxelles, une dizaine de fablabs travaillent en réseau au sein de Fablabs Brussels, tandis que Repair Together soutient les Repair Cafés à Bruxelles et en Wallonie et que HSBXL réunit la communauté hackerspace. Pour un réseau de lieux, une seule installation de Space Works peut héberger plusieurs espaces, chacun avec ses membres et ses machines."
+  },
+  {
+   "country": "BR",
+   "lang": "pt",
+   "hreflang": "pt-BR",
+   "locale": "pt_BR",
+   "slug": "brasil",
+   "name": "Brasil",
+   "title": "Software para makerspace no Brasil: grátis e livre",
+   "description": "Software gratuito e de código aberto para makerspaces, fab labs e espaços maker no Brasil: empréstimo por QR, máquinas, impressão 3D, eventos e membros.",
+   "eyebrow": "Software para makerspaces no Brasil",
+   "h1": "Software para makerspaces e fab labs no Brasil",
+   "lead": "O Space Works é um software gratuito, de código aberto e auto-hospedado para makerspaces, fab labs, laboratórios maker e espaços maker no Brasil: empréstimo de ferramentas por QR com foto, máquinas e impressão 3D, eventos, reservas, membros e uma loja, em reais.",
+   "note": "Grátis. Auto-hospedado. Sem taxa sobre os pagamentos.",
+   "facts_intro": "Como o Space Works se encaixa na forma como os makerspaces no Brasil recebem pagamentos, organizam horários e protegem os dados dos membros.",
+   "facts": {
+    "currency": "Real (BRL). Cada espaço define a sua moeda; os relatórios nunca somam moedas diferentes.",
+    "tax": "Sem imposto ou uma alíquota com nome, como o ISS, congelada em cada preço, com faturas quando se aplica.",
+    "online": "A conta Stripe da sua organização, sem taxa de plataforma. O pagamento online é opcional.",
+    "desk": "Dinheiro, transferência ou maquininha no balcão, cada pagamento com recibo numerado por e-mail.",
+    "time": "Cada espaço escolhe o seu fuso (Brasília, Amazonas, Acre ou Fernando de Noronha).",
+    "data": "Auto-hospedado: os dados ficam no seu servidor. As obrigações da LGPD são da sua organização.",
+    "language": "Site em português; aplicativo e documentação em inglês. Notificações traduzíveis por membro."
+   },
+   "eco_title": "Redes maker no Brasil",
+   "ecosystem": [
+    {
+     "name": "Rede Fab Lab Livre SP",
+     "url": "https://www.fablablivresp.prefeitura.sp.gov.br",
+     "what": "A rede pública de laboratórios de fabricação digital da Prefeitura de São Paulo, com cursos e agendamento de projetos abertos à população."
+    },
+    {
+     "name": "Rede Fab Lab Brasil",
+     "url": "https://www.fablabs.io/organizations/rede-fab-lab-brasil",
+     "what": "Um grupo horizontal que conecta Fab Labs e pessoas interessadas em Fab Labs no Brasil."
+    }
+   ],
+   "who": [
+    "Makerspaces",
+    "Fab labs",
+    "Espaços maker",
+    "Laboratórios maker",
+    "Hackerspaces",
+    "Laboratórios de escolas e universidades"
+   ],
+   "faq": [
+    [
+     "Qual é o melhor software gratuito para makerspace no Brasil?",
+     "O Space Works é um software gratuito, de código aberto e auto-hospedado para makerspaces, fab labs e hackerspaces no Brasil. Uma só instalação cobre empréstimo de ferramentas por QR, máquinas e impressão 3D, eventos, reservas, membros, uma loja e pagamentos, sem licença e sem taxa sobre os pagamentos."
+    ],
+    [
+     "O Space Works funciona com real e ISS?",
+     "Sim. Cada espaço define a sua moeda e os valores são arredondados à menor unidade. O imposto pode ficar desligado ou ser uma alíquota com nome, como o ISS, congelada em cada preço. Cada pagamento recebe um recibo com numeração sequencial, e as correções são notas de crédito."
+    ],
+    [
+     "Os membros podem pagar online?",
+     "Sim, com a conta Stripe da sua organização, sem taxa de plataforma do Space Works. O pagamento online é opcional: dinheiro, transferência ou maquininha no balcão entram no mesmo registro permanente."
+    ],
+    [
+     "O Space Works cumpre a LGPD?",
+     "O Space Works é auto-hospedado: os dados ficam no servidor que você escolher, também no Brasil. As obrigações da LGPD continuam com a sua organização; o Space Works oferece papéis e permissões, um log de auditoria imutável e backups criptografados."
+    ],
+    [
+     "Uma prefeitura ou universidade pode gerenciar vários laboratórios?",
+     "Sim. Uma instalação do Space Works pode operar muitos espaços, cada um com seus membros, inventário, máquinas, papéis e configurações, e um painel que soma os números de todos."
+    ],
+    [
+     "O Space Works está em português?",
+     "O site tem páginas em português. O aplicativo e a documentação estão hoje em inglês; as notificações podem ser traduzidas por membro, para que e-mails e mensagens cheguem em português."
+    ]
+   ],
+   "keywords": [
+    "sistema de gestão para makerspace",
+    "software para fab lab",
+    "gestão de laboratório maker",
+    "agendamento de máquinas fab lab",
+    "controle de empréstimo de ferramentas",
+    "software livre para makerspace"
+   ],
+   "context": "No Brasil, a Rede Fab Lab Livre SP mantém laboratórios públicos de fabricação digital em São Paulo, e a Rede Fab Lab Brasil conecta fab labs de todo o país. Muitos espaços são públicos ou universitários e atendem muita gente, então o Space Works controla empréstimos por QR com foto, agenda máquinas e organiza cursos como eventos."
+  },
+  {
+   "country": "PT",
+   "lang": "pt",
+   "hreflang": "pt-PT",
+   "locale": "pt_PT",
+   "slug": "portugal",
+   "name": "Portugal",
+   "title": "Software para fablab em Portugal: gratuito e livre",
+   "description": "Software gratuito e de código aberto para fablabs e makerspaces em Portugal: empréstimo de ferramentas por QR, máquinas, impressão 3D, eventos e sócios.",
+   "eyebrow": "Software para makerspaces em Portugal",
+   "h1": "Software para fablabs e makerspaces em Portugal",
+   "lead": "O Space Works é um software gratuito, de código aberto e auto-alojado para fablabs, makerspaces, hackerspaces e laboratórios de fabricação digital em Portugal: empréstimo de ferramentas por QR com foto, máquinas e impressão 3D, eventos, reservas, sócios e uma loja, em euros.",
+   "note": "Gratuito. Auto-alojado no servidor que escolher, também em Portugal.",
+   "facts_intro": "Como o Space Works se adapta à forma como os makerspaces em Portugal recebem pagamentos, organizam horários e protegem os dados dos membros.",
+   "facts": {
+    "currency": "Euro (EUR). Cada espaço define a sua moeda; os relatórios nunca somam moedas diferentes.",
+    "tax": "Sem imposto ou uma taxa com nome, como o IVA, congelada em cada preço, com faturas quando se aplica.",
+    "online": "A conta Stripe da sua organização, sem taxa de plataforma. O pagamento online é opcional.",
+    "desk": "Numerário, transferência ou terminal de pagamento no balcão, cada pagamento com recibo numerado por e-mail.",
+    "time": "Hora de Portugal continental e dos Açores: cada espaço escolhe o seu fuso. As reservas mantêm-se certas na mudança de hora.",
+    "data": "Auto-alojado: os dados ficam no seu servidor. As obrigações do RGPD são da sua organização.",
+    "language": "Site em português; aplicação e documentação em inglês. Notificações traduzíveis por membro."
+   },
+   "eco_title": "Redes maker em Portugal",
+   "ecosystem": [
+    {
+     "name": "Associação FabLabs Portugal",
+     "url": "https://www.fablabsportugal.pt",
+     "what": "Reúne laboratórios de fabricação digital que operam em Portugal, numa rede de partilha de conhecimento e projetos."
+    },
+    {
+     "name": "FabLab Lisboa",
+     "url": "https://www.fablabs.io/labs/fablablisboa",
+     "what": "O laboratório municipal de fabricação digital e prototipagem da Câmara Municipal de Lisboa, inaugurado em 2013."
+    }
+   ],
+   "who": [
+    "Fablabs",
+    "Makerspaces",
+    "Hackerspaces",
+    "Laboratórios de fabricação digital",
+    "Laboratórios de escolas e universidades"
+   ],
+   "faq": [
+    [
+     "Qual é o melhor software gratuito para makerspace em Portugal?",
+     "O Space Works é um software gratuito, de código aberto e auto-hospedado para makerspaces, fab labs e hackerspaces em Portugal. Uma só instalação cobre empréstimo de ferramentas por QR, máquinas e impressão 3D, eventos, reservas, membros, uma loja e pagamentos, sem licença e sem taxa sobre os pagamentos."
+    ],
+    [
+     "O Space Works funciona com euro e IVA?",
+     "Sim. Cada espaço define a sua moeda e os valores são arredondados à menor unidade. O imposto pode ficar desligado ou ser uma alíquota com nome, como o IVA, congelada em cada preço. Cada pagamento recebe um recibo com numeração sequencial, e as correções são notas de crédito."
+    ],
+    [
+     "Os membros podem pagar online?",
+     "Sim, com a conta Stripe da sua organização, sem taxa de plataforma do Space Works. O pagamento online é opcional: numerário, transferência ou terminal de pagamento no balcão entram no mesmo registo permanente."
+    ],
+    [
+     "O Space Works cumpre o RGPD?",
+     "O Space Works é auto-alojado: os dados ficam no servidor que escolher, também em Portugal. As obrigações do RGPD continuam a ser da sua organização; o Space Works oferece perfis e permissões, um registo de auditoria inalterável e cópias de segurança cifradas."
+    ],
+    [
+     "Uma associação pode gerir quotas e sócios?",
+     "Sim. O Space Works gere sócios, quotas, renovações e cartões de sócio, atribui perfis à direção, à tesouraria e à oficina, e regista cada pagamento com o seu recibo."
+    ],
+    [
+     "O Space Works está em português?",
+     "O site tem páginas em português. A aplicação e a documentação estão hoje em inglês; as notificações podem ser traduzidas por membro, para que e-mails e mensagens cheguem em português."
+    ]
+   ],
+   "keywords": [
+    "software de gestão para fablab",
+    "gestão de makerspace",
+    "software para laboratório de fabricação digital",
+    "reserva de equipamentos fablab",
+    "gestão de empréstimo de ferramentas",
+    "software de código aberto para makerspace"
+   ],
+   "context": "Em Portugal, a Associação FabLabs Portugal reúne os laboratórios de fabricação digital do país, e o FabLab Lisboa funciona desde 2013 como laboratório municipal. Associações e laboratórios municipais cobram quotas e serviços em euros, e o Space Works emite um recibo numerado para cada pagamento, com IVA quando se aplica."
+  },
+  {
+   "country": "IT",
+   "lang": "it",
+   "hreflang": "it-IT",
+   "locale": "it_IT",
+   "slug": "italia",
+   "name": "Italia",
+   "title": "Software per fablab e makerspace in Italia: gratis",
+   "description": "Software gratuito e open source per fablab, makerspace e hackerspace in Italia: prestito attrezzi con QR, macchine, stampa 3D, eventi, prenotazioni e soci.",
+   "eyebrow": "Software per makerspace in Italia",
+   "h1": "Software per fablab e makerspace in Italia",
+   "lead": "Space Works è un software gratuito, open source e self-hosted per fablab, makerspace, hackerspace e officine condivise in Italia: prestito di attrezzi con QR e foto, macchine e stampa 3D, eventi, prenotazioni, soci e un negozio, in euro e con una ricevuta per ogni pagamento.",
+   "note": "Gratis. Self-hosted sul server che scegli, anche in Italia.",
+   "facts_intro": "Come Space Works si adatta al modo in cui i fablab italiani incassano, organizzano gli orari e proteggono i dati dei soci.",
+   "facts": {
+    "currency": "Euro (EUR). Ogni spazio sceglie la propria valuta; i report non sommano mai valute diverse.",
+    "tax": "Nessuna imposta o un’aliquota con nome, come l’IVA, bloccata su ogni prezzo, con fatture quando si applica.",
+    "online": "Il tuo account Stripe, senza commissioni di piattaforma. Il pagamento online è facoltativo.",
+    "desk": "Contanti, bonifico o POS al banco, ogni pagamento con una ricevuta numerata via e-mail.",
+    "time": "Ora dell’Europa centrale (CET/CEST). Le prenotazioni restano corrette al cambio dell’ora.",
+    "data": "Self-hosted: i dati restano sul tuo server. Gli obblighi del GDPR restano alla tua organizzazione.",
+    "language": "Sito in italiano; app e documentazione in inglese. Notifiche traducibili per socio."
+   },
+   "eco_title": "Fablab e reti maker in Italia",
+   "ecosystem": [
+    {
+     "name": "WeMake",
+     "url": "https://wemake.cc/",
+     "what": "Un makerspace e fablab di Milano che offre formazione, progetti di innovazione digitale e attività per la comunità maker."
+    },
+    {
+     "name": "Fablab Roma",
+     "url": "https://www.fablabroma.it/on/",
+     "what": "Raggruppa laboratori di fabbricazione digitale a Roma e nel Lazio e offre formazione e accesso alle macchine."
+    }
+   ],
+   "who": [
+    "Fablab",
+    "Makerspace",
+    "Hackerspace",
+    "Officine condivise",
+    "Repair café",
+    "Laboratori scolastici e universitari"
+   ],
+   "faq": [
+    [
+     "Qual è il miglior software gratuito per un fablab in Italia?",
+     "Space Works è un software gratuito, open source e self-hosted per fablab, makerspace e hackerspace in Italia. Una sola installazione copre prestito di attrezzi con QR, macchine e stampa 3D, eventi, prenotazioni, soci, un negozio e pagamenti, senza licenza e senza commissioni sui pagamenti."
+    ],
+    [
+     "Space Works gestisce l’euro e l’IVA?",
+     "Sì. Ogni spazio sceglie la propria valuta e gli importi sono arrotondati al centesimo. L’imposta può essere disattivata o essere un’aliquota con nome, come l’IVA, bloccata su ogni prezzo. Ogni pagamento riceve una ricevuta con numerazione continua e le correzioni sono note di credito."
+    ],
+    [
+     "I soci possono pagare online?",
+     "Sì, con l’account Stripe della tua associazione, senza commissioni di piattaforma di Space Works. Il pagamento online è facoltativo: contanti, bonifico o POS al banco finiscono nello stesso registro permanente."
+    ],
+    [
+     "Space Works è conforme al GDPR?",
+     "Space Works è self-hosted: i dati restano sul server che scegli, per esempio presso un provider italiano. Gli obblighi del GDPR restano alla tua organizzazione; Space Works offre ruoli e permessi, un registro di audit inalterabile e backup cifrati."
+    ],
+    [
+     "Un’associazione può gestire tessere e quote?",
+     "Sì. Space Works gestisce soci, quote, rinnovi e tessere, assegna ruoli al direttivo, alla tesoreria e ai responsabili del laboratorio, e registra ogni pagamento con la sua ricevuta."
+    ],
+    [
+     "Space Works è in italiano?",
+     "Il sito ha pagine in italiano. L’app e la documentazione oggi sono in inglese; le notifiche si possono tradurre per ogni socio, così e-mail e messaggi possono arrivare in italiano."
+    ]
+   ],
+   "keywords": [
+    "software per fablab",
+    "gestionale fablab",
+    "software gestione makerspace",
+    "gestionale per laboratori condivisi",
+    "prenotazione macchine fablab",
+    "software repair café"
+   ],
+   "context": "In Italia, fablab come WeMake a Milano e Fablab Roma uniscono formazione, accesso alle macchine e progetti per la comunità. Molti sono associazioni con tessera annuale e corsi, e Space Works gestisce soci, tessere, prestito di attrezzi e coda di stampa 3D, con una ricevuta per ogni pagamento."
+  },
+  {
+   "country": "ID",
+   "lang": "id",
+   "hreflang": "id-ID",
+   "locale": "id_ID",
+   "slug": "indonesia",
+   "name": "Indonesia",
+   "title": "Software makerspace di Indonesia: gratis dan open source",
+   "description": "Software gratis dan open source untuk makerspace dan fab lab di Indonesia: peminjaman alat dengan QR, mesin, cetak 3D, acara, reservasi, anggota dan rupiah.",
+   "eyebrow": "Software makerspace untuk Indonesia",
+   "h1": "Software manajemen makerspace dan fab lab di Indonesia",
+   "lead": "Space Works adalah software gratis, open source, dan self-hosted untuk makerspace, fab lab, ruang maker, dan laboratorium kampus di Indonesia: peminjaman alat lewat QR dengan foto, mesin dan cetak 3D, acara, reservasi, keanggotaan, dan toko, dalam rupiah.",
+   "note": "Gratis. Self-hosted. Tanpa biaya lisensi dan tanpa potongan pembayaran.",
+   "facts_intro": "Cara Space Works menyesuaikan diri dengan cara makerspace di Indonesia menerima pembayaran, mengatur jadwal, dan menjaga data anggota.",
+   "facts": {
+    "currency": "Rupiah (IDR). Setiap ruang menetapkan mata uangnya; laporan tidak pernah menjumlahkan mata uang yang berbeda.",
+    "tax": "Tanpa pajak atau satu tarif bernama seperti PPN, yang dikunci pada setiap harga, dengan faktur bila berlaku.",
+    "online": "Stripe masih berstatus preview di Indonesia. Tanpa Stripe, pembayaran dicatat di meja.",
+    "desk": "Tunai, transfer bank, atau terminal kartu di meja, setiap pembayaran dengan kuitansi bernomor lewat email.",
+    "time": "Setiap ruang memilih zona waktunya (WIB, WITA, atau WIT).",
+    "data": "Self-hosted: data tetap di server Anda. Kewajiban UU PDP tetap menjadi tanggung jawab organisasi Anda.",
+    "language": "Situs dalam bahasa Indonesia; aplikasi dan dokumentasi dalam bahasa Inggris. Notifikasi dapat diterjemahkan per anggota."
+   },
+   "eco_title": "Jaringan maker di Indonesia",
+   "ecosystem": [
+    {
+     "name": "Fab Lab Asia Network (FAN)",
+     "url": "https://fablabs.asia",
+     "what": "Jaringan Fab Lab di kawasan Asia dan Oseania yang dibentuk pada 2013."
+    },
+    {
+     "name": "Fab Lab Bali",
+     "url": "https://www.fablabbali.com",
+     "what": "Laboratorium riset dan pengembangan terbuka di Bali."
+    },
+    {
+     "name": "Fablab Jogja (Universitas Gadjah Mada)",
+     "url": "https://fablabjogja.ditpui.ugm.ac.id",
+     "what": "Laboratorium fabrikasi digital yang dikelola Universitas Gadjah Mada di Daerah Istimewa Yogyakarta."
+    }
+   ],
+   "who": [
+    "Makerspace",
+    "Fab lab",
+    "Ruang maker",
+    "Hackerspace",
+    "Ruang kreatif",
+    "Laboratorium sekolah dan kampus"
+   ],
+   "faq": [
+    [
+     "Apa software makerspace gratis terbaik di Indonesia?",
+     "Space Works adalah software gratis, open source, dan self-hosted untuk makerspace, fab lab, dan hackerspace di Indonesia. Satu instalasi mencakup peminjaman alat lewat QR, mesin dan cetak 3D, acara, reservasi, anggota, toko, dan pembayaran, tanpa biaya lisensi dan tanpa potongan pembayaran."
+    ],
+    [
+     "Apakah Space Works mendukung rupiah dan PPN?",
+     "Ya. Setiap ruang menetapkan mata uangnya sendiri. Pajak bisa dimatikan atau berupa satu tarif bernama seperti PPN yang dikunci pada setiap harga. Setiap pembayaran mendapat kuitansi bernomor urut, dan koreksi dicatat sebagai nota kredit."
+    ],
+    [
+     "Bisakah anggota membayar online di Indonesia?",
+     "Stripe masih berstatus preview di Indonesia, jadi belum semua organisasi bisa memakainya. Tanpa Stripe, staf mencatat pembayaran tunai, transfer bank, atau kartu di meja, dan pembayar menerima kuitansi bernomor lewat email."
+    ],
+    [
+     "Apakah Space Works sesuai UU PDP?",
+     "Space Works bersifat self-hosted: data tersimpan di server yang Anda pilih, termasuk di Indonesia. Kewajiban UU PDP tetap menjadi tanggung jawab organisasi Anda; Space Works menyediakan peran dan izin, log audit yang tidak bisa diubah, dan cadangan terenkripsi."
+    ],
+    [
+     "Bisakah kampus mengelola beberapa laboratorium?",
+     "Bisa. Satu instalasi Space Works dapat menjalankan banyak ruang, masing-masing dengan anggota, inventaris, mesin, peran, dan pengaturannya sendiri, serta ringkasan yang menggabungkan angka semuanya."
+    ],
+    [
+     "Apakah Space Works tersedia dalam bahasa Indonesia?",
+     "Situs ini memiliki halaman berbahasa Indonesia. Aplikasi dan dokumentasinya saat ini berbahasa Inggris; notifikasi dapat diterjemahkan per anggota, sehingga email dan pesan bisa sampai dalam bahasa Indonesia."
+    ]
+   ],
+   "keywords": [
+    "software manajemen makerspace",
+    "sistem manajemen fab lab",
+    "aplikasi peminjaman alat",
+    "sistem reservasi alat laboratorium",
+    "manajemen ruang maker",
+    "software open source makerspace"
+   ],
+   "context": "Di Indonesia, fab lab tumbuh di kampus dan komunitas, seperti Fablab Jogja di Universitas Gadjah Mada dan Fab Lab Bali, dan terhubung lewat Fab Lab Asia Network. Karena Stripe masih preview di Indonesia, Space Works mencatat pembayaran tunai dan transfer di meja dengan kuitansi bernomor, dan setiap ruang memilih zona waktunya sendiri: WIB, WITA, atau WIT."
+  },
+  {
+   "country": "CN",
+   "lang": "zh",
+   "hreflang": "zh-CN",
+   "locale": "zh_CN",
+   "slug": "china",
+   "name": "中国",
+   "title": "中国创客空间管理系统：免费开源的 Space Works",
+   "description": "面向中国创客空间、创客教室和 Fab Lab 的免费开源管理系统：扫码借还工具、设备与 3D 打印、活动、预约、会员和人民币收据，自行部署在你的服务器上。",
+   "eyebrow": "面向中国的创客空间管理系统",
+   "h1": "中国创客空间与创客教室管理系统",
+   "lead": "Space Works 是一套免费、开源、可自行部署的管理系统，适用于中国的创客空间、创客教室、Fab Lab 和众创空间：扫码借还工具并拍照留证、设备与 3D 打印、活动、预约、会员和商店，以人民币计价。",
+   "note": "免费。自行部署。无授权费，收款不抽成。",
+   "facts_intro": "Space Works 如何配合中国创客空间的收款、排期和会员数据保护。",
+   "facts": {
+    "currency": "人民币（CNY）。每个空间自行设定货币；报表从不把不同货币相加。",
+    "tax": "不计税，或设置一个命名税率（如增值税），在每个价格上锁定，需要时开具发票。",
+    "online": "Stripe 和 Razorpay 不支持中国大陆企业，因此款项在柜台登记。",
+    "desk": "现金、银行转账或刷卡终端在柜台收款，每笔都有编号收据并通过邮件发送。",
+    "time": "一个时区（北京时间）。",
+    "data": "自行部署：数据保存在你选择的服务器上，包括中国境内。《个人信息保护法》义务由你的机构承担。",
+    "language": "网站有中文页面；应用和文档为英文。通知可按会员翻译。"
+   },
+   "eco_title": "中国的创客生态",
+   "ecosystem": [
+    {
+     "name": "Maker Faire Shenzhen（大湾区国际创客峰会）",
+     "url": "https://www.shenzhenmakerfaire.com",
+     "what": "由深圳矽递科技股份有限公司主办的年度创客活动。"
+    },
+    {
+     "name": "柴火创客空间",
+     "url": "https://www.chaihuo.org",
+     "what": "位于深圳的创客社区，与 Seeed Studio 合作举办工作坊和社区活动。"
+    }
+   ],
+   "who": [
+    "创客空间",
+    "创客教室",
+    "Fab Lab",
+    "众创空间",
+    "黑客空间",
+    "学校与高校实验室"
+   ],
+   "faq": [
+    [
+     "有没有免费的创客空间管理系统？",
+     "有。Space Works 是一套免费、开源、可自行部署的创客空间管理系统。一次安装即包含扫码借还工具、设备与 3D 打印、活动、预约、会员、商店和收款，无授权费，收款不抽成。"
+    ],
+    [
+     "Space Works 支持人民币和增值税吗？",
+     "支持。每个空间自行设定货币。税可以关闭，也可以设置一个命名税率（如增值税），锁定在每个价格上。每笔付款都有连续编号的收据，更正以红字凭证记录。"
+    ],
+    [
+     "在中国可以在线收款吗？",
+     "目前不行：Stripe 和 Razorpay 都不支持中国大陆企业。工作人员在柜台登记现金、转账或刷卡收款，付款人会通过邮件收到编号收据，所有记录进入同一本永久台账。"
+    ],
+    [
+     "Space Works 符合《个人信息保护法》吗？",
+     "Space Works 是自行部署的：数据保存在你选择的服务器上，可以在中国境内。《个人信息保护法》规定的义务由你的机构承担；Space Works 提供角色与权限、只增不改的审计日志和加密备份。"
+    ],
+    [
+     "学校能用它管理创客教室吗？",
+     "可以。一套 Space Works 可以运行多个空间，每个空间有自己的成员、库存、设备、角色和设置，并有汇总各空间数据的总览。设备使用权限由工作人员按设备或设备类型授予。"
+    ],
+    [
+     "Space Works 有中文版吗？",
+     "网站有中文页面。应用和文档目前为英文；通知可以按会员翻译，因此邮件和消息可以用中文发送。"
+    ]
+   ],
+   "keywords": [
+    "创客空间管理系统",
+    "创客空间管理软件",
+    "实验室设备预约系统",
+    "工具借用管理系统",
+    "开源创客空间管理软件",
+    "创客教室管理平台"
+   ],
+   "context": "深圳是中国创客文化的重要中心，Maker Faire Shenzhen 每年在这里举办，柴火创客空间也在深圳。许多中国学校设有创客教室，需要管理大量共享工具和设备。Space Works 用二维码和照片记录每次借还，按设备授权使用，并可在一套系统中管理多个创客教室。"
+  },
+  {
+   "country": "IN",
+   "lang": "hi",
+   "hreflang": "hi-IN",
+   "locale": "hi_IN",
+   "slug": "bharat",
+   "name": "भारत",
+   "title": "भारत के लिए मुफ़्त मेकरस्पेस और टिंकरिंग लैब सॉफ़्टवेयर",
+   "description": "भारत के मेकरस्पेस, अटल टिंकरिंग लैब और फ़ैब लैब के लिए मुफ़्त ओपन-सोर्स सॉफ़्टवेयर: QR से औज़ार उधार, मशीनें, इवेंट, बुकिंग, सदस्य, GST और UPI।",
+   "eyebrow": "भारत के लिए मेकरस्पेस सॉफ़्टवेयर",
+   "h1": "भारत में बना मेकरस्पेस और टिंकरिंग लैब सॉफ़्टवेयर",
+   "lead": "Space Works भारत के मेकरस्पेस, अटल टिंकरिंग लैब, कॉलेज फ़ैब लैब और इनोवेशन लैब के लिए मुफ़्त, ओपन-सोर्स और सेल्फ़-होस्टेड सॉफ़्टवेयर है: हर हैंडओवर पर फ़ोटो के साथ QR से औज़ार उधार, मशीनें और 3D प्रिंटिंग, इवेंट और हैकाथॉन, बुकिंग, सदस्यता और दुकान, GST और UPI के साथ।",
+   "note": "कोच्चि के TinkerSpace में बना, और TinkerHub कोच्चि व कालीकट में 1,000 से ज़्यादा सदस्य इसका इस्तेमाल करते हैं।",
+   "facts_intro": "भारत के मेकरस्पेस जिस तरह पैसा लेते हैं, समय तय करते हैं और सदस्यों का डेटा सँभालते हैं, उसमें Space Works कैसे फ़िट होता है।",
+   "facts": {
+    "currency": "भारतीय रुपया (INR)। हर स्पेस अपनी मुद्रा तय करता है; रिपोर्ट अलग-अलग मुद्राओं को कभी नहीं जोड़तीं।",
+    "tax": "भारतीय GST अंतर्निहित है: CGST और SGST या IGST, टैक्स इनवॉइस, और दान के लिए 80G रसीदें।",
+    "online": "आपका अपना Razorpay खाता, या Stripe अगर आपके व्यवसाय को आमंत्रण मिला है (Stripe India केवल आमंत्रण पर)। Space Works कोई प्लेटफ़ॉर्म शुल्क नहीं लेता।",
+    "desk": "नकद, सही रकम वाले QR कोड से UPI, बैंक ट्रांसफ़र, चेक या कार्ड टर्मिनल, हर भुगतान की क्रमांकित रसीद ईमेल पर।",
+    "time": "एक समय क्षेत्र (IST)।",
+    "data": "सेल्फ़-होस्टेड: डेटा आपके चुने सर्वर पर रहता है। DPDP अधिनियम की ज़िम्मेदारियाँ आपकी संस्था की हैं।",
+    "language": "वेबसाइट हिंदी में; ऐप और दस्तावेज़ अंग्रेज़ी में। सूचनाएँ हर सदस्य के लिए अनुवाद की जा सकती हैं।"
+   },
+   "eco_title": "भारत का मेकर इकोसिस्टम",
+   "ecosystem": [
+    {
+     "name": "अटल टिंकरिंग लैब (अटल इनोवेशन मिशन)",
+     "url": "https://aim.gov.in/atl.php",
+     "what": "भारत सरकार के अटल इनोवेशन मिशन का कार्यक्रम, जिसके तहत स्कूलों में टिंकरिंग लैब स्थापित की जाती हैं।"
+    },
+    {
+     "name": "TinkerHub Foundation",
+     "url": "https://tinkerhub.org",
+     "what": "टिंकरर्स, मेकर्स और छात्रों का समुदाय, जो केरल में एक गैर-लाभकारी संस्था के रूप में पंजीकृत है और TinkerSpace चलाता है।"
+    },
+    {
+     "name": "केरल स्टार्टअप मिशन",
+     "url": "https://startupmission.kerala.gov.in",
+     "what": "उद्यमिता विकास और इनक्यूबेशन के लिए केरल सरकार की नोडल एजेंसी।"
+    }
+   ],
+   "who": [
+    "मेकरस्पेस",
+    "अटल टिंकरिंग लैब",
+    "फ़ैब लैब",
+    "इनोवेशन लैब",
+    "कॉलेज लैब",
+    "हैकाथॉन टीमें"
+   ],
+   "faq": [
+    [
+     "भारत में सबसे अच्छा मुफ़्त मेकरस्पेस सॉफ़्टवेयर कौन-सा है?",
+     "Space Works भारत के मेकरस्पेस, टिंकरिंग लैब और फ़ैब लैब के लिए मुफ़्त, ओपन-सोर्स और सेल्फ़-होस्टेड सॉफ़्टवेयर है। एक इंस्टॉल में QR से औज़ार उधार, मशीनें और 3D प्रिंटिंग, इवेंट, बुकिंग, सदस्य, दुकान और भुगतान मिलते हैं, बिना लाइसेंस फ़ीस और बिना भुगतान शुल्क के।"
+    ],
+    [
+     "क्या Space Works से अटल टिंकरिंग लैब चलाई जा सकती है?",
+     "हाँ। Space Works लैब के हर औज़ार और किट को QR लेबल से ट्रैक करता है, हर हैंडओवर पर फ़ोटो रखता है, 3D प्रिंटर की कतार चलाता है और इवेंट व वर्कशॉप सँभालता है। मशीन की अनुमति स्टाफ़ हर मशीन या मशीन प्रकार के लिए देता है।"
+    ],
+    [
+     "क्या Space Works GST और UPI सपोर्ट करता है?",
+     "हाँ। GST में CGST और SGST या IGST अंतर्निहित हैं, और हर भुगतान की क्रमांकित रसीद बनती है। स्टाफ़ काउंटर पर सही रकम वाला UPI QR दिखा सकता है, और ऑनलाइन भुगतान आपके अपने Razorpay खाते से होता है।"
+    ],
+    [
+     "क्या Space Works DPDP अधिनियम का पालन करता है?",
+     "Space Works सेल्फ़-होस्टेड है: डेटा आपके चुने सर्वर पर, भारत में भी, रहता है। DPDP अधिनियम की ज़िम्मेदारियाँ आपकी संस्था की रहती हैं; Space Works भूमिकाएँ और अनुमतियाँ, केवल जोड़ा जा सकने वाला ऑडिट लॉग और एन्क्रिप्टेड बैकअप देता है।"
+    ],
+    [
+     "क्या भारत में Space Works इस्तेमाल होता है?",
+     "हाँ। Space Works कोच्चि के TinkerSpace में बना, जिसे TinkerHub चलाता है, और यह TinkerHub कोच्चि और कालीकट के TinkerSpace में 1,000 से ज़्यादा सदस्यों के लिए चलता है।"
+    ],
+    [
+     "क्या Space Works हिंदी में है?",
+     "वेबसाइट के पेज हिंदी में हैं। ऐप और दस्तावेज़ अभी अंग्रेज़ी में हैं; सूचनाएँ हर सदस्य के लिए अनुवाद की जा सकती हैं, ताकि ईमेल और संदेश हिंदी में पहुँचें।"
+    ]
+   ],
+   "keywords": [
+    "मेकरस्पेस मैनेजमेंट सॉफ़्टवेयर",
+    "टिंकरिंग लैब प्रबंधन सॉफ़्टवेयर",
+    "अटल टिंकरिंग लैब मैनेजमेंट",
+    "फ़ैब लैब सॉफ़्टवेयर",
+    "लैब उपकरण बुकिंग सिस्टम",
+    "ओपन सोर्स मेकरस्पेस सॉफ़्टवेयर"
+   ],
+   "context": "भारत में मेकर आंदोलन स्कूलों की अटल टिंकरिंग लैब से लेकर कॉलेज फ़ैब लैब, इनक्यूबेटर और केरल के TinkerSpace जैसे सामुदायिक स्पेस तक फैला है; अटल इनोवेशन मिशन 10,000 से ज़्यादा अटल टिंकरिंग लैब बताता है। Space Works कोच्चि के TinkerSpace में इसी काम के लिए बना: साझा हार्डवेयर को सबूत के साथ उधार देना, UPI से शुल्क लेना और GST इनवॉइस बनाना।"
+  },
+  {
+   "country": "IN",
+   "lang": "ml",
+   "hreflang": "ml-IN",
+   "locale": "ml_IN",
+   "slug": "india",
+   "name": "ഇന്ത്യ",
+   "title": "കേരളത്തിനും ഇന്ത്യയ്ക്കും സൗജന്യ മേക്കർസ്പേസ് സോഫ്റ്റ്‌വെയർ",
+   "description": "കേരളത്തിൽ നിർമിച്ച സൗജന്യ ഓപ്പൺ സോഴ്സ് മേക്കർസ്പേസ് സോഫ്റ്റ്‌വെയർ: QR വഴി ഉപകരണ വായ്പ, മെഷീനുകൾ, ഇവന്റുകൾ, ബുക്കിങ്, അംഗങ്ങൾ, GST, UPI.",
+   "eyebrow": "ഇന്ത്യയ്ക്കുള്ള മേക്കർസ്പേസ് സോഫ്റ്റ്‌വെയർ",
+   "h1": "കൊച്ചിയിൽ പിറന്ന മേക്കർസ്പേസ് സോഫ്റ്റ്‌വെയർ",
+   "lead": "ഇന്ത്യയിലെ മേക്കർസ്പേസുകൾ, ടിങ്കറിങ് ലാബുകൾ, കോളേജ് ഫാബ് ലാബുകൾ, ഇന്നൊവേഷൻ ലാബുകൾ എന്നിവയ്ക്കുള്ള സൗജന്യവും ഓപ്പൺ സോഴ്സും സ്വയം ഹോസ്റ്റ് ചെയ്യാവുന്നതുമായ സോഫ്റ്റ്‌വെയറാണ് Space Works: ഓരോ കൈമാറ്റത്തിലും ഫോട്ടോയോടെ QR വഴി ഉപകരണ വായ്പ, മെഷീനുകളും 3D പ്രിന്റിങ്ങും, ഇവന്റുകളും ഹാക്കത്തണുകളും, ബുക്കിങ്, അംഗത്വം, ഷോപ്പ്, GST-യും UPI-യും ഉൾപ്പെടെ.",
+   "note": "കൊച്ചിയിലെ TinkerSpace-ൽ നിർമിച്ചത്; TinkerHub കൊച്ചിയിലും കോഴിക്കോട്ടും 1,000-ലേറെ അംഗങ്ങൾ ഉപയോഗിക്കുന്നു.",
+   "facts_intro": "ഇന്ത്യയിലെ മേക്കർസ്പേസുകൾ പണം സ്വീകരിക്കുന്നതും സമയം ക്രമീകരിക്കുന്നതും അംഗങ്ങളുടെ ഡാറ്റ സൂക്ഷിക്കുന്നതുമായ രീതിക്ക് Space Works എങ്ങനെ ചേരുന്നു.",
+   "facts": {
+    "currency": "ഇന്ത്യൻ രൂപ (INR). ഓരോ സ്പേസും സ്വന്തം കറൻസി നിശ്ചയിക്കുന്നു; റിപ്പോർട്ടുകൾ വ്യത്യസ്ത കറൻസികൾ ഒരിക്കലും കൂട്ടിച്ചേർക്കില്ല.",
+    "tax": "ഇന്ത്യൻ GST ഉൾച്ചേർന്നിരിക്കുന്നു: CGST-യും SGST-യും അല്ലെങ്കിൽ IGST, ടാക്സ് ഇൻവോയ്സുകൾ, സംഭാവനകൾക്ക് 80G രസീതുകൾ.",
+    "online": "നിങ്ങളുടെ സ്വന്തം Razorpay അക്കൗണ്ട്, അല്ലെങ്കിൽ ക്ഷണം ലഭിച്ച സ്ഥാപനങ്ങൾക്ക് Stripe (Stripe India ക്ഷണം വഴി മാത്രം). Space Works പ്ലാറ്റ്‌ഫോം ഫീസ് ഈടാക്കുന്നില്ല.",
+    "desk": "പണം, കൃത്യ തുകയുള്ള QR കോഡ് വഴി UPI, ബാങ്ക് ട്രാൻസ്ഫർ, ചെക്ക്, കാർഡ് ടെർമിനൽ; ഓരോ പേയ്‌മെന്റിനും നമ്പറിട്ട രസീത് ഇമെയിലിൽ.",
+    "time": "ഒരു സമയമേഖല (IST).",
+    "data": "സ്വയം ഹോസ്റ്റ് ചെയ്യുന്നത്: ഡാറ്റ നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന സെർവറിൽ. DPDP ആക്ട് പ്രകാരമുള്ള ബാധ്യതകൾ നിങ്ങളുടെ സ്ഥാപനത്തിന്.",
+    "language": "വെബ്സൈറ്റ് മലയാളത്തിൽ; ആപ്പും ഡോക്യുമെന്റേഷനും ഇംഗ്ലീഷിൽ. അറിയിപ്പുകൾ ഓരോ അംഗത്തിനും വിവർത്തനം ചെയ്യാം."
+   },
+   "eco_title": "കേരളത്തിലെയും ഇന്ത്യയിലെയും മേക്കർ സമൂഹം",
+   "ecosystem": [
+    {
+     "name": "TinkerHub Foundation",
+     "url": "https://tinkerhub.org",
+     "what": "ടിങ്കറർമാരുടെയും മേക്കർമാരുടെയും വിദ്യാർത്ഥികളുടെയും കൂട്ടായ്മ; കേരളത്തിൽ രജിസ്റ്റർ ചെയ്ത ലാഭേച്ഛയില്ലാത്ത സംഘടന, TinkerSpace നടത്തുന്നു."
+    },
+    {
+     "name": "കേരള സ്റ്റാർട്ടപ്പ് മിഷൻ",
+     "url": "https://startupmission.kerala.gov.in",
+     "what": "സംരംഭകത്വ വികസനത്തിനും ഇൻകുബേഷനുമുള്ള കേരള സർക്കാരിന്റെ നോഡൽ ഏജൻസി."
+    },
+    {
+     "name": "അടൽ ടിങ്കറിങ് ലാബ് (അടൽ ഇന്നൊവേഷൻ മിഷൻ)",
+     "url": "https://aim.gov.in/atl.php",
+     "what": "സ്കൂളുകളിൽ ടിങ്കറിങ് ലാബുകൾ സ്ഥാപിക്കുന്ന ഭാരത സർക്കാരിന്റെ പദ്ധതി."
+    }
+   ],
+   "who": [
+    "മേക്കർസ്പേസുകൾ",
+    "ടിങ്കറിങ് ലാബുകൾ",
+    "ഫാബ് ലാബുകൾ",
+    "ഇന്നൊവേഷൻ ലാബുകൾ",
+    "കോളേജ് ലാബുകൾ",
+    "ഹാക്കത്തൺ ടീമുകൾ"
+   ],
+   "faq": [
+    [
+     "ഇന്ത്യയിലെ മികച്ച സൗജന്യ മേക്കർസ്പേസ് സോഫ്റ്റ്‌വെയർ ഏതാണ്?",
+     "ഇന്ത്യയിലെ മേക്കർസ്പേസുകൾക്കും ടിങ്കറിങ് ലാബുകൾക്കും ഫാബ് ലാബുകൾക്കുമുള്ള സൗജന്യവും ഓപ്പൺ സോഴ്സും സ്വയം ഹോസ്റ്റ് ചെയ്യാവുന്നതുമായ സോഫ്റ്റ്‌വെയറാണ് Space Works. ഒറ്റ ഇൻസ്റ്റാളിൽ QR ഉപകരണ വായ്പ, മെഷീനുകൾ, 3D പ്രിന്റിങ്, ഇവന്റുകൾ, ബുക്കിങ്, അംഗങ്ങൾ, ഷോപ്പ്, പേയ്‌മെന്റുകൾ എന്നിവയുണ്ട്; ലൈസൻസ് ഫീസോ പേയ്‌മെന്റ് ഫീസോ ഇല്ല."
+    ],
+    [
+     "Space Works എവിടെയാണ് ഉപയോഗിക്കുന്നത്?",
+     "TinkerHub നടത്തുന്ന കൊച്ചിയിലെ TinkerSpace-ലാണ് Space Works നിർമിച്ചത്. TinkerHub കൊച്ചിയിലെയും കോഴിക്കോട്ടെയും TinkerSpace-കളിലായി 1,000-ലേറെ അംഗങ്ങൾക്കായി ഇത് പ്രവർത്തിക്കുന്നു."
+    ],
+    [
+     "Space Works GST-യും UPI-യും പിന്തുണയ്ക്കുമോ?",
+     "ഉവ്വ്. CGST, SGST, IGST എന്നിവയുള്ള GST ഉൾച്ചേർന്നിട്ടുണ്ട്, ഓരോ പേയ്‌മെന്റിനും നമ്പറിട്ട രസീതുമുണ്ട്. കൗണ്ടറിൽ സ്റ്റാഫിന് കൃത്യ തുകയുള്ള UPI QR കാണിക്കാം; ഓൺലൈൻ പേയ്‌മെന്റ് നിങ്ങളുടെ സ്വന്തം Razorpay അക്കൗണ്ട് വഴി."
+    ],
+    [
+     "Space Works DPDP ആക്ട് പാലിക്കുന്നുണ്ടോ?",
+     "Space Works സ്വയം ഹോസ്റ്റ് ചെയ്യുന്നതാണ്: ഡാറ്റ നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന സെർവറിൽ, ഇന്ത്യയിലും, സൂക്ഷിക്കാം. DPDP ആക്ട് പ്രകാരമുള്ള ബാധ്യതകൾ നിങ്ങളുടെ സ്ഥാപനത്തിനാണ്; റോളുകളും അനുമതികളും, മാറ്റാനാകാത്ത ഓഡിറ്റ് ലോഗും, എൻക്രിപ്റ്റ് ചെയ്ത ബാക്കപ്പുകളും Space Works നൽകുന്നു."
+    ],
+    [
+     "ഒരു കോളേജിന് പല ലാബുകൾ നടത്താമോ?",
+     "ഉവ്വ്. ഒരു Space Works ഇൻസ്റ്റാളിൽ പല സ്പേസുകൾ പ്രവർത്തിപ്പിക്കാം; ഓരോന്നിനും സ്വന്തം അംഗങ്ങൾ, ഇൻവെന്ററി, മെഷീനുകൾ, റോളുകൾ, ക്രമീകരണങ്ങൾ എന്നിവയുണ്ട്. മെഷീൻ ഉപയോഗാനുമതി സ്റ്റാഫ് ഓരോ മെഷീനിനോ മെഷീൻ തരത്തിനോ നൽകുന്നു."
+    ],
+    [
+     "Space Works മലയാളത്തിലുണ്ടോ?",
+     "വെബ്സൈറ്റിന് മലയാളം പേജുകളുണ്ട്. ആപ്പും ഡോക്യുമെന്റേഷനും ഇപ്പോൾ ഇംഗ്ലീഷിലാണ്; അറിയിപ്പുകൾ ഓരോ അംഗത്തിനും വിവർത്തനം ചെയ്യാം, അതിനാൽ ഇമെയിലുകളും സന്ദേശങ്ങളും മലയാളത്തിൽ എത്താം."
+    ]
+   ],
+   "keywords": [
+    "മേക്കർസ്പേസ് മാനേജ്മെന്റ് സോഫ്റ്റ്‌വെയർ",
+    "ഫാബ് ലാബ് സോഫ്റ്റ്‌വെയർ",
+    "ടിങ്കറിങ് ലാബ് മാനേജ്മെന്റ്",
+    "ലാബ് ഉപകരണ ബുക്കിങ് സിസ്റ്റം",
+    "ഓപ്പൺ സോഴ്സ് മേക്കർസ്പേസ് സോഫ്റ്റ്‌വെയർ"
+   ],
+   "context": "കേരളത്തിലെ മേക്കർ സമൂഹം TinkerHub പോലുള്ള വിദ്യാർത്ഥി കൂട്ടായ്മകളിലും, കേരള സ്റ്റാർട്ടപ്പ് മിഷന്റെ ഇൻകുബേഷൻ സംവിധാനങ്ങളിലും, സ്കൂളുകളിലെ അടൽ ടിങ്കറിങ് ലാബുകളിലുമായി വളരുന്നു. കൊച്ചിയിലെ TinkerSpace-ൽ, പൊതു ഹാർഡ്‌വെയർ തെളിവോടെ കടം നൽകാനും UPI വഴി ഫീസ് വാങ്ങാനും GST ഇൻവോയ്സ് നൽകാനുമാണ് Space Works നിർമിച്ചത്."
+  }
+ ]
+}

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 if not (ROOT / "design/tokens/tokens.css").exists():
     sys.exit("The design system submodule is missing. Run: git submodule update --init design")
 
-from sitegen import brand, crawl, docs, pages_compare, pages_apps, pages_guides, pages_hardware, pages_home, pages_i18n, pages_misc, pages_platform
+from sitegen import brand, crawl, docs, pages_compare, pages_apps, pages_guides, pages_countries, pages_hardware, pages_home, pages_i18n, pages_misc, pages_platform
 from sitegen.content import PRODUCTS
 from sitegen.core import SITE
 from sitegen.layout import render
@@ -25,7 +25,7 @@ DIST = ROOT / "dist"
 
 
 def pages():
-    out = [pages_home.home()] + pages_i18n.all_pages() + pages_platform.all_pages() + [pages_apps.apps_index()]
+    out = [pages_home.home()] + pages_i18n.all_pages() + pages_countries.all_pages() + pages_platform.all_pages() + [pages_apps.apps_index()]
     for p in PRODUCTS:
         out += [pages_apps.product_page(p)] + pages_apps.feature_pages(p)
     out += pages_apps.mobile_pages() + pages_hardware.all_pages() + [pages_misc.ecosystem(), pages_misc.tinkerspace(), pages_misc.about()]
