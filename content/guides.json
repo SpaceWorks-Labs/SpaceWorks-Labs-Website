@@ -347,7 +347,7 @@
           "body": "None by brand yet. Space Works Machines ships Manual and Simulated connections today, with OctoPrint, Moonraker/Klipper, Bambu Lab and PrusaLink connections coming soon. The Space Works hub ships a signed enrolled-printer protocol, so an adapter you build can pull approved jobs and report start, finish or failure.",
           "links": [
             {"label": "Printer connections", "href": "/machines/printer-connections/"},
-            {"label": "3D printer connections and status", "href": "/hardware/3d-printer-connections/"}
+            {"label": "Universal device adapters, 3D printers included", "href": "/hardware/universal-device-adapters/"}
           ]
         },
         {
@@ -805,7 +805,7 @@
           "heading": "What is the Device Adapter API?",
           "body": "It is a vendor-neutral contract that separate programs next to hardware use to talk to Space Works. A bridge enrols with a one-time token, signs every request and sends heartbeats, and enrolled printers, label printers, shelf pointers and kiosks each work under their own switches. Space Works stores, shows and notifies, while automation stays in the adapter, and no vendor adapters, firmware or devices ship.",
           "links": [
-            {"label": "Device Adapter API", "href": "/hardware/device-adapter-api/"},
+            {"label": "Universal device adapters", "href": "/hardware/universal-device-adapters/"},
             {"label": "Connected devices", "href": "/platform/devices/"}
           ]
         },
@@ -813,7 +813,7 @@
           "heading": "Which 3D printers connect today?",
           "body": "Space Works Machines ships Manual and Simulated connections, and OctoPrint, Moonraker/Klipper, Bambu Lab and PrusaLink connections are coming soon. The hub's enrolled-printer protocol is ready for adapters you build.",
           "links": [
-            {"label": "3D printer connections", "href": "/hardware/3d-printer-connections/"}
+            {"label": "Machine printer connections", "href": "/machines/printer-connections/"}
           ]
         },
         {

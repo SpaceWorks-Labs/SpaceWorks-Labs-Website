@@ -45,13 +45,15 @@
       "summary": "Instead of a fixed list of supported brands, Space Works publishes one universal contract. An adapter sits next to the hardware, signs every request with its own Ed25519 key, declares the capabilities it really implements and manages many machines, shelves or doors through explicit bindings. Space Works stays the system of record: access decisions, sessions, jobs, usage and faults all run through the same workflows and audit trail as the rest of the platform, so a 3D printer, a laser cutter, a CNC router or a door controller you wire up yourself behaves like a first-class part of your space.",
       "items": [
         "One contract for every vendor: Bambu, Prusa, OctoPrint, Klipper, laser and CNC controllers, shelf pointers and door controllers all speak the same Device Adapter API v1.",
+        "3D printers are machines like any other: an adapter can lease approved print jobs, fetch the file, report progress and send back measured filament use, and the same works for lasers and CNC routers.",
         "Status and telemetry use one normalised set of states (idle, preparing, running, paused, finished, failed, error, offline, maintenance) with progress, ETA and typed error codes.",
         "Job dispatch and file fetch let an adapter lease approved machine jobs, report progress and send a terminal report with measured consumption back to the machine-service workflow.",
         "Staff controls (pause, resume, cancel, power) travel as audited commands with a lease, an acknowledgement and a result.",
         "Access for machines and doors: a member's card QR, NFC tag or PIN is sent to Space Works, which decides with the real permission, induction and session rules and answers allow or deny with a reason and a time limit.",
         "Metered sessions and usage logs, consumable levels and runout, sensor readings and alarms, scans and maintenance faults all arrive as typed, append-only events.",
         "Shelf pointers, label printing, camera watch over WebRTC with no recording by default, kiosk self-checkout, an offline access cache, remote config and time sync are capabilities an adapter can choose to implement.",
-        "Every command, event and payload has a published JSON Schema, generated from the same registry the server validates with, and a conformance kit proves an adapter before it goes live."
+        "Every command, event and payload has a published JSON Schema, generated from the same registry the server validates with, and a conformance kit proves an adapter before it goes live.",
+        "The standalone Space Works Machines app has its own printer connections: manual and a simulated printer ship today, and OctoPrint, Moonraker/Klipper, Bambu Lab and PrusaLink are listed as coming soon."
       ],
       "how": [
         "Turn on Device adapters for the space (machines.integrations, off by default) and enrol a bridge from Machines, then Device adapters; the bridge keeps its private Ed25519 key.",
@@ -97,8 +99,6 @@
         "open source machine integration"
       ],
       "related": [
-        "device-adapter-api",
-        "3d-printer-connections",
         "shelf-pointer",
         "kiosk-stations",
         "label-printers"
@@ -108,7 +108,7 @@
         "hub",
         "machines"
       ],
-      "status_note": "The Device Adapter API, its schemas, the staff console and the conformance kit ship in Space Works; adapters for specific brands are separate programs you build or install, and none is bundled yet."
+      "status_note": "Universal device adapters connect any machine, including 3D printers, laser cutters and CNC routers, plus doors, scanners and sensors. The Device Adapter API, its schemas, the staff console and the conformance kit ship in Space Works; brand adapters such as Bambu Lab, Prusa, OctoPrint and Klipper are separate bridges, and none is bundled yet. Space Works Machines ships manual and simulated printer connections today, with OctoPrint, Moonraker, Bambu Lab and PrusaLink coming soon."
     },
     {
       "slug": "qr-scanning",
@@ -379,7 +379,7 @@
       "related": [
         "qr-scanning",
         "photo-evidence",
-        "device-adapter-api",
+        "universal-device-adapters",
         "offline-check-in-and-door-stations"
       ]
     },
@@ -518,73 +518,6 @@
       ]
     },
     {
-      "slug": "device-adapter-api",
-      "name": "Device Adapter API",
-      "status": "shipped",
-      "products": [
-        "hub"
-      ],
-      "status_note": "The signed Device Adapter API, its JSON Schemas, conformance kit and staff console ship; no vendor adapters, firmware or devices ship.",
-      "title": "Device Adapter API for makerspace hardware | Space Works",
-      "description": "A signed, vendor-neutral API for bridges next to printers, doors, shelves and kiosks. Space Works ships the API and staff console; you build the adapters.",
-      "h1": "A signed Device Adapter API for makerspace hardware",
-      "definition": "The Space Works Device Adapter API is a vendor-neutral, Ed25519-signed contract that lets a small bridge program next to your hardware report status and receive commands, while Space Works stays the system of record.",
-      "summary": "An adapter sits next to a printer, door, shelf pointer or kiosk, calls out to Space Works over signed requests and manages many targets through explicit bindings. Space Works ships the contract, the JSON Schemas, a conformance kit and the staff console. Vendor adapters live in their own repositories and you or others write them. Space Works stores, shows and notifies; automation rules run in the adapter.",
-      "items": [
-        "Each adapter generates its own Ed25519 key, enrols once with a one-time token and signs every request with a timestamp, single-use nonce and body hash; there is no bearer token.",
-        "Bindings join an adapter to a machine, machine type, storage location, item, box, door or the whole space, with only the capabilities it declared.",
-        "Capabilities cover status and telemetry, events, job dispatch and file fetch, pause, resume, cancel and power controls, access decisions, sessions, usage, consumables and maintenance reports.",
-        "Access decisions for card QR, NFC tag or PIN are made by the server with the existing permission, induction and session rules; the adapter must fail closed when offline.",
-        "With the offline cache on, a door adapter gets a signed list of allowed members that holds only hashed NFC identifiers and lasts 15 minutes by default.",
-        "Camera watch runs only while someone watches, with listen-only audio by default, plus timelapses, detections and telemetry charts.",
-        "Everything is off until the space switches on device adapters, and each capability has its own child switch.",
-        "A conformance kit with a signed client and mock adapter checks replay protection, idempotency and command leases against a dev server."
-      ],
-      "how": [
-        "Switch on device adapters for the space, then enrol a bridge and copy its one-time token.",
-        "Your adapter generates its key, completes enrolment and calls hello with the capabilities it implements.",
-        "Bind the adapter to machines, shelves, doors or the space on its Bindings tab.",
-        "The adapter polls, reports status and executes leased commands; staff watch and control it from the console."
-      ],
-      "roles": [
-        {
-          "name": "Staff who manage devices",
-          "can": "Enrol, bind, revoke and control adapters, with controls audited under their name."
-        },
-        {
-          "name": "Adapter developer",
-          "can": "Build a bridge in any language against the published schemas and prove it with the conformance kit."
-        }
-      ],
-      "faqs": [
-        {
-          "q": "Does Space Works ship adapters for printers or door locks?",
-          "a": "No. Space Works ships the Device Adapter API, schemas, conformance kit and staff console; vendor adapters for printers, doors or shelf pointers are separate programs you build."
-        },
-        {
-          "q": "Does Space Works have built-in NFC, RFID, door lock or MQTT support?",
-          "a": "No. Space Works has no built-in NFC reader, RFID, door lock or MQTT integration; an adapter you build can forward scans and request access decisions, and the offline access cache stores NFC identifiers only as hashes."
-        },
-        {
-          "q": "How does a Space Works adapter authenticate?",
-          "a": "A Space Works adapter signs every request with its own Ed25519 key, a fresh nonce and a timestamp within 300 seconds of the server clock; replays are refused."
-        }
-      ],
-      "keywords": [
-        "makerspace hardware integration api",
-        "3d printer bridge api",
-        "door access control api makerspace",
-        "ed25519 signed device api",
-        "fabman bridge alternative"
-      ],
-      "related": [
-        "shelf-pointer",
-        "3d-printer-connections",
-        "kiosk-stations",
-        "label-printers"
-      ]
-    },
-    {
       "slug": "shelf-pointer",
       "name": "Shelf pointer",
       "status": "planned",
@@ -640,73 +573,8 @@
         "ws2812 pick to light inventory"
       ],
       "related": [
-        "device-adapter-api",
+        "universal-device-adapters",
         "qr-labels-and-sheets"
-      ]
-    },
-    {
-      "slug": "3d-printer-connections",
-      "name": "3D printer connections",
-      "status": "planned",
-      "products": [
-        "hub",
-        "machines"
-      ],
-      "status_note": "The hub's enrolled-printer protocol and the Machines Manual and Simulated connections ship; OctoPrint, Moonraker/Klipper, Bambu Lab and PrusaLink are coming soon.",
-      "title": "3D printer connections and job tracking | Space Works",
-      "description": "Link 3D printers to Space Works jobs: a signed printer protocol in the hub, plus Manual and Simulated connections in Machines; brand adapters are coming soon.",
-      "h1": "Connect 3D printers to your print job queue",
-      "definition": "3D printer connections in Space Works link a printer to the print job workflow, so a connected printer can pull approved jobs and report progress and results.",
-      "summary": "Print requests, quotes and the job queue work today without any printer connection. For connected printing, the hub defines a signed protocol that an enrolled printer uses to pull its jobs and report measured use, and Space Works Machines has an adapter layer for printer connections. No ready-made connection to a printer brand ships yet, so this page is marked planned.",
-      "items": [
-        "In the hub, an enrolled printer has its own signing key and, when device adapters are on, pulls approved jobs for its bound machines.",
-        "The printer reports started, finished or failed through the same machine-service workflow staff use, with filament and other consumables measured on completion.",
-        "Each heartbeat can carry a small status snapshot: state, progress, temperatures and spool levels.",
-        "A device can report what happened but cannot approve a job, skip evidence or appear in the audit log as a person.",
-        "Space Works Machines ships a Manual connection for machines run by hand and a Simulated printer that supports pause, resume, cancel and an injected error.",
-        "A Machines background job polls each enabled connection every 15 seconds, keeps job progress and completes or fails the job when the print ends.",
-        "OctoPrint, Moonraker/Klipper, Bambu Lab and PrusaLink appear in Machines as coming soon and cannot be enabled yet."
-      ],
-      "how": [
-        "Members send print requests and staff review, quote and accept them in the job queue.",
-        "To try connected printing, add a Simulated connection to a machine in Space Works Machines.",
-        "In the hub, enrol a printer device you have built and bind it to a machine.",
-        "Follow job progress and results in the queue; brand connections will appear as they are built and tested."
-      ],
-      "roles": [
-        {
-          "name": "Machine manager",
-          "can": "Set up a machine's printer connection and enrol printer devices."
-        },
-        {
-          "name": "Operator",
-          "can": "Run print jobs and watch their progress in the queue."
-        }
-      ],
-      "faqs": [
-        {
-          "q": "Does Space Works connect to OctoPrint or Bambu Lab printers?",
-          "a": "Not yet. Space Works Machines lists OctoPrint, Moonraker/Klipper, Bambu Lab and PrusaLink as coming soon; only the Manual and Simulated connections can be enabled today."
-        },
-        {
-          "q": "Can I run a 3D print queue in Space Works without a printer connection?",
-          "a": "Yes. Space Works print requests, quotes and the job queue work without any connection; staff update jobs by hand."
-        },
-        {
-          "q": "How would a printer connect to the Space Works hub?",
-          "a": "A printer connects to the Space Works hub as an enrolled, signed device that pulls approved jobs and reports results, using the published printer protocol or the Device Adapter API."
-        }
-      ],
-      "keywords": [
-        "3d printer queue software",
-        "octoprint makerspace integration",
-        "bambu lab print farm management",
-        "klipper print job tracking",
-        "3d print request system"
-      ],
-      "related": [
-        "device-adapter-api",
-        "label-printers"
       ]
     },
     {
@@ -772,7 +640,7 @@
       "related": [
         "qr-labels-and-sheets",
         "id-cards-and-badges",
-        "device-adapter-api"
+        "universal-device-adapters"
       ]
     },
     {

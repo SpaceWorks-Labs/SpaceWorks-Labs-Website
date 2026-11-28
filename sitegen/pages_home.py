@@ -191,8 +191,11 @@ def home():
                   ("Used at", f'<a href="/tinkerspace/">TinkerHub Kochi and TinkerHub Calicut</a>, {e(DEPLOYMENTS["members"])} members'),
                   ("Source", f'<a href="{gh(HUB["repo"])}">github.com/SpaceWorks-Labs/SpaceWorks</a>')]
     summary = b.section("what", "Space Works in one paragraph", f'<p class="lead answer">{e(HUB["definition"])}</p>' + b.facts(facts_rows), eyebrow="What is Space Works?")
-    mobile = b.section("mobile", "Take it to the workshop floor", b.cards([{"href": "/mobile/", "title": "Space Works for Android and iOS", "text": MOBILE["definition"], "tag": pill("in development")}] +
-                       [{"href": f"/mobile/{f['slug']}/", "title": f["name"], "text": f["definition"]} for f in MOBILE["features"][:2]], "cards-3"), eyebrow="Mobile apps", alt=True) if MOBILE else ""
+    mobile = b.section("mobile", "Take it to the workshop floor", (
+        f'<div class="mobile-one"><div><span class="pill pill-info">In development</span><h3>Space Works for Android and iOS</h3>'
+        f'<p class="para">{e(MOBILE["definition"])}</p><p class="more">{b.btn("About the mobile app", "/mobile/")}</p></div>'
+        f'<ul class="mobile-feats">' + "".join(f'<li><a href="/mobile/{f["slug"]}/"><strong>{e(f["name"])}</strong><span>{e(f["definition"])}</span></a></li>' for f in MOBILE["features"]) + "</ul></div>"),
+        eyebrow="One mobile app", alt=True) if MOBILE else ""
     learn = b.section("learn", "Learn it, then run it", b.cards([
         {"href": "/docs/", "title": "Documentation", "text": "Every guide for the platform, the six apps and the mobile apps: getting started, modules, role manuals, self-hosting and APIs.", "tone": "teal"},
         {"href": "/guides/makerspace-management-software/", "title": "What makerspace software should do", "text": "An answer-first guide to makerspace management: what it covers, who it is for and why self-host it.", "tone": "sky"},

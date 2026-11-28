@@ -485,7 +485,7 @@ a.card[data-tone="teal"]:hover { border-top-color: var(--brand-maker-teal); }
   mask-image: url('/brand/symbol-one-colour-ink.svg'), linear-gradient(90deg, black, transparent 30%, transparent 70%, black);
   -webkit-mask-size: 172px 160px, 100% 100%; mask-size: 172px 160px, 100% 100%;
   -webkit-mask-repeat: repeat, no-repeat; mask-repeat: repeat, no-repeat; -webkit-mask-composite: source-in; mask-composite: intersect; }
-:root.dark .sw-land-pattern { background-color: rgb(var(--color-muted)); opacity: 0.06; }
+:root.dark .sw-land-pattern { background-color: rgb(var(--color-ink)); opacity: 0.09; }
 @media (max-width: 767px) { .sw-land-pattern { -webkit-mask-size: 120px 112px, 100% 100%; mask-size: 120px 112px, 100% 100%; opacity: 0.035; } }
 
 /* Home hero, centred like the design-system landing: box, badge, title, lede, one orange action. */
@@ -635,3 +635,38 @@ a.card:hover, a.card[data-tone]:hover { background: rgb(var(--color-hover)); bor
 .home a.card:hover, .home .tile-link:hover, .home .dep-list a:hover, .home .area:hover { background: rgb(var(--color-line)); }
 .home .area:has(input:checked) { background: rgb(var(--color-accent-soft)); }
 .home .explorer-tabs [role="tab"]:not([aria-selected="true"]) { background: rgb(var(--color-hover)); border-color: transparent; }
+
+.mobile-one { display: grid; gap: 32px; }
+@media (min-width: 960px) { .mobile-one { grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; } }
+.mobile-one h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.75rem; margin: 14px 0 10px; }
+.mobile-feats { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.mobile-feats a { display: grid; gap: 4px; padding: 16px 18px; border-radius: 12px; text-decoration: none; color: rgb(var(--color-ink)); background: rgb(var(--color-hover)); margin-bottom: 8px; }
+.mobile-feats a:hover { background: rgb(var(--color-line)); color: rgb(var(--color-ink)); }
+.mobile-feats span { color: rgb(var(--color-muted)); font-size: 0.9375rem; }
+
+/* ── One rhythm for every page (design/tokens/contract.json spacing scale: 16 / 24 / 32 / 48 / 64) ───────────────── */
+:root { --space-section: 64px; --space-head: 40px; --space-hero-top: 48px; --space-hero-bottom: 64px; }
+@media (min-width: 768px) { :root { --space-section: 96px; --space-head: 48px; --space-hero-top: 64px; --space-hero-bottom: 96px; } }
+.section { padding-block: var(--space-section); }
+.section-tight { padding-block: 0 var(--space-section); }
+.page-hero { padding-block: var(--space-hero-top) var(--space-hero-bottom); }
+.not-found { padding-block: var(--space-section); }
+.section-head { margin-bottom: var(--space-head); gap: 12px; }
+.section-head .para { margin-top: 4px; }
+.closing, .ink-inner { padding-block: var(--space-section); }
+.docs-layout { padding-block: 32px var(--space-section); }
+.guide-body { gap: var(--space-head); padding-bottom: var(--space-section); }
+.note-wrap { margin-top: calc(var(--space-hero-bottom) * -0.5); margin-bottom: 0; }
+.more { margin-top: 32px; }
+.actions { margin-top: 32px; }
+
+/* Headings: one scale (ui-brand-spec typography). h1 display, h2 section, h3 block. */
+h1, .docs-article h1 { font-size: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem); line-height: 1.05; letter-spacing: -0.025em; }
+.home-hero h1 { font-size: clamp(2.75rem, 1.35rem + 4.4vw, 5.25rem); letter-spacing: -0.035em; }
+h2, .closing-title, .guide-sec h2, .reveal-title { font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.75rem); line-height: 1.1; letter-spacing: -0.02em; }
+.prose h2 { font-size: 1.75rem; } .docs-group h2, .docs-sections .docs-group h2 { font-size: 1.25rem; }
+h3, .card h3, .tile h3, .panel h3, .area-panel h3, .mobile-one h3 { font-size: 1.25rem; line-height: 1.3; font-family: var(--font-sans); font-weight: 600; letter-spacing: 0; }
+.faq h3 { font-size: 1.0625rem; }
+.eyebrow { margin-bottom: 0; }
+.page-hero .eyebrow, .home-hero .eyebrow { margin-bottom: 16px; }
+.lead { margin-top: 24px; }

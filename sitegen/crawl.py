@@ -59,6 +59,14 @@ def headers():
 """
 
 
+REDIRECTS = {"/hardware/device-adapter-api/": "/hardware/universal-device-adapters/",
+             "/hardware/3d-printer-connections/": "/hardware/universal-device-adapters/"}
+
+
+def redirects():
+    return "".join(f"{a} {b} 301\n{a.rstrip('/')} {b} 301\n" for a, b in REDIRECTS.items())
+
+
 def manifest():
     return json.dumps({"name": "Space Works", "short_name": "Space Works", "start_url": "/", "display": "browser",
                        "background_color": "#FFF4E8", "theme_color": "#FFF4E8",

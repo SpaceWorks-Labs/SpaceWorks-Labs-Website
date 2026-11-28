@@ -75,7 +75,7 @@ def build(out=DIST):
             (out / p.path / "index.md").write_text(page_markdown(p), encoding="utf-8")
     search = [p.search for p in all_pages if hasattr(p, "search")]
     files = {"sitemap.xml": crawl.sitemap(all_pages), "robots.txt": crawl.robots(), "llms.txt": crawl.llms(),
-             "llms-full.txt": crawl.llms_full(), "_headers": crawl.headers(), "site.webmanifest": crawl.manifest(),
+             "llms-full.txt": crawl.llms_full(), "_headers": crawl.headers(), "_redirects": crawl.redirects(), "site.webmanifest": crawl.manifest(),
              "docs/search-index.json": json.dumps(search, ensure_ascii=False, separators=(",", ":"))}
     if SITE.get("indexnow_key"):
         files[f"{SITE['indexnow_key']}.txt"] = SITE["indexnow_key"]
