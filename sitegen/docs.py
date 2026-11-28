@@ -211,7 +211,8 @@ PRODUCT_PAGES = {"space-works": "/platform/", "inventory": "/inventory/", "machi
 
 def product_link(product):
     href = PRODUCT_PAGES.get(product["key"], "/")
-    return (f'<p class="para">These pages are built from the {e(product["repo"])} repository, so they change with the code. For what {e(product["name"])} does and who it is for, '
+    return (f'<p class="para">Every Space Works product serves its own docs: when you self-host {e(product["name"])}, these same pages are at <code>your-domain/docs</code> inside the product. '
+            f'Here they are built from the {e(product["repo"])} repository, so they change with the code. For what {e(product["name"])} does and who it is for, '
             f'start with the <a href="{href}">{e(product["name"])} overview</a>; to install it, follow the install and run section below. Search every product’s docs at <a href="/docs/">all docs</a>.</p>')
 
 
@@ -247,7 +248,7 @@ def hub_page(collected):
 </form><ul class="search-results" data-docs-results aria-live="polite"></ul>'''
     total = sum(len(v) for v in collected.values())
     body = (b.hero("Space Works documentation", f"Every guide for the Space Works platform, the six standalone apps and the mobile apps, {total} pages in one place.",
-                   eyebrow="Docs", para="Docs are built from each repository at a pinned commit, so what you read matches the code.")
+                   eyebrow="Docs", para="Each product has its own docs, here and inside the product itself: a self-hosted install serves them at your-domain/docs. These pages are built from each repository at a pinned commit, so what you read matches the code.")
             + f'<section class="section section-tight"><div class="wrap">{search}</div></section>'
             + b.section("products", "Choose a product", cards, eyebrow="By product"))
     page = Page(path="docs/", title="Space Works docs: guides for every product",

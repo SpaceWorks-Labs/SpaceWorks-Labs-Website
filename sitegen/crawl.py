@@ -112,6 +112,8 @@ def llms():
 
 ## Documentation
 
+Every Space Works product serves its own docs at <your-domain>/docs when self-hosted; the same docs, per product, are here:
+
 {docs}
 
 ## Common questions
