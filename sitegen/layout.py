@@ -11,6 +11,12 @@ PREPAINT = ("(function(){try{if(localStorage.getItem('makerspace.theme')==='dark
             "var m=document.querySelector('meta[name=\"theme-color\"]');if(m)m.content='#000000';}}catch(_){}})();")
 PREPAINT_HASH = "sha256-" + base64.b64encode(hashlib.sha256(PREPAINT.encode()).digest()).decode()
 VERSION = SITE["hub"]["version"]
+ASSET_VERSION = {}
+
+
+def asset(url):
+    """A content hash on our own CSS and JS, so a new deploy is never served with an old cached file."""
+    return f"{url}?v={ASSET_VERSION[url]}" if url in ASSET_VERSION else url
 
 
 def head(page: Page):
@@ -34,7 +40,7 @@ def head(page: Page):
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/Outfit-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Gilroy-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css">{"".join(f'<link rel="stylesheet" href="{x}">' for x in page.styles)}
+<link rel="stylesheet" href="{asset("/assets/site.css")}">{"".join(f'<link rel="stylesheet" href="{asset(x)}">' for x in page.styles)}
 <link rel="alternate" type="text/plain" title="Space Works for AI answer engines" href="{URL}llms.txt">
 {"" if page.noindex else f'<link rel="alternate" type="text/markdown" title="This page as Markdown" href="/{page.path}index.md">'}
 <meta property="og:site_name" content="Space Works">
@@ -133,7 +139,7 @@ def crumb_ld(page: Page):
 def render(page: Page):
     from .schema import base_graph
     graph = base_graph(page) + ([crumb_ld(page)] if page.crumbs else []) + page.graph
-    scripts = "".join(f'<script src="{s}" defer></script>' for s in
+    scripts = "".join(f'<script src="{asset(s)}" defer></script>' for s in
                       ["/assets/scroll-reveal.js", "/assets/theme-reveal.js", *page.scripts, "/assets/site.js"])
     return f'''<!doctype html>
 <html lang="en-GB" data-sw-vt="route" data-sw-nav="forward">

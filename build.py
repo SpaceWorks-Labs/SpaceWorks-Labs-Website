@@ -62,6 +62,10 @@ def build(out=DIST):
     (out / "assets/site.css").write_text(brand.tokens_css() + "\n" + brand.motion_css() + "\n" + (ROOT / "src/site.css").read_text(encoding="utf-8"), encoding="utf-8")
     for name in ("site.js", "docs-search.js"):
         shutil.copy2(ROOT / "src" / name, out / "assets" / name)
+    import hashlib
+    from sitegen import layout
+    for f in ("site.css", "site.js", "docs-search.js", "box-open.css", "scroll-reveal.js", "theme-reveal.js"):
+        layout.ASSET_VERSION[f"/assets/{f}"] = hashlib.sha256((out / "assets" / f).read_bytes()).hexdigest()[:10]
     all_pages = pages()
     for p in all_pages:
         target = out / p.file

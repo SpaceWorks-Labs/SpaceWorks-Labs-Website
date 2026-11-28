@@ -42,7 +42,7 @@ def hero():
       <div class="sw-land-pattern" aria-hidden="true"></div>
       <div class="wrap home-hero">
         <div class="splash" data-splash aria-hidden="true"><div class="sw-box once">{box_markup()}</div></div>
-        <p class="badge">Space Works {e(HUB["version"])} · free and open source</p>
+        <p class="eyebrow">Free, open-source makerspace software</p>
         <h1 id="page-title">Run the space.<br><span>Not the spreadsheets.</span></h1>
         <p class="lead">Lend tools with a scan and a photo, run machines and print queues, host events, take bookings, keep members and sell kits, all on a server you control.</p>
         <div class="actions">{b.btn("Set up your space", "#install", "emphasis")}{b.btn("Explore the platform", "/platform/", "neutral")}{b.btn("Compare", "/compare/", "ghost")}</div>
@@ -189,7 +189,7 @@ def home():
                   ("Runs on", "Your own 64-bit Linux server with Docker Compose, for one makerspace or many"),
                   ("Licence", "AGPL-3.0-or-later, no licence fee and no payment fee"),
                   ("Used at", f'<a href="/tinkerspace/">TinkerHub Kochi and TinkerHub Calicut</a>, {e(DEPLOYMENTS["members"])} members'),
-                  ("Source", f'<a href="{gh(HUB["repo"])}">github.com/SpaceWorks-Labs</a>')]
+                  ("Source", f'<a href="{gh(HUB["repo"])}">github.com/SpaceWorks-Labs/SpaceWorks</a>')]
     summary = b.section("what", "Space Works in one paragraph", f'<p class="lead answer">{e(HUB["definition"])}</p>' + b.facts(facts_rows), eyebrow="What is Space Works?")
     mobile = b.section("mobile", "Take it to the workshop floor", b.cards([{"href": "/mobile/", "title": "Space Works for Android and iOS", "text": MOBILE["definition"], "tag": pill("in development")}] +
                        [{"href": f"/mobile/{f['slug']}/", "title": f["name"], "text": f["definition"]} for f in MOBILE["features"][:2]], "cards-3"), eyebrow="Mobile apps", alt=True) if MOBILE else ""
@@ -208,7 +208,8 @@ def home():
             b.section("ecosystem", "One ecosystem, every screen", eco + f'<p class="more"><a class="text-link" href="/ecosystem/">How it all fits together{icon("arrow-right", 18)}</a></p>', eyebrow="Ecosystem", alt=True),
             b.section("apps", "Need one part? Take just that.", b.cards(app_rows, "cards-3"), eyebrow="Standalone apps",
                       intro="Focused standalone apps for single jobs are in development, each with its own install and database; until they are released, the Space Works platform covers all of these areas in one installation. Workspace is a separate internal tool for your team."),
-            b.section("hardware", "Works with the hardware you have", hw + f'<p class="more"><a class="text-link" href="/hardware/">Every hardware integration and its status{icon("arrow-right", 18)}</a></p>', eyebrow="Hardware", alt=True),
+            b.section("hardware", "Works with the hardware you have", hw + f'<p class="more"><a class="text-link" href="/hardware/universal-device-adapters/">Connect your own machines with universal device adapters{icon("arrow-right", 18)}</a> <a class="text-link" href="/hardware/">Every hardware integration and its status{icon("arrow-right", 18)}</a></p>', eyebrow="Hardware", alt=True,
+                      intro="One universal Device Adapter API lets a small signed bridge connect any 3D printer, laser cutter, CNC router, door, scanner or sensor you have to Space Works."),
             mobile,
             b.section("foundations", "Made to run. Built to stay yours.", found, eyebrow="With every install"),
             learn, story,

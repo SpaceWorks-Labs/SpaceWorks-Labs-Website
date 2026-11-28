@@ -1,0 +1,44 @@
+{
+  "hub": {
+    "version": "0.9.3",
+    "released": "2026-11-08",
+    "tag": "v0.9.3-main.29.c1f9518a5eed"
+  },
+  "inventory": {
+    "version": "0.6.0",
+    "released": "2026-10-29",
+    "tag": "v0.6.0-main.12.ff466bc89c1d"
+  },
+  "machines": {
+    "version": "0.6.0",
+    "released": "2026-10-29",
+    "tag": "v0.6.0-main.15.b60fee1002f7"
+  },
+  "events": {
+    "version": "0.12.0",
+    "released": "2026-10-30",
+    "tag": "v0.12.0-main.30.4e3cf5a73351"
+  },
+  "bookings": {
+    "version": "0.6.0",
+    "released": "2026-10-29",
+    "tag": "v0.6.0-main.12.37a2113a8d81"
+  },
+  "organization": {
+    "version": "0.11.0",
+    "released": "2026-11-21",
+    "tag": "v0.11.0-main.48.7cd144183855"
+  },
+  "workspace": {
+    "version": "0.11.0",
+    "released": "2026-11-12",
+    "tag": "v0.11.0-main.9.95081f02383e"
+  },
+  "android": null,
+  "ios": null,
+  "design": {
+    "version": "2.6.0",
+    "released": "2026-11-19",
+    "tag": "v2.6.0"
+  }
+}

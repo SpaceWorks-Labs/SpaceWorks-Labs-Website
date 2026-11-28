@@ -1,5 +1,6 @@
 """The Space Works platform (the hub): an overview, one page per area and one page per module or feature."""
 from . import blocks as b, schema
+from .docs import related
 from .content import AREAS, area_modules
 from .core import SITE, URL, e, gh, pill, load, Page
 from .icons import icon
@@ -78,7 +79,7 @@ def area_page(a):
     path = f"platform/{a['slug']}/"
     body = [b.hero(a["h1"], a["definition"], eyebrow="Space Works platform", para=a.get("summary", ""),
                    actions=b.btn("Install Space Works", "#install") + b.btn("Docs", "/docs/space-works/", "neutral", arrow=False))]
-    body.append(b.section("what", f"What {a['name']} covers", b.checklist(a.get("items", [])), eyebrow="Capabilities"))
+    body.append(b.section("what", f"What {a['name']} covers", b.tiles_list(a.get("items", [])), eyebrow="01 · Capabilities"))
     if mods:
         body.append(b.section("modules", f"{a['name']} modules and features", b.cards([
             {"href": mod_href(a, m), "title": m["name"], "text": m["definition"], "tag": pill(module_status(m)) if module_status(m) else ""} for m in mods]),
@@ -97,6 +98,8 @@ def area_page(a):
     body.append(b.section("more", "Other platform areas", b.cards([{"href": f"/platform/{o['slug']}/", "title": o["name"], "text": o["definition"]} for o in others[:6]])
                           + f'<p class="more"><a class="text-link" href="/platform/">The whole platform{icon("arrow-right", 18)}</a></p>', eyebrow="Explore"))
     body.append(install_block())
+    body.append(b.ink_band("One install, every area", "Space Works is free under AGPL-3.0-or-later. Turn on the areas you use and leave the rest off; nothing you leave out is there.",
+                           b.btn("Set up your space", "#install", "emphasis") + b.btn("See every module", "/platform/modules/", "ink")))
     page = Page(path=path, title=a["title"], description=a["description"], body="\n".join(body), crumbs=[("Platform", "platform/"), (a["name"], path)])
     page.graph = [hub_node()] + ([schema.faq(faqs, page.url)] if faqs else []) + \
                  ([schema.item_list(page.url + "#modules", f"{a['name']} modules", [(m["name"], mod_href(a, m).lstrip("/")) for m in mods])] if mods else [])
@@ -111,7 +114,7 @@ def module_pages(a):
         page = b.feature_page(m, path=f"platform/{a['slug']}/{m['slug']}/",
                               crumbs=[("Platform", "platform/"), (a["name"], f"platform/{a['slug']}/"), (m["name"], f"platform/{a['slug']}/{m['slug']}/")],
                               parent_name=f"Space Works platform: {a['name']}", parent_path=f"platform/{a['slug']}/", cta_label="Install Space Works",
-                              siblings=sib, software_node=hub_node(), status=module_status(m), note=module_note(m), docs_href="/docs/space-works/")
+                              siblings=sib, software_node=hub_node(), status=module_status(m), note=module_note(m), docs_href="/docs/space-works/", docs=related("space-works", m))
         page.body = page.body.replace(f'href="/platform/{a["slug"]}/#install"', 'href="/platform/#install"')
         pages.append(page)
     return pages

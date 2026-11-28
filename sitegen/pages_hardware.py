@@ -1,5 +1,6 @@
 """Hardware integration: a status matrix across products and one page per integration."""
 from . import blocks as b, schema
+from .docs import related
 from .content import HARDWARE, PRODUCTS
 from .core import e, pill, Page
 from .pages_platform import hub_node
@@ -22,8 +23,13 @@ def index_page():
                    f"<td>{product_links(i.get('products', []))}</td><td>{e(i.get('status_note', ''))}</td></tr>" for i in h["items"])
     matrix = (f'<div class="table-wrap"><table class="table table-matrix"><thead><tr><th scope="col">Integration</th><th scope="col">Status</th>'
               f'<th scope="col">Products</th><th scope="col">What ships today</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    u = h["items"][0]
+    feature = (f'<section class="section section-tight" aria-labelledby="universal-title"><div class="wrap"><div class="feature-band">'
+               f'<div><p class="eyebrow">Universal device adapters</p><h2 id="universal-title">Connect your own machines</h2><p class="para">{e(u["definition"])}</p>'
+               f'<p class="more">{b.btn("How adapters work", "/hardware/universal-device-adapters/")}</p></div>{b.checklist(u["items"][:4])}</div></div></section>')
     body = [b.hero(h["h1"], h["definition"], eyebrow="Hardware integration", para=h.get("summary", ""),
-                   actions=b.btn("Device Adapter API", "/hardware/device-adapter-api/") + b.btn("Docs for adapter builders", "/docs/space-works/", "neutral", arrow=False)),
+                   actions=b.btn("Universal device adapters", "/hardware/universal-device-adapters/") + b.btn("Build an adapter", "/docs/space-works/device-adapters-build-an-adapter/", "neutral", arrow=False)),
+            feature,
             b.section("matrix", "Every integration and its status", matrix, eyebrow="Shipped and coming soon",
                       intro="Each status says exactly what ships today. Coming soon means the contract or stub exists but you cannot switch it on yet."),
             b.section("pages", "Read about each integration", b.cards([{"href": s["href"], "title": s["name"], "text": s["definition"],
@@ -43,7 +49,7 @@ def item_pages():
         page = b.feature_page(i, path=f"hardware/{i['slug']}/", crumbs=[("Hardware", "hardware/"), (i["name"], f"hardware/{i['slug']}/")],
                               parent_name="Space Works hardware", parent_path="hardware/", cta_label="Install Space Works",
                               siblings=sib(), software_node=hub_node(), status=i["status"], note=i.get("status_note", ""),
-                              docs_href="/docs/space-works/")
+                              docs_href="/docs/space-works/", docs=related("space-works", i))
         page.body = page.body.replace('href="/hardware/#install"', 'href="/platform/#install"')
         if i.get("products"):
             page.body = page.body.replace('<section id="what"', f'<div class="wrap"><p class="works-in">Works in: {product_links(i["products"])}</p></div><section id="what"', 1)

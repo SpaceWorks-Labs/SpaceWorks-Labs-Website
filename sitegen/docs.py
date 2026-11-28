@@ -223,9 +223,12 @@ def product_index(product, docs):
     groups = {}
     for d in docs:
         groups.setdefault(d.section, []).append(d)
-    secs = "".join(f'<section class="docs-group" aria-labelledby="g-{i}"><h2 id="g-{i}">{e(name)}</h2><ul class="doc-list">'
-                   + "".join(f'<li><a href="{d.href}">{e(d.title)}</a>{summary(d)}</li>' for d in items)
-                   + "</ul></section>" for i, (name, items) in enumerate(groups.items()))
+    tones = ["teal", "citron", "sky", "yellow", "orange"]
+    secs = '<div class="docs-sections sw-stagger">' + "".join(
+        f'<section class="docs-group" data-tone="{tones[i % 5]}" aria-labelledby="g-{i}"><h2 id="g-{i}">{e(name)}</h2><p class="doc-count">{len(items)} {"page" if len(items) == 1 else "pages"}</p><ul class="doc-list">'
+        + "".join(f'<li><a href="{d.href}">{e(d.title)}</a></li>' for d in items[:12])
+        + (f'<li><a href="{items[12].href}">and {len(items) - 12} more in this section</a></li>' if len(items) > 12 else "")
+        + "</ul></section>" for i, (name, items) in enumerate(groups.items())) + "</div>"
     lock = DOCS_LOCK[product["key"]]
     body = f'''<div class="wrap docs-layout docs-layout-index">{sidebar(product, docs)}
   <div class="docs-article"><p class="eyebrow">Documentation</p><h1 id="page-title">{e(product["name"])} docs</h1>
@@ -292,3 +295,23 @@ def copy_images(out: Path):
                 target = out / "docs-assets" / product["key"] / f.relative_to(base)
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(f, target)
+
+
+_COLLECTED = None
+STOP = {"and", "the", "for", "with", "your", "space", "works", "a", "of", "to", "in", "on", "it", "how", "what", "makerspace", "makerspaces", "set", "use", "up"}
+
+
+def related(product_key, f, n=3):
+    """The product's docs pages that best match a feature, by shared words in the slug, name and keywords."""
+    global _COLLECTED
+    if _COLLECTED is None:
+        _COLLECTED = collect()
+    words = set(re.findall(r"[a-z0-9]+", " ".join([f.get("slug", ""), f.get("name", ""), " ".join(f.get("keywords", [])), f.get("key", "")]).lower())) - STOP
+    scored = []
+    for d in _COLLECTED.get(product_key, []):
+        hay = set(re.findall(r"[a-z0-9]+", f"{d.title} {d.slug} {d.meta.get('summary', '')} {d.meta.get('keywords', '')}".lower())) - STOP
+        score = len(words & hay)
+        if score:
+            scored.append((score, d.order, d.title, d.href))
+    scored.sort(key=lambda x: (-x[0], x[1], x[2]))
+    return [(t, h) for _, _, t, h in scored[:n]]

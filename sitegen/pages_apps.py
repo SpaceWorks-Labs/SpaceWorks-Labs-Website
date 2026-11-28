@@ -1,5 +1,6 @@
 """Standalone apps: the index, one page per app, one page per app feature, and the mobile apps."""
 from . import blocks as b, schema
+from .docs import related
 from .content import PRODUCTS, MOBILE
 from .core import e, gh, pill, Page, URL
 from .icons import icon
@@ -41,7 +42,12 @@ def product_page(p):
     status = f'{pill(p["status"])}<span class="pill pill-neutral">Latest release {e(p["version"])}</span>'
     actions = (b.btn(f"Install {p['short']}", "#install") + b.btn("View on GitHub", gh(p["repo"]), "neutral", external=True)
                + b.btn("Docs", f"/docs/{p['slug']}/", "ghost", arrow=False))
-    body = [b.hero(p["h1"], p["definition"], eyebrow=p["category"], para=p["summary"], actions=actions, pills=status)]
+    side = ('<p class="small-title">At a glance</p><dl class="mini">'
+            f'<div><dt>Status</dt><dd>{pill(p["status"])}</dd></div><div><dt>Latest</dt><dd>{e(p["version"])}, {e(date(p.get("released")))}</dd></div>'
+            f'<div><dt>Features</dt><dd>{len(p.get("features", []))} pages</dd></div><div><dt>Licence</dt><dd>AGPL-3.0-or-later</dd></div></dl>'
+            f'<ul class="glance-links"><li><a href="{gh(p["repo"])}">Source on GitHub</a></li><li><a href="/docs/{p["slug"]}/">{e(p["short"])} docs</a></li>'
+            f'<li><a href="{gh(p["repo"], "releases")}">Releases</a></li></ul>')
+    body = [b.hero(p["h1"], p["definition"], eyebrow=p["category"], para=p["summary"], actions=actions, side=side)]
     rows = [("Status", e(p["status"])), ("Latest release", f'{e(p["version"])}, {e(date(p.get("released")))}'),
             ("For", e(", ".join(p.get("audience", [])))), ("Built with", e(p.get("stack", ""))),
             ("Licence", "AGPL-3.0-or-later"), ("Runs on", e(p.get("requirements", ""))),
@@ -76,6 +82,8 @@ def product_page(p):
     others = [o for o in PRODUCTS if o is not p]
     body.append(b.section("more", "More Space Works apps", b.cards([{"href": f"/{o['slug']}/", "title": o["name"], "text": o["card"]} for o in others]) +
                           f'<p class="more"><a class="text-link" href="/platform/">Or run everything in the Space Works platform{icon("arrow-right", 18)}</a></p>', eyebrow="Ecosystem"))
+    body.append(b.ink_band(f"Install {p['name']}", f"Free under AGPL-3.0-or-later, on your own server with its own database. The installer asks every question first and changes nothing until you confirm.",
+                           b.btn(f"Install {p['short']}", "#install", "emphasis") + b.btn("Source on GitHub", gh(p["repo"]), "ink", external=True)))
     page = Page(path=path, title=p["title"], description=p["description"], body="\n".join(body), crumbs=[("Apps", "apps/"), (p["short"], path)])
     node = app_node(p)
     page.graph = [node, schema.source_code(p["repo"], p.get("languages", ["TypeScript"]), node["@id"]),
@@ -89,7 +97,7 @@ def feature_pages(p):
     sib, node = siblings(p), app_node(p)
     return [b.feature_page(f, path=f"{p['slug']}/{f['slug']}/", crumbs=[("Apps", "apps/"), (p["short"], f"{p['slug']}/"), (f["name"], f"{p['slug']}/{f['slug']}/")],
                            parent_name=p["name"], parent_path=f"{p['slug']}/", cta_label=f"Install {p['short']}",
-                           siblings=sib, software_node=node, docs_href=f"/docs/{p['slug']}/") for f in p.get("features", [])]
+                           siblings=sib, software_node=node, docs_href=f"/docs/{p['slug']}/", docs=related(p["slug"], f)) for f in p.get("features", [])]
 
 
 def apps_index():
@@ -128,7 +136,7 @@ def mobile_pages():
     page.graph = nodes + ([schema.faq(m["faqs"], page.url)] if m.get("faqs") else [])
     subs = [b.feature_page(f, path=f"mobile/{f['slug']}/", crumbs=[("Mobile apps", "mobile/"), (f["name"], f"mobile/{f['slug']}/")],
                            parent_name=m["name"], parent_path="mobile/", cta_label="Follow the apps", siblings=sib,
-                           software_node=nodes[0], status="in development", docs_href="/docs/") for f in m["features"]]
+                           software_node=nodes[0], status="in development", docs_href="/docs/", docs=related("android", f, 2) + related("ios", f, 1)) for f in m["features"]]
     for s in subs:
         s.body = s.body.replace('href="/mobile/#install"', f'href="{gh("SpaceWorks-Android")}"')
     return [page] + subs
