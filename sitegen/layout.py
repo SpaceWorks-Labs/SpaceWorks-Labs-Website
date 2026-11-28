@@ -26,6 +26,7 @@ def head(page: Page):
     verify = "".join(f'<meta name="{n}" content="{e(v[k])}">' for k, n in
                      (("google", "google-site-verification"), ("bing", "msvalidate.01")) if v.get(k))
     robots = "noindex, follow" if page.noindex else "index, follow, max-image-preview:large, max-snippet:-1"
+    clarity_meta = f'\n<meta name="sw-clarity" content="{e(SITE["clarity_project"])}">' if SITE.get("clarity_project") else ""
     return f'''<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(page.title)}</title>
@@ -33,7 +34,7 @@ def head(page: Page):
 <link rel="canonical" href="{page.url}">
 <meta name="robots" content="{robots}">
 <meta name="theme-color" content="#FFF4E8">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light dark">{clarity_meta}
 <meta name="view-transition" content="same-origin">
 <script>{PREPAINT}</script>
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 192x192">
@@ -206,6 +207,9 @@ def render(page: Page):
     graph = base_graph(page) + ([crumb_ld(page)] if page.crumbs else []) + page.graph
     scripts = "".join(f'<script src="{asset(s)}" defer></script>' for s in
                       ["/assets/scroll-reveal.js", "/assets/theme-reveal.js", *page.scripts, "/assets/site.js"])
+    if SITE.get("cloudflare_web_analytics"):  # cookieless page views, visits and Core Web Vitals (product-rules §8)
+        scripts += ('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
+                    f'data-cf-beacon=\'{{"token": "{e(SITE["cloudflare_web_analytics"])}"}}\'></script>')
     return f'''<!doctype html>
 <html lang="{page.lang}" data-sw-vt="route" data-sw-nav="forward"{" data-cold-splash" if page.splash else ""}>
 <head>

@@ -31,8 +31,14 @@ def robots():
 
 
 def headers():
-    csp = ("default-src 'self'; script-src 'self' '" + PREPAINT_HASH + "'; style-src 'self'; style-src-attr 'unsafe-inline'; "
-           "img-src 'self' data: https:; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-ancestors 'none'; "
+    # Cloudflare Web Analytics (cookieless, design/docs/product-rules.md §8): the CSP widens only when a site token is set.
+    # Microsoft Clarity (design DS-12) widens it for *.clarity.ms only when a project id is set.
+    beacon, clarity = bool(SITE.get("cloudflare_web_analytics")), bool(SITE.get("clarity_project"))
+    csp = ("default-src 'self'; script-src 'self' '" + PREPAINT_HASH + "'" + (" https://static.cloudflareinsights.com" if beacon else "")
+           + (" https://*.clarity.ms" if clarity else "")
+           + "; style-src 'self'; style-src-attr 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'"
+           + (" https://cloudflareinsights.com" if beacon else "") + (" https://*.clarity.ms" if clarity else "")
+           + "; manifest-src 'self'; frame-ancestors 'none'; "
            "base-uri 'self'; form-action 'self'; object-src 'none'")
     return f"""/*
   Content-Security-Policy: {csp}

@@ -111,6 +111,15 @@
     }, Math.max(0, 1700 - performance.now()));
   }
 
+  // Microsoft Clarity (heatmaps and session recordings), loaded on every page when a project id is set (design DS-12).
+  var clarityMeta = doc.querySelector && doc.querySelector('meta[name="sw-clarity"]');
+  if (clarityMeta && hasWindow && !window.clarity) {
+    window.clarity = function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var clarityTag = doc.createElement('script');
+    clarityTag.async = true; clarityTag.src = 'https://www.clarity.ms/tag/' + clarityMeta.getAttribute('content');
+    doc.head.appendChild(clarityTag);
+  }
+
   // The box loader, only on the way to the landing page: if the home page takes longer than a moment to arrive.
   var loader = doc.querySelector('[data-page-loader]');
   if (loader && hasWindow) {

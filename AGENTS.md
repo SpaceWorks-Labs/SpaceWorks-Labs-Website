@@ -37,4 +37,8 @@ deployed to Cloudflare Workers Static Assets (`wrangler.jsonc`). `CLAUDE.md` is 
   `[data-sw-logo-target]` (1700 ms open, 520 ms flight, 200 ms fade; 150 ms fade only under reduced motion).
 - GitHub stars and forks come from `content/github.json`, refreshed by `npm run github:sync` (run by `npm run deploy`);
   the CSP blocks browser calls to the GitHub API, so the counts are baked in at build time.
+- Cloudflare Web Analytics (cookieless, design DS-12): the public token is `cloudflare_web_analytics` in
+  `content/site.json`; the beacon script and the CSP hosts appear only when it is set. Unique visitors are in zone analytics.
+- Microsoft Clarity (owner decision, design DS-12): `clarity_project` in `content/site.json` renders `<meta name="sw-clarity">`;
+  `site.js` loads `clarity.ms/tag/<id>` on every page, no consent banner. CSP allows `https://*.clarity.ms` only when set.
 - Pin new dependencies to releases at least 7 days old.
