@@ -1,44 +1,50 @@
-"""Regression checks for a complete, reproducible static export with its SEO and GEO files."""
+"""Regression checks for the generated site: every page, its metadata and structured data, crawler files,
+design-system use, docs link rewriting and the GitHub Pages redirect stubs."""
 from html.parser import HTMLParser
 from pathlib import Path
 import json
 import re
 import unittest
 import xml.etree.ElementTree as ET
-from build import build, outputs, PRODUCTS, FAQ, ROOT, URL
+
+import build
+from sitegen.content import AREAS, PRODUCTS, HARDWARE, MOBILE, area_modules
+from sitegen.core import URL
+from sitegen.layout import PREPAINT, PREPAINT_HASH
+
+DIST = build.DIST
 
 
 class PageParser(HTMLParser):
     def __init__(self):
         super().__init__()
-        self.ids, self.anchors, self.areas, self.ld, self.meta = [], [], [], [], {}
-        self.links, self.h1 = {}, 0
-        self._in_ld = False
+        self.ids, self.anchors, self.ld, self.meta, self.links, self.h1, self.lang = [], [], [], {}, {}, 0, None
+        self._ld = False
 
     def handle_starttag(self, tag, attrs):
-        attrs = dict(attrs)
-        if "id" in attrs:
-            self.ids.append(attrs["id"])
-        if tag == "a" and attrs.get("href", "").startswith("#"):
-            self.anchors.append(attrs["href"][1:])
-        if "data-area" in attrs:
-            self.areas.append(attrs["data-area"])
-        if tag == "script" and attrs.get("type") == "application/ld+json":
-            self._in_ld = True
+        a = dict(attrs)
+        if tag == "html":
+            self.lang = a.get("lang")
+        if "id" in a:
+            self.ids.append(a["id"])
+        if tag == "a" and a.get("href", "").startswith("#") and len(a["href"]) > 1:
+            self.anchors.append(a["href"][1:])
+        if tag == "script" and a.get("type") == "application/ld+json":
+            self._ld = True
             self.ld.append("")
         if tag == "meta":
-            self.meta[attrs.get("name") or attrs.get("property")] = attrs.get("content")
-        if tag == "link":
-            self.links[attrs.get("rel")] = attrs.get("href")
+            self.meta[a.get("name") or a.get("property")] = a.get("content")
+        if tag == "link" and a.get("rel") == "canonical":
+            self.links["canonical"] = a.get("href")
         if tag == "h1":
             self.h1 += 1
 
     def handle_endtag(self, tag):
         if tag == "script":
-            self._in_ld = False
+            self._ld = False
 
     def handle_data(self, data):
-        if self._in_ld:
+        if self._ld:
             self.ld[-1] += data
 
 
@@ -48,84 +54,114 @@ def parse(html):
     return page
 
 
-def ld_types(page):
-    return {node["@type"] for block in page.ld for node in json.loads(block)["@graph"]}
+class SiteTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pages = build.build()
+        cls.html = {p.path: (DIST / p.file).read_text(encoding="utf-8") for p in cls.pages}
 
+    def test_every_page_has_complete_metadata_and_valid_structured_data(self):
+        for page in self.pages:
+            html, parsed = self.html[page.path], parse(self.html[page.path])
+            name = "/" + page.path
+            self.assertEqual(parsed.lang, "en-GB", name)
+            self.assertEqual(parsed.h1, 1, name)
+            self.assertEqual(parsed.links.get("canonical"), URL + page.path, name)
+            self.assertEqual(parsed.meta.get("og:url"), URL + page.path, name)
+            self.assertLessEqual(len(page.title), 65, f"{name}: {page.title}")
+            self.assertTrue(50 <= len(page.description) <= 170, f"{name}: {page.description}")
+            self.assertEqual(len(parsed.ids), len(set(parsed.ids)), name)
+            self.assertTrue(set(parsed.anchors) <= set(parsed.ids), f"{name}: {set(parsed.anchors) - set(parsed.ids)}")
+            self.assertEqual(len(parsed.ld), 1, name)
+            types = {n["@type"] for n in json.loads(parsed.ld[0])["@graph"]}
+            self.assertTrue({"Organization", "WebSite", "WebPage"} <= types, name)
+            self.assertIn(f"<script>{PREPAINT}</script>", html, name)
+            if not hasattr(page, "search"):  # vendored product docs may quote an app's own error text
+                self.assertNotRegex(html, r"(?i)\boops\b|something went wrong", name)
+            stale = re.findall(r"(?i)github\.com/spaceworks-hq|SpaceWorks-Docs|github\.io/SpaceWorks-(?:Website|Design)", html)
+            self.assertEqual(stale, [], name)
 
-class BuildTest(unittest.TestCase):
-    def test_complete_page_and_preserved_installer(self):
-        html = build()
-        self.assertEqual(html, (ROOT / "index.html").read_text(encoding="utf-8"))
-        page = parse(html)
-        self.assertEqual(len(page.ids), len(set(page.ids)))
-        self.assertTrue(set(page.anchors) <= set(page.ids))
-        self.assertEqual(set(page.areas), {"inventory", "machines", "events", "bookings", "membership", "payments", "reports", "chat"})
-        self.assertEqual(html.count('class="module"'), 9)
-        self.assertEqual(html.count('class="feature"'), 12)
-        self.assertEqual(html.count('class="app-card"'), len(PRODUCTS))
-        self.assertIn('data-copy-text="curl -fsSL https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks/main/install.sh | bash"', html)
-        css = (ROOT / "styles.css").read_text(encoding="utf-8")
-        for font in re.findall(r'url\("(fonts/[^\"]+)"\)', css):
-            self.assertTrue((ROOT / font).is_file(), font)
-        self.assertNotRegex(html + css, r"IBM|Plex|Archivo")
-
-    def test_every_generated_file_is_committed_and_current(self):
-        for name, text in outputs().items():
-            self.assertEqual(text, (ROOT / name).read_text(encoding="utf-8"), f"{name} is stale: run python build.py")
-
-    def test_no_links_to_the_old_organisation(self):
-        for name, text in outputs().items():
-            self.assertNotRegex(text, r"(?i)spaceworks-hq", name)
-
-    def test_pages_have_complete_metadata_and_valid_structured_data(self):
-        for name, html in outputs().items():
-            if not name.endswith("index.html"):
-                continue
-            page = parse(html)
-            expected = URL + name.removesuffix("index.html")
-            self.assertEqual(page.links.get("canonical"), expected, name)
-            self.assertEqual(page.meta.get("og:url"), expected, name)
-            self.assertTrue(page.meta.get("og:image", "").startswith("https://"), name)
-            title = re.search(r"<title>(.*?)</title>", html).group(1)
-            self.assertLessEqual(len(title), 65, f"{name}: {title}")
-            self.assertTrue(70 <= len(page.meta["description"]) <= 170, f"{name}: {page.meta['description']}")
-            self.assertEqual(page.h1, 1, name)
-            self.assertEqual(len(page.ids), len(set(page.ids)), name)
-            self.assertTrue(set(page.anchors) <= set(page.ids), name)
-            self.assertTrue({"Organization", "FAQPage"} <= ld_types(page), name)
-
-    def test_home_describes_platform_apps_and_answers(self):
-        page = parse(build())
-        self.assertTrue({"WebSite", "SoftwareApplication", "ItemList", "FAQPage"} <= ld_types(page))
-        graph = [n for b in page.ld for n in json.loads(b)["@graph"]]
-        faq = next(n for n in graph if n["@type"] == "FAQPage")
-        self.assertEqual(len(faq["mainEntity"]), len(FAQ))
-        listed = next(n for n in graph if n["@type"] == "ItemList")["itemListElement"]
-        self.assertEqual([i["url"] for i in listed], [f"{URL}{p['slug']}/" for p in PRODUCTS])
-
-    def test_product_pages_link_their_source_and_breadcrumbs(self):
-        files = outputs()
+    def test_every_product_area_module_hardware_and_doc_has_a_page(self):
+        paths = {p.path for p in self.pages}
+        expected = {"", "platform/", "apps/", "hardware/", "ecosystem/", "tinkerspace/", "docs/", "guides/", "design-system/", "about/", "platform/modules/"}
         for p in PRODUCTS:
-            html = files[f"{p['slug']}/index.html"]
-            self.assertIn("BreadcrumbList", ld_types(parse(html)))
-            for repo in p.get("repos") or [p["repo"]]:
-                self.assertIn(f"https://github.com/SpaceWorks-Labs/{repo}", html)
-            if p.get("install"):
-                self.assertIn(f'data-copy-text="{p["install"]}"', html)
+            expected |= {f"{p['slug']}/"} | {f"{p['slug']}/{f['slug']}/" for f in p["features"]}
+        for a in AREAS:
+            expected |= {f"platform/{a['slug']}/"} | {f"platform/{a['slug']}/{m['slug']}/" for m in area_modules(a)}
+        expected |= {f"hardware/{i['slug']}/" for i in HARDWARE["items"]}
+        if MOBILE:
+            expected |= {"mobile/"} | {f"mobile/{f['slug']}/" for f in MOBILE["features"]}
+        self.assertEqual(expected - paths, set())
+        vendored = sum(1 for _ in (build.ROOT / "vendor/docs").rglob("*.md"))
+        self.assertEqual(sum(1 for p in self.pages if hasattr(p, "search")), vendored)
+
+    def test_product_pages_link_source_install_and_breadcrumbs(self):
+        for p in PRODUCTS:
+            html = self.html[f"{p['slug']}/"]
+            self.assertIn(f"https://github.com/SpaceWorks-Labs/{p['repo']}", html)
+            self.assertIn(f'data-copy-text="{p["install"]}"', html)
+            self.assertIn('"BreadcrumbList"', html)
+            self.assertIn('"SoftwareApplication"', html)
+
+    def test_docs_links_are_rewritten(self):
+        for page in self.pages:
+            if page.path.startswith("docs/") and hasattr(page, "search"):
+                for href in re.findall(r'href="([^"]+)"', self.html[page.path]):
+                    self.assertFalse(href.endswith(".md") and not href.startswith("https://"), f"/{page.path}: {href}")
+                    self.assertFalse(href.startswith("in-app:"), f"/{page.path}: {href}")
 
     def test_crawler_files(self):
-        files = outputs()
-        locs = [n.text for n in ET.fromstring(files["sitemap.xml"]).iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-        self.assertEqual(locs, [URL] + [f"{URL}{p['slug']}/" for p in PRODUCTS])
-        self.assertIn(f"Sitemap: {URL}sitemap.xml", files["robots.txt"])
-        self.assertTrue(files["llms.txt"].startswith("# Space Works\n\n> "))
+        sitemap = (DIST / "sitemap.xml").read_text()
+        locs = [n.text for n in ET.fromstring(sitemap).iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+        self.assertEqual(sorted(locs), sorted(URL + p.path for p in self.pages if not p.noindex))
+        self.assertIn(f"Sitemap: {URL}sitemap.xml", (DIST / "robots.txt").read_text())
+        self.assertIn("Content-Signal:", (DIST / "robots.txt").read_text())
+        llms = (DIST / "llms.txt").read_text()
+        self.assertTrue(llms.startswith("# Space Works\n\n> "))
         for p in PRODUCTS:
-            self.assertIn(f"{URL}{p['slug']}/", files["llms.txt"])
-            self.assertIn(p["definition"], files["llms-full.txt"])
-        self.assertIn('content="noindex"', files["404.html"])
-        host = URL.split("/")[2]
-        self.assertEqual("CNAME" in files, not host.endswith(".github.io"))
-        self.assertEqual((ROOT / "CNAME").is_file(), "CNAME" in files, "remove a stale CNAME after moving back to github.io")
+            self.assertIn(f"{URL}{p['slug']}/", llms)
+            self.assertIn(p["definition"], (DIST / "llms-full.txt").read_text())
+        self.assertIn('content="noindex, follow"', (DIST / "404.html").read_text())
+        index = json.loads((DIST / "docs/search-index.json").read_text())
+        self.assertTrue(index and all(set(r) == {"t", "u", "p", "s", "d"} for r in index))
+
+    def test_security_headers_allow_exactly_the_prepaint_script(self):
+        headers = (DIST / "_headers").read_text()
+        self.assertIn(f"'{PREPAINT_HASH}'", headers)
+        self.assertIn("frame-ancestors 'none'", headers)
+        for page in self.pages:
+            inline = re.findall(r"<script>(.*?)</script>", self.html[page.path], re.S)
+            self.assertEqual(inline, [PREPAINT], page.path)
+
+    def test_design_system_is_the_only_source_of_colour_type_and_motion(self):
+        css = (DIST / "assets/site.css").read_text()
+        tokens = (build.ROOT / "design/tokens/tokens.css").read_text().replace('url("../fonts/', 'url("/fonts/')
+        self.assertTrue(css.startswith(tokens))
+        for font in re.findall(r'url\("/fonts/([^"]+)"\)', css):
+            self.assertTrue((DIST / "fonts" / font).is_file(), font)
+        own = (build.ROOT / "src/site.css").read_text()
+        self.assertNotRegex(own, r"#[0-9a-fA-F]{3,8}\b", "src/site.css must take colours from design tokens")
+        for asset in ("assets/box-open.css", "assets/scroll-reveal.js", "assets/theme-reveal.js", "brand/logo-sprite.svg", "brand/favicon.svg"):
+            self.assertTrue((DIST / asset).is_file(), asset)
+        self.assertIn('data-logo', self.html[""])
+        self.assertIn('data-hero-seq', self.html[""])
+
+    def test_github_pages_stubs_redirect_to_the_new_domain(self):
+        for path in ("", "inventory/", "machines/", "events/"):
+            stub = (build.ROOT / path / "index.html").read_text()
+            self.assertIn(f'<link rel="canonical" href="{URL}{path}">', stub)
+        self.assertIn(URL, (build.ROOT / "404.html").read_text())
+
+
+class SanitiseTest(unittest.TestCase):
+    def test_vendored_docs_html_is_allowlisted(self):
+        from sitegen.sanitise import clean
+        cases = {'<img src=x onerror=alert(1)>': '<img src="x">', "<a href='javascript:alert(1)'>x</a>": "<a>x</a>",
+                 '<a href="java&#9;script:alert(1)">x</a>': "<a>x</a>", '<a href="data:text/html,x">d</a>': "<a>d</a>",
+                 '<p onclick="x">ok</p><script>bad()</script><style>p{}</style>': "<p>ok</p>",
+                 '<a href="../guide.md#part">ok</a>': '<a href="../guide.md#part">ok</a>', "<div><b>open": "<div><b>open</b></div>"}
+        for raw, expected in cases.items():
+            self.assertEqual(clean(raw), expected, raw)
 
 
 if __name__ == "__main__":

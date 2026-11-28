@@ -1,0 +1,404 @@
+{
+  "products": [
+    {
+      "key": "space-works",
+      "name": "Space Works",
+      "repo": "SpaceWorks",
+      "ref": "dev",
+      "intro": "Guides for the Space Works platform: getting started, every module, how-to guides, a manual for each role, and running your own server.",
+      "sections": [
+        {
+          "title": "Start here",
+          "files": [
+            "docs/guide/overview.md",
+            "docs/guide/getting-started.md",
+            "docs/guide/faq.md",
+            "docs/guide/glossary.md",
+            "docs/guide/sign-in-methods.md"
+          ]
+        },
+        {
+          "title": "Tutorials",
+          "files": [
+            "docs/tutorials/*.md"
+          ]
+        },
+        {
+          "title": "Modules",
+          "files": [
+            "docs/modules/*.md",
+            "docs/choosing-modules.md"
+          ]
+        },
+        {
+          "title": "How-to guides",
+          "files": [
+            "docs/how-to/*.md",
+            "docs/equipment-kits.md",
+            "docs/equipment-contexts.md",
+            "docs/loan-policy.md",
+            "docs/sign-in-and-borrowing.md"
+          ]
+        },
+        {
+          "title": "Members",
+          "files": [
+            "frontend/src/help-content/en/member/*.md"
+          ]
+        },
+        {
+          "title": "Space managers",
+          "files": [
+            "frontend/src/help-content/en/space-manager/*.md"
+          ]
+        },
+        {
+          "title": "Inventory managers",
+          "files": [
+            "frontend/src/help-content/en/inventory-manager/*.md"
+          ]
+        },
+        {
+          "title": "Machine managers",
+          "files": [
+            "frontend/src/help-content/en/machine-manager/*.md"
+          ]
+        },
+        {
+          "title": "Event managers",
+          "files": [
+            "frontend/src/help-content/en/event-manager/*.md"
+          ]
+        },
+        {
+          "title": "Booking managers",
+          "files": [
+            "frontend/src/help-content/en/booking-manager/*.md"
+          ]
+        },
+        {
+          "title": "Shop managers",
+          "files": [
+            "frontend/src/help-content/en/shop-manager/*.md"
+          ]
+        },
+        {
+          "title": "Handover and technicians",
+          "files": [
+            "frontend/src/help-content/en/handover/*.md",
+            "frontend/src/help-content/en/technician/*.md"
+          ]
+        },
+        {
+          "title": "Finance and organisations",
+          "files": [
+            "frontend/src/help-content/en/finance/*.md",
+            "frontend/src/help-content/en/organisation/*.md"
+          ]
+        },
+        {
+          "title": "Platform administration",
+          "files": [
+            "frontend/src/help-content/en/superadmin/*.md",
+            "frontend/src/help-content/en/host-operator/*.md"
+          ]
+        },
+        {
+          "title": "Self-hosting",
+          "files": [
+            "docs/self-hosting.md",
+            "docs/choose-your-hosting.md",
+            "docs/install-and-update.md",
+            "docs/setup-for-makerspaces.md",
+            "docs/backup-and-restore.md",
+            "docs/own-domain-and-frontend.md"
+          ]
+        },
+        {
+          "title": "Developers",
+          "files": [
+            "docs/api-guide.md",
+            "docs/webhooks-v2.md",
+            "docs/device-adapters/README.md",
+            "docs/device-adapters/build-an-adapter.md",
+            "docs/device-adapters/api.md",
+            "docs/device-adapters/authentication.md",
+            "docs/device-adapters/hardware/*.md"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "inventory",
+      "name": "Space Works Inventory",
+      "repo": "SpaceWorks-Inventory",
+      "ref": "main",
+      "intro": "Install, configure and use Space Works Inventory, the standalone stock room and lending desk.",
+      "sections": [
+        {
+          "title": "Overview",
+          "files": [
+            "README.md",
+            "docs/RBAC.md"
+          ]
+        },
+        {
+          "title": "Install and run",
+          "files": [
+            "docs/DEPLOYMENT_VPS.md",
+            "docs/DEPLOYMENT_DOCKER.md",
+            "docs/DEPLOYMENT_CLOUD.md",
+            "docs/DEPLOYMENT_SPLIT.md",
+            "docs/CONFIGURATION.md",
+            "docs/production-operations.md"
+          ]
+        },
+        {
+          "title": "Developers",
+          "files": [
+            "docs/API.md"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "machines",
+      "name": "Space Works Machines",
+      "repo": "SpaceWorks-Machines",
+      "ref": "main",
+      "intro": "Install, configure and use Space Works Machines for machine catalogues, job queues and printer connections.",
+      "sections": [
+        {
+          "title": "Overview",
+          "files": [
+            "README.md",
+            "docs/NOTIFICATIONS.md"
+          ]
+        },
+        {
+          "title": "Install and run",
+          "files": [
+            "docs/DEPLOYMENT_VPS.md",
+            "docs/DEPLOYMENT_CLOUD.md",
+            "docs/DEPLOYMENT_NETLIFY.md",
+            "docs/CONFIGURATION.md"
+          ]
+        },
+        {
+          "title": "Developers",
+          "files": [
+            "docs/API.md"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "events",
+      "name": "Space Works Events",
+      "repo": "SpaceWorks-Events",
+      "ref": "main",
+      "intro": "Run events, hackathons and check-in with Space Works Events: every module, permissions, payments and self-hosting.",
+      "sections": [
+        {
+          "title": "Overview",
+          "files": [
+            "README.md",
+            "docs/FEATURES.md",
+            "docs/PERMISSIONS.md"
+          ]
+        },
+        {
+          "title": "Modules",
+          "files": [
+            "docs/PAYMENTS.md",
+            "docs/TEAMS.md",
+            "docs/ADMISSION.md",
+            "docs/HACKATHON.md",
+            "docs/MENTOR_DESK.md",
+            "docs/CREW.md",
+            "docs/VOLUNTEERS.md",
+            "docs/TICKET_DESIGNER.md",
+            "docs/ATTENDANCE.md",
+            "docs/FINANCE.md"
+          ]
+        },
+        {
+          "title": "Install and run",
+          "files": [
+            "docs/DEPLOYMENT_VPS.md",
+            "docs/DEPLOYMENT_DOCKER.md",
+            "docs/DEPLOYMENT_CLOUD.md",
+            "docs/DEPLOYMENT_SPLIT.md",
+            "docs/CONFIGURATION.md",
+            "docs/production-operations.md"
+          ]
+        },
+        {
+          "title": "Developers",
+          "files": [
+            "docs/API.md",
+            "docs/WEBHOOKS.md"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "bookings",
+      "name": "Space Works Bookings",
+      "repo": "SpaceWorks-Bookings",
+      "ref": "main",
+      "intro": "Take bookings for rooms, studios, desks and halls with Space Works Bookings: payments, GST and self-hosting.",
+      "sections": [
+        {
+          "title": "Overview",
+          "files": [
+            "README.md",
+            "docs/PAYMENTS.md",
+            "docs/GST.md",
+            "docs/NOTIFICATIONS.md"
+          ]
+        },
+        {
+          "title": "Install and run",
+          "files": [
+            "docs/DEPLOYMENT_VPS.md",
+            "docs/DEPLOYMENT_CLOUD.md",
+            "docs/DEPLOYMENT_NETLIFY.md",
+            "docs/CONFIGURATION.md"
+          ]
+        },
+        {
+          "title": "Developers",
+          "files": [
+            "docs/API.md"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "organization",
+      "name": "Space Works Organization",
+      "repo": "SpaceWorks-Organization",
+      "ref": "main",
+      "intro": "Run memberships for clubs and associations with Space Works Organization: plans, payments, GST receipts and member cards.",
+      "sections": [
+        {
+          "title": "Start here",
+          "files": [
+            "README.md",
+            "docs/guides/start/*.md"
+          ]
+        },
+        {
+          "title": "Features",
+          "files": [
+            "docs/features/*.md",
+            "docs/PAYMENTS.md",
+            "docs/GST.md",
+            "docs/REPORTS.md",
+            "docs/NOTIFICATIONS.md"
+          ]
+        },
+        {
+          "title": "Install and run",
+          "files": [
+            "docs/guides/hosting/*.md",
+            "docs/DEPLOYMENT_VPS.md",
+            "docs/DEPLOYMENT_CLOUD.md",
+            "docs/DEPLOYMENT_CLOUDFLARE.md",
+            "docs/DEPLOYMENT_NETLIFY.md",
+            "docs/CONFIGURATION.md"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "workspace",
+      "name": "Space Works Workspace",
+      "repo": "SpaceWorks-Workspace",
+      "ref": "main",
+      "intro": "Install and use Space Works Workspace, the operations workspace for the team running a space.",
+      "sections": [
+        {
+          "title": "Overview",
+          "files": [
+            "README.md",
+            "docs/ROLES.md",
+            "docs/INTEGRATIONS.md",
+            "docs/MONITORING.md"
+          ]
+        },
+        {
+          "title": "Install and run",
+          "files": [
+            "docs/DEPLOYMENT_VPS.md",
+            "docs/DEPLOYMENT_DOCKER.md",
+            "docs/DEPLOYMENT_CLOUD.md",
+            "docs/DEPLOYMENT_SPLIT.md",
+            "docs/DEPLOYMENT_AWS.md",
+            "docs/DEPLOYMENT_KUBERNETES.md",
+            "docs/CONFIGURATION.md"
+          ]
+        },
+        {
+          "title": "Developers",
+          "files": [
+            "docs/API.md",
+            "docs/MCP.md"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "android",
+      "name": "Space Works for Android",
+      "repo": "SpaceWorks-Android",
+      "ref": "main",
+      "intro": "The native Android app for Space Works members and staff: what it does, signing in, staff handover, payments and links.",
+      "sections": [
+        {
+          "title": "Overview",
+          "files": [
+            "README.md",
+            "docs/USER-GUIDE.md",
+            "docs/STAFF.md",
+            "docs/ACCOUNT.md"
+          ]
+        },
+        {
+          "title": "Features",
+          "files": [
+            "docs/PAYMENTS.md",
+            "docs/PUSH-AND-LINKS.md",
+            "docs/LOCALIZATION.md",
+            "docs/WHITE-LABEL.md"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ios",
+      "name": "Space Works for iOS",
+      "repo": "SpaceWorks-iOS",
+      "ref": "main",
+      "intro": "The native iPhone and iPad app for Space Works members and staff: features, notifications, white-label builds and setup.",
+      "sections": [
+        {
+          "title": "Overview",
+          "files": [
+            "README.md"
+          ]
+        },
+        {
+          "title": "Features",
+          "files": [
+            "docs/PUSH-NOTIFICATIONS.md",
+            "docs/LOCALIZATION.md",
+            "docs/WHITE-LABEL.md",
+            "docs/NATIVE-SDK-SETUP.md"
+          ]
+        }
+      ]
+    }
+  ]
+}

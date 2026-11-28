@@ -1,0 +1,56 @@
+{
+  "space-works": {
+    "repo": "SpaceWorks",
+    "ref": "dev",
+    "sha": "c447a11e657ba3979b594cf855dbb7aa5195412d",
+    "date": "2026-11-16"
+  },
+  "inventory": {
+    "repo": "SpaceWorks-Inventory",
+    "ref": "main",
+    "sha": "ff466bc89c1db0268f08715cd24de4d096191a58",
+    "date": "2026-10-29"
+  },
+  "machines": {
+    "repo": "SpaceWorks-Machines",
+    "ref": "main",
+    "sha": "b60fee1002f713b8c045e5eca202ac17565a11ab",
+    "date": "2026-10-29"
+  },
+  "events": {
+    "repo": "SpaceWorks-Events",
+    "ref": "main",
+    "sha": "4e3cf5a733517585bebd258a3cdd87d30d844863",
+    "date": "2026-10-30"
+  },
+  "bookings": {
+    "repo": "SpaceWorks-Bookings",
+    "ref": "main",
+    "sha": "37a2113a8d811e9ad3a4d73b16195176d5d11a37",
+    "date": "2026-10-29"
+  },
+  "organization": {
+    "repo": "SpaceWorks-Organization",
+    "ref": "main",
+    "sha": "7cd1441838559f323c26e5ddbab0e72181b4bc4d",
+    "date": "2026-11-21"
+  },
+  "workspace": {
+    "repo": "SpaceWorks-Workspace",
+    "ref": "main",
+    "sha": "95081f02383e0b81e13cf963b905d99ad5868713",
+    "date": "2026-11-12"
+  },
+  "android": {
+    "repo": "SpaceWorks-Android",
+    "ref": "main",
+    "sha": "f62a55336a16c655f32adb3e9e3268805143af38",
+    "date": "2026-10-18"
+  },
+  "ios": {
+    "repo": "SpaceWorks-iOS",
+    "ref": "main",
+    "sha": "5efe81d5ee027955d020be1eb931c4589af57269",
+    "date": "2026-10-19"
+  }
+}

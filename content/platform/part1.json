@@ -1,0 +1,1868 @@
+{
+  "areas": [
+    {
+      "slug": "inventory",
+      "name": "Inventory and lending",
+      "title": "Inventory and lending software for makerspaces | Space Works",
+      "description": "Lend hardware with proof: a public catalogue, borrow requests, QR scans, evidence photos and accountability for every loan, in Space Works 1.0.",
+      "h1": "Inventory and lending with proof for every loan",
+      "definition": "Inventory and lending is the Space Works area that records every handover of hardware with a QR scan, photos, remarks and an audit entry.",
+      "summary": "Inventory is the original purpose of Space Works: lending hardware with proof. Every handover produces evidence, so you can always say who had what, in what state, and when it came back. Six core modules form the loan spine that cannot be uninstalled, and optional modules add asset units, containers, imports, transfers, label batches, front-desk handover, kits and loan contexts. The whole area can be switched off per space, keeping its records.",
+      "items": [
+        "A public catalogue shows what you lend, with per-item control over visibility and how much stock visitors see.",
+        "Borrow requests move from submission to return through one tracked workflow, reviewed one request at a time.",
+        "Reviewed loans cannot be issued without a box QR scan and an issue photo, and returns need a photo and a remark.",
+        "Direct handouts and member self-checkout follow the same evidence and audit trail as reviewed loans.",
+        "A loss or damage ties back to the borrower's access status, and a restricted account can still pay its own charges.",
+        "Optional loan fees cover deposits, rental, late, damage and lost charges, with online payment optional."
+      ],
+      "faqs": [
+        {
+          "q": "Can I switch Inventory off in Space Works?",
+          "a": "Yes. The Space Works inventory area switch hides every inventory surface for a space, and its records stay and return when you switch it back on."
+        },
+        {
+          "q": "Can people borrow from Space Works without an account?",
+          "a": "Only when member accounts are off. Then Space Works borrowers give a name, phone and an email confirmed by a one-time code."
+        }
+      ],
+      "keywords": [
+        "makerspace inventory software",
+        "tool library software",
+        "equipment lending system",
+        "hardware checkout with photos",
+        "open source lending library software"
+      ],
+      "modules": [
+        {
+          "slug": "public-catalogue",
+          "name": "Public catalogue",
+          "title": "Public inventory catalogue for makerspaces | Space Works",
+          "description": "Publish what your makerspace lends with a public catalogue and item pages, and choose per item how much stock visitors see. Part of Space Works 1.0.",
+          "h1": "A public inventory catalogue for your makerspace",
+          "definition": "The Space Works public catalogue is the always-on page that lists a makerspace's lendable items and item details for visitors and members.",
+          "summary": "The public catalogue is the surface the whole Inventory area exists to publish: a list of what your space lends, with categories and an item detail page for each product. It is a core module, so it is present in every space. You decide item by item what appears and how much of its stock level a visitor can see, without touching the records behind it.",
+          "items": [
+            "The catalogue lives at /m/<slug>/inventory, or /inventory on a single-space site, with item pages at /m/<slug>/items/<id>.",
+            "Each item has an is_public flag that removes it from the public list entirely while keeping it in the staff console.",
+            "The public availability mode shows an exact count, a simple Available, Limited or Unavailable status, or no availability at all.",
+            "Storage locations, box IDs, QR codes, scan history and requester history are never shown on the public catalogue.",
+            "With inventory.expected_back on, opted-in items show the earliest date a borrowed unit is due back, as a date only.",
+            "Show public inventory can hide the catalogue on its own while the published space overview and other enabled areas stay live."
+          ],
+          "how": [
+            "Staff add products and categories in the staff console and give each one a photo.",
+            "For each item, staff choose whether it is listed and which availability mode visitors see.",
+            "Visitors browse the catalogue and open an item page to read its details and current status.",
+            "A signed-in member follows the link from an item into a borrow request."
+          ],
+          "roles": [
+            {
+              "name": "Public visitor",
+              "can": "Browses the catalogue and item pages without signing in."
+            },
+            {
+              "name": "Inventory Manager",
+              "can": "Adds items and sets each item's public visibility and availability mode."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can I hide some items from the public catalogue in Space Works?",
+              "a": "Yes. Space Works lets staff untick is_public on any item to remove it from the public list, and the item stays fully usable in the staff console."
+            },
+            {
+              "q": "Does the Space Works catalogue show where items are stored?",
+              "a": "No. The Space Works public catalogue never shows storage locations, box IDs, QR codes, scan history or who borrowed an item."
+            }
+          ],
+          "keywords": [
+            "public inventory catalogue makerspace",
+            "tool library catalogue software",
+            "makerspace equipment list online",
+            "show stock availability to members",
+            "hackerspace inventory page"
+          ],
+          "related": [
+            "borrow-requests",
+            "staff-console",
+            "asset-units"
+          ],
+          "key": "public_inventory",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "borrow-requests",
+          "name": "Borrow requests",
+          "title": "Borrow request workflow for tool libraries | Space Works",
+          "description": "Members request equipment, staff accept or reject each one, and every loan follows one tracked state machine from draft to returned in Space Works.",
+          "h1": "Borrow requests and the loan workflow",
+          "definition": "Space Works borrow requests are the core workflow through which a member asks for equipment and staff accept, issue and take back each loan.",
+          "summary": "Every handover in Space Works, whether a reviewed loan, a front-desk handout or a member self-checkout, records itself through the request workflow. A request moves from draft to pending approval, accepted, issued and returned, and this workflow is the only place its status may change. It is core, so it cannot be uninstalled, and the loan rules you set around it decide how long things go out for and how often they can be renewed.",
+          "items": [
+            "Requests move through draft, pending approval, accepted, issued, partially returned and returned, or closed with an issue for loss or damage.",
+            "Staff review one request at a time and may lower a line or decline a single item; there is no bulk accept or bulk reject.",
+            "A rejection always carries a reason the member sees, and accepting reserves the items until they are handed over or released.",
+            "Loan policy covers default loan days, renewals, borrowing limits on active loans and items, and reminder offsets before the due date.",
+            "Optional switches add collection reservations, pickup windows that expire uncollected requests, a waitlist and member withdrawals.",
+            "Issued quantity can never exceed the accepted quantity unless a person holds explicit workflow permission to do so.",
+            "With charges.loans on, deposits, rental, late, damage and lost fees are recorded, and staff can waive a fee with an audited reason."
+          ],
+          "how": [
+            "A member picks items, or a published kit, and submits a request.",
+            "Staff open the request, accept or adjust its lines, or reject it with a reason.",
+            "At handover, staff scan the box QR and take an issue photo to mark it issued.",
+            "On return, staff mark each item returned, damaged or missing, with a photo and a remark."
+          ],
+          "roles": [
+            {
+              "name": "Member",
+              "can": "Requests items, follows the request, renews and withdraws it where allowed."
+            },
+            {
+              "name": "Inventory Manager",
+              "can": "Reviews, accepts, rejects, issues and takes back requests."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Who can submit a borrow request in Space Works?",
+              "a": "With Membership on, an active member of the space can submit. With it off, any signed-in account can. Without member accounts, a borrower gives a name, phone and an email confirmed by a one-time code."
+            },
+            {
+              "q": "Can a Space Works member renew a loan?",
+              "a": "Yes, if the space allows renewals. The Space Manager sets the renewal mode, the maximum number of renewals and the length of each extension."
+            }
+          ],
+          "keywords": [
+            "equipment borrowing request system",
+            "tool library loan software",
+            "makerspace lending workflow",
+            "hardware checkout approval queue",
+            "library of things software"
+          ],
+          "related": [
+            "public-catalogue",
+            "evidence-photos",
+            "front-desk-handover",
+            "equipment-kits"
+          ],
+          "key": "request_workflow",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "staff-console",
+          "name": "Staff inventory console",
+          "title": "Staff inventory console and audit explorer | Space Works",
+          "description": "Run products, categories, assets, requests, the repair shelf and exports from one staff console, with an audit explorer behind every change in Space Works.",
+          "h1": "The staff inventory console",
+          "definition": "The Space Works staff console is the core inventory administration workspace where staff manage products, assets, requests and the audit trail.",
+          "summary": "A space with no staff console cannot be run, so this module is always installed. It holds the screens Inventory Managers live in day to day: items, categories, the request queues, the ledger of what is out, accountability and the repair shelf. Who sees which screen is decided by roles, not by switching modules, and every action leaves an audit entry that authorised staff can read back.",
+          "items": [
+            "Items can be tracked as a count or as individual units with their own QR, with public visibility set at creation.",
+            "Quantity adjustments for available, damaged or lost stock need a reason, never go below zero and are always audited.",
+            "The ledger lists everything out now, filtered by reviewed, direct or self-checkout loans, with an overdue-only view and export.",
+            "The accountability view groups loans into overdue, problems, repeat offenders and restricted borrowers, each with its handover and return evidence.",
+            "A repair shelf takes damaged units, which staff mark repaired to return them to stock or scrap to remove them.",
+            "The audit explorer shows safely projected audit metadata, request timelines and evidence-retention state, and runs integrity checks asynchronously.",
+            "Item lists download as CSV or Excel, and the audit-trail CSV export is available when the Reports module is on."
+          ],
+          "how": [
+            "A Space Manager gives someone the Inventory Manager role in the space.",
+            "The manager sets up categories and items, then works the request queues.",
+            "Damaged returns go to the repair shelf and missing items stay on the borrower's record.",
+            "Audit readers review the timeline of any request when a question comes up."
+          ],
+          "roles": [
+            {
+              "name": "Inventory Manager",
+              "can": "Runs the full hardware lifecycle without machine, staff or settings access."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Does everything, including the settings for inventory."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "What can an Inventory Manager not do in Space Works?",
+              "a": "An Inventory Manager in Space Works cannot accept money, change space settings, manage staff or restrict a borrower. Evidence photos and scans are permanent and cannot be edited or deleted."
+            },
+            {
+              "q": "Is every inventory change audited in Space Works?",
+              "a": "Yes. Space Works records an audit entry for adjustments, handovers and returns, and staff with audit access can read them in the audit explorer."
+            }
+          ],
+          "keywords": [
+            "makerspace inventory management console",
+            "tool library admin software",
+            "equipment audit trail software",
+            "overdue equipment tracking",
+            "inventory adjustment log"
+          ],
+          "related": [
+            "borrow-requests",
+            "evidence-photos",
+            "stock-transfers"
+          ],
+          "key": "staff_admin",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "evidence-photos",
+          "name": "Evidence photos",
+          "title": "Issue and return evidence photos for loans | Space Works",
+          "description": "Every Space Works loan carries an issue photo and a return photo with a remark, stored privately and kept immutable so you can show what state things were in.",
+          "h1": "Issue and return evidence photos for every loan",
+          "definition": "Space Works evidence uploads are the core module that attaches an immutable private photo to every issue and every return of equipment.",
+          "summary": "Evidence is the product. Hardware cannot be issued without an issue photo, nor returned without a return photo and a remark, which is the accountability rule Space Works is built around. Photos sit in a private S3-compatible bucket, reach staff only through short-lived links, and cannot be swapped once accepted. An optional retention policy can delete old picture bytes while keeping the record itself.",
+          "items": [
+            "A reviewed loan, a direct handout and a self-checkout all need uploaded issue evidence before the loan is recorded.",
+            "A return needs a photo and a remark, and damage or lost fees above zero also need the return evidence photo.",
+            "Photos are stored in a private bucket and shown through short-lived, permission-scoped links.",
+            "Every presigned upload lands in a staging location first, so a client can never write to or replace the final photo.",
+            "Uploads are bound to an allowed file type and size range before they are accepted.",
+            "An optional per-space retention window deletes stored image bytes while the record, remarks, scans and audit trail stay.",
+            "An expired photo reads as a truthful expired state rather than a broken link."
+          ],
+          "how": [
+            "At handover, staff or the member take the issue photo in the browser.",
+            "The photo uploads to staging and is promoted onto the loan exactly once.",
+            "At return, the return photo and remark are attached in the same way.",
+            "Staff open a loan in accountability to see both photos side by side."
+          ],
+          "faqs": [
+            {
+              "q": "Can evidence photos be deleted in Space Works?",
+              "a": "Attached evidence rows in Space Works are immutable and go only when a whole space is purged. A space can set a retention window that deletes the stored image bytes while keeping the record and audit trail."
+            },
+            {
+              "q": "Where are Space Works evidence photos stored?",
+              "a": "Space Works stores evidence photos in a private S3-compatible bucket and serves them only through short-lived links scoped to people allowed to see them."
+            }
+          ],
+          "keywords": [
+            "equipment loan photo evidence",
+            "checkout return photo proof",
+            "tool library damage evidence",
+            "makerspace accountability software",
+            "private s3 evidence storage"
+          ],
+          "related": [
+            "borrow-requests",
+            "qr-codes",
+            "staff-console"
+          ],
+          "key": "evidence_uploads",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "qr-codes",
+          "name": "QR code management",
+          "title": "QR codes for boxes, tools and asset units | Space Works",
+          "description": "Generate, print, revoke and rebind namespaced QR codes for boxes, products and individual units, with an immutable scan history in Space Works.",
+          "h1": "QR codes for every box, tool and unit",
+          "definition": "Space Works QR management is the core module that generates, prints, revokes and rebinds the QR codes on boxes, tools and asset units.",
+          "summary": "Issuing reviewed-request hardware requires a box QR scan, so QR codes are not optional in Space Works. This module creates the codes, prints them one at a time, revokes a lost or copied label everywhere at once, and lets a label be rebound to another record. Every scan is kept as an immutable record, so the history of a box or tool survives any later change.",
+          "items": [
+            "Namespaced QR codes are generated for boxes, products and individually tracked asset units.",
+            "A single label prints straight from the item or unit, and Reprint a unit replaces a damaged label.",
+            "Revoke QR stops a lost or copied label from working anywhere in the space at once.",
+            "Scanning an unlinked label offers to create a new item or link it to an existing one.",
+            "Scan records are immutable, so the history of every code stays intact.",
+            "Bulk import can carry a qr_code column to link existing labels, and import never skips or reassigns a QR code."
+          ],
+          "how": [
+            "Staff create an item or container and its QR code is generated.",
+            "They print the label and stick it on the box or tool.",
+            "At handover and return the code is scanned to prove which box went out.",
+            "If a label goes missing, staff revoke it and print a fresh one."
+          ],
+          "faqs": [
+            {
+              "q": "Why does Space Works require a box QR scan to issue equipment?",
+              "a": "Space Works requires a box QR scan for reviewed loans so each handover is tied to the physical container that left the shelf, alongside the issue photo."
+            },
+            {
+              "q": "Can I print many QR labels at once in Space Works?",
+              "a": "Single labels print from QR management. Whole sheets and ZIP downloads come from the optional QR print batches module."
+            }
+          ],
+          "keywords": [
+            "qr code inventory labels",
+            "qr asset tracking makerspace",
+            "revoke qr label",
+            "qr codes for tool library",
+            "box qr code tracking"
+          ],
+          "related": [
+            "qr-scanner",
+            "qr-label-batches",
+            "asset-units"
+          ],
+          "key": "qr_management",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "qr-scanner",
+          "name": "QR scanner",
+          "title": "Browser QR scanner and container lookup | Space Works",
+          "description": "Scan any Space Works label with the web camera to see what it belongs to, list a box's contents and drive handovers, returns and stocktakes.",
+          "h1": "A browser QR scanner for handovers and lookups",
+          "definition": "The Space Works scanner is the core camera scanner that resolves a QR label to its box, product or eligible tool and feeds every handover.",
+          "summary": "No scan, no handover: the scanner is core for the same reason QR codes are. It runs in the browser using the device camera, so staff need no special hardware to work the counter. Scanning a label shows what it belongs to, and scanning a box lists what is inside. The same scanner drives issue, return, direct handout and self-checkout flows.",
+          "items": [
+            "The scanner uses the web camera, so a phone, tablet or laptop at the counter is enough.",
+            "Scanning any label shows the box, product or unit it belongs to.",
+            "View contents lists everything held in a scanned box or container, so staff can check a kit before it leaves.",
+            "Scan items continuously speeds up checking several QR-tagged tools one after another during a handover or return.",
+            "Scanning a box QR still resolves even when the optional containers module is off.",
+            "An inventory-only role can never turn a member card QR into a person, because member cards resolve only through their own scanner permission."
+          ],
+          "how": [
+            "Staff open the Scanner from the inventory console.",
+            "They point the camera at a box or tool label.",
+            "The scanner shows the matching record, or offers to link an unlinked label.",
+            "During a handover the scan confirms the container and items being issued."
+          ],
+          "faqs": [
+            {
+              "q": "Do I need a hardware barcode scanner for Space Works?",
+              "a": "No. The Space Works scanner runs in the browser with the device camera, so a phone or tablet works at the counter."
+            },
+            {
+              "q": "Can the Space Works inventory scanner identify members?",
+              "a": "No. Member card QR codes resolve only for staff holding the member card scanning permission, never through the inventory scanner."
+            }
+          ],
+          "keywords": [
+            "web qr scanner inventory",
+            "camera barcode scanner makerspace",
+            "scan to check out tools",
+            "qr lookup box contents",
+            "phone qr scanner for equipment"
+          ],
+          "related": [
+            "qr-codes",
+            "containers",
+            "front-desk-handover"
+          ],
+          "key": "scanner",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "front-desk-handover",
+          "name": "Front-desk handover",
+          "title": "Front-desk handover console for volunteers | Space Works",
+          "description": "Give front-desk volunteers a narrow Space Works console to hand out accepted requests, make direct handouts and take returns, without the full admin.",
+          "h1": "A narrow front-desk handover console",
+          "definition": "Space Works guest handover is an optional module that gives front-desk staff a narrow console for issuing accepted requests and taking returns.",
+          "summary": "Front-desk volunteers should not need a role with wider access than the job. The handover console lets them hand out accepted requests, make direct handouts at the counter and take things back, and nothing more. It pairs with the fixed built-in Handover role, which can be combined with other staff roles, and every handout follows the same evidence rules as the full console.",
+          "items": [
+            "The console issues accepted requests and records returns without showing the rest of the admin.",
+            "Direct handouts at the counter let staff lend without a prior request by scanning a member card or choosing the borrower.",
+            "A direct handout can resolve a scanned container into the loan when the containers module is on.",
+            "The Handover role cannot accept or reject requests, edit inventory, change settings or see the rest of the staff console.",
+            "A deposit that blocks issue is read at the counter when loan charges are tracked.",
+            "Claim codes let a borrower link a direct handout to their own account later."
+          ],
+          "how": [
+            "The Space Manager installs the module and gives a volunteer the Handover role.",
+            "The volunteer opens Ready for handover, scans the box and checks the borrower's card.",
+            "They confirm each item, take the issue photo and confirm the handout.",
+            "On return they mark each item, take the return photo and add a remark."
+          ],
+          "roles": [
+            {
+              "name": "Handover role",
+              "can": "Issues accepted requests, makes direct handouts and takes returns."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Installs the module and assigns the Handover role."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "What happens without the Space Works handover console?",
+              "a": "Without it, Space Works handovers happen in the full staff console, so front-desk volunteers would need a role with wider access."
+            },
+            {
+              "q": "Can a Space Works front-desk volunteer approve requests?",
+              "a": "No. The Space Works Handover role issues accepted requests, makes direct handouts and takes returns, but cannot accept, reject or edit inventory."
+            }
+          ],
+          "keywords": [
+            "front desk equipment checkout",
+            "volunteer handover console",
+            "tool library counter software",
+            "direct handout without request",
+            "makerspace front desk role"
+          ],
+          "related": [
+            "borrow-requests",
+            "qr-scanner",
+            "evidence-photos"
+          ],
+          "key": "guest_handover",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "asset-units",
+          "name": "Asset units",
+          "title": "Track individual tools with asset units | Space Works",
+          "description": "Track drill number three rather than one of four drills: Space Works asset units give each physical unit its own QR, status and custody history.",
+          "h1": "Individually tracked asset units",
+          "definition": "Space Works asset units is an optional module that tracks each physical unit of a product with its own QR code and status.",
+          "summary": "Quantity tracking tells you four drills exist; asset units tell you which drill went to whom and came back cracked. Each unit gets its own QR label and status, and units become selectable when staff issue a loan. Switching the module off later never strands a tool: existing units stay readable and returnable.",
+          "items": [
+            "Each unit of a product gets its own QR code and status, so a specific drill is a record of its own.",
+            "Staff pick individual units at issue time, so custody history follows the exact unit.",
+            "A broken unit can be rejected at handover and sent to the repair shelf or out of inventory.",
+            "Per-unit QR labels can be printed in batches when the QR print batches module is on.",
+            "Maintenance schedules and repair jobs can attach to individual units when inventory maintenance is on.",
+            "Turned off, new tracking uses quantity only, while existing units, custody history and authorised servicing stay readable and actionable."
+          ],
+          "how": [
+            "Staff set an item to be tracked as individual units.",
+            "They add the units and print a QR label for each one.",
+            "At handover the scanned unit is recorded on the loan.",
+            "On return the unit's status and history update with the return evidence."
+          ],
+          "faqs": [
+            {
+              "q": "Can I switch asset units off after using them in Space Works?",
+              "a": "Yes. Space Works keeps existing units and their history readable, and an issued unit can always be returned, but no new units or unit QR codes can be created."
+            },
+            {
+              "q": "Do I need asset units to lend tools with Space Works?",
+              "a": "No. Without asset units Space Works tracks product quantities, and requests and handovers still work, but you cannot say which physical unit was lent."
+            }
+          ],
+          "keywords": [
+            "serialised tool tracking",
+            "track individual equipment units",
+            "asset tag qr per tool",
+            "which unit was borrowed",
+            "makerspace asset tracking"
+          ],
+          "related": [
+            "qr-codes",
+            "qr-label-batches",
+            "public-catalogue"
+          ],
+          "key": "asset_units",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "containers",
+          "name": "Containers",
+          "title": "Boxes, shelves and rooms as nested containers | Space Works",
+          "description": "Model where things live as boxes inside shelves inside rooms, move containers around and use kit checklists at handover with Space Works containers.",
+          "h1": "Nested containers for boxes, shelves and rooms",
+          "definition": "Space Works containers is an optional module that models storage as a hierarchy of boxes, bins and shelves, with moves between them.",
+          "summary": "A box sits on a shelf in a room, and when it moves you want the record to move too. Containers model that hierarchy, give each container its own label and scan history, and let a direct handout pick up a whole scanned container. The same module hosts kit checklists, which make staff count each part of a kit at handover and return.",
+          "items": [
+            "Staff create boxes, bins and shelves and nest them as parent and child containers.",
+            "Moving a container to a new parent records the move in the hierarchy.",
+            "Each container has a printable QR label and its own scan history, so you can see where a box has been.",
+            "A direct handout can resolve a scanned container into the loan, lending the whole box in one step.",
+            "With loans.kit_checklist on, staff count each component at handover and return, including partial returns and missing parts.",
+            "With the module off, containers that already exist keep their codes, so the box-scan-at-issue rule is unaffected."
+          ],
+          "how": [
+            "Staff create a container, choose its type and parent, and print its label.",
+            "They put items in the container and scan it to see its contents.",
+            "When a box moves, they re-parent it in the console.",
+            "At handover, a kit checklist asks for each part to be counted."
+          ],
+          "faqs": [
+            {
+              "q": "What is a kit checklist in Space Works?",
+              "a": "A Space Works kit checklist makes staff count each component of a container or product at handover and return, and records missing parts against the loan."
+            },
+            {
+              "q": "Does Space Works still need box scans without the containers module?",
+              "a": "Yes. Scanning a box QR is part of the core scanner, so Space Works still requires it at issue even when the containers module is off."
+            }
+          ],
+          "keywords": [
+            "storage location hierarchy inventory",
+            "box shelf room tracking",
+            "kit checklist checkout",
+            "container tracking makerspace",
+            "where is this tool stored"
+          ],
+          "related": [
+            "qr-scanner",
+            "front-desk-handover",
+            "equipment-kits"
+          ],
+          "key": "containers",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "bulk-import",
+          "name": "Bulk import",
+          "title": "Import inventory from a spreadsheet | Space Works",
+          "description": "Bring your inventory into Space Works from CSV, TSV or Excel: upload, match columns, review every change and import only the valid rows.",
+          "h1": "Import your inventory from a spreadsheet",
+          "definition": "Space Works bulk import is an optional module that loads inventory rows from a spreadsheet through an upload, column matching, review and commit wizard.",
+          "summary": "Most spaces start with a spreadsheet. Bulk import turns it into Space Works records in the first week, previewing every change before anything is written. Excel files are read on the server for column matching, so the browser does not need a spreadsheet parser, and existing QR labels can be linked as rows come in.",
+          "items": [
+            "The wizard runs in four steps: Upload, Match columns, Review and Import.",
+            "It accepts CSV, TSV and XLSX files, and staff can also paste a table or use JSON.",
+            "An .xlsx is read on the server from its first sheet using cached values, within size, row and column caps.",
+            "Rows with problems are listed, and staff can import the valid rows while skipping the rest.",
+            "A qr_code column links existing labels, and QR codes are never skipped or reassigned during import.",
+            "Importing adds and updates records but never deletes existing inventory, so a second run cannot wipe your catalogue."
+          ],
+          "how": [
+            "Open Bulk import in the inventory console and upload the file.",
+            "Match your column names to Space Works fields.",
+            "Review the changes and fix any QR problems, then preview again.",
+            "Import, then open the inventory to check the result."
+          ],
+          "faqs": [
+            {
+              "q": "Which file types can Space Works bulk import read?",
+              "a": "Space Works bulk import reads CSV, TSV and Excel .xlsx files, and also accepts a pasted table or JSON."
+            },
+            {
+              "q": "What happens without the Space Works bulk import module?",
+              "a": "Without it, inventory is created one product at a time in the Space Works console or through the API."
+            }
+          ],
+          "keywords": [
+            "import inventory from excel",
+            "csv inventory import makerspace",
+            "migrate tool library spreadsheet",
+            "bulk add equipment items",
+            "inventory import wizard"
+          ],
+          "related": [
+            "staff-console",
+            "qr-codes",
+            "asset-units"
+          ],
+          "key": "bulk_import",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "stock-transfers",
+          "name": "Stock transfers",
+          "title": "Move stock between locations and makerspaces | Space Works",
+          "description": "Space Works stock transfers move quantity between containers or between makerspaces through a recorded sending and receiving flow, never a hand edit.",
+          "h1": "Stock transfers within and between makerspaces",
+          "definition": "Space Works stock transfers is an optional module that moves inventory between locations and between makerspaces through recorded transfers and their lines.",
+          "summary": "When a network runs several spaces, stock travels. Stock transfers are the only supported way to move quantity across a tenant boundary without editing counts by hand. Each transfer has its lines, a reason and a receiving side, so both spaces can see what left and what arrived. High-risk stock-transfer actions remain with the superadmin.",
+          "items": [
+            "A transfer names a from side and a to side, each a space and a container.",
+            "Staff add products and quantities with a reason, then move the stock.",
+            "Transfers can stay inside one makerspace, between containers, or cross into another makerspace on the same deployment.",
+            "The receiving side records what arrived, so the movement is visible to both spaces.",
+            "Transfers and their lines are data owned by this module, which the superadmin can purge separately from the core loan records.",
+            "Without the module, stock stays where it was booked in, and moving it means editing counts by hand."
+          ],
+          "how": [
+            "Open Transfers and choose New transfer.",
+            "Pick the space and container on each side.",
+            "Add the products, quantities and a reason.",
+            "Press Move stock and let the receiving side record arrival."
+          ],
+          "faqs": [
+            {
+              "q": "Can Space Works move stock between two makerspaces?",
+              "a": "Yes. Space Works stock transfers move quantity between makerspaces through a recorded transfer, so neither space edits its counts by hand."
+            },
+            {
+              "q": "Who can transfer stock in Space Works?",
+              "a": "Inventory staff raise transfers within their authority, and high-risk stock-transfer actions in Space Works remain superadmin-only."
+            }
+          ],
+          "keywords": [
+            "transfer stock between locations",
+            "multi site inventory transfer",
+            "move equipment between makerspaces",
+            "inventory transfer log",
+            "stock movement tracking"
+          ],
+          "related": [
+            "staff-console",
+            "containers",
+            "bulk-import"
+          ],
+          "key": "stock_transfers",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "qr-label-batches",
+          "name": "QR print batches",
+          "title": "Batch QR label sheets and ZIP downloads | Space Works",
+          "description": "Generate whole sheets of QR labels for items and asset units, download them as a ZIP, keep each batch on record or send it to a label printer.",
+          "h1": "QR label sheets in batches",
+          "definition": "Space Works QR print batches is an optional module that generates QR labels for many items or asset units at once as a downloadable ZIP.",
+          "summary": "Labelling a new shelf one code at a time is slow. QR print batches let staff select items or asset units, generate a sheet, and keep the batch as a record they can download again. With the Connected devices module on as well, a batch can go straight to an enrolled label printer, which reports back when it has printed.",
+          "items": [
+            "Staff create a batch, add labels for an item and a number of units, and download them all as a ZIP.",
+            "Each batch is kept as a record that can be downloaded again later.",
+            "Reprint a unit replaces a single label without generating a new batch.",
+            "A batch can be sent to an enrolled label printer in the same space when the devices module is on.",
+            "The label printer reports success or a short fixed failure code, such as out of labels.",
+            "Without the module, codes still print one at a time from QR management."
+          ],
+          "how": [
+            "Open QR Tools and choose New batch.",
+            "Add labels for the items or units you need.",
+            "Download the ZIP and print, or send the batch to a label printer.",
+            "Stick the labels on and scan one to check it resolves."
+          ],
+          "faqs": [
+            {
+              "q": "Can Space Works print QR labels on a label printer?",
+              "a": "Yes, when both QR print batches and Connected devices are on. An enrolled label printer collects the batch, prints it and reports success or a failure code."
+            },
+            {
+              "q": "Does Space Works ship label printer drivers?",
+              "a": "No. Space Works provides the signed label protocol; the program that drives a specific label printer is built separately against it."
+            }
+          ],
+          "keywords": [
+            "print qr labels in bulk",
+            "qr label sheet generator",
+            "label printer inventory",
+            "batch asset tags",
+            "qr code zip download"
+          ],
+          "related": [
+            "qr-codes",
+            "asset-units",
+            "public-catalogue"
+          ],
+          "key": "qr_print_batches",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "equipment-kits",
+          "name": "Equipment kits",
+          "title": "Versioned equipment kits members can request | Space Works",
+          "description": "Bundle equipment and consumables into a versioned kit, publish it, and let members request the whole kit in one go while each item keeps its loan rules.",
+          "h1": "Equipment kits members request in one go",
+          "definition": "Space Works equipment kits are published, versioned bundles of equipment and consumable items that a person can request as one choice.",
+          "summary": "A soldering kit or a workshop starter set is easier to request as one thing. Inventory staff build a kit from equipment and consumable items, publish it for eligible requesters and create a new version when its contents change. Inside the kit, returnable items still follow the usual loan, evidence and return workflow, while consumables are planned separately and use no stock until someone records actual use.",
+          "items": [
+            "Inventory staff create a kit from equipment and consumable items, then publish it for eligible requesters.",
+            "Changing a kit's contents creates a new version, and publishing, archiving and editing are separate actions.",
+            "If another staff member changed a kit first, Space Works asks you to review the latest version before trying again.",
+            "A signed-in person may request individual items or one published kit from the same request form.",
+            "Returnable items in a kit follow the normal loan, evidence and return workflow.",
+            "Consumables in a kit become a plan that uses no stock until authorised staff record actual use.",
+            "A consumable-only kit creates a consumables plan rather than an equipment loan, so nothing needs returning."
+          ],
+          "how": [
+            "Inventory staff build the kit, add its items and publish it.",
+            "A member chooses the kit on the request form and submits.",
+            "Staff review and hand over the returnable items with the usual evidence.",
+            "Staff record what consumables were actually used through the consumables workflow."
+          ],
+          "roles": [
+            {
+              "name": "Inventory Manager",
+              "can": "Creates, versions, publishes and archives kits."
+            },
+            {
+              "name": "Member",
+              "can": "Requests a published kit instead of picking items one by one."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Does requesting a kit in Space Works approve the loan?",
+              "a": "No. Choosing a kit in Space Works only shapes the request; staff still review it and hand over the items through the normal workflow."
+            },
+            {
+              "q": "What if a Space Works kit request outcome is unclear?",
+              "a": "Use Retry the same request while the page still holds it, or check your request history. Do not create a replacement until the first outcome is known."
+            }
+          ],
+          "keywords": [
+            "equipment kit checkout",
+            "bundle tools into kits",
+            "workshop kit lending",
+            "request a kit makerspace",
+            "versioned equipment bundles"
+          ],
+          "related": [
+            "borrow-requests",
+            "contextual-loans",
+            "containers"
+          ],
+          "key": "kits",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "contextual-loans",
+          "name": "Contextual loans",
+          "title": "Link equipment loans to events and bookings | Space Works",
+          "description": "Tie a Space Works equipment loan to an event registration, an exact booking, both or neither, so you can see why kit went out without changing the loan.",
+          "h1": "Equipment loans linked to events and bookings",
+          "definition": "Space Works contextual loans let an equipment loan record that it is for an event, a specific booking, both or neither, without changing the loan itself.",
+          "summary": "A loan for a hackathon or a room booking is still a loan. A context explains its purpose: it does not create a booking, register a participant, change the borrower, approve a request or issue equipment. Requesters pick their own registration or booking, staff add or change a context on an existing loan, and reports can then count lending per event or booking. It is available wherever Events or Bookings is on.",
+          "items": [
+            "A requester may select their own event registration, their own exact booking, both or neither.",
+            "Event and booking staff can propose equipment for a person on a registration or booking they manage, while inventory staff keep review and handover.",
+            "Staff add, change or remove an event or booking context on an existing loan or direct handout.",
+            "Each change rechecks authority on both the old and new records, and a link grants no new access.",
+            "Cancelling an event or booking never silently returns hardware or settles a debt.",
+            "Loan-purpose reports count each issued loan once, and readers without full authority see a uniform Context not shown group."
+          ],
+          "how": [
+            "Open a request in the staff console, or the Context action on a direct handout.",
+            "Choose the event, and a participant or No participant, or a space and its exact booking.",
+            "Prepare the link so the server checks the target, then save the context.",
+            "Review loan-context reports to see lending per event or booking."
+          ],
+          "faqs": [
+            {
+              "q": "Does linking a loan to an event in Space Works book a room?",
+              "a": "No. A Space Works loan context only explains purpose; it is not a confirmed venue reservation and creates no booking or registration."
+            },
+            {
+              "q": "What happens to contextual loans if Events is switched off?",
+              "a": "Space Works hides the event editor and stops new event links, while ordinary loans and booking links keep working under their own rules."
+            }
+          ],
+          "keywords": [
+            "link equipment to event",
+            "event equipment lending",
+            "booking equipment loan",
+            "track equipment per event",
+            "hackathon hardware lending"
+          ],
+          "related": [
+            "equipment-kits",
+            "borrow-requests",
+            "evidence-photos"
+          ],
+          "key": "loan_contexts",
+          "default": "on",
+          "depends": []
+        }
+      ]
+    },
+    {
+      "slug": "stocktake",
+      "name": "Stocktake",
+      "title": "Stocktake and inventory counts | Space Works",
+      "description": "Run scan-first stock counts in Space Works, review variance against expected stock and commit each adjustment to the ledger as an audited event.",
+      "h1": "Stocktake for makerspace inventory",
+      "definition": "Stocktake is the Space Works area for scan-first stock counts, variance review and ledger adjustments.",
+      "summary": "Stocktake turns a correction into a documented count instead of a direct quantity edit. Staff open a session, scan through the shelves, review the variance and commit the adjustment. Blind counts, variance thresholds, schedules, shelf checks and an optional shelf pointer keep counts honest.",
+      "items": [
+        "Count sessions open per container, with blind or expected-quantity counting.",
+        "Variance is reviewed and approved before adjustments reach the ledger.",
+        "Stocktake discipline adds blind defaults, per-line variance thresholds and scheduled sessions.",
+        "Shelf checks record walks that mark each location OK or Needs attention."
+      ],
+      "faqs": [
+        {
+          "q": "Do I need stocktake to correct counts in Space Works?",
+          "a": "No. Without it, Space Works staff correct counts by direct, audited quantity edits, but there is no count session or variance report."
+        },
+        {
+          "q": "Can a shelf pointer guide a Space Works stocktake?",
+          "a": "Yes. With a calibrated shelf pointer adapter, Guide with the pointer moves from shelf to shelf as counts are saved."
+        }
+      ],
+      "keywords": [
+        "inventory stocktake software",
+        "stock count app makerspace",
+        "inventory variance review",
+        "shelf audit tool"
+      ],
+      "modules": [
+        {
+          "slug": "stocktake",
+          "name": "Stocktake",
+          "title": "Scan-first stocktake and variance review | Space Works",
+          "description": "Count shelves by scanning, review the variance against expected stock and commit the adjustment as a ledger entry, with blind counts and schedules.",
+          "h1": "Scan-first stocktake for makerspace inventory",
+          "definition": "Space Works stocktake is an optional module for scan-first stock counts that produce a variance report and commit adjustments as ledger entries.",
+          "summary": "Without a stocktake, the only way to fix a wrong count is to edit it. Stocktake turns a count into an event: open a session, scan through the shelves, review the difference between expected and counted stock, and commit the adjustment as an audited ledger entry. Stocktake discipline adds blind counts, variance thresholds and scheduled sessions, and a shelf pointer can guide the count shelf by shelf.",
+          "items": [
+            "Staff start a count for a container and choose to show expected quantities or count blind.",
+            "Completing a count shows the differences, which are approved before adjustments are applied.",
+            "Committed adjustments become ledger entries, so every count is audited as its own event.",
+            "With stocktake.discipline, a Space Manager sets blind defaults and an absolute variance threshold per line.",
+            "A count above the threshold needs a different manager to approve, and scheduled sessions open on their own calendar.",
+            "A calibrated shelf pointer can guide a count to the next shelf with something uncounted.",
+            "Check shelves records a walk marking each location OK or Needs attention, saved with the person and time."
+          ],
+          "how": [
+            "Open Stocktake, press Start count and choose a container.",
+            "Scan and count each item, blind or against expected stock.",
+            "Complete the count and review the variance.",
+            "Approve and apply the adjustments to the ledger."
+          ],
+          "roles": [
+            {
+              "name": "Inventory Manager",
+              "can": "Runs counts, reviews variance and applies adjustments."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Sets blind defaults, variance thresholds and schedules."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "What is a blind count in Space Works stocktake?",
+              "a": "A blind count hides the expected quantity while staff count, so the number recorded in Space Works reflects what is on the shelf rather than what the system expects."
+            },
+            {
+              "q": "What happens to stocktake data if I switch the module off?",
+              "a": "Space Works keeps stocktake sessions, lines and ledger entries when the module is off. The superadmin can purge them separately."
+            },
+            {
+              "q": "Can Space Works schedule regular stocktakes?",
+              "a": "Yes, with stocktake discipline on. Scheduled sessions open on their calendar, and missed intervals produce one session rather than many."
+            }
+          ],
+          "keywords": [
+            "stocktake software makerspace",
+            "inventory count variance report",
+            "blind stock count",
+            "scheduled stocktake",
+            "cycle count tool library"
+          ],
+          "related": [],
+          "key": "stocktake",
+          "default": "off",
+          "depends": []
+        }
+      ]
+    },
+    {
+      "slug": "machines",
+      "name": "Machines",
+      "title": "Machine and job management for makerspaces | Space Works",
+      "description": "Register machines, run one job queue for 3D printers, lasers and CNC, grant machine access, meter sessions and schedule maintenance in Space Works.",
+      "h1": "Machine management for makerspaces and fab labs",
+      "definition": "Machines is the Space Works area for operated equipment: the machine registry, the job queue, machine access, consumables, sessions and maintenance.",
+      "summary": "Machines covers everything that is operated rather than borrowed. The registry holds machine types and machines; machine service runs one job flow for every type, including the 3D print queue. Machine access grants decide who may use what, consumable profiles measure what jobs use, and maintenance keeps machines safe and available.",
+      "items": [
+        "One Request a job flow serves every machine type, with quotes, a live queue and pickup codes.",
+        "Machine access is granted per machine or machine type, with optional end dates and audit.",
+        "Metered sessions start from a machine QR and bill the type's frozen hourly rate when charges are on.",
+        "Consumable profiles track material, wear and time in each type's own units.",
+        "Maintenance schedules, lockouts, work orders and repair jobs keep machines in service.",
+        "Machine use can be logged for an event and shown on the event page."
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works handle laser cutters and CNC as well as 3D printers?",
+          "a": "Yes. Space Works machine service handles jobs for every machine type, and templates cover printers, lasers, CNC routers, PCB mills, vinyl cutters and more."
+        },
+        {
+          "q": "Are machine charges required in Space Works?",
+          "a": "No. Space Works machine use is free unless the space switches on machine charges, and online payment is optional."
+        }
+      ],
+      "keywords": [
+        "makerspace machine management",
+        "fab lab management software",
+        "3d printer and laser queue",
+        "machine booking and billing",
+        "open source fab lab software"
+      ],
+      "modules": [
+        {
+          "slug": "machine-registry",
+          "name": "Machine registry",
+          "title": "Machine registry for makerspace equipment | Space Works",
+          "description": "Register every printer, laser and CNC with operators, documents, usage, warranty and consumables, and meter machine time in sessions with Space Works.",
+          "h1": "A machine registry for operated equipment",
+          "definition": "The Space Works machines module is the registry of operated equipment, with machine types, operators, documents, usage, sessions and consumables.",
+          "summary": "Machines covers everything that is operated rather than borrowed: 3D printers, laser cutters, CNC routers, vinyl cutters, PCB mills and any type you configure. The registry is the base for the service queue, maintenance, machine access and consumables. Machine Managers are scoped per person by machine type or individual machine, and with sessions on a member can meter their own machine time by scanning a QR.",
+          "items": [
+            "Machine types carry accepted file formats, quote and prepayment settings, an hourly rate and minimum and longest session lengths.",
+            "Each machine has documents, images, operators, usage records and warranty records when machines.warranty is on.",
+            "Machine Manager scope is set per person by machine type or individual machine, and no link means no machines.",
+            "With machines.sessions, a checked-in member with access scans a machine's QR, sees the rate, and taps Start and Stop.",
+            "A forgotten session stops itself at the type's longest session, default four hours, at check-out or at closing, and waits for a staff check.",
+            "Session charges use the type's hourly rate, frozen at start, only while machine charges are on.",
+            "With Machines on, the public space page shows Machines now: each public machine as in use, free or out of service, never who is using it."
+          ],
+          "how": [
+            "The Space Manager adds a machine type from a template and then adds machines of that type.",
+            "Machine Managers are linked to the types or machines they run.",
+            "Members are given machine access and start sessions or request jobs.",
+            "Staff check flagged sessions and settle charges."
+          ],
+          "roles": [
+            {
+              "name": "Machine Manager",
+              "can": "Runs the machine types and machines linked to them."
+            },
+            {
+              "name": "Instructor",
+              "can": "Opens a supervised session for people without machine access yet."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Does everything, including the rate card."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can I run Space Works as a tool library without machines?",
+              "a": "Yes. Without the Space Works machines module there is no registry, service queue or machine maintenance, and the space runs as a lending library."
+            },
+            {
+              "q": "Can Space Works machine data be purged on its own?",
+              "a": "No. Machine rows host warranty, consumables and service history, so Space Works purges machine service first and then the whole space."
+            }
+          ],
+          "keywords": [
+            "makerspace machine management software",
+            "machine registry fab lab",
+            "meter machine time",
+            "laser cutter usage tracking",
+            "machine session billing"
+          ],
+          "related": [
+            "machine-service",
+            "machine-access",
+            "consumable-profiles",
+            "maintenance"
+          ],
+          "key": "machines",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "machine-service",
+          "name": "Machine service",
+          "title": "Job queue for 3D printers, lasers and CNC | Space Works",
+          "description": "One Request a job flow for every machine type in Space Works: file uploads, quotes, a live queue position, ETAs, pickup codes and a staff board.",
+          "h1": "One job queue for every machine type",
+          "definition": "Space Works machine service is the optional job queue where members request work on any machine type and staff quote, run and hand back each job.",
+          "summary": "Without machine service, machines are a registry you look at, not a queue you work. With it, every machine type that takes jobs shares one Request a job flow, and every job has a visible lifecycle from submitted to collected, including needs changes, rejected, failed and cancelled. The 3D print queue is one machine type inside it, alongside lasers, CNC and cutters.",
+          "items": [
+            "Members pick a machine type, upload files in an accepted format, add material and notes, and confirm the pickup, failure and ownership terms.",
+            "Members see a timeline, a live \"#N in queue\" position, You're next, and an estimated finish that respects opening hours.",
+            "With machines.job_quotes, staff send a quote per type that the member approves before the job queues.",
+            "Staff work a per-type queue board to reorder, pin urgent jobs, assign, start, finish and record collection.",
+            "machines.batch_start runs several queued jobs on one machine run and splits time and material across them.",
+            "A space-fault failure re-runs free at the front of the queue, while a member-fault failure follows the type's failure charge.",
+            "Finished jobs get pickup codes and reminders, and staff can mark a job Not collected from day 14."
+          ],
+          "how": [
+            "A signed-in member who is checked in opens Request a job and chooses a machine type.",
+            "Staff review the job, quote it if the type uses quotes, and queue it.",
+            "The job is assigned to a named machine, run and marked done or failed with a reason.",
+            "The member collects the job with a pickup code, paying first if the space requires it."
+          ],
+          "roles": [
+            {
+              "name": "Member",
+              "can": "Requests a job, follows the queue, approves a quote and collects the result."
+            },
+            {
+              "name": "Machine Manager",
+              "can": "Works the queue board for their machine types."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can guests submit machine jobs in Space Works?",
+              "a": "No. Space Works machine service needs members to be signed in, and there are no guest submissions."
+            },
+            {
+              "q": "How does Space Works estimate when my job will finish?",
+              "a": "Space Works simulates the queue across compatible machines in parallel, rounds up, labels the figure as an estimate and says so when jobs ahead have no estimate."
+            }
+          ],
+          "keywords": [
+            "3d print queue software",
+            "laser cutter job queue",
+            "makerspace job request form",
+            "fab lab job management",
+            "cnc job tracking"
+          ],
+          "related": [
+            "3d-printing",
+            "machine-registry",
+            "consumable-profiles",
+            "machine-use-for-events"
+          ],
+          "key": "machine_service",
+          "default": "off",
+          "depends": [
+            "machines"
+          ]
+        },
+        {
+          "slug": "machine-access",
+          "name": "Machine access",
+          "title": "Machine access grants for members | Space Works",
+          "description": "Decide who may use each machine by granting access per machine or machine type, with an optional end date, or open a machine to every active member.",
+          "h1": "Machine access grants for your members",
+          "definition": "Space Works machine access is the rule that decides who may use a machine, through grants a manager gives per machine or machine type.",
+          "summary": "Space Works has no certifications or inductions. Who may use a machine is decided by the people who run it: the Space Manager for every machine, and a Machine Manager for the machines they look after. A grant can end on a date, is revoked rather than edited away, and every change is audited. One rule then applies everywhere a machine is used.",
+          "items": [
+            "A grant names one member and either one machine or every machine of a type, with an optional end date and a staff note.",
+            "Open to all members is a per-machine switch, off by default, that lets any active member use it without a grant.",
+            "Grants are renewed or revoked, never edited away, and every grant, renewal and revoke is audited.",
+            "Members are told when access is given or removed, and again a week before an end date.",
+            "The same rule applies to sessions, job requests, machine bookings, guest passes and a device adapter's access decision.",
+            "Refusals read no_machine_access or machine_access_expired, so members, staff and device adapters all know exactly why.",
+            "A supervised session still lets an instructor take someone without access onto a machine."
+          ],
+          "how": [
+            "Open Machines, then Machine access, and choose Give access.",
+            "Pick the machine or machine type and one or more members.",
+            "Set an end date if you want one, add a note and save.",
+            "Members see their list under Profile and card, My machine access."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Grants access to any machine and sets Open to all members."
+            },
+            {
+              "name": "Machine Manager",
+              "can": "Grants access only for the machine types and machines linked to them."
+            },
+            {
+              "name": "Member",
+              "can": "Sees their own access list and end dates."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Does Space Works require machine certifications?",
+              "a": "No. Space Works has no certifications or inductions; a manager grants machine access to whichever members they choose."
+            },
+            {
+              "q": "Does machine access in Space Works skip other checks?",
+              "a": "No. Access is only the first question. Space Works still checks standing, check-in, bookings, maintenance lockouts and supervision."
+            }
+          ],
+          "keywords": [
+            "machine access control makerspace",
+            "who can use the laser cutter",
+            "member machine permissions",
+            "equipment authorisation software",
+            "machine access expiry"
+          ],
+          "related": [
+            "machine-registry",
+            "machine-service",
+            "maintenance"
+          ],
+          "key": "machines.access",
+          "default": "on",
+          "depends": [
+            "machines"
+          ]
+        },
+        {
+          "slug": "consumable-profiles",
+          "name": "Consumable profiles",
+          "title": "Consumables per machine type, in its own units | Space Works",
+          "description": "Give each machine type a list of what it uses up, from grams of filament to sheets and stitches, with prices, stock links and estimates versus actuals.",
+          "h1": "Consumable profiles for every machine type",
+          "definition": "A Space Works consumable profile is the per-machine-type list of what a job uses up, in that type's own units, with pricing and a stock link.",
+          "summary": "A 3D printer, a laser cutter and a PCB mill do not use the same things or count them the same way. Each machine type gets a consumable profile, and Add a machine type is one step-by-step setup prefilled from a template. Jobs record estimates and actuals against the profile, draw linked stock when the actual is recorded and turn priced consumables into charge lines.",
+          "items": [
+            "Each consumable has a key, a kind such as material, tool wear or time, and a unit from grams to thousands of stitches.",
+            "Choices list the materials, colours, thicknesses and sizes on offer, and an empty list means free text.",
+            "Each row says whether a job needs it, who estimates it and who records the actual: staff, the member or an adapter.",
+            "An optional price per unit adds a charge line on top of the type's time, material and per-job prices.",
+            "Stock links to a consumable pool in matching units or to an inventory item for whole units.",
+            "An actual is recorded once per job and draws stock in the same step, with shortfalls audited for staff to correct.",
+            "Built-in templates cover FDM and resin printers, lasers, PCB mills, CNC routers, vinyl, embroidery, sewing, soldering, kilns and time-based machines."
+          ],
+          "how": [
+            "The Space Manager chooses Add machine type and picks a template or starts blank.",
+            "They review the consumables, intake questions, pricing, access and maintenance steps.",
+            "Members estimate consumables when asking for a job, and staff add estimates when quoting.",
+            "On completion, the actual use is recorded and stock and charges follow."
+          ],
+          "faqs": [
+            {
+              "q": "Can a space edit the built-in Space Works machine templates?",
+              "a": "Yes. The Space Manager can save an edited copy of a built-in template for the space or duplicate it as a new one, and Revert to built-in removes the copy."
+            },
+            {
+              "q": "Can a device adapter report consumable use to Space Works?",
+              "a": "Yes. An adapter reports measured use by consumable key, and Space Works refuses a key the machine type does not list."
+            }
+          ],
+          "keywords": [
+            "filament usage tracking",
+            "laser sheet material billing",
+            "machine consumables pricing",
+            "3d printer material cost per gram",
+            "makerspace consumables stock"
+          ],
+          "related": [
+            "machine-registry",
+            "machine-service",
+            "3d-printing"
+          ],
+          "key": "machines.consumable_profiles",
+          "default": "on",
+          "depends": [
+            "machines"
+          ]
+        },
+        {
+          "slug": "maintenance",
+          "name": "Maintenance and repairs",
+          "title": "Machine maintenance schedules and repair jobs | Space Works",
+          "description": "Schedule preventive machine maintenance by date or usage, log work, lock out overdue machines and turn reported problems into repair jobs for technicians.",
+          "h1": "Machine maintenance and repairs",
+          "definition": "Space Works machine maintenance is the capability for preventive schedules, maintenance logs, work orders and, with repairs on, repair jobs for technicians.",
+          "summary": "Machines break and wear out on a schedule of their own. Maintenance schedules run by date or by usage meters, completed work is logged, and an overdue machine can be locked out so it no longer looks available. With machines.repairs on, a reported problem becomes a repair job for a Technician or an outside contractor. Space Works only notifies: visits, fixes, parts, quotes and payouts are recorded by staff.",
+          "items": [
+            "Schedules run by date or by usage meters, with an overdue list, reminders and a calendar feed.",
+            "Completing a schedule sets the next due date from the recorded completion date plus its interval.",
+            "Logs are immutable and can carry documents, and backdated logs keep their recorded date.",
+            "Work orders carry status, assignee and priority, alongside a downtime ledger and maintenance lockout.",
+            "With machines.issue_reporting, members report a problem from their own job and the right managers are notified.",
+            "machines.repairs adds a Repairs queue, a technician directory, recorded visits, parts, quotes and payouts, and needs machines.maintenance.",
+            "A technician is a staff member with the Technician role or an outside contractor with contact details and no account."
+          ],
+          "how": [
+            "A Space Manager switches on machines.maintenance and adds schedules to machines.",
+            "Reminders go out before work is due and again when it is overdue.",
+            "Staff log the completed work, and the next due date moves on.",
+            "With repairs on, reported problems are triaged into repair jobs for a technician."
+          ],
+          "roles": [
+            {
+              "name": "Technician",
+              "can": "Sees and updates repair jobs assigned to them."
+            },
+            {
+              "name": "Machine Manager",
+              "can": "Runs maintenance on their own machine types and can act as the technician."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Does Space Works send money to technicians automatically?",
+              "a": "No. Space Works only notifies technicians; payouts are recorded as repair expenses once a person has approved and made them."
+            },
+            {
+              "q": "Can Space Works stop people using a machine that is overdue for maintenance?",
+              "a": "Yes. A maintenance lockout blocks an overdue machine, and Space Works queue estimates apply the lockout so the machine no longer looks available."
+            }
+          ],
+          "keywords": [
+            "machine maintenance scheduling",
+            "preventive maintenance makerspace",
+            "repair job tracking",
+            "technician work orders",
+            "equipment downtime log"
+          ],
+          "related": [
+            "machine-registry",
+            "machine-access",
+            "machine-service"
+          ],
+          "key": "machines.maintenance",
+          "default": "off",
+          "depends": [
+            "machines"
+          ]
+        },
+        {
+          "slug": "3d-printing",
+          "name": "3D print queue",
+          "title": "3D print requests and print queue software | Space Works",
+          "description": "Take 3D print requests from a public print page, track filament pools and slicer estimates, and run prints through the Space Works machine job queue.",
+          "h1": "A 3D print queue for your makerspace",
+          "definition": "The Space Works 3D print queue is the 3D printer machine type inside machine service, with a public print form, print tracker and filament pools.",
+          "summary": "3D printing is not a separate module in Space Works: the print queue is one machine type inside machine service, so print jobs share the same quotes, queue, failure outcomes and pickup codes as lasers and CNC. Members send a print request from the space's public print page, pick a material and colour from public filament pools, and follow the print to collection.",
+          "items": [
+            "Members send print requests from /m/<slug>/print, or /print on a space's own domain.",
+            "Filament pools are scoped to one machine or one machine type, so a colour can be shared across every printer of a type.",
+            "A public pool shows only material and colour name, never the hex value, lot code or remaining grams.",
+            "Members can copy the slicer's filament figure from the job file as the estimate.",
+            "Print limits, print notifications and the printer service report all belong to machine service.",
+            "Recording a job's filament draws it from the pool ledger and can raise an automatic low-stock To-Buy draft.",
+            "Enrolled printers can pull approved jobs and report start, finish or failure through the same workflow."
+          ],
+          "how": [
+            "A member opens the public print page and uploads a file.",
+            "They choose material and colour and confirm the terms.",
+            "Staff quote and queue the print, then run it on a named printer.",
+            "The member collects the print, and filament used is recorded."
+          ],
+          "faqs": [
+            {
+              "q": "Is there a separate printing module in Space Works?",
+              "a": "No. The Space Works 3D print queue is a machine type inside machine service, which handles service requests for every machine type."
+            },
+            {
+              "q": "Does Space Works connect to Bambu, Prusa or OctoPrint printers?",
+              "a": "Space Works provides the Device Adapter API that printer adapters use. Vendor adapters for specific printer brands are built separately and are not part of Space Works."
+            }
+          ],
+          "keywords": [
+            "3d print request form",
+            "3d printing queue makerspace",
+            "filament spool tracking",
+            "print farm job management",
+            "library 3d printing service software"
+          ],
+          "related": [
+            "machine-service",
+            "consumable-profiles",
+            "machine-registry"
+          ],
+          "key": "machine_service.print_queue",
+          "default": "on",
+          "depends": [
+            "machine_service"
+          ]
+        },
+        {
+          "slug": "machine-use-for-events",
+          "name": "Machine use for events",
+          "title": "Log machine use for an event | Space Works",
+          "description": "Tag a machine session, job or machine booking as done for an event, show it on the event page and let organisers record approval to charge the event.",
+          "h1": "Log machine use for an event",
+          "definition": "Space Works machine use for events lets a member or manager tag a machine session, job request or machine booking as done for a specific event.",
+          "summary": "\"I am printing this for the maker faire.\" Wherever Machines and Events are both on, there is no switch to turn on: a member who has events to pick sees This is for an event when starting a session, booking machine time or requesting a job. Organisers see what their event used, and can record approval to charge a cost to the event, as a record rather than a money movement.",
+          "items": [
+            "The picker lists only open events of this space that the member may act for, such as a registration, team, crew or organiser role.",
+            "Cancelled and completed events are never offered, and an event of another space is never accepted.",
+            "An adapter may pass an event_id, which is linked only if the member is eligible and otherwise ignored.",
+            "The area manager can set, change or clear the event, and every change is audited with before and after values.",
+            "The event page shows Machine use: sessions, jobs and machine bookings with minutes, consumables, charges and totals.",
+            "An organiser can approve charging a linked cost to the event while the member's own charge stands until staff settle it."
+          ],
+          "how": [
+            "A member picks the event when starting a session, booking machine time or requesting a job.",
+            "The area manager checks or corrects the tag on the card.",
+            "The event's staff review Machine use on the event overview.",
+            "Staff settle any approved charge through the ordinary ledger."
+          ],
+          "faqs": [
+            {
+              "q": "Does approving a charge to an event move money in Space Works?",
+              "a": "No. In Space Works the organiser's approval is a record only; the member's charge stands until staff settle it, for example as an offline settlement with a receipt."
+            },
+            {
+              "q": "Can a room booking be tagged for an event this way?",
+              "a": "No. Only machine-time bookings carry the Space Works machine event tag. Staff can still link bookings to an event from the event side."
+            }
+          ],
+          "keywords": [
+            "track machine use per event",
+            "event 3d printing costs",
+            "hackathon machine usage",
+            "charge machine time to event",
+            "maker faire printing log"
+          ],
+          "related": [
+            "machine-service",
+            "machine-registry",
+            "consumable-profiles"
+          ],
+          "key": "machines.event_links",
+          "default": "on",
+          "depends": [
+            "machines",
+            "events"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "devices",
+      "name": "Connected devices",
+      "title": "Connected devices and the Device Adapter API | Space Works",
+      "description": "Enrol printers, label printers, doors, shelf pointers and kiosks as signed devices and connect them through adapters built on the Space Works API.",
+      "h1": "Connected devices for your makerspace",
+      "definition": "Connected devices is the Space Works area that enrols signed device adapters and exposes the vendor-neutral Device Adapter API.",
+      "summary": "Space Works stays the system of record while hardware speaks to it through adapters. Space Works ships the contract and the console; adapters are separate programs built against the published API. A device holds its own key, is never a user, and can never skip the evidence, access or audit rules.",
+      "items": [
+        "Bridges enrol with a one-time token, sign every request and send heartbeats.",
+        "Enrolled printers pull approved jobs and report back through machine service.",
+        "Label printers collect QR print batches when QR print batches is also on.",
+        "Adapters can run door and machine access decisions, shelf pointers and self-checkout kiosks under their own switches.",
+        "Automation stays in the adapter: Space Works stores, shows and notifies."
+      ],
+      "faqs": [
+        {
+          "q": "What do I need to connect a printer to Space Works?",
+          "a": "The devices module, Machines and machine service, the machines.integrations switch, and an adapter program built against the Space Works Device Adapter API."
+        },
+        {
+          "q": "Is device integration on by default in Space Works?",
+          "a": "No. The Space Works devices module and machines.integrations with every child switch are off by default."
+        }
+      ],
+      "keywords": [
+        "makerspace hardware integration",
+        "device adapter api",
+        "printer integration api",
+        "nfc access control makerspace"
+      ],
+      "modules": [
+        {
+          "slug": "device-adapters",
+          "name": "Device Adapter API",
+          "title": "Device Adapter API for printers and doors | Space Works",
+          "description": "Connect printers, label printers, doors, shelf pointers and kiosks to Space Works through signed adapters built against the published Device Adapter API.",
+          "h1": "Connected devices through the Device Adapter API",
+          "definition": "Space Works connected devices is the optional module that enrols signed device adapters, separate programs next to hardware, through the Device Adapter API.",
+          "summary": "A device adapter is a small program that sits next to your hardware, such as a printer, a door or a shelf pointer, and connects over a signed connection. Space Works provides the vendor-neutral contract and the staff console; adapters are separate programs that you or others build against it. A device is never a user: it holds an Ed25519 key and cannot skip the rules for sessions, access, evidence or charges.",
+          "items": [
+            "Staff enrol a bridge with a one-time token, then rename, rotate its key or revoke it, and it sends signed heartbeats.",
+            "Enrolled printers bound to a machine can pull approved jobs and report start, finish or failure through machine service.",
+            "An enrolled label printer collects QR print batches and reports printed or a fixed failure code such as out of labels.",
+            "With machines.integrations.access, an adapter asks for card, NFC or PIN access decisions under the machine access rules.",
+            "The shelf pointer contract lets a laser or LED pointer show where items live, with server caps on power and on-time.",
+            "With machines.integrations.kiosk, a kiosk adapter runs self-checkout and return with photo evidence under the normal rules.",
+            "Optional child switches add camera watch, timelapses, detections, telemetry charts, diagnostics and a signed offline access list for doors.",
+            "Space Works stores, shows and notifies but never automates: rules such as pausing a failed print run in the adapter."
+          ],
+          "how": [
+            "Turn on the devices module, then machines.integrations and the child switches you need.",
+            "Enrol a bridge and give the adapter its one-time token.",
+            "Bind the adapter to a machine, storage location, door or the space, choosing which declared capabilities to use.",
+            "Check it shows Online, then use Status and controls, Shelf pointer or Kiosk from the console."
+          ],
+          "roles": [
+            {
+              "name": "Device manager",
+              "can": "Enrols, binds, rotates and revokes adapters with the manage devices action."
+            },
+            {
+              "name": "Machine Manager",
+              "can": "Uses status, controls and watch for machines in their scope."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Does Space Works include adapters for specific printer brands?",
+              "a": "No. Space Works ships the Device Adapter API and the staff console. Vendor adapters, such as for Bambu, Prusa, OctoPrint or Klipper machines, are separate programs built against the published contract."
+            },
+            {
+              "q": "Does Space Works ship shelf pointer hardware?",
+              "a": "No. Space Works ships the shelf pointer screens and the adapter contract. A Raspberry Pi or ESP32 adapter that speaks the API drives the actual pointer."
+            }
+          ],
+          "keywords": [
+            "makerspace device integration api",
+            "printer adapter api",
+            "label printer integration",
+            "nfc door access makerspace",
+            "self checkout kiosk adapter"
+          ],
+          "related": [],
+          "key": "devices",
+          "default": "off",
+          "depends": []
+        }
+      ]
+    },
+    {
+      "slug": "events",
+      "name": "Events and hackathons",
+      "title": "Events and hackathon software for makerspaces | Space Works",
+      "description": "Run workshops, series and hackathons in Space Works: registration, ticketing, QR and offline check-in, certificates, badges and travel reimbursements.",
+      "h1": "Events and hackathons for your community",
+      "definition": "Events and hackathons is the Space Works area for publishing events, taking registrations and tickets, checking people in and running hackathons.",
+      "summary": "Events lets a space run workshops, open nights, classes, meetups and hackathons. Registration needs sign-in, tickets can be free or paid, and check-in works by QR, offline or from a PIN station. Hackathons, ticketing, certificates and reimbursements are opt-in, so a simple event space stays simple.",
+      "items": [
+        "Events and recurring series with approval, waitlists and member, account or invite audiences.",
+        "Ticket types, promo codes, orders, add-ons, series passes and transfers.",
+        "QR check-in with an expiring offline roster and event-scoped PIN stations.",
+        "Certificates with public verification, event ID cards and role badges printed at the desk.",
+        "Hackathon applications, teams, submissions, judging, results and prize records.",
+        "Travel support and expense claims from finite budgets, with payouts recorded by a person."
+      ],
+      "faqs": [
+        {
+          "q": "Do Space Works events need online payments?",
+          "a": "No. Space Works events run with the online rail off; paid tickets are recorded as charges and settled offline."
+        },
+        {
+          "q": "Does choosing Events turn on hackathons in Space Works?",
+          "a": "No. Space Works hackathons, mentoring, volunteering and the project gallery each stay off until a Space Manager turns them on."
+        }
+      ],
+      "keywords": [
+        "event management for makerspaces",
+        "hackathon platform self hosted",
+        "event check in software",
+        "community events and tickets"
+      ],
+      "modules": [
+        {
+          "slug": "event-management",
+          "name": "Events",
+          "title": "Event registration and check-in software | Space Works",
+          "description": "Publish workshops, open nights and series, take free or paid registrations with approval and waitlists, check people in by QR and collect feedback.",
+          "h1": "Event registration and check-in for your space",
+          "definition": "The Space Works events module runs event scheduling and registration, from one-off events and recurring series to QR check-in, feedback and certificates.",
+          "summary": "Events lets a space run workshops, open nights, classes, meetups and hackathons: publish them, take registrations, check people in and give them certificates. It works without Membership and without online payments, and every optional piece, from ticketing to hackathons, is its own switch. Sign-in is required to register, so there is no guest RSVP; non-members can attend under a guest pass.",
+          "items": [
+            "Events can be one-off or recurring series, with registration approval, waitlists and promotion from the waitlist.",
+            "The audience can be members, signed-in accounts or invitees, and participating organisations can be added as an audience.",
+            "Listed events appear on the events page and sitemap, while unlisted events open only from their link and carry noindex.",
+            "Optional features add event websites with speakers, tracks and sessions, short links, embeds and online or hybrid delivery.",
+            "Broadcast emails to registrants save drafts as you type and hold Send now for five seconds with a visible Undo.",
+            "Post-event feedback surveys can promise anonymity, and members get calendar feeds and .ics invites with confirmations.",
+            "Event analytics show sign-ups per day, arrivals by time window, check-in methods and waitlist conversion.",
+            "An event can be linked to a room booking, and moving or cancelling the event offers to change the booking but never does it for you."
+          ],
+          "how": [
+            "An Event Manager creates the event, sets its audience and sign-up rules, and publishes it.",
+            "Attendees sign in and register, or join the waitlist when it is full.",
+            "Staff approve sign-ups where needed and email registrants.",
+            "At the door staff check people in by QR, then send feedback and certificates."
+          ],
+          "roles": [
+            {
+              "name": "Event Manager",
+              "can": "Creates and runs events, tickets, promo codes, check-in and broadcasts."
+            },
+            {
+              "name": "Co-organiser",
+              "can": "Runs one event with event-scoped permissions."
+            },
+            {
+              "name": "Attendee",
+              "can": "Registers, gets a ticket, checks in and receives a certificate."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Do I need Membership to run events in Space Works?",
+              "a": "No. Space Works events are independent of Membership: account registration and invitations let signed-in people register without joining the space."
+            },
+            {
+              "q": "Can people register for a Space Works event without an account?",
+              "a": "No. Space Works requires sign-in to register, by decision. Non-members can attend under a guest pass on their account."
+            }
+          ],
+          "keywords": [
+            "makerspace event registration software",
+            "workshop sign up and check in",
+            "event waitlist software",
+            "recurring event series registration",
+            "community event management self hosted"
+          ],
+          "related": [
+            "ticketing",
+            "offline-check-in",
+            "certificates-and-badges",
+            "hackathons",
+            "event-reimbursements"
+          ],
+          "key": "events",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "event-reimbursements",
+          "name": "Event reimbursements",
+          "title": "Event travel support and expense claims | Space Works",
+          "description": "Offer travel support from finite budgets, take expense claims with receipts and record payouts already made, for ordinary events and hackathons.",
+          "h1": "Event reimbursements, budgets and expense claims",
+          "definition": "Space Works event reimbursements is the optional module for event support requests, finite budget pools, awards and post-event expense claims.",
+          "summary": "Travel support and expense claims are money going out, and Space Works never moves that money itself. A person asks for support, finance offers an award from a finite budget, the payee accepts and later claims with receipts, finance decides, and someone records the payout once they have paid it. Payee bank details stay encrypted throughout, and recording a payout needs a separate action plus fresh re-authentication.",
+          "items": [
+            "A support request can be sent with a registration or hackathon application, or later from the member's event page.",
+            "Awards come from finite budget pools, and a claim the pool cannot cover is refused.",
+            "Reminders for accepting an award and for claim deadlines go out automatically through the shared reminder sweeper.",
+            "Check-in and attendance corrections feed claim eligibility, so claims follow who actually attended the event.",
+            "Recording a payout needs view_finance, the separate record_reimbursement_payout action and recent re-authentication.",
+            "With events.crew_claims and events.staff_claims, crew and staff can file expense claims funded from the event's pools.",
+            "A purge preflight lists blockers such as unfinished awards and claims before anything is deleted."
+          ],
+          "how": [
+            "A participant asks for travel support when registering or from their event page.",
+            "Finance offers an award from a budget pool, and the payee accepts.",
+            "After the event the payee files a claim with receipts.",
+            "Finance decides the claim, pays it outside Space Works and records the payout."
+          ],
+          "roles": [
+            {
+              "name": "Finance staff",
+              "can": "Offer awards, decide claims and record payouts."
+            },
+            {
+              "name": "Participant or crew",
+              "can": "Requests support, accepts an award and claims with receipts."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Does Space Works send reimbursement payments?",
+              "a": "No. Space Works records payments a person has already made; it never transfers reimbursement money."
+            },
+            {
+              "q": "Do event reimbursements need online payments in Space Works?",
+              "a": "No. Space Works event reimbursements depend only on Events. Obligations and payout records live in the core payment ledger, not the online card rail."
+            }
+          ],
+          "keywords": [
+            "event travel reimbursement software",
+            "hackathon travel grants",
+            "expense claims for events",
+            "event budget pools",
+            "volunteer expense claims"
+          ],
+          "related": [
+            "event-management",
+            "hackathons",
+            "ticketing"
+          ],
+          "key": "event_reimbursements",
+          "default": "off",
+          "depends": [
+            "events"
+          ]
+        },
+        {
+          "slug": "hackathons",
+          "name": "Hackathons",
+          "title": "Hackathon applications, teams and judging | Space Works",
+          "description": "Run hackathons inside Space Works events: staged applications, teams, submissions, rubric or pairwise judging, a public gallery, prizes and Mentor Desk.",
+          "h1": "Hackathon management inside Space Works events",
+          "definition": "Space Works hackathons are an opt-in feature of the events module covering applications, teams, submissions, judging, results and prizes.",
+          "summary": "Hackathons live inside Events with their own switches, so a plain event space carries none of that weight, and choosing Events never turns them on. An organiser takes applications through review stages, forms teams, collects submissions, judges them and publishes results. Mentoring, volunteering, a project gallery and prize money records sit beside it, each switched on separately, and prize money is always recorded by a person, never sent.",
+          "items": [
+            "Admission can be solo, team or team-finder, with rolling or batch decisions, waitlists and private results released on purpose.",
+            "Review stages each have their own reviewer panel, up to ten criteria scored 1 to 5, optional blind review and 1 to 20 reviews per application.",
+            "Submissions take uploads and links, with in-browser previews for 3D and Gerber files, and KiCad files are download-only.",
+            "Judging uses a weighted rubric, top-three ranking or, with events.pairwise_judging, a pairwise mode.",
+            "A public project gallery shows only what teams mark public, and People's choice voting can add an extra award.",
+            "Finalists, entry fees, paid team places and deposits each have their own switch.",
+            "Mentor Desk adds mentor assignments, a help queue and office hours, and works on any event.",
+            "Submission files are removed 365 days after results, while records and hashes stay."
+          ],
+          "how": [
+            "A Space Manager turns on events.hackathons and enables the hackathon config on the event.",
+            "Applicants apply, reviewers score them in stages, and offers go out for RSVP.",
+            "Teams form and submit their projects before the deadline.",
+            "Judges score, results and prizes are published, and payouts are recorded by hand."
+          ],
+          "roles": [
+            {
+              "name": "Reviewer",
+              "can": "Scores only the applications assigned to their panel."
+            },
+            {
+              "name": "Judge",
+              "can": "Scores submissions in the event's judging mode."
+            },
+            {
+              "name": "Mentor",
+              "can": "Answers the help queue in Mentor Desk."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Is there a separate hackathon module in Space Works?",
+              "a": "No. Space Works hackathons are features inside the events module, each with its own switch, off for a new space."
+            },
+            {
+              "q": "Does Space Works pay hackathon prizes automatically?",
+              "a": "No. Space Works records each prize payout after a person has paid the winner, and prize tax is a record only."
+            },
+            {
+              "q": "Can a submission check flag teams that started early?",
+              "a": "With events.submission_integrity on, Space Works shows judges an information chip when a repository has commits from before kickoff. It never disqualifies, hides or scores."
+            }
+          ],
+          "keywords": [
+            "hackathon management software",
+            "hackathon judging platform",
+            "hackathon applications review",
+            "self hosted hackathon platform",
+            "hackathon team formation"
+          ],
+          "related": [
+            "event-management",
+            "event-reimbursements",
+            "certificates-and-badges"
+          ],
+          "key": "events.hackathons",
+          "default": "off",
+          "depends": [
+            "events"
+          ]
+        },
+        {
+          "slug": "ticketing",
+          "name": "Ticketing",
+          "title": "Event ticketing, orders and promo codes | Space Works",
+          "description": "Sell event tickets with public and member prices, capacities, sales windows, promo codes, multi-ticket orders, add-ons, series passes and transfers.",
+          "h1": "Event ticketing with tiers, orders and promo codes",
+          "definition": "Space Works ticketing is the set of events features for ticket types, promo codes, orders and passes, with money owed recorded in the core ledger.",
+          "summary": "Ticketing starts with ticket types: public and member prices, capacities and sales windows. Promo codes, orders, seat holds, add-ons, series passes and transfers each add their own switch on top. A buyer must be signed in, and each seat becomes one registration for one attendee account. Paid tickets record money owed even with the online card rail off, so a space can settle at the desk.",
+          "items": [
+            "Ticket types set public and member prices, capacity and a sales window, and member tickets are hidden when membership is off or inactive.",
+            "A registration freezes its price, including any promo discount, so waitlist promotion never changes what someone agreed to pay.",
+            "Promo codes give expiring percentage or fixed discounts with usage limits, stored as keyed digests and shown once to staff.",
+            "events.orders buys several tickets at once, with tiers, pay-what-you-want minimums, group tickets, access codes and a booking fee.",
+            "Seat holds keep a checkout's seats for 30 minutes, and add-ons sell lunch, T-shirts or kits from event-local stock.",
+            "Series passes cover every future occurrence, and transfers let attendees hand a ticket to another account when allowed.",
+            "Desk collect records a pending ticket payment at check-in, and every refund is a staff-approved refund case."
+          ],
+          "how": [
+            "An Event Manager adds ticket types with prices, capacity and sales windows.",
+            "Buyers sign in, choose tickets and apply a promo code.",
+            "They pay online where the rail is on, or at the desk with a receipt.",
+            "Each attendee claims their seat by signing in with the address it names."
+          ],
+          "faqs": [
+            {
+              "q": "Can Space Works sell tickets without an online payment provider?",
+              "a": "Yes. Space Works records paid tickets as charges in the core ledger, and staff settle them offline with a receipt when the online rail is off."
+            },
+            {
+              "q": "How are refunds handled for Space Works tickets?",
+              "a": "Every refund in Space Works is a staff-approved refund case, following the space's refund policy, which an event may only make more generous."
+            }
+          ],
+          "keywords": [
+            "event ticketing software self hosted",
+            "sell workshop tickets",
+            "promo codes for events",
+            "event ticket tiers and add ons",
+            "series pass tickets"
+          ],
+          "related": [
+            "event-management",
+            "offline-check-in",
+            "certificates-and-badges"
+          ],
+          "key": "events.ticket_types",
+          "default": "off",
+          "depends": [
+            "events"
+          ]
+        },
+        {
+          "slug": "offline-check-in",
+          "name": "Offline check-in",
+          "title": "Offline event check-in with PIN stations | Space Works",
+          "description": "Keep checking people in when the venue has no signal: download an expiring roster, scan offline, sync later, or run a shared PIN check-in station.",
+          "h1": "Offline event check-in and PIN stations",
+          "definition": "Space Works offline check-in is the events feature that provides an expiring on-device roster and event-scoped PIN check-in stations.",
+          "summary": "Venue wifi fails at the worst moment. With offline check-in on, staff download the roster before doors open, scan tickets offline at the door and synchronise when they are back online; late syncs are idempotent, so nothing counts twice. A shared device can run as a PIN check-in station that works only for one event and only during its check-in window.",
+          "items": [
+            "Staff press Download roster before doors open, then Scan offline at the door and Synchronize afterwards.",
+            "The offline roster is minimal and expires, and late synchronisation is idempotent.",
+            "A PIN check-in station unlocks with an eight-digit PIN set for that event and works only during its check-in window.",
+            "Rotate PIN signs every station out at once, so a leaked PIN stops working straight away.",
+            "Station check-ins are recorded anonymously as venue station attendance, separate from authenticated staff check-in.",
+            "Badges keep printing offline from the roster, and print receipts travel with the next sync.",
+            "A required form set to block also stops offline-synced check-ins until it is complete."
+          ],
+          "how": [
+            "Turn on events.offline_checkin for the space.",
+            "Before doors open, download the roster or create a PIN station.",
+            "Scan tickets at the door with or without a connection.",
+            "Synchronise once you are back online and review attendance."
+          ],
+          "faqs": [
+            {
+              "q": "What happens to Space Works check-in when offline check-in is off?",
+              "a": "Space Works check-in then needs a live connection and an authenticated staff member at the door."
+            },
+            {
+              "q": "Is a Space Works PIN station tied to one event?",
+              "a": "Yes. A Space Works check-in station PIN works only for its own event's desk and only during that event's check-in window."
+            }
+          ],
+          "keywords": [
+            "offline event check in app",
+            "check in without internet",
+            "event check in kiosk pin",
+            "qr ticket scanning offline",
+            "door check in station"
+          ],
+          "related": [
+            "ticketing",
+            "certificates-and-badges",
+            "event-management"
+          ],
+          "key": "events.offline_checkin",
+          "default": "off",
+          "depends": [
+            "events"
+          ]
+        },
+        {
+          "slug": "certificates-and-badges",
+          "name": "Certificates and badges",
+          "title": "Event certificates, ID cards and badges | Space Works",
+          "description": "Design and issue attendance and award certificates with public verification, and print role badges at the check-in desk with Space Works Card Studio.",
+          "h1": "Event certificates, ID cards and badges",
+          "definition": "Space Works certificates and badges are the events features for designing, issuing and verifying certificates and printing event ID cards and role badges.",
+          "summary": "Certificates, badges, tickets and member cards are all drawn by one engine, Card Studio, so the designer and the printed result behave the same way. Certificates need attended status, carry a verification QR and freeze their design when issued. Badges carry the registration's check-in QR and print at the desk the moment someone checks in, online or offline.",
+          "items": [
+            "Certificate kinds cover attendance, participant, finalist, winner, volunteer, mentor, judge and organiser, each with an optional design.",
+            "Layers include up to three signatories, a seal, the serial and a verification QR linking to the public verification page.",
+            "Issued certificates freeze their design, and attendance certificates are revoked when attendance is corrected.",
+            "Staff plan bulk issues by group with a recipient list, skip reasons and a sample render before confirming.",
+            "Holders get a PDF and PNG, a share image and a LinkedIn Add to profile link, and choose whether verification shows their name.",
+            "The badge designer offers presets from A6 to CR80, role badges for crew, speakers, mentors, judges and organisers, and desk printing.",
+            "Bulk badges print as A4 or Letter sheets with crop marks, or one card per page for card printers."
+          ],
+          "how": [
+            "Design the certificate and badge for the event in Card Studio.",
+            "Check people in, and badges print at the desk as they arrive.",
+            "Preview recipients and issue certificates by attendance or award.",
+            "Holders download, share and verify their certificates."
+          ],
+          "faqs": [
+            {
+              "q": "Can people verify a Space Works certificate is genuine?",
+              "a": "Yes. Each Space Works certificate carries a verification QR that opens a public verification page, and holders decide whether it shows their name."
+            },
+            {
+              "q": "Do Space Works badges include contact details?",
+              "a": "Only what the design prints. A Space Works badge shows email only when the design prints it, and never shows sensitive registration answers."
+            }
+          ],
+          "keywords": [
+            "event certificate generator",
+            "attendance certificate verification",
+            "event badge printing",
+            "hackathon winner certificates",
+            "name badge designer for events"
+          ],
+          "related": [
+            "offline-check-in",
+            "hackathons",
+            "event-management"
+          ],
+          "key": "events.certificate_designer",
+          "default": "off",
+          "depends": [
+            "events"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "bookings",
+      "name": "Bookings",
+      "title": "Room and resource bookings | Space Works",
+      "description": "Book rooms, benches and machine time in Space Works with rules, approval, confirmations, arrival check-in, plan hours and organisation hours banks.",
+      "h1": "Bookings for rooms, benches and machine time",
+      "definition": "Bookings is the Space Works area for bookable resources, booking rules and reservations, including public self-booking.",
+      "summary": "Bookings reserves a resource for a time slot. It works for any signed-in account, honours member waivers, and draws on included plan hours or an organisation's hours bank before any charge.",
+      "items": [
+        "Resources with hours, rules, prices, cut-offs and optional approval.",
+        "Private confirmations with QR, calendar links and printable passes.",
+        "Arrival check-in and check-out with outcomes and issue follow-up.",
+        "Included plan hours and organisation hours banks kept as insert-only ledgers."
+      ],
+      "faqs": [
+        {
+          "q": "Can Space Works bookings be paid?",
+          "a": "Yes. With booking charges on, Space Works records a charge when a paid booking is confirmed, payable online or settled with a receipt."
+        },
+        {
+          "q": "Can a booking be linked to an event in Space Works?",
+          "a": "Yes. An event can be linked to a room booking that owns the single room charge, independent of registration charges."
+        }
+      ],
+      "keywords": [
+        "room booking system",
+        "makerspace space booking",
+        "resource reservation software",
+        "book a workshop room"
+      ],
+      "modules": [
+        {
+          "slug": "room-bookings",
+          "name": "Bookings",
+          "title": "Room and resource booking for makerspaces | Space Works",
+          "description": "Let members book rooms, benches and machine time with approval rules, QR confirmations, arrival check-in, included plan hours and organisation hours banks.",
+          "h1": "Room and resource booking for your space",
+          "definition": "The Space Works bookings module is the optional system for bookable resources, rules and reservations, including public self-booking.",
+          "summary": "Bookings lets people reserve a room, a bench or a machine's time slot. It works for any signed-in account without Membership, and an existing member's waiver is still honoured. Availability comes from one place: resource hours minus existing reservations, room outages and machine repair windows. Paid bookings record a charge once confirmed, and plan hours or an organisation's hours bank are used before any price.",
+          "items": [
+            "Each resource has opening hours, rules, prices per booking, hour or day with a cap, cut-offs and an optional approval step.",
+            "The Requests queue spans only resources the manager runs, and a rejection always needs a reason.",
+            "With bookings.confirmations, owners get a private QR, a Google Calendar link and an .ics file, and bookings.checkin lets staff confirm arrival.",
+            "bookings.passes adds printable PDF passes with only the name, resource, window and an optional reference.",
+            "A membership plan can include booking hours per term, drawn down through an insert-only ledger and returned on in-policy cancellation.",
+            "With bookings.organization_bookings, organisations hold a per-space hours bank used before any charge.",
+            "A house booking lets staff reserve a room for a space-run event with no member booker, no charge and no plan hours.",
+            "Check-out records an outcome and a remark, and anything other than all good opens an issue for triage."
+          ],
+          "how": [
+            "A Booking Manager sets up a resource with hours, rules and prices.",
+            "A member chooses the resource and a time, and the service checks availability, rules and machine access.",
+            "If approval is needed, the request waits in the queue until approved or rejected with a reason.",
+            "The member arrives, staff confirm arrival, and the member checks out with an outcome."
+          ],
+          "roles": [
+            {
+              "name": "Booking Manager",
+              "can": "Manages resources, rules, prices, the Requests queue and check-in."
+            },
+            {
+              "name": "Resource staff grant holder",
+              "can": "Holds delegated rights on one resource, such as reservations or check-in."
+            },
+            {
+              "name": "Member or account",
+              "can": "Books, gets confirmations and reminders, and checks out."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Do people need a membership to book rooms in Space Works?",
+              "a": "No. Any active signed-in account can book in Space Works. If the account holds a membership in that space, it must stay active and accept the current waiver."
+            },
+            {
+              "q": "Can organisations book space with Space Works?",
+              "a": "Yes. With organisation bookings on, Space Works staff book for an organisation's partner event, drawing on its hours bank before any charge."
+            }
+          ],
+          "keywords": [
+            "room booking software makerspace",
+            "coworking room reservation system",
+            "book machine time slots",
+            "community space booking self hosted",
+            "resource booking with approval"
+          ],
+          "related": [],
+          "key": "bookings",
+          "default": "off",
+          "depends": []
+        }
+      ]
+    }
+  ]
+}

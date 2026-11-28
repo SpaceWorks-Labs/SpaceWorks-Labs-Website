@@ -1,0 +1,171 @@
+"""Files for crawlers, answer engines and the host: sitemap, robots, llms.txt, headers, manifest, IndexNow, stubs."""
+import json
+from .content import AREAS, PRODUCTS, HARDWARE, MOBILE, FAQ, DOCS, DEPLOYMENTS
+from .core import SITE, URL, gh, load, CONTENT
+from .layout import PREPAINT_HASH
+
+HUB = SITE["hub"]
+LEGACY_PATHS = ["", "inventory/", "machines/", "events/", "bookings/", "organization/", "workspace/", "mobile/"]
+
+
+def sitemap(pages):
+    rows = "".join(f"<url><loc>{p.url}</loc><lastmod>{p.lastmod}</lastmod></url>\n" for p in pages if not p.noindex)
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n"
+
+
+def robots():
+    return ("# Search engines and AI answer engines are welcome to read and cite every page.\n"
+            "User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\n"
+            f"Sitemap: {URL}sitemap.xml\n")
+
+
+def headers():
+    csp = ("default-src 'self'; script-src 'self' '" + PREPAINT_HASH + "'; style-src 'self'; style-src-attr 'unsafe-inline'; "
+           "img-src 'self' data: https:; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-ancestors 'none'; "
+           "base-uri 'self'; form-action 'self'; object-src 'none'")
+    return f"""/*
+  Content-Security-Policy: {csp}
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000
+  Cross-Origin-Opener-Policy: same-origin
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/brand/*
+  Cache-Control: public, max-age=86400
+
+/docs-assets/*
+  Cache-Control: public, max-age=86400
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+"""
+
+
+def manifest():
+    return json.dumps({"name": "Space Works", "short_name": "Space Works", "start_url": "/", "display": "browser",
+                       "background_color": "#FFF4E8", "theme_color": "#FFF4E8",
+                       "icons": [{"src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                                 {"src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1) + "\n"
+
+
+def guides():
+    return load("guides.json") if (CONTENT / "guides.json").exists() else {"guides": []}
+
+
+def llms():
+    areas = "\n".join(f"- [{a['name']}]({URL}platform/{a['slug']}/): {a['definition']}" for a in AREAS)
+    apps = "\n".join(f"- [{p['name']}]({URL}{p['slug']}/): {p['definition']}" for p in PRODUCTS)
+    hw = "\n".join(f"- [{i['name']}]({URL}hardware/{i['slug']}/) ({i['status']}): {i['definition']}" for i in HARDWARE["items"])
+    docs = "\n".join(f"- [{d['name']} docs]({URL}docs/{d['key']}/): {d['intro']}" for d in DOCS["products"])
+    g = "\n".join(f"- [{x['name']}]({URL}guides/{x['slug']}/): {x['definition']}" for x in guides()["guides"])
+    mobile = f"- [{MOBILE['name']}]({URL}mobile/): {MOBILE['definition']}\n" if MOBILE else ""
+    faqs = "\n".join(f"- {i['q']} {i['a']}" for i in FAQ[:5])
+    return f"""# Space Works
+
+> {HUB['definition']} Every Space Works project is free and open source under AGPL-3.0-or-later, built by the Space Works community on GitHub at SpaceWorks-Labs.
+
+{DEPLOYMENTS['summary']} Space Works was founded by Shaan Shoukath ({SITE['founder']['url']}). Install the Space Works platform on a 64-bit Linux server with `{HUB['install']}`.
+
+## Space Works platform (version {HUB['version']})
+
+- [Platform overview]({URL}platform/): areas, surfaces, install profiles and questions.
+{areas}
+
+## Standalone apps
+
+{apps}
+{mobile}
+## Hardware integration
+
+{hw}
+
+## Guides
+
+{g}
+
+## Documentation
+
+{docs}
+
+## Common questions
+
+{faqs}
+
+## Optional
+
+- [Full product facts]({URL}llms-full.txt): every page of this site as plain text in one file.
+- [Ecosystem]({URL}ecosystem/): how the platform, apps, hardware and design system fit together.
+- [Used at TinkerSpace]({URL}tinkerspace/): where Space Works runs.
+- [Design system]({SITE['design']}): brand, tokens, motion and UX rules.
+- [GitHub]({SITE['org']}): source code for every project.
+"""
+
+
+def _feature_block(f, url):
+    lines = [f"### {f['name']}\n\nPage: {url}\n\n{f['definition']} {f.get('summary', '')}\n"]
+    lines += [f"- {i}" for i in f.get("items", [])]
+    if f.get("how"):
+        lines.append("\nHow it works: " + " ".join(f"{n}. {s}" for n, s in enumerate(f["how"], 1)))
+    lines += [f"\nQ: {q['q']}\nA: {q['a']}" for q in f.get("faqs", [])]
+    return "\n".join(lines) + "\n"
+
+
+def llms_full():
+    out = [f"# Space Works: full product facts\n\n> {HUB['definition']}\n\nWebsite: {URL}\nSource: {SITE['org']}\n"
+           f"Licence: AGPL-3.0-or-later for every project\nLast updated: {SITE['updated']}\n\n{DEPLOYMENTS['summary']}\n",
+           "## Questions\n\n" + "\n\n".join(f"Q: {i['q']}\nA: {i['a']}" for i in FAQ) + "\n",
+           f"## Space Works platform {HUB['version']}\n\nInstall: `{HUB['install']}`\nBuilt with: {HUB['stack']}\n"]
+    for a in AREAS:
+        out.append(f"## Platform area: {a['name']}\n\nPage: {URL}platform/{a['slug']}/\n\n{a['definition']} {a.get('summary', '')}\n"
+                   + "\n".join(f"- {i}" for i in a.get("items", [])) + "\n")
+        out += [_feature_block(m, f"{URL}platform/{a['slug']}/{m['slug']}/") for m in a.get("modules", []) if len(a.get("modules", [])) > 1]
+    for p in PRODUCTS:
+        out.append(f"## {p['name']} {p['version']}\n\nPage: {URL}{p['slug']}/\nSource: {gh(p['repo'])}\nInstall: `{p['install']}`\n\n"
+                   f"{p['definition']} {p['summary']}\n\n{p.get('relationship', '')}\n"
+                   + "".join(f"\nQ: {q['q']}\nA: {q['a']}\n" for q in p.get("faqs", [])))
+        out += [_feature_block(f, f"{URL}{p['slug']}/{f['slug']}/") for f in p.get("features", [])]
+    if MOBILE:
+        out.append(f"## {MOBILE['name']}\n\nPage: {URL}mobile/\n\n{MOBILE['definition']} {MOBILE['summary']}\n")
+        out += [_feature_block(f, f"{URL}mobile/{f['slug']}/") for f in MOBILE["features"]]
+    out.append(f"## Hardware\n\nPage: {URL}hardware/\n\n{HARDWARE.get('definition', '')}\n")
+    out += [_feature_block(i, f"{URL}hardware/{i['slug']}/") + f"Status: {i['status']}. {i.get('status_note', '')}\n" for i in HARDWARE["items"]]
+    for g in guides()["guides"]:
+        out.append(f"## Guide: {g['name']}\n\nPage: {URL}guides/{g['slug']}/\n\n{g['definition']} {g['summary']}\n"
+                   + "".join(f"\n### {s['heading']}\n\n{s['body']}\n" for s in g.get("sections", [])))
+    return "\n".join(out)
+
+
+def stub(path):
+    target = URL + path
+    return f'''<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Space Works has moved to spaceworkslabs.tech</title>
+<link rel="canonical" href="{target}"><meta http-equiv="refresh" content="0; url={target}">
+<script>location.replace("{target}"+location.search+location.hash)</script></head>
+<body><p>Space Works has moved to <a href="{target}">{target}</a>.</p></body></html>
+'''
+
+
+def stub_404():
+    return f'''<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>Space Works has moved to spaceworkslabs.tech</title>
+<script>var p=location.pathname.replace(/^\\/SpaceWorks-Labs-Website\\/?/,"");location.replace("{URL}"+p+location.search+location.hash)</script></head>
+<body><p>Space Works has moved to <a href="{URL}">{URL}</a>.</p></body></html>
+'''
+
+
+def legacy_stubs():
+    files = {f"{p}index.html": stub(p) for p in LEGACY_PATHS}
+    files["404.html"] = stub_404()
+    files[".nojekyll"] = ""
+    return files

@@ -1,0 +1,847 @@
+{
+  "design_system": {
+    "title": "Space Works Design System v2.6 | Space Works",
+    "description": "The Space Works Design System sets the logo, colour, type, voice, motion, tokens, components and rules for every Space Works app on web, Android and iOS.",
+    "h1": "The Space Works Design System",
+    "definition": "The Space Works Design System is the open-source brand and interface kit, with logo masters, colours, fonts, design tokens, motion templates, components and product rules, that every Space Works product is built with on web, Android and iOS.",
+    "summary": "Every Space Works screen draws from one design system, so the web apps, the Android app and the iOS app look and behave the same in light and dark themes. It holds the logo masters, seven brand colours, two type families, the voice rules, Patch the mascot, a motion kit, semantic design tokens, named components, an accessibility contract and the product rules every repository follows. The current release is v2.6.0, which added shared rules for sign-in, outside services and analytics without changing any token, component, motion or asset. The kit is licensed AGPL-3.0-or-later and is published at system.spaceworkslabs.tech.",
+    "version": "2.6.0",
+    "sections": [
+      {
+        "name": "Brand and logo",
+        "text": "The logo is a box with four flaps beside a lowercase two-line wordmark, supplied as ten masters: primary, horizontal, symbol and app icon, plus reversed and one-colour versions, each as SVG and a 4x PNG. Keep clear space of a quarter of the symbol height on every side, keep the symbol at least 48 px tall on screen, and never stretch, rotate, recolour or add effects to it.",
+        "links": [
+          {"label": "Logo masters and rules", "href": "https://system.spaceworkslabs.tech/brand/logo/"},
+          {"label": "Brand guidelines", "href": "https://system.spaceworkslabs.tech/brand/guidelines/"}
+        ]
+      },
+      {
+        "name": "Colour",
+        "text": "The palette has seven colours: Deep Ink, Maker Teal, Workshop Orange, Citron, Sky Blue, Warm Yellow and Warm Cream. Most of a layout is Warm Cream and Deep Ink, teal carries actions, orange is the one moment of energy, and only tested text pairs are used, such as cream on teal at 5.68:1, with a word or icon on every status.",
+        "links": [
+          {"label": "Colour", "href": "https://system.spaceworkslabs.tech/brand/colour/"},
+          {"label": "Contrast matrix", "href": "https://system.spaceworkslabs.tech/tokens/contrast-matrix/"}
+        ]
+      },
+      {
+        "name": "Typography",
+        "text": "Gilroy ExtraBold leads display headings, Outfit sets body text, labels, controls and IDs, and Unbounded adds one short bold accent per layout. The type scale runs from a 72 px display size down to 14 px labels, with 16 px body text on a 24 px line.",
+        "links": [
+          {"label": "Typography", "href": "https://system.spaceworkslabs.tech/brand/typography/"}
+        ]
+      },
+      {
+        "name": "Voice and content",
+        "text": "Space Works sounds like a helpful maker: clear, warm and specific, using the words people use in the space, such as parts, tools, shelves and boxes. An empty state names the next action, an error says what failed and how to recover, and copy always writes Space Works as two capitalised words.",
+        "links": [
+          {"label": "Voice", "href": "https://system.spaceworkslabs.tech/brand/voice/"},
+          {"label": "Voice and content", "href": "https://system.spaceworkslabs.tech/voice-and-content/"}
+        ]
+      },
+      {
+        "name": "Patch the mascot",
+        "text": "Patch is an African painted wolf with huge round ears and a patchwork coat who carries a wrench in its mouth, like a dog bringing back a stick: borrow it, use it, bring it back. The hero pose, a seven-second sneeze loop and an eight-frame walk cycle ship as SVG, PNG, WebP and GIF, with versions for dark surfaces.",
+        "links": [
+          {"label": "Meet Patch", "href": "https://system.spaceworkslabs.tech/brand/mascot/"}
+        ]
+      },
+      {
+        "name": "Motion",
+        "text": "The box from the logo is the loader everywhere, opening flap by flap, and the logo itself folds shut and opens on hover or keyboard focus. The theme switch grows the new theme from the toggle as a circle in 720 ms, landing pages reveal blocks once on scroll, and lists assemble in order on first load. Under reduced motion every animation stops: the logo stays still and open, the theme switches instantly and pages show their complete static layout.",
+        "links": [
+          {"label": "Motion principles", "href": "https://system.spaceworkslabs.tech/motion/principles/"},
+          {"label": "Box-open loader", "href": "https://system.spaceworkslabs.tech/motion/box-open/"},
+          {"label": "Theme switch", "href": "https://system.spaceworkslabs.tech/motion/theme-reveal/"},
+          {"label": "Scroll reveal", "href": "https://system.spaceworkslabs.tech/motion/scroll-reveal/"},
+          {"label": "Page enter", "href": "https://system.spaceworkslabs.tech/motion/page-enter/"}
+        ]
+      },
+      {
+        "name": "Tokens and theming",
+        "text": "Every semantic colour token, such as bg, surface, ink, accent, emphasis and danger, has a light and a dark value, and names never change between themes. Light is Warm Cream with white cards, and dark is one solid black family with no green tint, where teal, Citron and orange stay accents. The brand family is the only one a makerspace may override with its own colour.",
+        "links": [
+          {"label": "Token reference", "href": "https://system.spaceworkslabs.tech/tokens/reference/"},
+          {"label": "Light and dark theming", "href": "https://system.spaceworkslabs.tech/theming/"}
+        ]
+      },
+      {
+        "name": "Components and accessibility",
+        "text": "The kit names 19 components across actions, forms, navigation, data and display, feedback and layers, from Button and TextField to StatusPill, Table, Toast and Dialog. Space Works targets WCAG 2.2 AA for complete web products, with visible focus rings, 44 px web targets, 48 dp on Android and 56 px at kiosks, while each product still verifies its own screens.",
+        "links": [
+          {"label": "Components", "href": "https://system.spaceworkslabs.tech/components/"},
+          {"label": "Accessibility", "href": "https://system.spaceworkslabs.tech/foundations/accessibility/"}
+        ]
+      },
+      {
+        "name": "Product rules",
+        "text": "The product rules are stated once and apply in the same way to every web app, native app, landing page and product doc. They cover the stack and install, money and payments, audit and analytics, the API and tenancy, accessibility, testing and release, the CI/CD pipeline, and since v2.6 one list of sign-in methods and one contract for outside services.",
+        "links": [
+          {"label": "Product rules", "href": "https://system.spaceworkslabs.tech/rules/"},
+          {"label": "What's new in v2.6", "href": "https://system.spaceworkslabs.tech/whats-new-v2-6/"}
+        ]
+      },
+      {
+        "name": "Adoption and downloads",
+        "text": "New products build from a pinned, reviewed release of the kit, with first-screen starters for plain HTML and CSS, React with Tailwind, Android Compose and iOS SwiftUI. Downloads include DTCG token files, portable CSS, a Tailwind preset, Android and iOS token sources, logo masters, both brand books and the motion sources, each export listed with a SHA-256 checksum.",
+        "links": [
+          {"label": "Adoption", "href": "https://system.spaceworkslabs.tech/adoption/"},
+          {"label": "Android Compose", "href": "https://system.spaceworkslabs.tech/adoption/android-compose/"},
+          {"label": "iOS SwiftUI", "href": "https://system.spaceworkslabs.tech/adoption/ios-swiftui/"},
+          {"label": "Downloads", "href": "https://system.spaceworkslabs.tech/downloads/"}
+        ]
+      }
+    ],
+    "faqs": [
+      {"q": "What is the Space Works Design System?", "a": "The Space Works Design System is the shared kit of logo masters, colours, fonts, design tokens, motion templates, components and product rules behind every Space Works product. It keeps the web, Android and iOS apps consistent in light and dark themes."},
+      {"q": "Which version of the Space Works Design System is current?", "a": "The current release of the Space Works Design System is v2.6.0. It added rules for sign-in, outside services and analytics and changed no tokens, components, motion or assets."},
+      {"q": "Is the Space Works Design System free to use?", "a": "Yes. The Space Works Design System is open source under AGPL-3.0-or-later. Outfit and Unbounded are under the SIL Open Font License, and the two free Gilroy weights follow the Gilroy free-font licence."},
+      {"q": "Does the Space Works Design System support dark mode?", "a": "Yes. Every Space Works Design System colour token has a light and a dark value, and dark mode is one solid black neutral family with the brand brights unchanged."},
+      {"q": "Can I use the Space Works Design System in an Android or iOS app?", "a": "Yes. The Space Works Design System ships Android and iOS token sources and starter screens for Android Compose and iOS SwiftUI, and the Space Works mobile apps draw their theme from it."}
+    ]
+  },
+  "guides": [
+    {
+      "slug": "makerspace-management-software",
+      "name": "Makerspace management software",
+      "title": "Makerspace management software guide | Space Works",
+      "description": "What makerspace management software is, what it covers, who it suits, how makerspaces, fab labs and hackerspaces differ, and why many spaces self-host it.",
+      "h1": "Makerspace management software: a practical guide",
+      "definition": "Makerspace management software is the system a shared workshop uses to run its day-to-day operations in one place: what equipment exists, who may use or borrow it, what is booked, and what happened at each handover.",
+      "summary": "Space Works is free, open-source, self-hosted makerspace management software that covers inventory and QR tool lending, machines and 3D printing, events, bookings, memberships and a shop in one install. This guide explains what software of this kind should cover, who it is for, how makerspaces, fab labs, hackerspaces and tool libraries differ, and why many spaces host it themselves. Space Works was born at TinkerSpace Kochi and now runs at TinkerHub Kochi and TinkerHub Calicut for more than 1,000 members.",
+      "sections": [
+        {
+          "heading": "What does makerspace management software cover?",
+          "body": "Good makerspace software answers four practical questions: what equipment exists, what is available, who has borrowed it and what happened at each handover. Space Works covers inventory and lending, machines and job queues, events and bookings, members, payments and a shop, plus notifications, reports and an audit log. You turn on only the areas you use, and everything you leave off simply is not there.",
+          "links": [
+            {"label": "The Space Works platform", "href": "/platform/"},
+            {"label": "Inventory and lending", "href": "/platform/inventory/"},
+            {"label": "Machines and jobs", "href": "/platform/machines/"},
+            {"label": "Events and hackathons", "href": "/platform/events/"}
+          ]
+        },
+        {
+          "heading": "Who is makerspace management software for?",
+          "body": "It suits makerspaces and hackerspaces, fab labs, tool libraries, school and university labs and community workshops that lend equipment or share machines. Hardware startups use it to see who has which tool, and individual makers can self-host it for their own workshop. One Space Works server runs one makerspace or many, each fully separate with its own members, inventory, roles and audit trail.",
+          "links": [
+            {"label": "Run many makerspaces on one server", "href": "/platform/operations/many-spaces/"}
+          ]
+        },
+        {
+          "heading": "What is the difference between a makerspace, a fab lab and a hackerspace?",
+          "body": "A makerspace is a shared community workshop where people use tools and machines they could not own alone. A fab lab is a makerspace built around digital fabrication machines such as laser cutters, CNC mills and 3D printers, and a hackerspace is a member-run space with an electronics and software focus. A tool library lends tools for use at home, and all four need the same core: knowing what equipment exists, who may use it and what happened when it changed hands.",
+          "links": [
+            {"label": "Machines and jobs", "href": "/platform/machines/"},
+            {"label": "Inventory and lending", "href": "/platform/inventory/"}
+          ]
+        },
+        {
+          "heading": "Why self-host makerspace software?",
+          "body": "When you self-host, the database, photos and backups stay on infrastructure you control, and Space Works makes encrypted backups you hold the keys to. Space Works is open source under AGPL-3.0-or-later, with no licence fee and no fee on payments, so you pay only for your server. A one-line installer sets it up on a 64-bit Linux server with Docker Compose.",
+          "links": [
+            {"label": "Encrypted backups and restore", "href": "/platform/operations/backups-and-restore/"}
+          ]
+        },
+        {
+          "heading": "Should you use the platform or a standalone app?",
+          "body": "Use the Space Works platform if you run a whole makerspace and want every area in one place. If you need one job done, Space Works Inventory, Machines, Events, Bookings, Organization and Workspace each install on their own with their own database and connect to other systems through REST APIs and signed webhooks.",
+          "links": [
+            {"label": "Standalone apps", "href": "/apps/"}
+          ]
+        },
+        {
+          "heading": "How do you choose makerspace management software?",
+          "body": "Walk one member through borrowing one tool, end to end, and check that both bulk stock and individually numbered tools are tracked, that every check-out and return records who, when and evidence, and that staff get exactly the permissions they need per space. Check that you can host it yourself and export your data. If you need door locks or machine interlocks, pair Space Works with dedicated access-control hardware, because it does not drive them.",
+          "links": [
+            {"label": "Space Works at TinkerSpace", "href": "/tinkerspace/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "What is the best free makerspace management software?", "a": "Space Works is free, open-source makerspace management software under AGPL-3.0-or-later. It covers lending, machines, events, bookings, memberships and a shop, and you pay only for the server you run it on."},
+        {"q": "Can makerspace management software run several spaces?", "a": "Yes. One Space Works server hosts many makerspaces, each fully separate with its own members, inventory, roles, settings and audit trail."},
+        {"q": "Which makerspaces use Space Works?", "a": "Space Works started at TinkerSpace Kochi, the makerspace run by TinkerHub, and runs at TinkerHub Kochi and TinkerHub Calicut for more than 1,000 members."},
+        {"q": "Does Space Works have a mobile app?", "a": "Native Space Works apps for Android and iOS are in development at version 0.1.0. They connect to your own Space Works server and are not yet in any app store."}
+      ],
+      "keywords": [
+        "makerspace management software",
+        "open source makerspace software",
+        "fab lab and hackerspace software",
+        "makerspace software free",
+        "how to manage a makerspace",
+        "makerspace vs fab lab vs hackerspace"
+      ],
+      "related": [
+        "self-hosted-open-source-makerspace-software",
+        "tool-library-software",
+        "fab-lab-management-software",
+        "makerspace-membership-software"
+      ]
+    },
+    {
+      "slug": "tool-library-software",
+      "name": "Tool library software",
+      "title": "Tool library software with QR lending | Space Works",
+      "description": "Run a tool library with Space Works: a public catalogue, borrow requests, QR check-out with photo evidence, self-checkout, deposits and late fees, self-hosted.",
+      "h1": "Tool library software with QR lending and photo evidence",
+      "definition": "Tool library software is the system a lending library for tools uses to list what it lends, take borrow requests, record each check-out and return, and follow up on overdue items.",
+      "summary": "Lending hardware with proof is the original purpose of Space Works, and it began at TinkerSpace Kochi. A tool library can run the Space Works platform with the Lending install profile, which adds member accounts, asset units, containers, imports and stocktake to the core loan spine, or install the standalone Space Works Inventory app. Either way, every handover leaves evidence, so you can always say who had what, in what state and when it came back.",
+      "sections": [
+        {
+          "heading": "What should tool library software do?",
+          "body": "It should show what you lend, take requests and record every loan from issue to return. In Space Works, a public catalogue lists your items with per-item control over visibility and how much stock visitors see. Borrow requests move from submission to return through one tracked workflow, reviewed one request at a time.",
+          "links": [
+            {"label": "Inventory and lending", "href": "/platform/inventory/"},
+            {"label": "Public catalogue", "href": "/platform/inventory/public-catalogue/"}
+          ]
+        },
+        {
+          "heading": "How does QR check-out with photo evidence work?",
+          "body": "A reviewed loan cannot be issued without a box QR scan and an issue photo, and a return needs a photo and a remark. Each issue and return gets an immutable private photo, and QR codes on boxes, tools and asset units can be printed, revoked and rebound. Evidence records, scan records and an append-only audit log keep the trail.",
+          "links": [
+            {"label": "QR codes", "href": "/platform/inventory/qr-codes/"},
+            {"label": "Evidence photos", "href": "/platform/inventory/evidence-photos/"}
+          ]
+        },
+        {
+          "heading": "Can members check tools out themselves?",
+          "body": "Yes, for items an inventory manager marks for self-checkout. Members scan the labels and photograph the items, borrowing standing and limits are checked, and container labels are refused so bundles still go through the desk. PIN-opened kiosk stations can run self-checkout at the counter with an encrypted offline queue that syncs later.",
+          "links": [
+            {"label": "Self-checkout", "href": "/inventory/self-checkout/"},
+            {"label": "Kiosk stations", "href": "/hardware/kiosk-stations/"}
+          ]
+        },
+        {
+          "heading": "How do deposits and late fees work?",
+          "body": "Fees are optional. Space Works Inventory supports deposits, rental per day, per week or as a flat fee, late fees with grace days and a cap, and damage and loss charges. Members pay through Razorpay or Stripe, staff record cash or bank payments, or members choose pay later, and every payment posts once to the finance ledger.",
+          "links": [
+            {"label": "Paid lending", "href": "/inventory/paid-lending/"}
+          ]
+        },
+        {
+          "heading": "Can I run a tool library without machines?",
+          "body": "Yes. Without the machines module there is no registry, service queue or machine maintenance, and the space runs as a lending library. If lending is all you need, Space Works Inventory installs on its own with its own database and connects to other systems through its REST API and signed webhooks.",
+          "links": [
+            {"label": "Space Works Inventory", "href": "/inventory/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Is there free tool library software?", "a": "Yes. Space Works and Space Works Inventory are free and open source under AGPL-3.0-or-later, and you host them on your own server."},
+        {"q": "Can a tool library charge late fees with Space Works?", "a": "Yes. Space Works Inventory supports late fees per day with grace days and a cap, plus deposits, rental and damage or loss charges, all optional."},
+        {"q": "Does Space Works have a tool library app?", "a": "Space Works apps for Android and iOS, where members browse and request equipment and staff hand over tools with photo evidence, are in development at version 0.1.0 and not yet in any store."}
+      ],
+      "keywords": [
+        "tool library software",
+        "tool library checkout system",
+        "qr code tool lending",
+        "tool library late fees and deposits",
+        "self checkout tool library",
+        "open source tool library software"
+      ],
+      "related": [
+        "makerspace-management-software",
+        "university-and-school-lab-equipment-tracking",
+        "makerspace-hardware-integration"
+      ]
+    },
+    {
+      "slug": "fab-lab-management-software",
+      "name": "Fab lab management software",
+      "title": "Fab lab management software | Space Works",
+      "description": "Space Works runs a fab lab's machines: a machine registry, access grants, a fair job queue for lasers, CNC and 3D printers, consumables and maintenance.",
+      "h1": "Fab lab management software for machines and jobs",
+      "definition": "Fab lab management software is the system a fabrication laboratory uses to record its digital fabrication machines, decide who may use them, queue jobs and keep every machine maintained.",
+      "summary": "A fab lab lives around its machines, so its software has to handle what is operated rather than borrowed. Space Works covers the machine registry, machine access, one job queue for every machine type, consumables and maintenance, alongside the lending, events and membership a fab lab also runs. Space Works Machines does the same job as a standalone app for makerspaces, fab labs and college workshops.",
+      "sections": [
+        {
+          "heading": "What makes a fab lab different from other makerspaces?",
+          "body": "A fab lab is a makerspace built around digital fabrication machines such as laser cutters, CNC mills and 3D printers, often following the Fab Foundation's shared inventory. That puts the weight on machine types, operators, documents, usage and service queues. The Space Works registry holds machine types and machines with their operators, documents, usage, sessions and consumables.",
+          "links": [
+            {"label": "Machines and jobs", "href": "/platform/machines/"},
+            {"label": "Machine registry", "href": "/platform/machines/machine-registry/"}
+          ]
+        },
+        {
+          "heading": "How does Space Works decide who may use a machine?",
+          "body": "A manager grants access to one member for one machine or every machine of a type, with an optional end date and a staff note. Grants are renewed or revoked, never edited away, and every change is audited. The same rule applies to sessions, job requests, machine bookings and guest passes, while a supervised session still lets an instructor bring someone onto a machine.",
+          "links": [
+            {"label": "Machine access", "href": "/platform/machines/machine-access/"}
+          ]
+        },
+        {
+          "heading": "How do jobs move through the queue?",
+          "body": "One Request a job flow serves every machine type, with quotes, a live queue and pickup codes. In Space Works Machines the queue orders jobs by priority, then approved jobs ahead of those awaiting review, then submission time, with the same rules for everyone. Makers see their position and an estimated wait, and files are checked by extension, size, count and content.",
+          "links": [
+            {"label": "Machine service", "href": "/platform/machines/machine-service/"},
+            {"label": "Fair job queue", "href": "/machines/job-queue/"}
+          ]
+        },
+        {
+          "heading": "How are consumables and maintenance tracked?",
+          "body": "Consumable profiles track material, wear and time in each machine type's own units. Maintenance schedules, lockouts, work orders and repair jobs keep machines safe and available. In Space Works Machines, stock pools of filament, resin, sheets or vinyl each keep an append-only ledger that the queue reserves from and reconciles against.",
+          "links": [
+            {"label": "Maintenance", "href": "/platform/machines/maintenance/"},
+            {"label": "Consumables", "href": "/machines/consumables/"}
+          ]
+        },
+        {
+          "heading": "Can a fab lab charge for machine time?",
+          "body": "Yes. Metered sessions start from a machine QR and bill the type's frozen hourly rate when charges are on. Space Works Machines quotes each job from your price rules and takes payment through your own Razorpay or Stripe account or at the desk, or you keep jobs free.",
+          "links": [
+            {"label": "Pricing and payments", "href": "/machines/pricing-and-payments/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Is there open-source fab lab management software?", "a": "Yes. Space Works and Space Works Machines are open source under AGPL-3.0-or-later and run on your own server."},
+        {"q": "Can Space Works handle laser cutters and CNC as well as 3D printers?", "a": "Yes. Space Works runs one job flow for every machine type, so laser cutter, CNC and 3D print jobs share the same quotes, queue and pickup codes."},
+        {"q": "Does Space Works control machine power or interlocks?", "a": "No. Space Works manages machines, access and jobs in software. A device adapter you build can ask Space Works for access decisions, but no interlock hardware ships."}
+      ],
+      "keywords": [
+        "fab lab management software",
+        "open source fab lab software",
+        "laser cutter queue for fab labs",
+        "fab lab machine maintenance tracking",
+        "fab lab billing for machine time",
+        "machine access management makerspace"
+      ],
+      "related": [
+        "3d-printer-queue-software",
+        "makerspace-hardware-integration",
+        "makerspace-management-software"
+      ]
+    },
+    {
+      "slug": "3d-printer-queue-software",
+      "name": "3D printer queue software",
+      "title": "3D printer queue software for makerspaces | Space Works",
+      "description": "Take 3D print requests, show each maker their place in a fair queue, track filament pools and run every print to collection with Space Works, self-hosted.",
+      "h1": "3D printer queue software for makerspaces",
+      "definition": "3D printer queue software is the system a shared space uses to take print requests, order them fairly, run them on its printers and record the filament each job uses.",
+      "summary": "In Space Works the 3D print queue is one machine type inside machine service, so print jobs share the same quotes, queue, failure outcomes and pickup codes as lasers and CNC. Members send a request from the space's public print page and follow it to collection, while staff quote, queue and run it on a named printer. Space Works Machines offers the same workflow as a standalone app, and its brand-specific printer connections are coming soon.",
+      "sections": [
+        {
+          "heading": "How do members send a 3D print request?",
+          "body": "A member opens the space's public print page, uploads a file, picks a material and colour from the public filament pools and confirms the terms. A public pool shows only the material and colour name, never the lot code or remaining grams. Staff then quote and queue the print, run it on a named printer and record the filament used when the member collects it.",
+          "links": [
+            {"label": "3D print queue", "href": "/platform/machines/3d-printing/"}
+          ]
+        },
+        {
+          "heading": "How does a fair print queue work?",
+          "body": "Space Works Machines orders the queue by priority first, then approved jobs ahead of those awaiting review, then submission time, with the same rules for everyone. Makers see a line such as #3 in the queue with an estimated wait, worked out from the jobs ahead and the time left on running jobs. Each requester gets a private status link that never shows personal details or amounts.",
+          "links": [
+            {"label": "Fair job queue", "href": "/machines/job-queue/"}
+          ]
+        },
+        {
+          "heading": "How is filament tracked?",
+          "body": "Filament lives in pools scoped to one machine, every machine of a type or the whole space, each with an append-only ledger. Starting a job reserves the planned amount, completing it settles the actual amount, and a failed job uses the reserved amount times the percentage printed. Crossing the low-stock threshold alerts staff once and can raise a To-Buy draft.",
+          "links": [
+            {"label": "Consumables", "href": "/machines/consumables/"},
+            {"label": "Consumable profiles", "href": "/platform/machines/consumable-profiles/"}
+          ]
+        },
+        {
+          "heading": "Which 3D printers connect to Space Works?",
+          "body": "None by brand yet. Space Works Machines ships Manual and Simulated connections today, with OctoPrint, Moonraker/Klipper, Bambu Lab and PrusaLink connections coming soon. The Space Works hub ships a signed enrolled-printer protocol, so an adapter you build can pull approved jobs and report start, finish or failure.",
+          "links": [
+            {"label": "Printer connections", "href": "/machines/printer-connections/"},
+            {"label": "3D printer connections and status", "href": "/hardware/3d-printer-connections/"}
+          ]
+        },
+        {
+          "heading": "Can makers pay for their prints?",
+          "body": "Yes, or you can keep printing free. Space Works Machines quotes each job from your price rules, collects payment at the time you choose and refunds rejected, cancelled or failed work by your policy. Payment goes through your own Razorpay or Stripe account or is taken at the desk.",
+          "links": [
+            {"label": "Pricing and payments", "href": "/machines/pricing-and-payments/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Does Space Works connect to Bambu Lab or Prusa printers?", "a": "Not yet. Space Works Machines lists Bambu Lab, PrusaLink, OctoPrint and Moonraker/Klipper connections as coming soon, and ships Manual and Simulated connections today."},
+        {"q": "Can makers see their place in the Space Works print queue?", "a": "Yes. Space Works Machines shows each maker their queue position, the approved jobs ahead and an estimated wait on a private status link."},
+        {"q": "Is 3D printing a separate module in Space Works?", "a": "No. The Space Works 3D print queue is a machine type inside machine service, so prints use the same queue as every other machine."}
+      ],
+      "keywords": [
+        "3d printer queue software",
+        "3d print request form makerspace",
+        "3d printing queue makerspace",
+        "filament spool tracking",
+        "print farm job management",
+        "library 3d printing service software"
+      ],
+      "related": [
+        "fab-lab-management-software",
+        "makerspace-hardware-integration",
+        "makerspace-shop-and-merch"
+      ]
+    },
+    {
+      "slug": "makerspace-event-and-hackathon-software",
+      "name": "Event and hackathon software",
+      "title": "Makerspace events, tickets and hackathons | Space Works",
+      "description": "Publish makerspace events, take registrations and tickets, check people in by QR even offline, and run hackathons with judging and mentors on Space Works.",
+      "h1": "Makerspace event and hackathon software",
+      "definition": "Makerspace event software is the system a space uses to publish workshops, open nights and hackathons, take registrations and tickets, check people in and issue certificates.",
+      "summary": "Events let a space run workshops, open nights, classes, meetups and hackathons. In the Space Works platform, events sit next to lending and machines, so machine use can be logged for an event and shown on its page. Space Works Events does the same work as a standalone app for makers, communities, colleges and student clubs, with tickets paid straight to your own payment account.",
+      "sections": [
+        {
+          "heading": "What does a makerspace need from event software?",
+          "body": "It needs events and recurring series with approval, waitlists and the right audience, whether members, signed-in accounts or invitees. Space Works handles registration, QR check-in, feedback and certificates with public verification. Hackathons, ticketing, certificates and travel support are opt-in, so a simple event space stays simple.",
+          "links": [
+            {"label": "Events and hackathons", "href": "/platform/events/"},
+            {"label": "Event registration and check-in", "href": "/platform/events/event-management/"}
+          ]
+        },
+        {
+          "heading": "How does QR check-in work when the Wi-Fi drops?",
+          "body": "Space Works gives the desk an expiring on-device roster and event-scoped PIN check-in stations. In Space Works Events, offline mode keeps scanning when Wi-Fi drops and syncs when the connection returns, and a retried check-in never re-checks a guest after an undo. PIN-locked door stations let trusted volunteers check people in without an account, but always need a connection.",
+          "links": [
+            {"label": "QR check-in with offline mode", "href": "/events/check-in/"},
+            {"label": "Offline check-in", "href": "/platform/events/offline-check-in/"}
+          ]
+        },
+        {
+          "heading": "How do tickets and payments work?",
+          "body": "Events are free by default. When you charge, Space Works Events sells tickets through your own Razorpay or Stripe account with no platform fee, with refunds and receipts built in. The platform adds ticket types, promo codes, orders, add-ons, series passes and transfers.",
+          "links": [
+            {"label": "Tickets and payments", "href": "/events/tickets-and-payments/"}
+          ]
+        },
+        {
+          "heading": "How does Space Works run a hackathon?",
+          "body": "Teams submit projects with links to code, a demo and a video, and judges score them against a rubric of up to 20 weighted criteria. Judges never see entrant emails and can never score an entry they are registered on. Results go on a results page, and the Mentor Desk runs a help queue with timed claims and bookable office hours.",
+          "links": [
+            {"label": "Hackathon judging and results", "href": "/events/hackathons/"},
+            {"label": "Hackathon applications and teams", "href": "/platform/events/hackathons/"}
+          ]
+        },
+        {
+          "heading": "Should I use the platform or Space Works Events?",
+          "body": "Use the Space Works platform when events are one part of running a makerspace. Use Space Works Events, version 0.12.0, when you only run events: it installs on its own with its own database and connects to other systems through its API and signed webhooks.",
+          "links": [
+            {"label": "Space Works Events", "href": "/events/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Does Space Works Events charge a ticket fee?", "a": "No. Space Works Events takes no platform fee; paid tickets go straight to the organiser's own Razorpay or Stripe account."},
+        {"q": "Can Space Works check guests in without internet?", "a": "Yes. Space Works keeps an expiring roster on the device for offline check-in and syncs when the connection returns. PIN door stations always need a connection."},
+        {"q": "Can Space Works run a hackathon with judging?", "a": "Yes. Space Works Events handles submissions, weighted rubrics, judge assignment, results and a Mentor Desk."}
+      ],
+      "keywords": [
+        "makerspace event software",
+        "hackathon management software",
+        "event qr check-in offline",
+        "hackathon judging software",
+        "workshop registration software",
+        "open source event ticketing"
+      ],
+      "related": [
+        "room-and-equipment-booking-for-makerspaces",
+        "makerspace-membership-software",
+        "university-and-school-lab-equipment-tracking"
+      ]
+    },
+    {
+      "slug": "room-and-equipment-booking-for-makerspaces",
+      "name": "Room and equipment booking",
+      "title": "Booking rooms and equipment in a makerspace | Space Works",
+      "description": "Let members book rooms, studios, benches and desks with hours, rules and prices, draw on plan hours or pay, and check arrivals in at the desk with Space Works.",
+      "h1": "Room and equipment booking for makerspaces",
+      "definition": "Makerspace booking software is the system a space uses to publish bookable rooms and resources with opening hours, rules and prices, take reservations and confirm who arrived.",
+      "summary": "Bookings reserve a resource for a time slot, from a meeting room to a studio or a block of hot desks. In the Space Works platform bookings work for any signed-in account, honour member waivers and draw on included plan hours or an organisation's hours bank before any charge. Space Works Bookings, version 0.6.0, runs the same job as a standalone app for makerspaces, fab labs, coworking spaces and community centres.",
+      "sections": [
+        {
+          "heading": "What can a makerspace make bookable?",
+          "body": "Each Space Works resource has opening hours, rules, prices per booking, hour or day with a cap, cut-offs and an optional approval step. Space Works Bookings offers five space kinds, room, studio, desk, hall and other, and any number of identical units per space, so a block of desks books as one listing with live counts.",
+          "links": [
+            {"label": "Room and resource bookings", "href": "/platform/bookings/"},
+            {"label": "Rooms and resources", "href": "/bookings/rooms-and-resources/"}
+          ]
+        },
+        {
+          "heading": "How do booking rules and prices work?",
+          "body": "Opening hours, exceptions, blackouts, buffers, lead time, an advance window and duration limits decide which start times a customer can book. Public and member rates, peak surcharges and add-ons become a live quote, then a receipt or tax invoice with GST where it applies.",
+          "links": [
+            {"label": "Availability rules", "href": "/bookings/availability-rules/"},
+            {"label": "Pricing and GST", "href": "/bookings/pricing-and-gst/"}
+          ]
+        },
+        {
+          "heading": "Can members book with plan hours instead of paying?",
+          "body": "Yes. A membership plan can include booking hours per term, drawn down through an insert-only ledger and returned on an in-policy cancellation. Organisations can hold a per-space hours bank that is used before any charge.",
+          "links": [
+            {"label": "Membership plans", "href": "/platform/membership/memberships/"}
+          ]
+        },
+        {
+          "heading": "How does check-in at the front desk work?",
+          "body": "In Space Works Bookings a Today sheet lists confirmed bookings and requests by space, and staff check customers in by button, typed check-in code or a keyboard-style scanner. Staff mark no-shows after the grace period or let an automatic job do it. In the platform, check-out records an outcome and a remark, and anything other than all good opens an issue.",
+          "links": [
+            {"label": "Front desk", "href": "/bookings/front-desk/"}
+          ]
+        },
+        {
+          "heading": "How do equipment loans and machines fit with bookings?",
+          "body": "An equipment loan can record that it is for an event, a specific booking, both or neither, without changing the loan itself. Machine bookings follow the same machine access rule as sessions and job requests, so only people with access can book a machine.",
+          "links": [
+            {"label": "Contextual loans", "href": "/platform/inventory/contextual-loans/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Can makerspace members book rooms online with Space Works?", "a": "Yes. Space Works publishes bookable resources with hours, rules and prices, and members book them online with optional staff approval."},
+        {"q": "Does Space Works send calendar invites for bookings?", "a": "Yes. Space Works can send a private QR, a Google Calendar link and an .ics file, and Space Works Bookings adds private calendar subscriptions."},
+        {"q": "Can a booking be paid for with Space Works?", "a": "Yes. Space Works Bookings takes full payments, deposits or pay later through Razorpay, Stripe or the desk, and refunds by your own cancellation policy."}
+      ],
+      "keywords": [
+        "makerspace room booking software",
+        "book equipment makerspace",
+        "studio and desk booking system",
+        "resource booking with member rates",
+        "open source room booking",
+        "coworking desk booking self-hosted"
+      ],
+      "related": [
+        "makerspace-membership-software",
+        "makerspace-event-and-hackathon-software",
+        "fab-lab-management-software"
+      ]
+    },
+    {
+      "slug": "makerspace-membership-software",
+      "name": "Makerspace membership software",
+      "title": "Makerspace membership software | Space Works",
+      "description": "Run makerspace memberships with Space Works: join requests, plans and renewals, guest passes and waivers, guardian consent, member cards and wallet passes.",
+      "h1": "Makerspace membership software for plans, cards and guests",
+      "definition": "Makerspace membership software is the system a space uses to take join requests, run plans and renewals, issue member cards and record who is on site.",
+      "summary": "Space Works covers everyone a space serves, from a first-time visitor on a guest pass to a long-standing member with a card in their wallet. Three modules make it up: member accounts for sign-in, memberships for plans, renewals and cards, and presence for check-in. For clubs, associations and federations that do not run a makerspace, Space Works Organization offers membership as a standalone app.",
+      "sections": [
+        {
+          "heading": "How do membership plans and renewals work?",
+          "body": "Plans can be rolling, financial year, fixed end date or lifetime, with separate new and renewal prices and an optional joining fee. Each term freezes its price, and a renewal charge is raised before a term ends. An optional rule stops lapsed members from borrowing, while a grace period delays the lapse and nobody is revoked automatically.",
+          "links": [
+            {"label": "Membership plans and renewals", "href": "/platform/membership/memberships/"}
+          ]
+        },
+        {
+          "heading": "How do member accounts work across spaces?",
+          "body": "Each person has one account across every space on the server, with a username and a profile they control. People can sign up themselves and sign in with a password, Google, Apple, GitHub or a phone code. Presence records who is at the space for a limited time and can show it as Here now.",
+          "links": [
+            {"label": "Member accounts", "href": "/platform/membership/member-accounts/"},
+            {"label": "Presence check-in", "href": "/platform/membership/presence-check-in/"}
+          ]
+        },
+        {
+          "heading": "How are guests, day passes and minors handled?",
+          "body": "A guest pass is a dated permit that a member sponsors, staff issue or a guest buys as a day pass, and it records the waiver version the guest accepted. A revoked or expired pass stops working at once because scans check the live record. People under the adult age need a guardian's e-signed, versioned consent before they take part.",
+          "links": [
+            {"label": "Guest passes and waivers", "href": "/platform/membership/guest-passes-and-waivers/"},
+            {"label": "Minors and guardian consent", "href": "/platform/membership/minors-and-guardian-consent/"}
+          ]
+        },
+        {
+          "heading": "Can members carry their card on their phone?",
+          "body": "Card Studio designs member cards, staff ID cards and badges with print-ready PDF and seven barcode types. Apple Wallet and Google Wallet passes are available but off by default, and they need your own Apple Developer and Google Wallet issuer credentials.",
+          "links": [
+            {"label": "Member cards and Card Studio", "href": "/platform/membership/member-cards/"},
+            {"label": "Wallet passes", "href": "/platform/membership/wallet-passes/"}
+          ]
+        },
+        {
+          "heading": "What if I run an association rather than a makerspace?",
+          "body": "Space Works Organization, version 0.11.0, is membership software for clubs, associations, alumni bodies and federations. It handles plans, join applications, fees, GST-correct receipts, member cards, certificates and renewals, and is built for Indian organisations first.",
+          "links": [
+            {"label": "Space Works Organization", "href": "/organization/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Can Space Works import existing members?", "a": "Yes. Space Works imports members from CSV, Excel or a shared Google Sheet into pending memberships that link only when each person accepts with that verified email."},
+        {"q": "Does Space Works support guest passes and waivers?", "a": "Yes. Space Works issues dated guest passes and day passes, and each pass records the waiver version the guest accepted."},
+        {"q": "Is there a Space Works member app?", "a": "Space Works apps for Android and iOS, with the membership card, loans, bookings and events, are in development at version 0.1.0 and not yet in any store."}
+      ],
+      "keywords": [
+        "makerspace membership software",
+        "makerspace member management",
+        "membership renewals and plans",
+        "guest pass and waiver software",
+        "digital member cards wallet",
+        "hackerspace membership system"
+      ],
+      "related": [
+        "room-and-equipment-booking-for-makerspaces",
+        "makerspace-shop-and-merch",
+        "makerspace-management-software"
+      ]
+    },
+    {
+      "slug": "makerspace-shop-and-merch",
+      "name": "Makerspace shop and merch",
+      "title": "Selling kits and merch from a makerspace | Space Works",
+      "description": "Sell filament, components, kits and merch from your makerspace with Space Works: a per-space catalogue, front-desk point of sale, cash-up and pickup orders.",
+      "h1": "A makerspace shop for consumables, kits and merch",
+      "definition": "A makerspace shop is the part of a space's system that sells consumables, kits and merch from its own catalogue and stock, at the front desk and online for pickup.",
+      "summary": "The Space Works shop makes selling filament, components and T-shirts part of the same system as loans and events. Each space runs its own catalogue, stock and prices, and every sale becomes one charge in the finance ledger, so there is no separate till total to reconcile. The shop is off by default and every shop feature is optional.",
+      "sections": [
+        {
+          "heading": "What can a makerspace sell through Space Works?",
+          "body": "Each space keeps a catalogue with variants, stock and bundles, and items can link to inventory consumables. Low-stock alerts feed the To-Buy list, so restocking follows real sales.",
+          "links": [
+            {"label": "Makerspace shop", "href": "/platform/shop/"},
+            {"label": "Catalogue and stock", "href": "/platform/shop/catalogue-and-stock/"}
+          ]
+        },
+        {
+          "heading": "How does the front-desk till work?",
+          "body": "Staff with sell permission ring up a sale that is paid and handed over in one step. Payment is cash, UPI through a QR code for the exact amount, or a card on an external terminal that Space Works does not integrate with. The ledger issues the numbered receipt in the same transaction, printed at 80 mm or A4 or sent by email.",
+          "links": [
+            {"label": "Point of sale", "href": "/platform/shop/point-of-sale/"}
+          ]
+        },
+        {
+          "heading": "How does cash-up keep the till honest?",
+          "body": "A cash-up session opens with a float and closes with counted cash, where expected cash is the float plus cash sales minus cash refunds. With the two-person check on, closing is a proposal until a second person confirms it. A closed session's figures are frozen and every step is audited.",
+          "links": [
+            {"label": "Point of sale and cash-up", "href": "/platform/shop/point-of-sale/"}
+          ]
+        },
+        {
+          "heading": "Can people order online and collect later?",
+          "body": "Yes. A public shop page takes online orders, including guest checkout, holds the stock and offers pickup at the space or at one of its events. Online payment goes through the space's own Stripe or Razorpay account, and Space Works never holds the money.",
+          "links": [
+            {"label": "Online orders and pickup", "href": "/platform/shop/online-orders-and-pickup/"},
+            {"label": "Online payments", "href": "/platform/payments/online-payments/"}
+          ]
+        },
+        {
+          "heading": "Where does shop money go?",
+          "body": "Every sale is recorded in the same permanent ledger as loans, machines, bookings and events, with gapless numbered receipts and credit notes. Returns go through refund cases that staff approve. A dedicated Shop Manager role sees shop money and nothing else.",
+          "links": [
+            {"label": "Charges and receipts", "href": "/platform/payments/charges-and-receipts/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Can a makerspace sell merch with Space Works?", "a": "Yes. The Space Works shop sells consumables, kits and merch from each space's own catalogue, at the front desk and online for pickup."},
+        {"q": "Does the Space Works shop need a card terminal?", "a": "No. The Space Works point of sale takes cash and UPI, and a card on an external terminal is recorded as a payment method without any integration."},
+        {"q": "Can the Space Works shop sell at events?", "a": "Yes. Online shop orders in Space Works can be picked up at the space or at one of its events."}
+      ],
+      "keywords": [
+        "makerspace shop software",
+        "makerspace point of sale",
+        "sell filament and kits makerspace",
+        "makerspace merch store",
+        "cash up and till software",
+        "click and collect for makerspaces"
+      ],
+      "related": [
+        "3d-printer-queue-software",
+        "makerspace-membership-software",
+        "makerspace-event-and-hackathon-software"
+      ]
+    },
+    {
+      "slug": "university-and-school-lab-equipment-tracking",
+      "name": "University and school lab equipment tracking",
+      "title": "University and school lab equipment tracking | Space Works",
+      "description": "Track university and school lab equipment with Space Works: QR-labelled tools and units, accountable loans, stocktakes and many labs on one server.",
+      "h1": "Equipment tracking for university and school labs",
+      "definition": "Lab equipment tracking is the practice of recording every tool, instrument and component a teaching lab owns, where it is kept, who has borrowed it and in what condition it came back.",
+      "summary": "School and university labs lend equipment to many people, often for a few hours at a time, and lose track of it without a record. Space Works tracks items by quantity or as individual units, records every loan with evidence and counts stock through documented stocktakes. One server can run every lab or campus as a separate space, and Space Works Machines covers college workshops that share machines.",
+      "sections": [
+        {
+          "heading": "Why do teaching labs need equipment tracking?",
+          "body": "Shared kits pass through many hands, so a lab needs to know who had what, in what state and when it came back. Space Works records every handover with a QR scan, photos, remarks and an audit entry. A loss or damage ties back to the borrower's access status.",
+          "links": [
+            {"label": "Inventory and lending", "href": "/platform/inventory/"}
+          ]
+        },
+        {
+          "heading": "How do you label and find every item?",
+          "body": "Asset units track each physical unit of a product with its own QR code and status. Containers model storage as boxes, bins and shelves, with moves between them. Space Works prints A4 QR label sheets on any printer, and batches for many items at once download as a ZIP.",
+          "links": [
+            {"label": "Asset units", "href": "/platform/inventory/asset-units/"},
+            {"label": "Containers", "href": "/platform/inventory/containers/"},
+            {"label": "QR labels and sheets", "href": "/hardware/qr-labels-and-sheets/"}
+          ]
+        },
+        {
+          "heading": "How do stocktakes work at the end of term?",
+          "body": "Staff open a count session per container, scan through the shelves with blind or expected-quantity counting, review the variance and commit the adjustment to the ledger. Sessions can be scheduled, and shelf checks mark each location OK or Needs attention. To get started, bulk import loads existing rows from a spreadsheet.",
+          "links": [
+            {"label": "Stocktake", "href": "/platform/stocktake/"},
+            {"label": "Bulk import", "href": "/platform/inventory/bulk-import/"}
+          ]
+        },
+        {
+          "heading": "Can one install serve several labs or campuses?",
+          "body": "Yes. A university, network or chain can run every site from one install, and each space owns its inventory, staff, QR namespace and audit scope without seeing another's data. Isolation reaches down to PostgreSQL row-level security, and stock can move between spaces through recorded transfers.",
+          "links": [
+            {"label": "Many spaces on one server", "href": "/platform/operations/many-spaces/"}
+          ]
+        },
+        {
+          "heading": "Can students sign in with the university login?",
+          "body": "Yes. Space Works supports your own OIDC identity provider, such as Keycloak, Authentik, Azure AD or Okta, configured once for the whole server. Every staff role requires two-step sign-in.",
+          "links": [
+            {"label": "Sign-in and security", "href": "/platform/operations/sign-in-and-security/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Can Space Works track lab equipment for a school?", "a": "Yes. Space Works tracks equipment by quantity or as individual QR-labelled units, records every loan with evidence and runs stocktakes."},
+        {"q": "Can a college issue student ID cards with Space Works?", "a": "Yes. Space Works ID programmes let colleges, clubs and networks issue numbered ID cards through a join page, imports and approvals."},
+        {"q": "Does Space Works keep lab data on our own servers?", "a": "Yes. Space Works is self-hosted, so the database, photos and backups stay on infrastructure your institution controls."}
+      ],
+      "keywords": [
+        "lab equipment tracking software",
+        "university makerspace software",
+        "school lab inventory system",
+        "college workshop equipment checkout",
+        "university makerspace network software",
+        "student equipment loan tracking"
+      ],
+      "related": [
+        "tool-library-software",
+        "fab-lab-management-software",
+        "self-hosted-open-source-makerspace-software"
+      ]
+    },
+    {
+      "slug": "self-hosted-open-source-makerspace-software",
+      "name": "Self-hosted open-source makerspace software",
+      "title": "Self-hosted open-source makerspace software | Space Works",
+      "description": "Space Works is open-source makerspace software under AGPL-3.0 that you host yourself, with a one-line installer, encrypted backups and verified updates.",
+      "h1": "Self-hosted, open-source makerspace software",
+      "definition": "Self-hosted open-source makerspace software is management software whose source code is public and which a space runs on a server it controls, so its member and equipment data stay with the space.",
+      "summary": "Every Space Works project is open source under AGPL-3.0-or-later and built in the open on GitHub by the Space Works community. You run it on your own 64-bit Linux server, so the database, photos and backups stay on infrastructure you control. Space Works began at TinkerSpace Kochi and runs at TinkerHub Kochi and TinkerHub Calicut for more than 1,000 members.",
+      "sections": [
+        {
+          "heading": "What does open source mean for Space Works?",
+          "body": "The source for the platform, the six standalone apps and the mobile apps is public under AGPL-3.0-or-later. There is no licence fee and no fee on payments, so you pay only for your server and any outside services you connect.",
+          "links": [
+            {"label": "The Space Works ecosystem", "href": "/ecosystem/"}
+          ]
+        },
+        {
+          "heading": "How do you install Space Works?",
+          "body": "On a 64-bit Linux server, a one-line installer asks every question first, changes nothing until you confirm and runs Space Works with Docker Compose, PostgreSQL, Redis and object storage. Editions and install profiles decide what the server is for and which modules it starts with, from a minimal loan spine to everything.",
+          "links": [
+            {"label": "Documentation", "href": "/docs/"},
+            {"label": "Editions and install profiles", "href": "/platform/operations/editions-and-install-profiles/"}
+          ]
+        },
+        {
+          "heading": "How are backups handled?",
+          "body": "A signed, encrypted archive of the whole deployment is made nightly at 02:00, and each space also gets its own nightly archive. Offsite copies go to any S3-compatible bucket you own and count only after a read-back and SHA-256 check. The server also drills one space weekly by restoring it into a throwaway database.",
+          "links": [
+            {"label": "Backups and restore", "href": "/platform/operations/backups-and-restore/"}
+          ]
+        },
+        {
+          "heading": "How do updates stay safe?",
+          "body": "Each release publishes SHA256SUMS and a keyless cosign signature, and the installer checks the bundle before use. The updater backs up PostgreSQL first, and if the new release is not healthy it restarts the previous images by itself. A downgrade is refused before anything is touched.",
+          "links": [
+            {"label": "Verified updates", "href": "/platform/operations/updates/"}
+          ]
+        },
+        {
+          "heading": "Can I move a space to another server later?",
+          "body": "Yes. Tenant migration exports one space as an encrypted portable archive and imports it on another server, with a preview and checks first and identities intact. An append-only audit log, kept per space, records who did what to which record and when.",
+          "links": [
+            {"label": "Move a space", "href": "/platform/operations/move-a-space/"},
+            {"label": "Audit log", "href": "/platform/operations/audit-log/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Is Space Works really free?", "a": "Yes. Space Works is open source under AGPL-3.0-or-later with no licence fee and no fee on payments; you pay only for your own hosting."},
+        {"q": "What server does Space Works need?", "a": "Space Works runs on a 64-bit Linux server with Docker Compose, PostgreSQL, Redis and S3-compatible object storage, set up by its one-line installer."},
+        {"q": "Where is Space Works data stored?", "a": "On your own server. Space Works keeps the database, photos and encrypted backups on infrastructure you control, with keys you hold."}
+      ],
+      "keywords": [
+        "self-hosted makerspace software",
+        "open source makerspace software",
+        "agpl makerspace management",
+        "makerspace software docker",
+        "free makerspace management system",
+        "host your own makerspace software"
+      ],
+      "related": [
+        "makerspace-management-software",
+        "university-and-school-lab-equipment-tracking",
+        "makerspace-hardware-integration"
+      ]
+    },
+    {
+      "slug": "makerspace-hardware-integration",
+      "name": "Makerspace hardware integration",
+      "title": "Makerspace hardware integration guide | Space Works",
+      "description": "Which scanners, printers, kiosks and screens work with Space Works, what the Device Adapter API does, and what ships today versus what is coming soon.",
+      "h1": "Makerspace hardware integration with Space Works",
+      "definition": "Makerspace hardware integration is the way a space's management software works with devices such as scanners, label printers, kiosks, screens and connected machines.",
+      "summary": "Space Works is built to run on hardware a space already has: phone cameras, USB scanners, office and label printers, TVs and Raspberry Pis. Scanning, printable labels and ID cards, kiosk and check-in stations, TV screens and wallet passes ship today. For connected machines, shelf pointers and doors, Space Works ships a signed Device Adapter API and a staff console, and you build the adapter.",
+      "sections": [
+        {
+          "heading": "Does Space Works need special hardware?",
+          "body": "No. Staff and members scan QR codes with any phone, tablet or laptop camera in the browser, and a USB scanner that types like a keyboard works in the same screens. Where a browser has no native QR reader, a reader served from your own server takes over.",
+          "links": [
+            {"label": "Hardware and devices", "href": "/hardware/"},
+            {"label": "QR scanning", "href": "/hardware/qr-scanning/"}
+          ]
+        },
+        {
+          "heading": "What can you print?",
+          "body": "Space Works exports print-ready PDFs and PNGs for CR80 ID cards, event badges and A4 QR label sheets that print on your own printer or at a print shop. The hub has a signed delivery protocol for label printers, but no driver for any label printer brand ships, and no card printer is driven directly.",
+          "links": [
+            {"label": "ID cards and badges", "href": "/hardware/id-cards-and-badges/"},
+            {"label": "Label printers", "href": "/hardware/label-printers/"}
+          ]
+        },
+        {
+          "heading": "What is the Device Adapter API?",
+          "body": "It is a vendor-neutral contract that separate programs next to hardware use to talk to Space Works. A bridge enrols with a one-time token, signs every request and sends heartbeats, and enrolled printers, label printers, shelf pointers and kiosks each work under their own switches. Space Works stores, shows and notifies, while automation stays in the adapter, and no vendor adapters, firmware or devices ship.",
+          "links": [
+            {"label": "Device Adapter API", "href": "/hardware/device-adapter-api/"},
+            {"label": "Connected devices", "href": "/platform/devices/"}
+          ]
+        },
+        {
+          "heading": "Which 3D printers connect today?",
+          "body": "Space Works Machines ships Manual and Simulated connections, and OctoPrint, Moonraker/Klipper, Bambu Lab and PrusaLink connections are coming soon. The hub's enrolled-printer protocol is ready for adapters you build.",
+          "links": [
+            {"label": "3D printer connections", "href": "/hardware/3d-printer-connections/"}
+          ]
+        },
+        {
+          "heading": "Does Space Works control doors, NFC or RFID?",
+          "body": "Space Works has no built-in NFC reader, RFID, door lock or MQTT integration. A device adapter you build can forward NFC or RFID scans and ask the server for access decisions, and the offline access cache holds NFC identifiers only as hashes. For screens, any TV browser can run a display, and Space Works can keep Anthias players on a Raspberry Pi in sync.",
+          "links": [
+            {"label": "Display screens and Anthias", "href": "/hardware/display-screens-and-anthias/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "Does Space Works work with a USB barcode scanner?", "a": "Yes. Space Works staff screens keep a typed field next to the camera, so a USB scanner that types like a keyboard works exactly like a camera scan."},
+        {"q": "Does Space Works ship hardware?", "a": "No. Space Works supplies software, printable files and a signed Device Adapter API; it ships no scanners, kiosks, screens, pointers or firmware."},
+        {"q": "Do the Space Works mobile apps scan QR codes?", "a": "Yes. The Space Works Android and iOS apps, still in development at version 0.1.0, scan with the native camera and capture handover photos."}
+      ],
+      "keywords": [
+        "makerspace hardware integration",
+        "makerspace qr scanner and label printer",
+        "device adapter api for makerspace",
+        "makerspace kiosk hardware",
+        "3d printer integration makerspace",
+        "digital signage makerspace"
+      ],
+      "related": [
+        "3d-printer-queue-software",
+        "tool-library-software",
+        "fab-lab-management-software"
+      ]
+    }
+  ]
+}

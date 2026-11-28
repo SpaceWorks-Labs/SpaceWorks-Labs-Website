@@ -1,0 +1,8 @@
+{
+  "members": "1,000+",
+  "summary": "Space Works started at TinkerSpace Kochi, the makerspace run by TinkerHub, and runs across TinkerSpace at TinkerHub Kochi and TinkerHub Calicut for more than 1,000 members.",
+  "sites": [
+    {"name": "TinkerHub Kochi", "place": "Kochi, Kerala, India", "note": "Where Space Works was born and first deployed.", "url": "https://tinkerhub.org/tinkerspace"},
+    {"name": "TinkerHub Calicut", "place": "Kozhikode, Kerala, India", "note": "The second TinkerSpace running on Space Works.", "url": "https://tinkerhub.org/tinkerspace"}
+  ]
+}

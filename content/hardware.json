@@ -1,0 +1,894 @@
+{
+  "title": "Makerspace hardware and devices | Space Works",
+  "description": "The scanners, printers, cards, kiosks, screens and wallet passes Space Works works with, plus a signed adapter API for bridges you build, with honest status.",
+  "h1": "Hardware and devices that work with Space Works",
+  "definition": "Space Works hardware support is the set of ordinary devices, such as phone cameras, USB scanners, office and label printers, TVs and Raspberry Pis, plus a signed adapter API, that the Space Works hub and apps work with.",
+  "summary": "Space Works is built to run on hardware a space already has. Camera and USB scanning, printable labels and ID cards, kiosk and check-in stations, TV screens, wallet passes and geofenced check-in all ship today. For connected machines, shelf pointers and doors, Space Works ships a signed Device Adapter API and staff console, and you build the adapter. There is no built-in NFC reader, RFID, door lock or MQTT integration; the only NFC data Space Works holds is hashed identifiers in the adapter API's offline access cache.",
+  "faqs": [
+    {
+      "q": "Does Space Works need special hardware?",
+      "a": "No. Space Works runs on phones, tablets, laptops, USB scanners, ordinary printers and TV browsers; special devices such as shelf pointers connect through adapters you build."
+    },
+    {
+      "q": "Does Space Works support NFC, RFID or door locks?",
+      "a": "Space Works has no built-in NFC reader, RFID, door lock or MQTT integration. A device adapter you build can forward NFC or RFID scans and ask the server for access decisions, and the offline access cache holds NFC identifiers only as hashes."
+    },
+    {
+      "q": "Which 3D printers connect to Space Works?",
+      "a": "None out of the box yet. Space Works Machines ships Manual and Simulated connections, with OctoPrint, Moonraker/Klipper, Bambu Lab and PrusaLink coming soon, and the hub has a signed printer protocol for devices you build."
+    },
+    {
+      "q": "Can Space Works print ID cards and labels?",
+      "a": "Yes. Space Works exports print-ready PDFs and PNGs for CR80 ID cards, event badges and A4 QR label sheets that print on your own printer or at a print shop."
+    },
+    {
+      "q": "Does Space Works work with digital signage?",
+      "a": "Yes. Any TV browser can run a Space Works display screen, and Space Works can keep Anthias players on a Raspberry Pi in sync automatically."
+    }
+  ],
+  "keywords": [
+    "makerspace hardware integration",
+    "makerspace qr scanner and label printer",
+    "id card printing for makerspace",
+    "makerspace kiosk hardware",
+    "device adapter api for makerspace",
+    "digital signage makerspace"
+  ],
+  "items": [
+    {
+      "slug": "qr-scanning",
+      "name": "QR scanning",
+      "status": "shipped",
+      "products": [
+        "hub",
+        "inventory",
+        "events",
+        "bookings",
+        "mobile"
+      ],
+      "status_note": "Camera scanning, the torch button and typed input for USB scanners ship today; there is no built-in NFC or RFID reader.",
+      "title": "QR code scanning for makerspaces | Space Works",
+      "description": "Scan QR codes with a phone, tablet or laptop camera, or with a USB scanner that types like a keyboard, at the Space Works desk, kiosk and check-in.",
+      "h1": "QR code scanning with a camera or USB scanner",
+      "definition": "QR scanning in Space Works is the camera and keyboard-scanner input that staff and members use to identify tools, boxes, member cards and tickets without typing anything.",
+      "summary": "Every handover, stocktake and check-in in Space Works starts with a scan. The hub reads QR codes from any device camera in the browser, and a USB scanner that behaves like a keyboard works in the same screens, so a front desk can use a hand scanner while volunteers use their phones.",
+      "items": [
+        "The hub scanner uses the browser's built-in BarcodeDetector for QR codes when it is available and works on the first try.",
+        "Where the browser has no native reader, such as desktop Windows, a zxing-wasm reader takes over, served from your own server so the strict content security policy never blocks it.",
+        "The scanner opens the rear camera by default and shows a torch button on cameras that support one, with a plain message if the light cannot switch on.",
+        "Staff screens keep a typed field next to the camera, so a USB keyboard-wedge scanner, or a pasted code, works exactly like a camera scan.",
+        "The hub scanner appears in the staff scanner, issue and return wizards, direct loans, box scans, stocktake counts, member card scans, event check-in and public self-checkout.",
+        "The standalone Inventory and Events apps scan in the browser with a typed or manual code fallback, and Bookings accepts check-in codes from a keyboard scanner.",
+        "The Android and iOS apps, still in development, scan with CameraX and ML Kit on Android and VisionKit with an AVFoundation fallback on iOS."
+      ],
+      "how": [
+        "Open a scanning screen, such as handover, stocktake or check-in, and allow camera access when the browser asks.",
+        "Point the camera at the QR code, or click into the typed field and pull the trigger on a USB scanner.",
+        "Space Works looks the code up on the server and shows only what your role may see.",
+        "If the light is poor, switch the torch on; if the camera will not start, paste or type the code instead."
+      ],
+      "roles": [
+        {
+          "name": "Front desk staff",
+          "can": "Scan tools, boxes and member cards to issue and return equipment with a camera or a USB scanner."
+        },
+        {
+          "name": "Member",
+          "can": "Scan a tool's QR code at a self-checkout page when the space allows self-checkout."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works need a special barcode scanner?",
+          "a": "No. Space Works scans QR codes with the camera of any phone, tablet or laptop in the browser. A USB scanner that types like a keyboard also works in the typed field on staff screens."
+        },
+        {
+          "q": "Does Space Works scanning work on desktop Windows browsers?",
+          "a": "Yes. When a browser has no native barcode reader, Space Works falls back to a zxing-wasm reader that is served from your own server, so scanning still works."
+        },
+        {
+          "q": "Can Space Works read NFC or RFID tags?",
+          "a": "Not directly. Space Works has no built-in NFC or RFID reader; a device adapter you build can forward such scans through the Device Adapter API."
+        }
+      ],
+      "keywords": [
+        "qr code scanner for makerspace",
+        "browser qr scanner inventory",
+        "usb barcode scanner tool library",
+        "qr check-in scanner events",
+        "scan tools in and out with phone"
+      ],
+      "related": [
+        "qr-labels-and-sheets",
+        "kiosk-stations",
+        "photo-evidence",
+        "offline-check-in-and-door-stations"
+      ]
+    },
+    {
+      "slug": "qr-labels-and-sheets",
+      "name": "QR labels and sheets",
+      "status": "shipped",
+      "products": [
+        "hub",
+        "inventory"
+      ],
+      "status_note": "Printable label PDFs and ZIPs ship today and print on any printer; no printer brand is driven directly.",
+      "title": "Printable QR labels and label sheets | Space Works",
+      "description": "Print QR labels for tools, assets, shelves, kits and boxes on standard A4 self-adhesive sheets, or download a whole batch of labels at once in Space Works.",
+      "h1": "Printable QR labels for tools, shelves and boxes",
+      "definition": "QR labels in Space Works are printable stickers, each carrying an opaque QR code and a human-readable code, that tie a physical tool, shelf, kit or box to its record.",
+      "summary": "A label is how a drill or a bin becomes scannable. Space Works Inventory lays labels out on common A4 self-adhesive sheets as a print-ready PDF, and the hub keeps whole batches of labels as records you can download again or send to a label printer. Labels carry an opaque code, never personal details, so a lost sticker reveals nothing.",
+      "items": [
+        "Space Works Inventory prints labels for items, serialized assets, storage locations, kits and containers.",
+        "Three A4 sheet layouts match common self-adhesive stock: 38.1 x 21.2 mm (65 per sheet), 63.5 x 38.1 mm (21) and 99.1 x 67.7 mm (8).",
+        "One PDF holds up to 500 labels, chosen one by one or filtered by location or category.",
+        "Each label shows the QR code, the asset tag, SKU or location code, and optionally the item name and its location.",
+        "QR codes are drawn as vector shapes on a white plate with a quiet zone, so they stay sharp at any printer resolution.",
+        "In the hub, the optional QR print batches module turns a selection of items or asset units into a ZIP of SVG labels and keeps the batch as a record.",
+        "A printed hub batch can be reprinted, and an enrolled label printer can collect it directly.",
+        "Without batches, the hub still prints QR codes one at a time from its core QR tools."
+      ],
+      "how": [
+        "Choose what to label: specific items, or everything of one kind in a location or category.",
+        "Pick the sheet size that matches your sticker stock and whether to show names and locations.",
+        "Download the PDF, print it at actual size and stick each label on its tool, shelf or box.",
+        "Scan a label at the desk to open the right record for your role."
+      ],
+      "roles": [
+        {
+          "name": "Inventory manager",
+          "can": "Choose label settings for the space and print label sheets for the catalogue."
+        },
+        {
+          "name": "Staff",
+          "can": "Print and reprint QR labels for new tools, boxes and shelves."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Which label sheets does Space Works support?",
+          "a": "Space Works Inventory prints on A4 sheets in three common self-adhesive layouts: 65, 21 or 8 labels per sheet."
+        },
+        {
+          "q": "Do Space Works QR labels contain personal data?",
+          "a": "No. A Space Works QR label carries an opaque code plus a human-readable tag, and the server decides what each viewer may see."
+        },
+        {
+          "q": "Can Space Works print labels in bulk?",
+          "a": "Yes. Space Works Inventory puts up to 500 labels in one PDF, and the hub's QR print batches module downloads a whole batch as a ZIP of SVG labels."
+        }
+      ],
+      "keywords": [
+        "qr labels for tool library",
+        "print asset tags a4 sheet",
+        "makerspace inventory labels",
+        "qr code stickers for shelves and bins",
+        "bulk qr label pdf"
+      ],
+      "related": [
+        "qr-scanning",
+        "label-printers",
+        "id-cards-and-badges"
+      ]
+    },
+    {
+      "slug": "id-cards-and-badges",
+      "name": "ID cards and badges",
+      "status": "shipped",
+      "products": [
+        "hub",
+        "events",
+        "organization"
+      ],
+      "status_note": "Card and badge design with print-ready PDF and PNG output ships today; Space Works does not drive a card printer directly.",
+      "title": "ID cards, member cards and event badges | Space Works",
+      "description": "Design CR80 member cards, staff IDs and event badges with barcodes, then export print-ready PDFs with bleed and crop marks or 300 dpi PNGs in Space Works.",
+      "h1": "Print ID cards, member cards and event badges",
+      "definition": "ID cards and badges in Space Works are server-drawn member cards, staff IDs and event name badges, designed once and exported as print-ready PDF or PNG files.",
+      "summary": "Space Works draws cards on the server from a saved design, so the preview, the PDF and the PNG match. The hub's Card Studio covers member cards, staff ID cards, event badges, tickets and certificates; Space Works Events prints badges at the check-in desk; and Space Works Organization issues member cards anyone can verify with a scan. Output is a standard PDF or PNG for your own printer or a print shop.",
+      "items": [
+        "Card Studio uses the CR80 size, 85.6 x 53.98 mm in portrait or landscape, plus CR79, CR100, A6, badge and certificate sizes.",
+        "Barcodes come in Code 128, Code 39, EAN-13, UPC-A, PDF417, Data Matrix and Aztec, drawn identically in the browser and on the server.",
+        "The print-ready PDF adds a bleed (3 mm by default, up to 5 mm) and crop marks, with trim and bleed boxes a print shop's software reads.",
+        "A 300 dpi PNG with bleed suits online print services, and a calibration sheet checks your printer's scaling.",
+        "Space Works Events badges print on A6, 4 x 6 in, 3 x 4 in, 4 x 3 in, CR80 or a custom size from 40 to 300 mm.",
+        "Events badges download as one per page for card and label printers, or as A4 sheets with crop marks, up to 1,000 per PDF.",
+        "Space Works Organization member cards carry a verify QR that shows Valid, Expired, Revoked or Replaced, and show the member only to that organisation's staff.",
+        "A black-and-white print mode suits laser and thermal printers in both Events and Organization."
+      ],
+      "how": [
+        "Start from a built-in template and add your logo, colours, photo frame, QR code or barcode.",
+        "Check long names with the sample people, then publish the design.",
+        "Download one card, a CSV merge or a bulk sheet as PDF or PNG.",
+        "Print at actual size on PVC card stock, badge stock or A4, and cut along the crop marks."
+      ],
+      "roles": [
+        {
+          "name": "Space manager",
+          "can": "Design and publish member and staff card templates for the space."
+        },
+        {
+          "name": "Event organiser",
+          "can": "Design the event badge and print badges as guests check in."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What card size does Space Works use for ID cards?",
+          "a": "Space Works uses CR80 (85.6 x 53.98 mm, ISO/IEC 7810 ID-1) for ID cards, the size PVC card printers take, and also offers CR79, CR100 and A6."
+        },
+        {
+          "q": "Does Space Works connect to a card printer?",
+          "a": "Space Works exports print-ready PDF and 300 dpi PNG files that you print through your printer's own driver or send to a print shop; it does not drive a card printer directly."
+        },
+        {
+          "q": "Can Space Works print event badges at check-in?",
+          "a": "Yes. Space Works Events can open each guest's badge right after check-in, using the saved design, even at the door station or while offline."
+        }
+      ],
+      "keywords": [
+        "cr80 id card designer",
+        "member card printing software",
+        "event badge printing at check-in",
+        "print ready id card pdf with bleed",
+        "makerspace membership card with qr"
+      ],
+      "related": [
+        "label-printers",
+        "wallet-passes",
+        "offline-check-in-and-door-stations",
+        "qr-scanning"
+      ]
+    },
+    {
+      "slug": "kiosk-stations",
+      "name": "Kiosk stations",
+      "status": "shipped",
+      "products": [
+        "hub"
+      ],
+      "status_note": "PIN-opened scanner and handover stations with an encrypted offline queue ship today; no kiosk hardware is supplied.",
+      "title": "Kiosk stations for tool handover | Space Works",
+      "description": "Run a Space Works scanner and handover station on a tablet: a station PIN opens it, a signed-in operator owns each handover, and work queues safely offline.",
+      "h1": "Kiosk stations for scanning and tool handover",
+      "definition": "A kiosk station in Space Works is a browser-based scanner and handover point, opened with a station PIN, where every handover is attributed to a signed-in staff operator.",
+      "summary": "Kiosk stations let a space put a tablet at the counter without leaving a staff account signed in on it. A station PIN opens the channel, and a staff member takes an operator lease so every handover carries a real name. If the network drops, reviewed work queues in encrypted browser storage and replays through the normal workflow when the connection returns.",
+      "items": [
+        "Stations live at their own address per space and station, behind the kiosk switch, which is off by default.",
+        "A station PIN opens the channel, and a signed-in staff operator lease attributes every online handover to a real person.",
+        "Offline work is stored in the browser with AES-GCM-256 and non-extractable keys; a browser that cannot do this stays online-only rather than storing plaintext.",
+        "An offline station cannot unlock, look people up or resolve QR codes: it only finishes reviewed requests and existing direct-loan returns loaded while online.",
+        "Evidence photos are scaled to at most 1600 pixels, re-encoded as JPEG and stripped of metadata before they are queued.",
+        "The queue holds at most 50 unacknowledged commands and 100 MiB of encrypted evidence, and shows Queued until the server confirms.",
+        "Replay runs on reconnect, on Retry and every 15 seconds, and every effect still passes the server's current permission checks.",
+        "Members at a connected kiosk identify with an NFC tag through an adapter, their member number and PIN, or their card QR plus PIN."
+      ],
+      "how": [
+        "Switch on kiosk stations for the space and create a station with its PIN.",
+        "Open the station address on a tablet at the counter and enter the PIN.",
+        "A staff member signs in as the operator, then scans and hands over tools with evidence.",
+        "If the network drops, keep working on loaded requests; the station syncs when it is back online."
+      ],
+      "roles": [
+        {
+          "name": "Space manager",
+          "can": "Create stations, set their PINs and switch the kiosk feature on or off."
+        },
+        {
+          "name": "Staff operator",
+          "can": "Take the operator lease and run handovers that are recorded under their name."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What hardware does a Space Works kiosk need?",
+          "a": "A Space Works kiosk station runs in a web browser on a tablet or computer you provide, with a camera or USB scanner for QR codes."
+        },
+        {
+          "q": "Does a Space Works kiosk work offline?",
+          "a": "Partly. A Space Works station can finish reviewed requests and returns already loaded while online, stores that work encrypted in the browser and syncs it when the connection returns."
+        },
+        {
+          "q": "Who is recorded for a kiosk handover in Space Works?",
+          "a": "Every online handover at a Space Works station is attributed to the signed-in staff operator, not to the tablet."
+        }
+      ],
+      "keywords": [
+        "self checkout kiosk for tool library",
+        "makerspace kiosk tablet",
+        "offline tool checkout station",
+        "pin protected kiosk inventory",
+        "front desk handover station"
+      ],
+      "related": [
+        "qr-scanning",
+        "photo-evidence",
+        "device-adapter-api",
+        "offline-check-in-and-door-stations"
+      ]
+    },
+    {
+      "slug": "offline-check-in-and-door-stations",
+      "name": "Offline check-in and door stations",
+      "status": "shipped",
+      "products": [
+        "events",
+        "hub"
+      ],
+      "status_note": "Offline check-in on the signed-in desk and the PIN door station both ship in Space Works Events; the door station always needs a connection.",
+      "title": "Offline event check-in and door stations | Space Works",
+      "description": "Check guests in when venue Wi-Fi fails, then sync later, and give volunteers a PIN door station with scanning and search but no access to the guest list.",
+      "h1": "Offline event check-in and volunteer door stations",
+      "definition": "Offline check-in and door stations in Space Works Events let a signed-in desk keep checking guests in without a connection, and let volunteers check guests in with a link and an 8-digit PIN.",
+      "summary": "Venue Wi-Fi often struggles when a crowd arrives. Space Works Events lets organisers save the guest list to a phone or tablet beforehand, check people in with no connection and sync later with the real check-in times. For volunteers without accounts, a door station gives the scanner and search, and nothing else.",
+      "items": [
+        "Make available offline saves the guest list to the device, and the desk can be installed to the home screen where the browser offers it.",
+        "Scan QR, Manual code and attendee search all work against the saved list while the device is offline.",
+        "Each offline check-in keeps the time it happened, uploads by itself on reconnect and is accepted once, even if sent twice.",
+        "Check-ins outside the window, from 24 hours before the start to one hour after the end, or older than 7 days, are refused with a reason.",
+        "The saved list expires 24 hours after it was saved, every download is in the audit log, and Remove offline data clears it sooner.",
+        "The door station opens with a link and an 8-digit PIN, gives scanning, search, undo and badge printing, and offers no downloads or settings.",
+        "The door station opens 24 hours before the event and closes an hour after it ends, and New PIN locks out every device at once.",
+        "Badges still print offline from the design the desk last saved on the device."
+      ],
+      "how": [
+        "Before the doors open, choose Make available offline on every device while the connection is good.",
+        "Check guests in as usual; the desk shows Offline and counts check-ins waiting to sync.",
+        "For volunteers, turn on the door station and send the link and the PIN separately.",
+        "When you are back online, let the desk sync and review anyone it could not accept."
+      ],
+      "roles": [
+        {
+          "name": "Organisation owner or admin",
+          "can": "Turn the door station on, see or change its PIN and turn it off."
+        },
+        {
+          "name": "Door volunteer",
+          "can": "Unlock the station with the PIN and check guests in by scan, code or search."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can Space Works Events check guests in without internet?",
+          "a": "Yes. The signed-in Space Works Events check-in desk saves the guest list to the device, checks people in offline and syncs the check-ins when the connection returns."
+        },
+        {
+          "q": "Do volunteers need an account for the Space Works door station?",
+          "a": "No. Volunteers open the Space Works Events door station with a link and an 8-digit PIN, and get only scanning and search."
+        },
+        {
+          "q": "Does the Space Works door station work offline?",
+          "a": "No. The Space Works Events door station always needs a connection; use the signed-in desk's offline mode when the venue's Wi-Fi is unreliable."
+        }
+      ],
+      "keywords": [
+        "offline event check-in app",
+        "event check-in without wifi",
+        "volunteer door check-in pin",
+        "qr ticket check-in station",
+        "hackathon check-in offline"
+      ],
+      "related": [
+        "qr-scanning",
+        "id-cards-and-badges",
+        "kiosk-stations"
+      ]
+    },
+    {
+      "slug": "photo-evidence",
+      "name": "Photo evidence",
+      "status": "shipped",
+      "products": [
+        "hub",
+        "inventory",
+        "mobile"
+      ],
+      "status_note": "Photo evidence on issue and return ships in the hub and Inventory; the mobile apps capture it too but are still in development.",
+      "title": "Photo evidence for tool handovers | Space Works",
+      "description": "Every tool issue and return in Space Works records a QR scan, a photo and a remark, stored privately and append-only, so damage disputes have real evidence.",
+      "h1": "Photo evidence on every tool issue and return",
+      "definition": "Photo evidence in Space Works is the photo, QR scan and remark recorded at every issue and return of equipment, kept as an append-only record of each handover's condition.",
+      "summary": "Traceable handovers are the rule Space Works is built around. Hardware cannot be issued without an issue photo, nor returned without a return photo and a remark. Photos go to private storage, are cleaned of location data and cannot be edited afterwards, so the record of who had what, and in what state, holds up.",
+      "items": [
+        "In the hub, an issue needs a box or tool QR scan plus a photo, and a return needs a photo and a remark.",
+        "Photos upload straight to private storage through a short-lived presigned upload and are attached to the handover once it completes.",
+        "Attached evidence rows are immutable; an optional retention policy can delete old image bytes while keeping the row, remarks, scans and audit trail.",
+        "Space Works Inventory requires a scan of every serialized unit and of the container, at least the space's minimum number of photos, and remarks.",
+        "Inventory accepts up to six photos per handover, re-encodes them and strips their metadata before storage.",
+        "Self-checkout and transfers between locations or spaces record the same kind of evidence as a staff handover.",
+        "Kiosk stations and the mobile apps resize photos and remove location data before upload."
+      ],
+      "how": [
+        "Staff or a member scans the tool's QR code to start the issue or return.",
+        "Take one or more photos of the tool's condition with the device camera.",
+        "Add a remark, which is always required on a return.",
+        "Space Works records the handover, the photos and the scans together, and staff can review them later."
+      ],
+      "roles": [
+        {
+          "name": "Staff",
+          "can": "Issue and return equipment, capturing the required photos and remarks."
+        },
+        {
+          "name": "Member",
+          "can": "See the evidence attached to their own loans."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Why does Space Works require a photo when issuing a tool?",
+          "a": "Space Works records a photo, a QR scan and a remark at every handover so there is a reliable record of each tool's condition when it left and came back."
+        },
+        {
+          "q": "Can Space Works evidence photos be edited or deleted?",
+          "a": "No. Attached evidence in Space Works is append-only; a space can only set a retention period that removes old image files while keeping the record."
+        },
+        {
+          "q": "Does Space Works keep the location data in photos?",
+          "a": "No. Space Works re-encodes evidence photos and strips their metadata, including location, before storing them."
+        }
+      ],
+      "keywords": [
+        "tool checkout photo evidence",
+        "equipment return condition photos",
+        "makerspace loan accountability",
+        "handover evidence app",
+        "inventory damage evidence photos"
+      ],
+      "related": [
+        "qr-scanning",
+        "kiosk-stations",
+        "qr-labels-and-sheets"
+      ]
+    },
+    {
+      "slug": "device-adapter-api",
+      "name": "Device Adapter API",
+      "status": "shipped",
+      "products": [
+        "hub"
+      ],
+      "status_note": "The signed Device Adapter API, its JSON Schemas, conformance kit and staff console ship; no vendor adapters, firmware or devices ship.",
+      "title": "Device Adapter API for makerspace hardware | Space Works",
+      "description": "A signed, vendor-neutral API for bridges next to printers, doors, shelves and kiosks. Space Works ships the API and staff console; you build the adapters.",
+      "h1": "A signed Device Adapter API for makerspace hardware",
+      "definition": "The Space Works Device Adapter API is a vendor-neutral, Ed25519-signed contract that lets a small bridge program next to your hardware report status and receive commands, while Space Works stays the system of record.",
+      "summary": "An adapter sits next to a printer, door, shelf pointer or kiosk, calls out to Space Works over signed requests and manages many targets through explicit bindings. Space Works ships the contract, the JSON Schemas, a conformance kit and the staff console. Vendor adapters live in their own repositories and you or others write them. Space Works stores, shows and notifies; automation rules run in the adapter.",
+      "items": [
+        "Each adapter generates its own Ed25519 key, enrols once with a one-time token and signs every request with a timestamp, single-use nonce and body hash; there is no bearer token.",
+        "Bindings join an adapter to a machine, machine type, storage location, item, box, door or the whole space, with only the capabilities it declared.",
+        "Capabilities cover status and telemetry, events, job dispatch and file fetch, pause, resume, cancel and power controls, access decisions, sessions, usage, consumables and maintenance reports.",
+        "Access decisions for card QR, NFC tag or PIN are made by the server with the existing permission, induction and session rules; the adapter must fail closed when offline.",
+        "With the offline cache on, a door adapter gets a signed list of allowed members that holds only hashed NFC identifiers and lasts 15 minutes by default.",
+        "Camera watch runs only while someone watches, with listen-only audio by default, plus timelapses, detections and telemetry charts.",
+        "Everything is off until the space switches on device adapters, and each capability has its own child switch.",
+        "A conformance kit with a signed client and mock adapter checks replay protection, idempotency and command leases against a dev server."
+      ],
+      "how": [
+        "Switch on device adapters for the space, then enrol a bridge and copy its one-time token.",
+        "Your adapter generates its key, completes enrolment and calls hello with the capabilities it implements.",
+        "Bind the adapter to machines, shelves, doors or the space on its Bindings tab.",
+        "The adapter polls, reports status and executes leased commands; staff watch and control it from the console."
+      ],
+      "roles": [
+        {
+          "name": "Staff who manage devices",
+          "can": "Enrol, bind, revoke and control adapters, with controls audited under their name."
+        },
+        {
+          "name": "Adapter developer",
+          "can": "Build a bridge in any language against the published schemas and prove it with the conformance kit."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works ship adapters for printers or door locks?",
+          "a": "No. Space Works ships the Device Adapter API, schemas, conformance kit and staff console; vendor adapters for printers, doors or shelf pointers are separate programs you build."
+        },
+        {
+          "q": "Does Space Works have built-in NFC, RFID, door lock or MQTT support?",
+          "a": "No. Space Works has no built-in NFC reader, RFID, door lock or MQTT integration; an adapter you build can forward scans and request access decisions, and the offline access cache stores NFC identifiers only as hashes."
+        },
+        {
+          "q": "How does a Space Works adapter authenticate?",
+          "a": "A Space Works adapter signs every request with its own Ed25519 key, a fresh nonce and a timestamp within 300 seconds of the server clock; replays are refused."
+        }
+      ],
+      "keywords": [
+        "makerspace hardware integration api",
+        "3d printer bridge api",
+        "door access control api makerspace",
+        "ed25519 signed device api",
+        "fabman bridge alternative"
+      ],
+      "related": [
+        "shelf-pointer",
+        "3d-printer-connections",
+        "kiosk-stations",
+        "label-printers"
+      ]
+    },
+    {
+      "slug": "shelf-pointer",
+      "name": "Shelf pointer",
+      "status": "planned",
+      "products": [
+        "hub"
+      ],
+      "status_note": "The staff shelf-pointer screens and the adapter contract ship; Space Works ships no pointer hardware, firmware, wiring diagram or driver.",
+      "title": "Laser and LED shelf pointer for tool stores | Space Works",
+      "description": "Point at the right shelf with a laser or LED pick-to-light built on a Raspberry Pi or ESP32. Space Works ships the contract and staff screens, not the hardware.",
+      "h1": "A laser or LED shelf pointer for finding tools",
+      "definition": "A Space Works shelf pointer is a staff-only laser or LED light, run by a device adapter you build, that shows where an item, box or storage location lives on a shelf.",
+      "summary": "Finding a part in a large store room takes time. Space Works lets staff calibrate a pointer once per shelf and then press Show on shelf on an item, a box or an issue line. The staff screens and the adapter contract are in Space Works 1.0, along with a guide for Raspberry Pi and ESP32 builds, but there is no firmware or kit to buy: you build the pointer.",
+      "items": [
+        "Three published pose kinds cover common builds: pan_tilt in degrees for servo laser heads, led_segment for WS2812 pick-to-light strips and galvo_xy for mirror galvos.",
+        "Staff calibrate by jogging the pointer by eye to each shelf and saving the pose, with no camera calibration needed.",
+        "Show on shelf and Clear appear on items, boxes and each line of the issue screen wherever a calibrated pointer covers them.",
+        "Guide with the pointer walks a stocktake shelf by shelf, flagging shelves with no saved position.",
+        "Check shelves records each location as OK or Needs attention with a note, saved with the staff member's name.",
+        "Laser power and on-time limits are applied by the server, a laser always stops after 60 seconds with no limit set, and Clear is never limited.",
+        "Saved positions are staff only and never reach a public page, a data export or a browser."
+      ],
+      "how": [
+        "Build a pointer on a Raspberry Pi or ESP32 that speaks the Device Adapter API, using the guide's message examples.",
+        "Enrol it, bind it to the space or to storage locations, and calibrate each shelf from the console.",
+        "Set the strongest power and longest on-time for the laser.",
+        "Press Show on shelf on an item or issue line, and Clear when you have found it."
+      ],
+      "roles": [
+        {
+          "name": "Staff",
+          "can": "Calibrate the pointer, show items on the shelf and record shelf checks."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I buy a Space Works shelf pointer?",
+          "a": "No. Space Works ships the shelf-pointer staff screens, the adapter contract and a Raspberry Pi and ESP32 build guide, but no hardware or firmware."
+        },
+        {
+          "q": "Is the Space Works shelf pointer safe for eyes?",
+          "a": "Space Works caps laser power and on-time on the server and recommends a Class 2 laser module that is never aimed across walkways at eye height; check your local rules."
+        },
+        {
+          "q": "Does the Space Works shelf pointer work with LED strips?",
+          "a": "Yes. The Space Works led_segment pose lights a run of pixels on an addressable WS2812 strip for pick-to-light shelves."
+        }
+      ],
+      "keywords": [
+        "laser shelf pointer raspberry pi",
+        "pick to light led makerspace",
+        "esp32 pick to light",
+        "find tools on shelf laser",
+        "ws2812 pick to light inventory"
+      ],
+      "related": [
+        "device-adapter-api",
+        "qr-labels-and-sheets"
+      ]
+    },
+    {
+      "slug": "3d-printer-connections",
+      "name": "3D printer connections",
+      "status": "planned",
+      "products": [
+        "hub",
+        "machines"
+      ],
+      "status_note": "The hub's enrolled-printer protocol and the Machines Manual and Simulated connections ship; OctoPrint, Moonraker/Klipper, Bambu Lab and PrusaLink are coming soon.",
+      "title": "3D printer connections and job tracking | Space Works",
+      "description": "Link 3D printers to Space Works jobs: a signed printer protocol in the hub, plus Manual and Simulated connections in Machines; brand adapters are coming soon.",
+      "h1": "Connect 3D printers to your print job queue",
+      "definition": "3D printer connections in Space Works link a printer to the print job workflow, so a connected printer can pull approved jobs and report progress and results.",
+      "summary": "Print requests, quotes and the job queue work today without any printer connection. For connected printing, the hub defines a signed protocol that an enrolled printer uses to pull its jobs and report measured use, and Space Works Machines has an adapter layer for printer connections. No ready-made connection to a printer brand ships yet, so this page is marked planned.",
+      "items": [
+        "In the hub, an enrolled printer has its own signing key and, when device adapters are on, pulls approved jobs for its bound machines.",
+        "The printer reports started, finished or failed through the same machine-service workflow staff use, with filament and other consumables measured on completion.",
+        "Each heartbeat can carry a small status snapshot: state, progress, temperatures and spool levels.",
+        "A device can report what happened but cannot approve a job, skip evidence or appear in the audit log as a person.",
+        "Space Works Machines ships a Manual connection for machines run by hand and a Simulated printer that supports pause, resume, cancel and an injected error.",
+        "A Machines background job polls each enabled connection every 15 seconds, keeps job progress and completes or fails the job when the print ends.",
+        "OctoPrint, Moonraker/Klipper, Bambu Lab and PrusaLink appear in Machines as coming soon and cannot be enabled yet."
+      ],
+      "how": [
+        "Members send print requests and staff review, quote and accept them in the job queue.",
+        "To try connected printing, add a Simulated connection to a machine in Space Works Machines.",
+        "In the hub, enrol a printer device you have built and bind it to a machine.",
+        "Follow job progress and results in the queue; brand connections will appear as they are built and tested."
+      ],
+      "roles": [
+        {
+          "name": "Machine manager",
+          "can": "Set up a machine's printer connection and enrol printer devices."
+        },
+        {
+          "name": "Operator",
+          "can": "Run print jobs and watch their progress in the queue."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works connect to OctoPrint or Bambu Lab printers?",
+          "a": "Not yet. Space Works Machines lists OctoPrint, Moonraker/Klipper, Bambu Lab and PrusaLink as coming soon; only the Manual and Simulated connections can be enabled today."
+        },
+        {
+          "q": "Can I run a 3D print queue in Space Works without a printer connection?",
+          "a": "Yes. Space Works print requests, quotes and the job queue work without any connection; staff update jobs by hand."
+        },
+        {
+          "q": "How would a printer connect to the Space Works hub?",
+          "a": "A printer connects to the Space Works hub as an enrolled, signed device that pulls approved jobs and reports results, using the published printer protocol or the Device Adapter API."
+        }
+      ],
+      "keywords": [
+        "3d printer queue software",
+        "octoprint makerspace integration",
+        "bambu lab print farm management",
+        "klipper print job tracking",
+        "3d print request system"
+      ],
+      "related": [
+        "device-adapter-api",
+        "label-printers"
+      ]
+    },
+    {
+      "slug": "label-printers",
+      "name": "Label printers",
+      "status": "shipped",
+      "products": [
+        "hub",
+        "inventory",
+        "events"
+      ],
+      "status_note": "The hub's signed label-printer delivery protocol and printable label and badge files ship; no driver or agent for any label printer brand ships.",
+      "title": "Label printer support for QR batches | Space Works",
+      "description": "Send QR label batches from the Space Works hub to an enrolled label printer that reports back, or print label sheets and badges from PDFs on any printer.",
+      "h1": "Label printers for QR labels and badges",
+      "definition": "Label printer support in Space Works is a signed delivery protocol that lets an enrolled label printer collect QR label batches from the hub and report whether they printed.",
+      "summary": "Most spaces print labels from a PDF on an office printer. For a dedicated label printer, the hub can deliver QR print batches to an enrolled, signed device that downloads the labels and reports a fixed result code. Space Works does not ship a driver for any printer brand, so a small program at the printer has to speak the protocol.",
+      "items": [
+        "Staff who may manage QR codes can send an existing QR print batch to an enrolled, active label printer in the same space.",
+        "The printer collects the batch through a lease and acknowledgement, then downloads a ZIP of SVG labels marked no-store.",
+        "It reports one fixed result code: ok, out of labels, paper empty, offline, printer error or unknown error.",
+        "Arbitrary printer messages are refused, so device text never reaches the records, and each result is kept as an immutable receipt.",
+        "Delivery is at least once with bounded retries, so the printer must recognise a repeated command.",
+        "Without a label printer, Space Works Inventory prints labels as A4 sheet PDFs, and Events prints badges one per page for card and label printers."
+      ],
+      "how": [
+        "Switch on the Devices and QR print batches modules, then enrol the label printer device.",
+        "Create a QR print batch of items or asset units.",
+        "Send the batch to the printer; its status changes to printed once it is sent.",
+        "Watch the result: success, or a short failure such as out of labels to retry."
+      ],
+      "roles": [
+        {
+          "name": "Staff who manage QR codes",
+          "can": "Send QR print batches to an enrolled label printer and reprint them."
+        },
+        {
+          "name": "Staff who manage devices",
+          "can": "Enrol, rotate and revoke the label printer's key."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Which label printers work with Space Works?",
+          "a": "Any printer can print Space Works label PDFs. For direct delivery, a label printer needs a small program that speaks the Space Works label protocol; no brand driver ships."
+        },
+        {
+          "q": "Does Space Works know when a label printer runs out of labels?",
+          "a": "Yes, if the device reports it. A Space Works label printer sends a fixed result code such as out of labels or paper empty, and retryable failures are retried."
+        },
+        {
+          "q": "Can Space Works print event badges on a label printer?",
+          "a": "Yes. Space Works Events can download badges one per page for card and label printers, sized to your badge stock."
+        }
+      ],
+      "keywords": [
+        "label printer for makerspace inventory",
+        "qr label printer integration",
+        "print asset labels from browser",
+        "label printer api",
+        "badge label printer events"
+      ],
+      "related": [
+        "qr-labels-and-sheets",
+        "id-cards-and-badges",
+        "device-adapter-api"
+      ]
+    },
+    {
+      "slug": "display-screens-and-anthias",
+      "name": "Display screens and Anthias",
+      "status": "shipped",
+      "products": [
+        "hub"
+      ],
+      "status_note": "Paired TV screens, link screens and automatic Anthias asset sync ship; Space Works supplies no screen or player hardware.",
+      "title": "TV display screens and Anthias signage | Space Works",
+      "description": "Show who is in, machine status, events and announcements on any TV browser, or on a Raspberry Pi running Anthias that Space Works keeps in sync for you.",
+      "h1": "TV display screens and Anthias digital signage",
+      "definition": "Space Works display screens are full-screen web pages for a TV that show who is here now, which machines are free, upcoming events and announcements, with strict privacy rules.",
+      "summary": "A screen in the workshop tells people what is happening without asking staff. Any browser on a TV, mini PC or tablet can become a Space Works screen with a short pairing code. A player that cannot type a code, such as Anthias on a Raspberry Pi, uses a secret screen link, and Space Works can create and update the Anthias assets for you.",
+      "items": [
+        "Sections include Here now, Machines now, Events calendar, Public stats, Opening hours, Announcement, Inventory highlights and Sponsors, each shown only when its area is on.",
+        "Layouts are a rotating playlist, a single panel or a grid, with Dark, Light, Solid black, Space brand or Space default themes.",
+        "Machines now never shows who is using a machine, and a screen never shows more than a signed-out visitor could see.",
+        "Open /display on the device, type the pairing code into the staff console, and changes reach the screen within about ten seconds.",
+        "A live 1080p preview with sample people shows the layout, theme and privacy before you save.",
+        "Link screens send their secret in a request header rather than the address, set no cookies and are kept out of analytics.",
+        "Space Works can create, update and delete one web asset per screen on up to ten Anthias players per space, using the v2 API with a fallback to v1.2.",
+        "When the network drops, a screen keeps the last data with a Reconnecting notice and drifts slowly to avoid burn-in."
+      ],
+      "how": [
+        "Switch on Display screens, and the areas you want to show such as Presence, Machines and Events.",
+        "Open /display on the TV's browser and pair it with the code, or make a screen link for Anthias.",
+        "Choose sections, order, layout, theme and how Here now names people, then check the preview.",
+        "For Anthias, register the player's address and tick the screens it should show; Space Works keeps the assets in sync."
+      ],
+      "roles": [
+        {
+          "name": "Space manager",
+          "can": "Pair and unpair screens, choose what they show and register Anthias players."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What hardware do Space Works display screens need?",
+          "a": "Any web browser on a TV, mini PC or tablet can run a Space Works display screen; Space Works supplies no screen hardware."
+        },
+        {
+          "q": "Does Space Works work with Anthias or Screenly?",
+          "a": "Yes. Space Works can add each screen as a web asset on Anthias (formerly Screenly OSE) players and keep those assets updated automatically."
+        },
+        {
+          "q": "Do Space Works screens show members' names?",
+          "a": "Only when the space shows names and the person opened their profile to the web and did not hide their presence; everyone else is counted, never named."
+        }
+      ],
+      "keywords": [
+        "makerspace tv display",
+        "digital signage for makerspace",
+        "anthias raspberry pi signage",
+        "who is in screen makerspace",
+        "machine status display screen"
+      ],
+      "related": [
+        "presence-check-in",
+        "wallet-passes"
+      ]
+    },
+    {
+      "slug": "wallet-passes",
+      "name": "Wallet passes",
+      "status": "shipped",
+      "products": [
+        "hub"
+      ],
+      "status_note": "Apple Wallet and Google Wallet passes ship but are off by default and need your own Apple Developer and Google Wallet issuer credentials.",
+      "title": "Wallet pass hardware: Apple and Google Wallet | Space Works",
+      "description": "Put member, programme and event cards and guest passes into Apple Wallet or Google Wallet, signed with your space's credentials and voided when revoked.",
+      "h1": "Member cards in Apple Wallet and Google Wallet",
+      "definition": "Space Works wallet passes are Apple Wallet and Google Wallet versions of member, programme and event cards and guest passes, signed with credentials the space or platform provides.",
+      "summary": "Members already carry their phone, so a card in their wallet is one less thing to forget. Space Works issues wallet passes for member and programme cards, event ID cards and guest passes, and updates them when the card changes. The space brings its own Apple and Google accounts; with no complete credentials, no wallet button appears anywhere.",
+      "items": [
+        "Passes cover member and programme cards, event ID cards and, with guest passes on, static expiring guest passes.",
+        "The switches for membership and event wallet passes are off by default.",
+        "Credentials resolve separately for Apple and Google: the space's own first, then the platform's, then deployment files.",
+        "Space Works checks an Apple upload before saving: the key must match the certificate, it must not be expired, and the Pass Type ID and Team ID must match.",
+        "The settings page warns you 30 days before an Apple certificate expires, since these certificates last about a year.",
+        "Revoked holders' passes are voided in Apple Wallet or set inactive in Google Wallet on the next update, and their QR stops working at once.",
+        "Saved credentials are encrypted, write-only and never exported or moved with a space."
+      ],
+      "how": [
+        "Switch on wallet passes for membership or events.",
+        "Create a Pass Type ID and certificate with Apple, and an issuer and service account with Google Wallet.",
+        "Upload the credentials for the space, or let the platform's credentials apply.",
+        "Members tap Add to Apple Wallet or Save to Google Wallet on their card."
+      ],
+      "roles": [
+        {
+          "name": "Space manager",
+          "can": "Save the space's own Apple and Google wallet credentials."
+        },
+        {
+          "name": "Member",
+          "can": "Add their card or pass to Apple Wallet or Google Wallet."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works support Apple Wallet membership cards?",
+          "a": "Yes. Space Works issues Apple Wallet and Google Wallet passes for member, programme and event cards once the switch is on and signing credentials are saved."
+        },
+        {
+          "q": "What do I need for Space Works Apple Wallet passes?",
+          "a": "You need a paid Apple Developer Program membership, a Pass Type ID with its certificate and the Apple WWDR G4 certificate, uploaded in Space Works settings."
+        },
+        {
+          "q": "What happens to a wallet pass when a Space Works card is revoked?",
+          "a": "Space Works voids the Apple pass or sets the Google pass inactive on the next update, and the QR code stops working at once."
+        }
+      ],
+      "keywords": [
+        "apple wallet membership card",
+        "google wallet member pass",
+        "digital membership card makerspace",
+        "event pass apple wallet",
+        "wallet pass for coworking members"
+      ],
+      "related": [
+        "id-cards-and-badges",
+        "presence-check-in"
+      ]
+    },
+    {
+      "slug": "presence-check-in",
+      "name": "Presence check-in",
+      "status": "shipped",
+      "products": [
+        "hub"
+      ],
+      "status_note": "Geofenced self check-in and staff check-in ship in the hub's Presence add-on; location check-in is not in the mobile apps.",
+      "title": "Geofenced presence check-in | Space Works",
+      "description": "Let members check themselves in when their browser reports a location inside your space's geofence, with staff check-in as the reliable fallback in Space Works.",
+      "h1": "Geofenced self check-in for your space",
+      "definition": "Presence check-in in Space Works records who is on site for a limited time, letting people check themselves in only when their browser reports a location inside a radius you set.",
+      "summary": "Knowing who is in the building helps with safety, staffing and the who's-in screen. The Presence add-on lets members check in from their own phone browser when they are inside the geofence, and lets staff check in members and walk-ins at the desk or kiosk without a location. Coordinates are never stored against people.",
+      "items": [
+        "Self check-in works only when the browser reports a location inside the latitude, longitude and radius you configure.",
+        "Without a configured, enabled geofence, self check-in is unavailable and staff check-in remains.",
+        "The site must be served over HTTPS, because browsers refuse location access otherwise.",
+        "A check-in has a status, working, visiting, attending an event or guest, and expires after a preset of 1 to 4 hours by default with a renewal notice.",
+        "The who's-in page shows current rows only, never contact details, coordinates or history.",
+        "Show names and Let people hide their name control how people appear on the display.",
+        "Booking in advance never requires presence, and turning the add-on off keeps history."
+      ],
+      "how": [
+        "Switch on the Presence add-on and enter the space's latitude, longitude and radius in metres.",
+        "Choose the presence display settings for names and hiding.",
+        "Members open check-in on their phone inside the space and allow location access.",
+        "Staff check in anyone without a location at the desk or kiosk."
+      ],
+      "roles": [
+        {
+          "name": "Space manager",
+          "can": "Configure the geofence and the presence display settings."
+        },
+        {
+          "name": "Member",
+          "can": "Check in and out from their own browser while inside the geofence."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How does Space Works location check-in work?",
+          "a": "Space Works lets a member self check-in only when their browser reports a location inside the space's configured geofence radius; staff can always check people in at the desk."
+        },
+        {
+          "q": "Does Space Works store members' GPS coordinates?",
+          "a": "No. Space Works checks the location against the geofence but does not store coordinates against people."
+        },
+        {
+          "q": "Can GPS spoofing fool Space Works check-in?",
+          "a": "GPS can be spoofed, so Space Works treats geofenced self check-in as a convenience and keeps staff check-in as the reliable alternative."
+        }
+      ],
+      "keywords": [
+        "geofence check-in app",
+        "makerspace attendance tracking",
+        "who is in the space app",
+        "location based check-in coworking",
+        "member check-in system"
+      ],
+      "related": [
+        "display-screens-and-anthias",
+        "qr-scanning",
+        "wallet-passes"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+"""Every content file, loaded once. Products, platform areas, hardware and mobile come from content/."""
+from .core import CONTENT, load
+
+APP_ORDER = ["inventory", "machines", "events", "bookings", "organization", "workspace"]
+AREA_ORDER = ["inventory", "stocktake", "machines", "devices", "events", "bookings", "membership", "shop",
+              "payments", "notifications", "reports", "operations"]
+
+
+def _optional(name, default):
+    return load(name) if (CONTENT / name).exists() else default
+
+
+PRODUCTS = [load(f"products/{slug}.json") for slug in APP_ORDER if (CONTENT / f"products/{slug}.json").exists()]
+_areas = [a for part in sorted((CONTENT / "platform").glob("part*.json")) for a in load(f"platform/{part.name}")["areas"]]
+AREAS = sorted(_areas, key=lambda a: AREA_ORDER.index(a["slug"]) if a["slug"] in AREA_ORDER else 99)
+HARDWARE = _optional("hardware.json", {"items": []})
+MOBILE = _optional("mobile.json", None)
+FAQ = load("faq.json")
+DOCS = load("docs.json")
+DOCS_LOCK = load("docs.lock.json")
+DEPLOYMENTS = load("deployments.json")
+
+
+def area_modules(area):
+    """Module pages of an area; a single-module area is the area page itself, so it gets no sub-pages."""
+    mods = area.get("modules", [])
+    return [] if len(mods) <= 1 else mods

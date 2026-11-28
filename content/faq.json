@@ -1,38 +1,12 @@
 [
-  {
-    "q": "What is Space Works?",
-    "a": "Space Works is free, open-source, self-hosted software for makerspaces, fab labs, hackerspaces, tool libraries and the communities around them. The main platform covers inventory and tool lending, machines and 3D printing, events, bookings and memberships in one install. Six standalone apps cover one of those jobs each."
-  },
-  {
-    "q": "Is Space Works free?",
-    "a": "Yes. Every Space Works project is open source under the GNU Affero General Public License v3 (AGPL-3.0). There is no licence fee. You can use, study, modify and share it, including for commercial work, and you pay only for the server you host it on."
-  },
-  {
-    "q": "How do I install Space Works?",
-    "a": "On a Linux server, as a user with sudo, run the one-line installer: curl -fsSL https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks/main/install.sh | bash. It asks every question first, changes nothing until you confirm, and runs the platform with Docker Compose. The documentation covers manual installs and hosting options."
-  },
-  {
-    "q": "Do I need the whole platform or one app?",
-    "a": "Start with the main Space Works platform if you run a whole makerspace. If you only need one job done, the standalone apps (Inventory, Machines, Events, Bookings, Organization and Workspace) each install on their own with their own database. Running several apps does not automatically combine their accounts or data; they connect through REST APIs and webhooks where supported."
-  },
-  {
-    "q": "Can one installation run several makerspaces?",
-    "a": "Yes. One Space Works server can host many makerspaces, each fully separate with its own members, inventory, roles, settings and audit trail. Networks, universities and chains can link spaces under one organisation with a shared event catalogue."
-  },
-  {
-    "q": "Does Space Works take payments?",
-    "a": "Payments are optional. The main platform supports Stripe or Razorpay checkout; without them, fees and deposits are tracked and settled at the desk. The standalone Events, Bookings, Machines and Organization apps take Razorpay, Stripe or offline payments, and Organization adds UPI and GST receipts for Indian organisations."
-  },
-  {
-    "q": "Is there a mobile app?",
-    "a": "Native iOS (SwiftUI, iOS 17 and later) and Android (Kotlin and Jetpack Compose, Android 8 and later) apps are in development. Both connect to your own Space Works server for equipment, requests, loans, bookings, events and QR workflows."
-  },
-  {
-    "q": "Where is my data stored?",
-    "a": "On your own server. Space Works is self-hosted, so member, inventory and payment records stay in your database. Personal data is encrypted per space, integration secrets are encrypted at rest, and backups are encrypted and signed."
-  },
-  {
-    "q": "Who makes Space Works?",
-    "a": "Space Works was started by Shaan Shoukath at TinkerSpace Kochi, a community makerspace by TinkerHub in Kerala, India, and is built in the open by the Space Works community on GitHub. It runs at TinkerHub Kochi and TinkerHub Calicut, serving more than 1,000 members."
-  }
+  {"q": "What is Space Works?", "a": "Space Works is free, open-source, self-hosted software for makerspaces, fab labs, hackerspaces, tool libraries and the communities around them. The Space Works platform covers inventory and tool lending, machines and 3D printing, events, bookings, memberships and a shop in one install, and six standalone apps each do one of those jobs on their own."},
+  {"q": "Is Space Works free?", "a": "Yes. Every Space Works project is open source under the GNU Affero General Public License v3 or later. There is no licence fee and no fee on payments; you pay only for the server you run it on."},
+  {"q": "How do I install Space Works?", "a": "On a 64-bit Linux server, run the one-line installer: curl -fsSL https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks/main/install.sh | bash. It asks every question first, changes nothing until you confirm, and runs Space Works with Docker Compose, PostgreSQL, Redis and object storage."},
+  {"q": "Should I use the Space Works platform or a standalone app?", "a": "Use the Space Works platform if you run a whole makerspace and want inventory, machines, events, bookings, memberships and a shop in one place. If you need one job done, Space Works Inventory, Machines, Events, Bookings, Organization or Workspace each install on their own with their own database and connect to other systems through REST APIs and signed webhooks."},
+  {"q": "Can one installation run several makerspaces?", "a": "Yes. One Space Works server hosts many makerspaces, each fully separate with its own members, inventory, roles, settings and audit trail. Organisations can link several spaces under one public page."},
+  {"q": "Does Space Works connect to hardware?", "a": "Space Works scans QR codes with any phone or laptop camera, prints QR label sheets, member cards and badges, runs kiosk stations with an offline queue, and offers a vendor-neutral Device Adapter API for printers, label printers, shelf pointers and kiosks. Space Works Machines connects manually or to a simulated printer today, with OctoPrint, Moonraker, Bambu Lab and PrusaLink connections coming soon."},
+  {"q": "Does Space Works take payments?", "a": "Space Works records every charge even with no payment provider, so staff can settle at the desk with a receipt. When a space turns on online payments, members pay through the space's own Stripe or Razorpay account; Space Works never holds the money."},
+  {"q": "Is there a Space Works mobile app?", "a": "Native Android and iOS apps for Space Works members and staff are in development. They connect to your own Space Works server, scan QR codes and capture handover photos, and are not yet published in any app store."},
+  {"q": "Where is my data stored?", "a": "On your own server. Space Works is self-hosted, so the database, photos and backups stay on infrastructure you control, with encrypted backups you hold the keys to."},
+  {"q": "Who makes Space Works?", "a": "Space Works is built in the open by the Space Works community on GitHub (SpaceWorks-Labs). It was founded by Shaan Shoukath at TinkerSpace Kochi and runs at TinkerHub Kochi and TinkerHub Calicut for more than 1,000 members."}
 ]

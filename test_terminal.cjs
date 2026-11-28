@@ -6,7 +6,7 @@ let submit;
 const form = { hidden: true, addEventListener(name, callback) { assert.equal(name, 'submit'); submit = callback; } };
 const input = { value: '' }, response = { textContent: '' };
 const nodes = { '[data-terminal-form]': form, '#terminal-command': input, '[data-terminal-response]': response };
-vm.runInNewContext(fs.readFileSync(__dirname + '/site.js', 'utf8'), {
+vm.runInNewContext(fs.readFileSync(__dirname + '/src/site.js', 'utf8'), {
   document: {
     documentElement: { dataset: { theme: 'light' } },
     querySelector: selector => nodes[selector] || null,

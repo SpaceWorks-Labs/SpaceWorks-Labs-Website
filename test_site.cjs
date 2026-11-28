@@ -16,10 +16,10 @@ const menu = {
   querySelector: () => ({ focus() { focused = true; } })
 };
 const clipboard = { async writeText(text) { writes++; copyText = text; } };
-vm.runInNewContext(fs.readFileSync(__dirname + '/site.js', 'utf8'), {
+vm.runInNewContext(fs.readFileSync(__dirname + '/src/site.js', 'utf8'), {
   document: {
-    querySelector: selector => selector === '.mobile-menu' ? menu : null,
-    querySelectorAll: selector => selector === '[data-copy-text]' ? [button] : []
+    querySelector: () => null,
+    querySelectorAll: selector => selector === '[data-copy-text]' ? [button] : selector === '.mobile-menu, .theme-menu' ? [menu] : []
   },
   navigator: { clipboard },
   setTimeout(callback) { timer = callback; return 1; }, clearTimeout() {}

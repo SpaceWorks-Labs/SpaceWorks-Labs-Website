@@ -1,0 +1,592 @@
+{
+  "slug": "inventory",
+  "short": "Inventory",
+  "name": "Space Works Inventory",
+  "repo": "SpaceWorks-Inventory",
+  "category": "Inventory and tool lending software",
+  "card": "A stock room and lending desk: catalogue, QR labels, photo-evidence loans, stock counts and transfers between spaces.",
+  "title": "Open-source makerspace inventory & lending | Space Works",
+  "description": "Space Works Inventory is free, open-source, self-hosted inventory and tool lending software for makerspaces, tool libraries and fab labs, with QR labels.",
+  "h1": "Makerspace inventory and tool lending",
+  "definition": "Space Works Inventory is a free, open-source, self-hosted stock room and lending desk for makerspaces, tool libraries and fab labs that tracks stock, lends tools with a QR scan and moves stock between rooms or makerspaces.",
+  "summary": "Space Works Inventory keeps the catalogue, shelves and bins in order, lends tools to members with a QR scan and a photo at every handover, counts stock and moves it between rooms or between makerspaces, all on infrastructure you control. Lending can be free or paid, with deposits, rental and late fees through Razorpay, Stripe or offline payments. Repairs go to a technician directory by email, WhatsApp or Telegram, and one finance ledger records every payment, refund, payout and purchase. One installation runs several makerspaces, each with its own members, roles, settings and audit trail, and its REST API and signed webhooks connect it to anything else.",
+  "audience": [
+    "makerspaces",
+    "tool libraries",
+    "fab labs",
+    "hackerspaces"
+  ],
+  "status": "In development",
+  "version": "0.6.0",
+  "released": "2026-10-29",
+  "stack": "Next.js 16, React 19, TypeScript, Prisma 6, PostgreSQL 16, Redis 7, BullMQ, Silo object storage, Caddy, Docker Compose (Node 22)",
+  "license": "AGPL-3.0-or-later",
+  "install": "curl -fsSL https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks-Inventory/main/install.sh | bash",
+  "render": "https://render.com/deploy?repo=https://github.com/SpaceWorks-Labs/SpaceWorks-Inventory",
+  "requirements": "A 64-bit Linux server (x86_64 or arm64; Ubuntu, Debian, Fedora, RHEL family, Arch or openSUSE), starting at 2 vCPU, 4 GB RAM with swap and 30 GB SSD.",
+  "relationship": "Space Works Inventory is fully standalone, with its own installation, database and accounts, and its inventory, lending and transfer domain is ported from the original Space Works makerspace manager. Its REST API and signed webhooks connect it to the Space Works hub, the other Space Works apps (Events, Workspace, Bookings and Machines) or anything else.",
+  "roles": [
+    {
+      "name": "Inventory manager",
+      "can": "Runs the makerspace: catalogue, stock, counts, settings, payments, members, API keys, webhooks, finance and the audit log."
+    },
+    {
+      "name": "Staff",
+      "can": "Runs the desk: approves loans, issues and receives returns, counts stock, dispatches and receives transfers and takes payments."
+    },
+    {
+      "name": "Member",
+      "can": "Browses the catalogue, requests, renews and cancels loans, and self-checks out when allowed."
+    },
+    {
+      "name": "Technician",
+      "can": "Sees and works only on the repairs sent to them, and needs an authenticator app."
+    }
+  ],
+  "public_urls": [
+    {
+      "path": "/c/<space>",
+      "what": "The optional public catalogue of lendable items, with availability and fees in plain words."
+    },
+    {
+      "path": "/q/<code>",
+      "what": "Where a printed QR label leads: the right record for members of the makerspace, or a neutral page for everyone else."
+    },
+    {
+      "path": "/r/<token>",
+      "what": "A private link where an external technician works on a repair request without an account."
+    },
+    {
+      "path": "/s/<space>/catalogue",
+      "what": "The signed-in member catalogue with requests, kits and self-checkout."
+    }
+  ],
+  "integrations": [
+    {
+      "group": "Payments",
+      "items": [
+        "Razorpay",
+        "Stripe",
+        "Cash, UPI and bank transfers recorded by staff"
+      ]
+    },
+    {
+      "group": "Repair requests",
+      "items": [
+        "Email",
+        "WhatsApp",
+        "Telegram"
+      ]
+    },
+    {
+      "group": "Import and export",
+      "items": [
+        "CSV",
+        "Excel (XLSX)",
+        "PDF label sheets"
+      ]
+    },
+    {
+      "group": "Storage and hosting",
+      "items": [
+        "Silo object storage",
+        "Any S3-compatible bucket such as Cloudflare R2",
+        "Render",
+        "Cloudflare Workers cron for free hosting"
+      ]
+    }
+  ],
+  "api": {
+    "summary": "A JSON REST API at /api/v1 for one makerspace's catalogue, locations, stock, assets, loans, transfers, members and reports, described in OpenAPI 3.1, plus signed outbound webhooks. Issuing and returning loans and dispatching or receiving transfers are deliberately not in the API, because they need QR scans and photo evidence at the desk.",
+    "auth": "Bearer API keys (swi_<prefix>_<secret>) created by an inventory manager, scoped to one makerspace with fine-grained read and write scopes; only a SHA-256 of the secret is stored, and keys stop working when revoked, expired or their creator is no longer an active manager.",
+    "resources": [
+      "Space",
+      "Items",
+      "Locations",
+      "Stock, adjustments and receipts",
+      "Assets",
+      "Loans (request, approve, reject, cancel)",
+      "Transfers (request, approve, reject, cancel)",
+      "Members",
+      "Reports: valuation, low stock, overdue"
+    ],
+    "webhooks": [
+      "item.created",
+      "item.updated",
+      "stock.adjusted",
+      "stock.low",
+      "count.posted",
+      "loan.requested",
+      "loan.approved",
+      "loan.rejected",
+      "loan.cancelled",
+      "loan.issued",
+      "loan.returned",
+      "loan.renewed",
+      "loan.overdue",
+      "incident.opened",
+      "incident.resolved",
+      "member.borrowing_changed",
+      "payment.succeeded",
+      "payment.refunded",
+      "transfer.requested",
+      "transfer.approved",
+      "transfer.rejected",
+      "transfer.dispatched",
+      "transfer.received",
+      "transfer.cancelled",
+      "transfer.returned",
+      "issue.reported",
+      "issue.assigned",
+      "issue.resolved",
+      "repair.paid",
+      "finance.entry_posted"
+    ]
+  },
+  "hardware": [
+    {
+      "name": "Printed QR labels",
+      "status": "shipped",
+      "detail": "Label sheets print as A4 PDFs in three common self-adhesive sizes on any ordinary printer; no label printer is required."
+    },
+    {
+      "name": "Phone camera scanning",
+      "status": "shipped",
+      "detail": "Labels are scanned with a phone or tablet camera in the browser over HTTPS, or by typing the printed code; no dedicated scanner ships."
+    }
+  ],
+  "features": [
+    {
+      "slug": "catalogue-and-locations",
+      "name": "Catalogue and locations",
+      "title": "Makerspace catalogue and stock locations | Space Works",
+      "description": "Track quantity items and serialized assets across buildings, rooms, shelves and bins, with photos, costs, bulk import and an append-only stock ledger.",
+      "h1": "A makerspace catalogue with stock by shelf and bin",
+      "definition": "The catalogue in Space Works Inventory is the list of quantity-tracked items and serialized assets a makerspace owns, with stock held at nested locations from building down to bin.",
+      "summary": "Space Works Inventory keeps two kinds of thing: quantity items such as resistors and filament, counted in their own unit, and serialized assets such as a drill with its own tag and history. Both live at locations you nest from building to room to shelf to bin, so anyone can find where a part sits. Every receipt, adjustment and move is written to an append-only stock ledger, and available stock never drops below zero.",
+      "items": [
+        "Quantity-tracked items and serialized assets, each with photos, supplier, unit cost, brand, model, tags and notes.",
+        "Locations nest through site, building, floor, room, area, cabinet, shelf and bin, each with a unique code.",
+        "Stock per location shows on hand, held for loans or transfers, and under repair, with available worked out from them.",
+        "Receipts, adjustments with a reason such as consumed, lost or donated, and moves between shelves.",
+        "Serialized assets carry a tag such as TSK-000042, a status, a condition and their own history.",
+        "Bulk import of locations, categories, items, stock and assets from CSV or Excel, with a validated preview and templates.",
+        "A first-run wizard sets up the admin, the first makerspace, locations, categories, units, roles, lending and fees."
+      ],
+      "how": [
+        "Run the setup wizard or import a spreadsheet to create locations, categories and items.",
+        "Receive stock into a location, with a unit cost that feeds weighted average valuation.",
+        "Staff move, adjust or report units as damaged, and each change lands in the stock ledger.",
+        "Members and staff see what is available where, and managers see stock value in reports."
+      ],
+      "roles": [
+        {
+          "name": "Inventory manager",
+          "can": "Edits the catalogue, locations and assets, adjusts and receives stock and imports spreadsheets."
+        },
+        {
+          "name": "Staff",
+          "can": "Views stock, locations and every loan, and prints labels."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can Space Works Inventory track individual tools by serial number?",
+          "a": "Yes. Space Works Inventory tracks serialized assets one unit at a time, each with its own tag, status, condition, location and history, alongside quantity items such as parts and consumables."
+        },
+        {
+          "q": "Can I import my existing inventory spreadsheet?",
+          "a": "Yes. Space Works Inventory imports locations, categories, items, stock and assets from CSV or Excel, shows a validated preview before applying it, and offers templates and a sample inventory."
+        }
+      ],
+      "keywords": [
+        "makerspace inventory software",
+        "tool library catalogue software",
+        "track tools by serial number",
+        "stock by shelf and bin",
+        "import inventory from Excel"
+      ],
+      "related": [
+        "qr-labels",
+        "stock-counts",
+        "transfers-between-spaces"
+      ]
+    },
+    {
+      "slug": "qr-labels",
+      "name": "QR labels",
+      "title": "QR labels for tools, shelves and bins | Space Works",
+      "description": "Print QR labels for items, assets, shelves, kits and containers on A4 sheets in three sizes, and scan them with any phone camera in Space Works Inventory.",
+      "h1": "QR labels for tools, parts, shelves and containers",
+      "definition": "QR labels in Space Works Inventory are printed codes for items, assets, locations, kits and containers that staff and members scan with a phone camera to open the right record or drive a handover.",
+      "summary": "Every label Space Works Inventory prints carries an opaque random code that reveals nothing about your makerspace or the item. Scanning it with a phone opens the right page for whoever is looking: staff land on the record, members on the catalogue entry, and everyone else on a neutral page. The same scans drive loans, self-checkout, counts and transfers, so the label on the tool is the proof that the right tool moved.",
+      "items": [
+        "Labels for items, serialized assets, shelves and other locations, kits and reusable containers.",
+        "PDF sheets on A4 in three sizes: 65 small labels, 21 medium labels or 8 large labels per sheet.",
+        "Choose whether a label shows the item name and its location alongside the code.",
+        "Scan with any phone camera in the browser, or type the short code printed under the label.",
+        "Codes are random and 75 bits long, so a label never exposes the makerspace, the item or its stock.",
+        "Codes from another makerspace behave exactly like unknown codes, so a scan never reveals foreign inventory.",
+        "Containers are QR-labelled bags or boxes that keep the parts of a loan together."
+      ],
+      "how": [
+        "Staff choose items, assets, locations or containers and print a label sheet as a PDF.",
+        "They stick labels on tools, bins and shelves.",
+        "Anyone scans a label from the scan page or the phone camera app.",
+        "Space Works Inventory resolves the code within the makerspace and opens the right page or adds it to the current handover."
+      ],
+      "faqs": [
+        {
+          "q": "What label sizes does Space Works Inventory print?",
+          "a": "Space Works Inventory prints A4 PDF sheets in three common self-adhesive layouts: small 38.1 by 21.2 mm (65 per sheet), medium 63.5 by 38.1 mm (21) and large 99.1 by 67.7 mm (8)."
+        },
+        {
+          "q": "Do I need a barcode scanner for Space Works Inventory?",
+          "a": "No. Space Works Inventory scans QR labels with a phone or tablet camera in the browser over HTTPS, and every label also has a short code you can type."
+        }
+      ],
+      "keywords": [
+        "QR code labels for tools",
+        "makerspace QR asset tags",
+        "print inventory labels PDF",
+        "scan tools with phone camera",
+        "QR code tool checkout"
+      ],
+      "related": [
+        "catalogue-and-locations",
+        "lending-desk",
+        "self-checkout"
+      ]
+    },
+    {
+      "slug": "lending-desk",
+      "name": "Lending desk",
+      "title": "Tool lending desk with photo evidence | Space Works",
+      "description": "Lend tools with guided issue and return flows: scan each label, check the lines, add photos and remarks, and handle overdue, lost or damaged items fairly.",
+      "h1": "A tool lending desk with QR scans and photo evidence",
+      "definition": "The lending desk in Space Works Inventory is the guided issue and return flow where staff scan every label, check each line and record photos and remarks, so every loan handover has evidence.",
+      "summary": "Members browse the catalogue, see availability and fees in plain words, and send a loan request. Staff approve it, which holds the stock, then hand it over through a step-by-step desk flow that will not finish without the scans and photos the makerspace requires. Returns work the same way, in one go or in parts, and anything lost or damaged opens an incident that can pause the member's borrowing until it is resolved.",
+      "items": [
+        "A member catalogue, and an optional public one, with availability, kits and fees shown in plain words.",
+        "Requests, staff approval that holds the stock, renewals within your limits and due-date changes.",
+        "Issue needs a scan of every serialized unit, the container when one is used, and at least one photo.",
+        "Return remarks are always required, and returns can come back in parts across several visits.",
+        "Damaged units go to the repair shelf, lost units are written off, and both open incidents with optional charges.",
+        "Reminders before the due date, repeated overdue reminders and a staff escalation after a set number of days.",
+        "Borrowing standing of can borrow, restricted or suspended, with limits on active loans and units on loan."
+      ],
+      "how": [
+        "A member requests items from the catalogue, or staff create the loan for them.",
+        "Staff approve the request, which holds the stock and raises any deposit or rental charge.",
+        "At handover, staff scan the labels, check the lines, take photos and add remarks.",
+        "On return, staff scan again, mark each unit good, damaged or lost, and add return remarks."
+      ],
+      "roles": [
+        {
+          "name": "Staff",
+          "can": "Approves loan requests, issues and receives returns with scans and photos, and returns deposits."
+        },
+        {
+          "name": "Member",
+          "can": "Browses the catalogue, requests loans, and renews or cancels their own."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Why does Space Works Inventory need photos at every handover?",
+          "a": "Space Works Inventory records photos, QR scans and remarks at issue and return so there is evidence of each tool's condition. Evidence rows are append-only, which helps settle damage questions fairly."
+        },
+        {
+          "q": "What happens when a borrowed tool is overdue or lost?",
+          "a": "Space Works Inventory sends overdue reminders and escalates to staff. Lost or damaged items open incidents that can restrict the member's borrowing until resolved, and can carry damage or loss charges."
+        }
+      ],
+      "keywords": [
+        "tool library checkout system",
+        "tool lending software with photos",
+        "makerspace loan tracking",
+        "equipment checkout desk software",
+        "overdue tool reminders"
+      ],
+      "related": [
+        "self-checkout",
+        "paid-lending",
+        "qr-labels"
+      ]
+    },
+    {
+      "slug": "self-checkout",
+      "name": "Self-checkout",
+      "title": "Tool self-checkout for makerspace members | Space Works",
+      "description": "Let members in good standing check out chosen tools themselves by scanning labels and taking a photo, then bring everything back with a self-return.",
+      "h1": "Self-checkout and self-return for makerspace tools",
+      "definition": "Self-checkout in Space Works Inventory lets a member in good standing borrow items marked for self-checkout by scanning their labels and photographing them, without waiting for staff.",
+      "summary": "Some tools do not need a person at the desk. When a makerspace switches self-checkout on, members can take items marked for it by scanning each label and adding a photo, and the loan starts straight away. The same evidence rules apply as at the desk, eligibility is checked as for any loan, and the member brings everything back with a self-return.",
+      "items": [
+        "Switched on per makerspace, and only for items marked self-checkout by an inventory manager.",
+        "Members scan item labels for quantity items and the asset label on the tool itself for serialized ones.",
+        "Each self-checkout records photos and scans as evidence, just like a desk handover.",
+        "Borrowing standing and limits are checked, so restricted or suspended members cannot self-check out.",
+        "Items with fees need pay later switched on; otherwise they have to be issued at the desk.",
+        "Self-return lets the member bring back every outstanding unit themselves, recording scans, photos and remarks as evidence.",
+        "Container labels are refused at self-checkout, so bundles and kits still go through the desk."
+      ],
+      "how": [
+        "An inventory manager turns self-checkout on and marks which items qualify.",
+        "A member opens self-checkout, scans each label and sets quantities.",
+        "They take the required photos, and Space Works Inventory checks eligibility and stock before starting the loan.",
+        "When finished, the member returns everything with a self-return and its own evidence."
+      ],
+      "faqs": [
+        {
+          "q": "Can members borrow tools without staff in Space Works Inventory?",
+          "a": "Yes, when the makerspace switches it on. Space Works Inventory lets members in good standing self-check out items marked for it by scanning labels and taking photos."
+        },
+        {
+          "q": "Does self-checkout skip the photo evidence?",
+          "a": "No. Self-checkout in Space Works Inventory records the same QR scans and photos as a desk handover, and self-return needs them too."
+        }
+      ],
+      "keywords": [
+        "self checkout tool library",
+        "makerspace self service tool borrowing",
+        "unattended tool checkout",
+        "QR self checkout equipment",
+        "member self checkout system"
+      ],
+      "related": [
+        "lending-desk",
+        "qr-labels",
+        "paid-lending"
+      ]
+    },
+    {
+      "slug": "paid-lending",
+      "name": "Paid lending",
+      "title": "Paid tool lending with deposits and fees | Space Works",
+      "description": "Charge deposits, daily, weekly or flat rental, late fees and damage or loss charges, paid through Razorpay, Stripe, cash, bank transfer or pay later.",
+      "h1": "Paid tool lending with deposits, rental and late fees",
+      "definition": "Paid lending in Space Works Inventory is optional fee handling for loans: deposits, rental, late fees and damage or loss charges, paid through Razorpay, Stripe, offline methods or pay later, with refunds and waivers.",
+      "summary": "Lending can stay free, or a makerspace can charge for it. Fees are set for the whole makerspace and can be overridden per category and per item, and they appear in plain words before a member requests anything. Members pay online with the makerspace's own Razorpay or Stripe account, or offline, and every payment, refund and waiver ends up in one append-only finance ledger that only inventory managers see.",
+      "items": [
+        "Deposits as none, a fixed amount or per item, refunded in full or in part with a reason.",
+        "Rental per day, per week or a flat fee, overridable for each category and item.",
+        "Late fees per day with grace days and a cap, plus damage charges at replacement cost or a fixed amount, and loss charges.",
+        "Members pay through Razorpay or Stripe, staff record cash or bank payments, or members choose pay later.",
+        "Members can report a cash, UPI or bank payment with a reference, which counts once staff confirm it.",
+        "An optional rule requires deposits and rental to be paid, or marked pay later, before items are issued.",
+        "Staff can waive fees, and every payment, refund and payout posts once to the finance ledger."
+      ],
+      "how": [
+        "An inventory manager sets fees and connects Razorpay or Stripe under payment settings.",
+        "Approving a loan raises its deposit and rental charges.",
+        "The member pays online, records an offline payment or chooses pay later, before handover when required.",
+        "On return, late, damage or loss charges are added, and deposits are refunded or kept with a reason."
+      ],
+      "roles": [
+        {
+          "name": "Inventory manager",
+          "can": "Sets fees and payment providers and sees the Finance page and money reports."
+        },
+        {
+          "name": "Staff",
+          "can": "Takes cash or bank payments, waives fees and returns deposits."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can Space Works Inventory charge for tool loans?",
+          "a": "Yes. Space Works Inventory supports refundable deposits, rental per day, per week or flat, late fees with grace and caps, and damage or loss charges, while free lending remains the default."
+        },
+        {
+          "q": "Which payment methods does Space Works Inventory accept?",
+          "a": "Space Works Inventory takes payments through the makerspace's own Razorpay or Stripe account, cash or bank payments recorded by staff, and pay later when the makerspace allows it."
+        }
+      ],
+      "keywords": [
+        "tool rental software with deposits",
+        "tool library late fees",
+        "Razorpay tool rental",
+        "equipment rental deposit tracking",
+        "paid tool lending makerspace"
+      ],
+      "related": [
+        "lending-desk",
+        "self-checkout",
+        "stock-counts"
+      ]
+    },
+    {
+      "slug": "stock-counts",
+      "name": "Stock counts and purchasing",
+      "title": "Cycle counts, low stock and purchasing | Space Works",
+      "description": "Run blind or open cycle counts by location or category, post with four-eyes checks, get low-stock alerts and follow a to-buy list into received stock.",
+      "h1": "Cycle counts, low-stock alerts and a to-buy list",
+      "definition": "Stock counts in Space Works Inventory are cycle counts that snapshot stock in a location or category, let staff count or scan what is really there, and post the differences under four-eyes and staleness checks.",
+      "summary": "Shelves drift from what the system says, so Space Works Inventory makes counting routine. A count snapshots what should be there, staff record what they find, and posting corrects the stock ledger. Big differences need someone else to post them, and lines whose stock moved during the count must be recounted. Reorder points, a to-buy list and weighted average valuation then keep the shelves stocked and priced.",
+      "items": [
+        "Start a count by location subtree, by category or both, ad hoc or from a schedule every set number of days.",
+        "Blind counts hide the expected quantity from counters so they record what they actually see.",
+        "Serialized lines are counted by scanning asset labels, and quantity lines by entering what is found.",
+        "Variances above the makerspace's threshold must be posted by someone who did not count them.",
+        "Lines whose stock moved since the count started are refused until recounted.",
+        "Low-stock alerts at each item's reorder point, and a to-buy list from request to approved, ordered and received.",
+        "Stock valuation at weighted average cost by category and location, with CSV and Excel exports."
+      ],
+      "how": [
+        "An inventory manager starts a count, or a schedule opens one automatically.",
+        "Staff count or scan each line, then submit the count.",
+        "A second person posts it when variances exceed the threshold, and the ledger is corrected.",
+        "Items at their reorder point appear on the to-buy list, and bought purchases are received into stock."
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works Inventory support blind cycle counts?",
+          "a": "Yes. Space Works Inventory supports blind counts that hide the expected quantity, scheduled or ad hoc counts by location or category, and four-eyes posting above a variance threshold."
+        },
+        {
+          "q": "How does Space Works Inventory value stock?",
+          "a": "Space Works Inventory values stock on hand at weighted average cost, updated by the unit cost recorded on each receipt, and reports it by category and location."
+        }
+      ],
+      "keywords": [
+        "cycle count software",
+        "blind stock count",
+        "makerspace low stock alerts",
+        "inventory reorder point software",
+        "weighted average cost inventory"
+      ],
+      "related": [
+        "catalogue-and-locations",
+        "transfers-between-spaces",
+        "api-and-webhooks"
+      ]
+    },
+    {
+      "slug": "transfers-between-spaces",
+      "name": "Transfers between spaces",
+      "title": "Stock transfers between rooms and spaces | Space Works",
+      "description": "Request, approve, pick and dispatch stock with QR scans, then receive it in parts, between shelves or between makerspaces sharing one Inventory install.",
+      "h1": "Stock transfers between rooms and between makerspaces",
+      "definition": "Transfers in Space Works Inventory move stock between locations of one makerspace or between makerspaces of the same installation through request, approval, scanned dispatch, transit and receipt.",
+      "summary": "When a workshop runs short or a second makerspace needs a tool, a transfer moves it with a full record. The sending side approves and holds the stock, picks and dispatches it with scans and photos, and the stock stays correct while it is on the road. The receiving side takes it in at once or in parts, sending damaged units to repair, declaring missing ones and refusing what should go back.",
+      "items": [
+        "Move stock between locations of one makerspace, or push or request it from another makerspace of the install.",
+        "Request, approve, pick and dispatch with QR scans and photos, then in transit, then received.",
+        "Receive in one go or in parts, and unscanned asset tags stay in transit until they arrive.",
+        "Damaged units go to the repair shelf, missing units are declared with a note, and refused units return to the sender.",
+        "Internal moves can need a manager's approval, and each makerspace decides whether it accepts transfers.",
+        "Makerspaces can share item names and available counts with each other when requesting stock.",
+        "Between makerspaces, received stock maps to the item with the same SKU, or a new item is created."
+      ],
+      "how": [
+        "Either side requests a transfer with items, quantities and a source location.",
+        "The sending side approves it, which holds the stock at the source.",
+        "Staff pick and dispatch with scans and photos, and the stock leaves the shelf.",
+        "The receiver scans it in, in parts if needed, and both sides see the whole timeline."
+      ],
+      "faqs": [
+        {
+          "q": "Can Space Works Inventory move stock between two makerspaces?",
+          "a": "Yes. Space Works Inventory transfers stock between makerspaces of the same installation, as well as between locations of one makerspace, with approval, scanned dispatch and receipt."
+        },
+        {
+          "q": "What happens to stock while a transfer is in transit?",
+          "a": "Space Works Inventory keeps transferred units out of both shelves but in the record as in transit, so totals stay correct until the receiver scans them in or declares them missing."
+        }
+      ],
+      "keywords": [
+        "inventory transfer between locations",
+        "multi-site makerspace inventory",
+        "stock transfer software",
+        "move tools between makerspaces",
+        "in transit stock tracking"
+      ],
+      "related": [
+        "catalogue-and-locations",
+        "stock-counts",
+        "api-and-webhooks"
+      ]
+    },
+    {
+      "slug": "api-and-webhooks",
+      "name": "REST API and webhooks",
+      "title": "Inventory REST API and signed webhooks | Space Works",
+      "description": "Read and write catalogue, stock, loans, transfers, members and reports through a scoped REST API, and receive signed webhooks for every inventory event.",
+      "h1": "A REST API and signed webhooks for makerspace inventory",
+      "definition": "The Space Works Inventory API is a per-makerspace REST API with scoped keys and signed outbound webhooks for catalogue, stock, loans, transfers, members and reports.",
+      "summary": "Space Works Inventory connects to dashboards, scripts and the other Space Works apps through a JSON API described in OpenAPI 3.1. Keys belong to one makerspace, act for the inventory manager who created them and carry fine-grained scopes. Issuing and returning loans, and dispatching or receiving transfers, deliberately stay out of the API, because they need QR scans and photo evidence at the desk.",
+      "items": [
+        "Scopes for reading and writing the catalogue, stock, loans and transfers, plus read scopes for members and reports.",
+        "Create and edit items and locations, record stock adjustments with a reason, and receive stock with a unit cost.",
+        "Request loans for members and approve, reject or cancel them; request, approve, reject or cancel transfers.",
+        "Reports for stock valuation, low stock and overdue loans, with cursor pagination on every list.",
+        "People appear by name and membership id only, never with email addresses, phone numbers, remarks or photos.",
+        "Webhooks for item, stock, count, loan, incident, member, payment, transfer, repair and finance ledger events.",
+        "Each webhook is signed with HMAC-SHA256 and sent only to public addresses, with ids and quantities, never emails or remarks."
+      ],
+      "how": [
+        "An inventory manager creates a key with the scopes it needs; the secret is shown once.",
+        "Your system calls /api/v1 with the key as a bearer token, within 600 reads and 60 writes a minute.",
+        "Add a webhook endpoint under integrations and pick the events it receives.",
+        "Verify each signature and timestamp, and de-duplicate on the delivery id."
+      ],
+      "faqs": [
+        {
+          "q": "Can I issue or return loans through the Space Works Inventory API?",
+          "a": "No. Space Works Inventory keeps issue and return, and transfer dispatch and receipt, out of the API on purpose, because they need QR scans and photo evidence at the desk. The API can request, approve, reject and cancel loans."
+        },
+        {
+          "q": "Which webhook events does Space Works Inventory send?",
+          "a": "Space Works Inventory sends events such as item.created, stock.adjusted, stock.low, count.posted, loan.issued, loan.returned, loan.overdue, incident.opened, payment.succeeded, transfer.dispatched, transfer.received, repair.paid and finance.entry_posted."
+        }
+      ],
+      "keywords": [
+        "inventory management API",
+        "tool library API",
+        "makerspace inventory webhooks",
+        "stock REST API OpenAPI",
+        "inventory integration webhooks"
+      ],
+      "related": [
+        "catalogue-and-locations",
+        "lending-desk",
+        "transfers-between-spaces"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is Space Works Inventory free?",
+      "a": "Yes. Space Works Inventory is free, open-source software under the GNU AGPL v3.0 or later, so you can use, study, change and share it, including for your own makerspace."
+    },
+    {
+      "q": "Can I self-host Space Works Inventory?",
+      "a": "Yes. Space Works Inventory installs on your own 64-bit Linux server with one curl command and runs with PostgreSQL 16, Redis 7, Silo object storage and Caddy for automatic HTTPS. An optional cloud setup runs with Render and managed services."
+    },
+    {
+      "q": "Can Space Works Inventory charge for tool loans?",
+      "a": "Yes, lending can be free or paid. Space Works Inventory supports refundable deposits, rental fees, late fees and damage or loss charges; members pay with Razorpay or Stripe, staff record cash or bank payments, or members choose pay later."
+    },
+    {
+      "q": "Can one Space Works Inventory install run several makerspaces?",
+      "a": "Yes. One installation of Space Works Inventory runs several makerspaces, each with its own members, roles, settings and audit trail, and stock can be transferred between them."
+    },
+    {
+      "q": "Does Space Works Inventory handle repairs?",
+      "a": "Yes. Space Works Inventory lets staff report damaged items, send repair requests to technicians by email, WhatsApp or Telegram, give external technicians a private link, verify fixes and record payouts in the finance ledger."
+    },
+    {
+      "q": "Does Space Works Inventory work with the main Space Works platform?",
+      "a": "Space Works Inventory is fully standalone with its own installation. Its REST API and signed webhooks connect it to the Space Works hub, the other Space Works apps or anything else."
+    }
+  ],
+  "keywords": [
+    "open source makerspace inventory software",
+    "tool library software",
+    "self-hosted tool lending system",
+    "fab lab inventory management",
+    "QR code tool checkout",
+    "makerspace stock transfers"
+  ]
+}

@@ -1,0 +1,2637 @@
+{
+  "areas": [
+    {
+      "slug": "membership",
+      "name": "Members and accounts",
+      "title": "Member accounts, memberships and cards | Space Works",
+      "description": "Run sign-up, membership plans and renewals, guest passes, guardian consent, member cards, wallet passes and who-is-here check-in with Space Works.",
+      "h1": "Members and accounts: memberships, cards and check-in",
+      "definition": "Members and accounts is the Space Works area that gives each person one account, runs memberships with plans and renewals, issues member cards and records who is on site.",
+      "summary": "This area covers everyone your space serves, from a first-time visitor on a guest pass to a long-standing member with a card in their wallet. Three modules make it up: Member accounts for sign-in, Memberships for plans, renewals and cards, and Presence for check-in. Staff sign-in is core and is never switched off by any of them.",
+      "items": [
+        "One account per person across every space on the server, with a username and a global profile the person controls.",
+        "Join requests, plans and terms, renewals with grace, member numbers, imports and member units for chapters and districts.",
+        "Guest passes, paid day passes and versioned waivers for visitors, and guardian consent for minors.",
+        "Card Studio for member cards, staff ID cards, badges and certificates, with print-ready PDF and seven barcode types.",
+        "Apple Wallet and Google Wallet passes and organisation ID programmes with numbered cards.",
+        "Time-limited check-in by location or at the desk, and paired TV screens showing who is here now."
+      ],
+      "faqs": [
+        {
+          "q": "Do I need Memberships to use Space Works?",
+          "a": "No. People can borrow and book in Space Works with only member accounts, and staff can create walk-in records. Memberships adds plans, renewals, the join queue and member cards."
+        },
+        {
+          "q": "Is Space Works membership software free?",
+          "a": "Yes. Space Works is open source under AGPL-3.0-or-later, and there is no fee on any member card."
+        },
+        {
+          "q": "Can clubs with chapters use Space Works memberships?",
+          "a": "Yes. Member units let a Space Works space group members into up to four named levels, such as state, district and chapter."
+        }
+      ],
+      "keywords": [
+        "makerspace membership software",
+        "member management for community spaces",
+        "open source membership management",
+        "member cards and check in software",
+        "club membership platform"
+      ],
+      "modules": [
+        {
+          "slug": "member-accounts",
+          "name": "Member accounts",
+          "title": "Member accounts and self sign-up | Space Works",
+          "description": "Member accounts in Space Works give every person one account with self sign-up, password, Google, Apple, GitHub or phone sign-in and a personal member area.",
+          "h1": "Member accounts: one sign-in for every space",
+          "definition": "Member accounts is the Space Works module that lets people sign themselves up and sign in with a password, Google, Apple, GitHub or a phone code, and gives them a personal member area.",
+          "summary": "Member accounts is the identity layer for the people your space serves. It is on by default for new spaces, because a space without it takes account-less requests from anyone with a confirmed email, which should be a deliberate choice. Staff sign-in is never switched off by this module, so a space can always be administered.",
+          "items": [
+            "People create their own account and choose a username, with a live availability check and a suggested name filled in for them.",
+            "Members sign in with a password, Google, Apple or GitHub, or a code sent by SMS to a verified phone number.",
+            "Each person holds one account across every space on the server; staff roles are grants on that same account, never a second login.",
+            "With the module off, people borrow by request or self-checkout using a name, phone number and an email confirmed by a one-time code.",
+            "A generic OIDC identity provider and the member-facing APIs keep working even when built-in member sign-in is switched off.",
+            "Members can delete their own account; identity copies are archived for 90 days by default and then removed by the daily purge."
+          ],
+          "how": [
+            "A Space Manager leaves Member accounts on, or turns it off on purpose to run an account-less space.",
+            "The platform superadmin chooses which sign-in methods the whole server offers, because sign-in happens before a space is chosen.",
+            "A visitor signs up, picks a username and lands in their member area, ready to borrow, book or register.",
+            "Staff grant roles on that same account when the person joins the team, and revoke them without touching the account."
+          ],
+          "roles": [
+            {
+              "name": "Member",
+              "can": "Signs up, signs in with any offered method and manages their own requests, charges and data."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Decides whether the space runs member accounts or takes account-less requests confirmed by email code."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can I run Space Works without member accounts?",
+              "a": "Yes. With Member accounts off, Space Works keeps accounts for staff only and people borrow with a name, phone number and an email confirmed by a one-time code. Staff can also create walk-in member records at the desk."
+            },
+            {
+              "q": "Does turning off member accounts lock out staff?",
+              "a": "No. Staff sign-in in Space Works is never gated by this module, so the team can always reach the staff console. Only the member-facing sign-up and social or phone sign-in go away."
+            },
+            {
+              "q": "Do people need a separate account for each space?",
+              "a": "No. Space Works gives each person one account across every space on the server, and roles or memberships in each space are attached to that account."
+            }
+          ],
+          "keywords": [
+            "makerspace member sign up",
+            "member login for makerspace software",
+            "google and github sign in for community space",
+            "member portal for makerspaces",
+            "one account across multiple makerspaces"
+          ],
+          "related": [
+            "memberships",
+            "member-profiles",
+            "presence-check-in"
+          ],
+          "key": "member_accounts",
+          "default": "on",
+          "depends": []
+        },
+        {
+          "slug": "memberships",
+          "name": "Memberships",
+          "title": "Membership plans, renewals and join requests | Space Works",
+          "description": "Space Works memberships handle join requests, plans and terms, renewal charges, member numbers, imports and units, with every standing change kept in history.",
+          "h1": "Memberships: plans, renewals and join requests",
+          "definition": "Memberships is the Space Works module that runs the community layer of a space: join requests, plans and terms, renewals, member numbers, the member directory and member cards.",
+          "summary": "Memberships decides who belongs to your space, on which plan and for how long. It is off by default, needs Member accounts, and adds the join queue, plans, renewals and cards. Without it people can still borrow and book, staff can create walk-in records and waivers stay, but there is no enrolment layer.",
+          "items": [
+            "Plans can be rolling, financial year, fixed end date or lifetime, with separate new and renewal prices and a per-plan joining fee and rejoin rule.",
+            "Each term freezes its price, joining fee, currency and type, and every standing change is written to an append-only term history.",
+            "A renewal charge is raised before a term ends, with an online checkout attached when online payments for membership are on.",
+            "An optional rule stops lapsed members from borrowing, while a promised grace period delays the lapse and never revokes anyone automatically.",
+            "Members can be imported from CSV, Excel or a shared Google Sheet into pending memberships that link only when the person accepts with that verified email.",
+            "Membership reports cover join-month cohorts, retention at 3, 6 and 12 months, MRR and ARR per currency and a renewal forecast."
+          ],
+          "how": [
+            "A visitor asks to join from a plan page, an invite link, an event ticket or a guest pass.",
+            "Staff review the request, ask for changes once if needed, then approve or decline it with a reason.",
+            "Any joining fee or dues become a charge; once settled the membership is active with a member number and card.",
+            "Before the term ends a renewal charge opens; if it stays unpaid the member moves through grace to lapsed."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Approves joins and manages plans, terms, renewals, the member register, units and member cards."
+            },
+            {
+              "name": "Member",
+              "can": "Pays dues, renews, reads their own history and notices, and holds their member card."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "What happens to members if I switch Memberships off?",
+              "a": "People can still borrow and book in Space Works, staff can create walk-in records and waivers stay. Join requests, plans, referrals, profiles in the directory and member cards are hidden, and the data is kept until a superadmin purges it."
+            },
+            {
+              "q": "Can Space Works handle financial-year memberships?",
+              "a": "Yes. With plan rules on, a Space Works plan can end at the space's financial year end (April by default), on a fixed date, roll from the join date or last a lifetime."
+            },
+            {
+              "q": "Do members have to pay online?",
+              "a": "No. Space Works records membership dues as charges that staff can settle offline with a receipt. Online checkout only appears when the online payments module and its membership switch are on."
+            }
+          ],
+          "keywords": [
+            "membership management software for makerspaces",
+            "makerspace membership plans and renewals",
+            "club membership renewal tracking",
+            "member join requests approval",
+            "membership software with chapters and units"
+          ],
+          "related": [
+            "member-accounts",
+            "member-cards",
+            "guest-passes-and-waivers",
+            "minors-and-guardian-consent",
+            "id-programmes"
+          ],
+          "key": "membership",
+          "default": "off",
+          "depends": [
+            "member_accounts"
+          ]
+        },
+        {
+          "slug": "presence-check-in",
+          "name": "Presence check-in",
+          "title": "Presence check-in and who is here now | Space Works",
+          "description": "Presence in Space Works records time-limited check-ins by location or at the desk and can show who is here now on the public page, with privacy controls.",
+          "h1": "Presence: check in and see who is here now",
+          "definition": "Presence is the Space Works module that records who is physically at a space for a limited time, by a location check or at the staff desk, and can show it as Here now.",
+          "summary": "Presence answers a simple question: who is in the building right now. It is independent, off by default and needs no other module. Members and guest-pass holders check in for a preset time, staff can check anyone in, and the public page or a paired screen can show who is here while respecting each person's privacy choices.",
+          "items": [
+            "Members check in for a preset time of 1, 2, 3 or 4 hours by default, and can renew or leave early.",
+            "Each check-in carries a status: working, visiting, attending an event or guest.",
+            "Self check-in needs a configured geofence and a browser location inside the radius you set; coordinates are never stored against people.",
+            "Authorised staff can check members and walk-ins in at the desk or kiosk without any location, which is the reliable alternative to GPS.",
+            "The public now page shows current rows only and never publishes account IDs, contact details, coordinates or history.",
+            "A Space Manager can switch names off for the whole space, and each person can choose to hide their name on the display.",
+            "Guests and people below the age of majority are counted on Here now but never named.",
+            "When a check-in expires the person gets a renewal notice, in-app by default."
+          ],
+          "how": [
+            "Turn on the Presence add-on, then enter the space's latitude, longitude and radius under the presence geofence.",
+            "Choose the display privacy: whether names show and whether people may hide theirs.",
+            "Members open the check-in page on site over HTTPS; staff check in anyone who cannot use location.",
+            "Check-ins expire on their own, and the Here now section or a paired screen updates for everyone."
+          ],
+          "roles": [
+            {
+              "name": "Member",
+              "can": "Checks in and out, picks a status and decides whether to hide their name."
+            },
+            {
+              "name": "Front desk staff",
+              "can": "Check members and walk-ins in or out without a location reading."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can people fake a presence check-in with GPS?",
+              "a": "GPS can be spoofed, so Space Works treats the geofence as a courtesy check. Self check-in is unavailable without a configured geofence, and staff check-in at the desk is always available."
+            },
+            {
+              "q": "Who is shown by name on the Here now section?",
+              "a": "Space Works names a person only when the space shows names, they did not hide themselves, they are a member rather than a guest, they are not a minor and their profile is visible to the viewer. Everyone else is counted."
+            },
+            {
+              "q": "Does booking a room require checking in?",
+              "a": "No. Booking in advance in Space Works never requires presence; check-in only records who is on site."
+            }
+          ],
+          "keywords": [
+            "makerspace check in system",
+            "who is here now display for makerspace",
+            "geofence check in for members",
+            "coworking presence tracking open source",
+            "member attendance check in software"
+          ],
+          "related": [
+            "display-screens",
+            "guest-passes-and-waivers",
+            "member-profiles"
+          ],
+          "key": "presence",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "member-profiles",
+          "name": "Member profiles and usernames",
+          "title": "Global member profiles and usernames | Space Works",
+          "description": "Every Space Works account has one global profile addressed by a username, with sections people can hide and a separate consent switch for the open web.",
+          "h1": "One global member profile and username",
+          "definition": "A Space Works member profile is one profile per account for the whole platform, addressed by the person's username, that they control section by section.",
+          "summary": "Each person gets one profile that follows them across every space and organisation on the server. It is visible to signed-in users by default, the person can hide the whole profile or any section, and showing it to logged-out visitors is a separate switch that stays off until they give fresh consent.",
+          "items": [
+            "A profile can carry a status, about, experience, education, volunteering, skills, links, interests, projects and the spaces and organisations the person belongs to.",
+            "Verified achievements come from published hackathon results and attendance, while achievements a person types are clearly labelled self-reported.",
+            "A person can import one of their own hackathon submissions as a project and add an optional activity graph from GitHub.",
+            "Private or unlisted events, unpublished results and contact details are never shown on a profile.",
+            "Usernames are 3 to 30 characters of lowercase letters, numbers, dots, underscores and hyphens, and reserved site words are refused.",
+            "A username can change once every 30 days, and the old address keeps pointing to the new one for 30 days so nobody can take it.",
+            "A space's member directory stays separate and shows only that space's members with name, headline and avatar."
+          ],
+          "how": [
+            "Sign-up asks for a username, pre-filled with the best available suggestion and checked while the person types.",
+            "Social sign-in claims a suggested name and then asks whether the person wants to change it.",
+            "Older accounts without a username see a blocking Choose your username step at their next sign-in.",
+            "The person edits their profile under Account and decides which sections are visible and whether the open web may see it."
+          ],
+          "roles": [
+            {
+              "name": "Member",
+              "can": "Edits their profile, hides sections and chooses whether logged-out visitors can see it."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Runs the space's member directory, which shows only that space's members."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Is a Space Works profile public on the internet?",
+              "a": "Not by default. A Space Works profile is visible to signed-in users, and showing it to logged-out visitors, search engines and share cards is a separate switch the person turns on with fresh consent."
+            },
+            {
+              "q": "Can I change my Space Works username?",
+              "a": "Yes, once every 30 days. The old address redirects to the new one for 30 days, and nobody else can claim the old name during that time."
+            },
+            {
+              "q": "Who is not asked for a username?",
+              "a": "Machine API clients, kiosk and station tokens, display screens, walk-in records and platform administrator accounts are never asked to choose a Space Works username."
+            }
+          ],
+          "keywords": [
+            "maker profile across makerspaces",
+            "member profile page for community platform",
+            "username handle for makerspace members",
+            "hackathon achievements on member profile",
+            "makerspace member directory privacy"
+          ],
+          "related": [
+            "member-accounts",
+            "memberships",
+            "presence-check-in"
+          ],
+          "key": "platform.member_profiles",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "guest-passes-and-waivers",
+          "name": "Guest passes and waivers",
+          "title": "Guest passes, day passes and waivers | Space Works",
+          "description": "Let non-members visit a makerspace on a dated guest pass or a paid day pass, decide what a pass unlocks and require a signed waiver before anyone is on site.",
+          "h1": "Guest passes, day passes and waivers for visitors",
+          "definition": "A Space Works guest pass is a dated permit for someone who is not a member, sponsored by a member, issued by staff, linked to an event registration or bought as a day pass.",
+          "summary": "Guest passes let visitors use the space without becoming members. A pass is never a membership: it is not on the roster and carries no member benefits. The Space Manager decides what a pass unlocks, and waivers can be required before any guest is on site.",
+          "items": [
+            "Guest borrowing can be off, on site only with items due back by the end of the pass, or full borrowing that always takes a deposit.",
+            "Guest machine use is either supervised inside an instructor's session or allowed after staff grant machine access, for example after an induction.",
+            "For sponsored guests, the space chooses whether the guest or the sponsoring member pays for lost or damaged items, and the sponsor is always told.",
+            "Guests accept the current waiver on their phone or at the desk, and the pass records the waiver version they accepted.",
+            "With day passes on, a guest buys a one-day pass or staff sell one; staff may waive the price and it gives no joining credit.",
+            "A revoked, expired or converted pass stops working at once, even if a copy sits in someone's wallet, because scans check the live record on the server."
+          ],
+          "how": [
+            "Switch on Guest passes, and Day passes if you sell them, under the space's features.",
+            "Set the rules for borrowing, machine use, sponsors, visits and waivers; changes apply to new passes only.",
+            "Staff issue, sell, scan and revoke passes under Members, Guests, or a guest accepts the waiver from My passes before arriving.",
+            "A pass ends when its window closes, when staff revoke it or when the guest becomes a member."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Sets what passes unlock, the sponsor rules, visit limits and whether a waiver is required."
+            },
+            {
+              "name": "Front desk staff",
+              "can": "Issue, sell, scan and revoke passes and witness waivers at the desk."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Is a guest pass the same as a membership?",
+              "a": "No. A Space Works guest pass is a dated permit on an existing account. It is not on the roster, is not counted as a member and carries no member card."
+            },
+            {
+              "q": "Do I need online payments to sell day passes?",
+              "a": "No. Space Works records the day-pass price as money owed under membership charges, which staff can settle offline. It is payable online only when online payments are on."
+            },
+            {
+              "q": "What happens to waivers if I switch guest passes off?",
+              "a": "They stay. Waivers are liability evidence in Space Works, and a space can keep asking non-members to sign one at check-in even without guest passes."
+            }
+          ],
+          "keywords": [
+            "makerspace guest pass system",
+            "day pass software for makerspaces",
+            "digital waiver for makerspace visitors",
+            "guest sponsor rules for community workshop",
+            "visitor liability waiver tracking"
+          ],
+          "related": [
+            "memberships",
+            "minors-and-guardian-consent",
+            "wallet-passes",
+            "presence-check-in"
+          ],
+          "key": "membership.guest_passes",
+          "default": "off",
+          "depends": [
+            "membership"
+          ]
+        },
+        {
+          "slug": "minors-and-guardian-consent",
+          "name": "Minors and guardian consent",
+          "title": "Minors and guardian consent for makerspaces | Space Works",
+          "description": "Admit young makers safely: Space Works records minors and asks a guardian to e-sign versioned consent before joining, borrowing or machine use.",
+          "h1": "Admit minors with guardian consent",
+          "definition": "Minors and guardian consent is the Space Works feature that records people under the adult age and requires a guardian's e-signed, versioned consent before they take part in what the space allows.",
+          "summary": "When minors are admitted, a person under the adult age needs a guardian's signed consent before they join, register for an event, take a guest pass, check in on site, borrow or use machines, as far as the space's settings allow. Consent is versioned like a waiver and lapses after the number of days you choose.",
+          "items": [
+            "The Space Manager sets a minimum age and the adult age, the age of majority used across the space.",
+            "A minor is recorded with a birth date or an under-age declaration and a guardian's contact.",
+            "With scoped personal data encryption on, the birth date and the guardian's contact are stored encrypted.",
+            "The space decides whether a guardian must be checked in with the minor and whether minors may borrow items or use machines.",
+            "Until consent is valid, protected actions are refused with a clear code such as guardian_consent_required.",
+            "A guardian with an account is asked to sign the consent, and that notice never names the minor.",
+            "Minors are never named on the Here now display, and their profile shows only a display name and avatar."
+          ],
+          "how": [
+            "Switch on Minors under the space's features, then open the Community settings.",
+            "Tick Admit people under the adult age, set the ages and choose what minors may do and how long consent is valid.",
+            "Staff record the minor and name a guardian, who e-signs the current consent text.",
+            "When consent lapses, the guardian signs again before protected actions work."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Sets the ages, what minors may do and how long a guardian's consent lasts."
+            },
+            {
+              "name": "Guardian",
+              "can": "E-signs the versioned consent for the young person in their care."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Does Space Works control door access for minors?",
+              "a": "No. Door access is not part of the Space Works minors feature; it governs joining, events, guest passes, check-in, borrowing and machine use."
+            },
+            {
+              "q": "What happens if I turn the minors feature off?",
+              "a": "Space Works hides the surface and keeps the data. Only a superadmin purge deletes minor records, consents and consent texts, and that cannot be undone."
+            },
+            {
+              "q": "How can I test guardian consent?",
+              "a": "Register a test minor with a test guardian email in Space Works and try to borrow or check in: the action is refused until the guardian signs, then succeeds."
+            }
+          ],
+          "keywords": [
+            "guardian consent for makerspace minors",
+            "youth makerspace parental consent",
+            "under 18 members workshop software",
+            "e-signed parental consent form",
+            "minors policy for community workshops"
+          ],
+          "related": [
+            "guest-passes-and-waivers",
+            "memberships",
+            "presence-check-in"
+          ],
+          "key": "membership.minors",
+          "default": "off",
+          "depends": [
+            "membership"
+          ]
+        },
+        {
+          "slug": "member-cards",
+          "name": "Member cards and Card Studio",
+          "title": "Member cards and Card Studio designer | Space Works",
+          "description": "Design and print member cards, staff ID cards, badges and certificates in Card Studio, with barcodes, bleed and crop marks and print-ready PDF output, free.",
+          "h1": "Member cards, certificates and the Card Studio designer",
+          "definition": "Card Studio is the Space Works designer and print engine for member cards, staff ID cards, event badges, tickets and event certificates, so what you design is what prints.",
+          "summary": "Member cards ride the Memberships module: a card is issued when a membership starts and works as a revocable QR credential. Card Studio gives every card kind one canvas, from a quick style picker to a full layered designer, and prints it as print-ready PDF or PNG. There is no fee on any card.",
+          "items": [
+            "Quick mode sets style, colours, paper and logo in a few clicks, while Advanced mode opens a full canvas with layers, guides, snapping and rich text.",
+            "Barcodes come in Code 128, Code 39, EAN-13, UPC-A, PDF417, Data Matrix and Aztec, drawn identically in the browser and on the server.",
+            "Print-ready PDF adds bleed (3 mm when none is set) and crop marks, and a 300 dpi PNG with bleed suits online print services.",
+            "Card numbers can follow a pattern such as {PREFIX}-{YYYY}-{SEQ:4}, frozen on the card and kept through reissue and renewal.",
+            "Built-in templates come in light and dark, and a space can save, export and import its own templates while keeping its data-field bindings.",
+            "Staff ID cards show each person's roles, end automatically when staff access ends and have a check page that never shows contact details.",
+            "Scanning a card only identifies a person, needs its own permission and is never granted to the Inventory Manager."
+          ],
+          "how": [
+            "Open a card design, pick a built-in template and adjust it in Quick or Advanced mode.",
+            "Preview with sample people and long names, compare saved versions and publish the design.",
+            "Cards are issued as memberships start, and staff download single cards or run bulk sheets, PDFs or a ZIP from a register filter.",
+            "Print a test sheet at 100 percent, then print at the desk on A6, 4x6, 3x4 or CR80 stock."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Designs and approves card layouts and issues, reissues and revokes member cards."
+            },
+            {
+              "name": "Front desk staff",
+              "can": "Scan cards to identify a member and print cards at the desk when allowed."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Does Space Works charge for member cards?",
+              "a": "No. Space Works has no fee on any card, and card designs, printing and the public check page are part of the Memberships module."
+            },
+            {
+              "q": "Can I print cards for people without a Space Works account?",
+              "a": "Yes. Cards from a CSV file print one card per row, up to 200 rows, from the published design; such cards have no record, so their QR codes stay empty."
+            },
+            {
+              "q": "What happens when a member card is revoked?",
+              "a": "Space Works deletes the card photo and blanks the printed name straight away, while the revoked QR, scan history and audit entries stay. A fresh card can then be issued."
+            }
+          ],
+          "keywords": [
+            "member id card designer",
+            "print membership cards cr80",
+            "staff id card software",
+            "certificate designer for events",
+            "id card barcode generator code 128 pdf417"
+          ],
+          "related": [
+            "memberships",
+            "wallet-passes",
+            "id-programmes"
+          ],
+          "key": "platform.card_studio",
+          "default": "off",
+          "depends": [
+            "membership"
+          ]
+        },
+        {
+          "slug": "wallet-passes",
+          "name": "Wallet passes",
+          "title": "Apple Wallet and Google Wallet passes | Space Works",
+          "description": "Put member, programme and event cards and guest passes into Apple Wallet or Google Wallet, signed with your space's own credentials or the platform's.",
+          "h1": "Apple Wallet and Google Wallet passes for members",
+          "definition": "Wallet passes is the Space Works feature that puts a member, programme or event card, and a guest pass, into the holder's Apple Wallet or Google Wallet.",
+          "summary": "Wallet passes let members carry their card on their phone. Member and programme cards update themselves when the card changes, while guest passes are static and carry their own expiry. With the switch off, or with no complete credentials, no wallet button appears anywhere.",
+          "items": [
+            "A pass shows the space name and logo, holder name, card number, plan, programme or event, the valid-until date and a QR code.",
+            "A pass never shows a photo, email address, phone number or birth date.",
+            "Member and programme cards are updatable: Apple devices are told by push and Google objects are patched through the Wallet API.",
+            "Guest passes carry a revocable token, so a revoked, expired or converted pass answers not valid at once even if a copy is still in a wallet.",
+            "Credentials resolve separately for Apple and Google: the space's own first, then the platform's, then deployment files.",
+            "Saved credentials are encrypted at rest, write-only, audited by field name only and never exported or moved with a space.",
+            "Uploads are checked before saving, and the settings screen warns 30 days before an Apple Pass Type ID certificate expires."
+          ],
+          "how": [
+            "Switch on wallet passes for memberships, or the event equivalent for event ID cards.",
+            "Add Apple credentials (Pass Type ID, Team ID, certificate and Apple WWDR G4) and a Google Wallet issuer ID with a service-account key, or rely on the platform's.",
+            "Members open their card and tap Add to Apple Wallet or Save to Google Wallet.",
+            "When the card changes, the pass updates; when it is revoked, scans fail at once."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Saves the space's own Apple and Google signing credentials, or uses the platform's."
+            },
+            {
+              "name": "Platform superadmin",
+              "can": "Saves shared wallet credentials that serve every space without its own."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "What do I need to issue Apple Wallet passes from Space Works?",
+              "a": "A paid Apple Developer Program membership, a Pass Type ID certificate, your Team ID and the Apple WWDR G4 certificate. Space Works checks they match before saving."
+            },
+            {
+              "q": "Do Space Works wallet passes show member photos?",
+              "a": "No. Space Works wallet passes never show a photo, email address, phone number or birth date."
+            },
+            {
+              "q": "Can one set of wallet credentials serve every space?",
+              "a": "Yes. The platform superadmin can save shared Apple and Google credentials, and any space without its own complete set signs passes with them."
+            }
+          ],
+          "keywords": [
+            "apple wallet membership card",
+            "google wallet pass for members",
+            "digital member card on phone",
+            "wallet pass for guest passes",
+            "makerspace membership card apple wallet"
+          ],
+          "related": [
+            "member-cards",
+            "guest-passes-and-waivers",
+            "id-programmes"
+          ],
+          "key": "membership.wallet_passes",
+          "default": "off",
+          "depends": [
+            "membership"
+          ]
+        },
+        {
+          "slug": "id-programmes",
+          "name": "ID programmes",
+          "title": "Organisation ID programmes and numbered cards | Space Works",
+          "description": "Run an organisation ID programme from a space it owns: a public join page, CSV import, approvals, numbered ID cards and a public check page.",
+          "h1": "Organisation ID programmes with numbered cards",
+          "definition": "An ID programme is a Space Works feature that lets an organisation issue numbered ID cards to its people through a join page, imports and approvals, hosted by a space the organisation owns.",
+          "summary": "ID programmes suit colleges, clubs and networks that need ID cards for people who are not members of the host space. A programme belongs to an organisation, and organisation governors can run it without holding a space role. Holders ask for a card from a public join page or are imported, and approved cards get a number and a check page.",
+          "items": [
+            "Each programme has a name, description, ID prefix of up to six characters, custom questions and a photo rule of none, optional or required.",
+            "Card numbers follow {PREFIX}-{YYYY}-{SEQ:4}; the year is the approval year, the sequence never resets and numbers survive revoke and reinstate.",
+            "Cards can last forever, until a fixed date or for a number of days from approval, from 1 to 3,650.",
+            "Approval is on by default, and with it off a request from the join page is approved straight away.",
+            "CSV import previews the first 20 rows with an automatic column mapping and can run as a dry run; a public Google Sheet link works the same way.",
+            "Imported people are invited by email and linked only when they sign in with that verified address; no account is ever created for them."
+          ],
+          "how": [
+            "A Space Manager turns on ID programmes in a space the organisation owns.",
+            "The organiser drafts a programme, designs its card in Card Studio and opens registration once it is active.",
+            "People request a card from the join page or are imported and invited; staff approve or reject entries.",
+            "Approved holders download their card or add it to a wallet, and anyone can check it on the public check page."
+          ],
+          "roles": [
+            {
+              "name": "Organisation governor",
+              "can": "Runs programmes across the organisation's spaces without needing a space role."
+            },
+            {
+              "name": "Card holder",
+              "can": "Asks for a card from the join page, adds a photo and keeps the card on their phone."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Does an ID card holder need to be a member of the space?",
+              "a": "No. A Space Works ID programme holder needs no membership of the host space; the programme belongs to the organisation."
+            },
+            {
+              "q": "Can I import a list of people into an ID programme?",
+              "a": "Yes. Space Works imports a CSV file or a public Google Sheet, previews the mapping first and emails each person an invite that links when they sign in with the same verified email."
+            },
+            {
+              "q": "Is there a public way to verify an ID card?",
+              "a": "Yes. A Space Works ID programme has a public check page, on by default, that shows whether a card is valid."
+            }
+          ],
+          "keywords": [
+            "college id card programme software",
+            "organisation id card issuing system",
+            "student club id cards with qr",
+            "bulk import id card holders csv",
+            "id card verification page"
+          ],
+          "related": [
+            "member-cards",
+            "wallet-passes",
+            "memberships"
+          ],
+          "key": "membership.id_programmes",
+          "default": "off",
+          "depends": [
+            "membership"
+          ]
+        },
+        {
+          "slug": "display-screens",
+          "name": "Display screens and Anthias",
+          "title": "Display screens, TV dashboards and Anthias | Space Works",
+          "description": "Pair a TV with a short code or run it on Anthias to show who is here, machines now, events, stats and sponsors, with privacy rules and no sign-in needed.",
+          "h1": "Display screens for TVs, kiosks and Anthias players",
+          "definition": "Display screens is the Space Works feature that runs your space's live panels full screen on a paired TV, kiosk or Anthias player, showing only what a signed-out visitor could see.",
+          "summary": "Display screens turn a spare TV into a live noticeboard. A screen is a web page, so any browser on a TV, mini PC or tablet will do. Each panel appears only while its area is on: Here now needs Presence, Machines now needs Machines and the calendar needs Events.",
+          "items": [
+            "Panels include Here now, Machines now, the events calendar, an announcement of up to 280 characters, public stats, opening hours, inventory highlights and sponsors.",
+            "Each screen chooses a layout (rotating playlist, single panel or grid), a theme including solid black for OLED, and a refresh between 10 and 600 seconds.",
+            "A Here now choice on a screen can only show less than the public page, from names to first names only to counts only.",
+            "Machines now shows each public machine as in use, free or out of service, and never says who is using it.",
+            "A live preview shows the screen at 1080p with sample people and numbers before you save.",
+            "Screens keep their last data when the network drops, show Reconnecting and drift slowly to avoid burn-in.",
+            "Players that cannot type a code use a screen link, and Space Works can keep up to ten Anthias players per space in step."
+          ],
+          "how": [
+            "Switch on Display screens, plus the areas whose panels you want.",
+            "Open /display on the screen to get a pairing code, valid for 30 minutes, or make a screen link for an Anthias player.",
+            "Under Settings, Display screens, pair it, choose panels, order, layout, theme and seconds per slide, then save.",
+            "Changes reach the screen within about ten seconds, and Unpair stops it at once."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Pairs screens, chooses their panels and privacy and registers Anthias players."
+            },
+            {
+              "name": "Visitor",
+              "can": "Sees live panels on the wall without signing in."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Does a Space Works display screen show private information?",
+              "a": "No. A Space Works screen shows only what a signed-out visitor could see, so people are named only if their profile is open to the web and they did not hide their presence."
+            },
+            {
+              "q": "Can I use Space Works display screens with Anthias on a Raspberry Pi?",
+              "a": "Yes. Add the screen's address as a web asset by hand, or register the player and let Space Works create, update and delete its assets, trying the Anthias v2 API first and v1.2 second."
+            },
+            {
+              "q": "Is there a limit on paired screens?",
+              "a": "Paired screens count against the paired_displays limit, which has no cap unless the platform operator sets one."
+            }
+          ],
+          "keywords": [
+            "makerspace tv dashboard",
+            "digital signage for makerspaces",
+            "anthias raspberry pi signage",
+            "who is here display screen",
+            "kiosk display for community space"
+          ],
+          "related": [
+            "presence-check-in",
+            "member-profiles",
+            "member-cards"
+          ],
+          "key": "presence.public_display",
+          "default": "off",
+          "depends": [
+            "presence"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "shop",
+      "name": "Shop and merch",
+      "title": "Makerspace shop, point of sale and merch | Space Works",
+      "description": "Sell consumables, kits and merch from each space's own catalogue at the front desk and online for pickup, with every sale recorded in the Space Works ledger.",
+      "h1": "A shop for makerspaces: desk sales and online pickup",
+      "definition": "The Space Works shop is the area where each space sells consumables, kits and merch from its own catalogue and stock, at the front desk and online for pickup.",
+      "summary": "The shop turns selling filament, components and T-shirts into part of the same system as loans and events. Each space runs its own catalogue, stock and prices, and every sale becomes one charge in the finance ledger, so there is no separate till total to reconcile. It is off by default and every shop feature is optional.",
+      "items": [
+        "A per-space catalogue with variants, stock, bundles and links to inventory consumables.",
+        "A front-desk point of sale taking cash, UPI or an external card terminal, with instant receipts.",
+        "Cash-up sessions with float, counted cash, variance and an optional two-person check.",
+        "A public shop page for online orders, guest checkout, stock holds and pickup at the space or an event.",
+        "Returns through staff-approved refund cases, and low-stock alerts that feed To-Buy.",
+        "A dedicated Shop Manager role that sees shop money and nothing else."
+      ],
+      "faqs": [
+        {
+          "q": "Is the Space Works shop included for free?",
+          "a": "Yes. The shop is an optional module of the open-source Space Works hub, licensed AGPL-3.0-or-later."
+        },
+        {
+          "q": "Does the shop need online payments?",
+          "a": "No. Space Works records every sale in the ledger; without the online payment rail, online orders are simply paid at the desk."
+        }
+      ],
+      "keywords": [
+        "makerspace shop software",
+        "point of sale for makerspaces",
+        "sell merch community space",
+        "online orders with pickup makerspace"
+      ],
+      "modules": [
+        {
+          "slug": "catalogue-and-stock",
+          "name": "Shop catalogue and stock",
+          "title": "Makerspace shop catalogue and stock | Space Works",
+          "description": "The Space Works shop lets each makerspace sell consumables, kits and merch from its own catalogue and stock, with every sale recorded in the finance ledger.",
+          "h1": "A shop for consumables, kits and merch",
+          "definition": "The Space Works shop is a per-space module for selling consumables, kits and merch from the space's own catalogue, stock and prices, at the front desk and online for pickup.",
+          "summary": "The shop gives a makerspace one place to sell filament, components, kits and T-shirts. Each space runs its own catalogue, stock, prices, receipts and finance records, and nothing is shared between spaces. It is off by default; switched off, no shop route answers and no shop job runs, but every row is kept for when you switch it back on.",
+          "items": [
+            "The catalogue holds categories, products, variants such as sizes, images, SKUs, visibility and stock per variant.",
+            "Stock goes down on sale, bundles take their parts' stock, and a product can draw on an inventory consumable.",
+            "Members can get the space's member discounts and members-only items, and tax can be added per product with an HSN code and tax-inclusive prices.",
+            "The public stock display shows In stock, Low or Sold out, with exact counts only where a product opts in.",
+            "Low stock raises a To-Buy draft when To-Buy is on, otherwise a staff notice, and a bought To-Buy row puts its units on the shelf exactly once.",
+            "The built-in Shop Manager role manages products, stock, orders, the desk and shop reports, and other area managers never see shop money.",
+            "Shop reports cover sales, stock, cash-up variance and shop income for the Shop Manager and Space Manager."
+          ],
+          "how": [
+            "A Space Manager switches on the shop and chooses its optional features, such as online orders, returns or tax.",
+            "The Shop Manager builds the catalogue with products, variants, prices and opening stock.",
+            "Sales happen at the desk or online; each one becomes a single charge in the ledger.",
+            "Stock alerts feed To-Buy, and reports show what sold, what is left and what the shop earned."
+          ],
+          "roles": [
+            {
+              "name": "Shop Manager",
+              "can": "Runs the catalogue, stock, orders, front desk sales, cash-up and shop reports, and nothing else."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Does everything the Shop Manager does, plus shop settings and tax."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can each makerspace on one server run its own shop?",
+              "a": "Yes. In Space Works each space has its own catalogue, stock, prices, receipts and finance records, and nothing is shared between spaces."
+            },
+            {
+              "q": "Does the Space Works shop ship orders?",
+              "a": "No. The Space Works shop is pickup only: buyers collect at the space or, with event pickup on, at one of the space's events."
+            },
+            {
+              "q": "What happens to shop data when the shop is switched off?",
+              "a": "Space Works keeps every row and restores it when the shop is switched back on. A superadmin purge removes the catalogue, stock history and cash sessions, while orders with a charge keep their payment records."
+            }
+          ],
+          "keywords": [
+            "makerspace shop software",
+            "sell filament and kits at a makerspace",
+            "merch store for community space",
+            "inventory linked shop for makerspaces",
+            "open source shop for maker community"
+          ],
+          "related": [
+            "point-of-sale",
+            "online-orders-and-pickup"
+          ],
+          "key": "shop",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "point-of-sale",
+          "name": "Point of sale and cash-up",
+          "title": "Front-desk point of sale and cash-up | Space Works",
+          "description": "Sell over the counter with the Space Works point of sale: cash, UPI or card terminal, an instant receipt, and cash-up sessions with float and variance.",
+          "h1": "Front-desk point of sale and cash-up",
+          "definition": "The Space Works point of sale is the shop's front-desk till, where staff sell and hand over items at once, record how the buyer paid and issue a receipt from the ledger.",
+          "summary": "The point of sale is for selling at the counter. Every desk sale is recorded as an offline settlement in the same step as the sale, so the ledger and the till never disagree. With cash-up on, cash sales belong to an open cash session that closes with a counted total and a variance.",
+          "items": [
+            "Staff with sell permission ring up a sale that is paid and handed over in one step.",
+            "Payment at the desk is cash, UPI through a QR code for the exact amount, or a card on an external terminal that Space Works does not integrate with.",
+            "Each payment is recorded with its method, reference and received date, and the ledger issues the numbered receipt in the same transaction.",
+            "Receipts print at 80 mm or A4 and can be emailed, showing the space's name, the document number, itemised lines and how it was paid.",
+            "Cash-up opens a session with a float and closes it with counted cash; expected cash is the float plus cash sales minus cash refunds.",
+            "With the two-person check on, closing a cash session is a proposal until a second person with shop or payment authority confirms it.",
+            "A closed session's figures are frozen, and every cash-up step is audited."
+          ],
+          "how": [
+            "Open a cash session with the float in the drawer, if cash-up is on.",
+            "Add products to the sale, take payment and record the method; the receipt is issued at once.",
+            "Desk staff also take payment for online orders marked pay at the desk.",
+            "At closing, count the cash, record it and let a second person confirm when the two-person check applies."
+          ],
+          "roles": [
+            {
+              "name": "Front desk staff",
+              "can": "Sell over the counter, take desk payment for online orders and print receipts."
+            },
+            {
+              "name": "Shop Manager",
+              "can": "Opens and closes cash sessions, reviews variance and confirms other people's cash-ups."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Does the two-person check slow down every sale?",
+              "a": "No. In Space Works the two-person check applies to the cash-up, not to each sale, so a desk sale never waits for a checker."
+            },
+            {
+              "q": "Can I take card payments at the shop counter?",
+              "a": "Yes, on your own card terminal. Space Works records the payment as a card sale with its reference, but it has no terminal integration."
+            },
+            {
+              "q": "How are shop refunds handled?",
+              "a": "Shop money in Space Works goes back only through a staff-approved refund case, and cash refunds handed back during a session reduce its expected cash."
+            }
+          ],
+          "keywords": [
+            "point of sale for makerspace",
+            "cash up and float tracking software",
+            "front desk till for community workshop",
+            "upi qr payment at counter",
+            "pos with receipts for small shop"
+          ],
+          "related": [
+            "catalogue-and-stock",
+            "online-orders-and-pickup"
+          ],
+          "key": "platform.shop_point_of_sale",
+          "default": "off",
+          "depends": [
+            "shop"
+          ]
+        },
+        {
+          "slug": "online-orders-and-pickup",
+          "name": "Online orders and pickup",
+          "title": "Online shop orders with pickup | Space Works",
+          "description": "Let buyers order from your space's public shop page and collect at the desk or an event, with stock holds, guest checkout, card or UPI payment and pickup codes.",
+          "h1": "Online shop orders with pickup at the space or an event",
+          "definition": "Online orders is the Space Works shop feature that publishes a public shop page where buyers order for pickup at the space or at one of its events.",
+          "summary": "Online orders put the catalogue on the space's public shop page. A buyer fills a basket, pays online when the online payment rail is set up or chooses to pay at the desk, and collects later. Members see their orders under My shop orders, and staff work the orders list through to pickup.",
+          "items": [
+            "The basket is re-priced at checkout, and if the price changed since the buyer saw it the order is refused with price_changed.",
+            "With holds on, stock is held for 15 minutes for online payment or 48 hours for pay at the desk.",
+            "Guest checkout lets a buyer order with a name, email and an emailed code instead of an account.",
+            "Online card and UPI payment needs the Payments module and provider credentials; without them online orders are paid at the desk.",
+            "With event pickup on, a buyer can collect at one of the space's events, and a cancelled event moves the order to staff rather than losing it.",
+            "If stock has gone by the time payment lands, the order is marked unfulfilled and a refund case opens for staff to approve.",
+            "Returns within the returns window, 14 days by default, restock or write off each unit and add the money to a refund case.",
+            "Signed webhooks can report when an order is ready, picked up, delivered at an event or moved, carrying ids only."
+          ],
+          "how": [
+            "Switch on online orders and, if you like, guest checkout, holds, event pickup and returns.",
+            "The buyer orders from the public shop page and pays online or chooses pay at the desk.",
+            "Staff put the paid order on the shelf and the buyer is told it is ready for pickup.",
+            "The buyer collects with their pickup code, and the order is marked fulfilled with a receipt."
+          ],
+          "roles": [
+            {
+              "name": "Buyer",
+              "can": "Orders online, pays or chooses pay at the desk, and collects with a pickup code."
+            },
+            {
+              "name": "Shop Manager",
+              "can": "Prepares orders, hands them over, moves interrupted pickups and handles returns."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can people buy from the Space Works shop without an account?",
+              "a": "Yes, with guest checkout on. The buyer gives a name and email and confirms with an emailed code."
+            },
+            {
+              "q": "Do I need Stripe or Razorpay to take online shop orders?",
+              "a": "No. Without the Space Works online payment rail, online orders are paid at the desk. With it, buyers pay by card or UPI when they order."
+            },
+            {
+              "q": "Are shop refunds automatic?",
+              "a": "No. Space Works never refunds a shop order automatically: returns, uncollected and unfilled orders open a refund case that staff approve or decline."
+            }
+          ],
+          "keywords": [
+            "online shop for makerspace pickup",
+            "click and collect for community space",
+            "sell merch at events online",
+            "guest checkout with email code",
+            "makerspace online store open source"
+          ],
+          "related": [
+            "catalogue-and-stock",
+            "point-of-sale"
+          ],
+          "key": "shop.online",
+          "default": "off",
+          "depends": [
+            "shop"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "payments",
+      "name": "Payments and charges",
+      "title": "Payments, charges and receipts | Space Works",
+      "description": "Track what people owe, settle offline with numbered receipts and credit notes, set rate cards per area and add Stripe or Razorpay checkout when you want it.",
+      "h1": "Payments and charges: a ledger first, online payment optional",
+      "definition": "Payments and charges is the Space Works area that records every charge, settlement, receipt and refund in a permanent ledger, with optional online payment through Stripe or Razorpay.",
+      "summary": "Space Works separates the ledger from the rail. The ledger records money owed and paid and is always there; the rail takes payments online and is optional. A space that only takes cash needs the ledger and never the rail, and each area chooses free, paid offline or paid online on its own.",
+      "items": [
+        "Charges per area for loans, machines, bookings, events, membership, the shop and donations, each switchable.",
+        "Offline settlement by cash, UPI, bank transfer, card machine or cheque, with a receipt in the same transaction.",
+        "Gapless numbered receipts and credit notes, optional financial-year numbering and India GST or a single named tax.",
+        "Rate cards per area with per-item prices, member discounts and fee waivers.",
+        "Refund cases that staff approve, with per-area and per-plan refund policies.",
+        "Online checkout through your own Stripe or Razorpay account, including the in-app payment sheet."
+      ],
+      "faqs": [
+        {
+          "q": "Can I use Space Works without a payment gateway?",
+          "a": "Yes. Space Works records charges, offline payments and receipts without any provider credentials; online payment is an optional module."
+        },
+        {
+          "q": "Whose payment account does Space Works use?",
+          "a": "Space Works takes online payments through the space's own Stripe or Razorpay account; the ledger, receipts and offline settlement need no provider at all."
+        }
+      ],
+      "keywords": [
+        "makerspace payments software",
+        "member dues tracking",
+        "stripe razorpay makerspace",
+        "receipts and refunds for clubs"
+      ],
+      "modules": [
+        {
+          "slug": "online-payments",
+          "name": "Online payments",
+          "title": "Online payments with Stripe and Razorpay | Space Works",
+          "description": "The Space Works online payments module adds card and UPI checkout through your own Stripe or Razorpay account, with webhooks, refunds and an in-app sheet.",
+          "h1": "Online payments through Stripe or Razorpay",
+          "definition": "Online payments is the opt-in Space Works module that lets a space take money online through Stripe or Razorpay, on top of a ledger that records what is owed without it.",
+          "summary": "Space Works separates the ledger, which always records money owed and paid, from the rail, which takes money online. This module is the rail. A space that only takes cash never needs it, and each area decides on its own whether to add online checkout.",
+          "items": [
+            "Checkout runs through Stripe or Razorpay behind one provider seam, including Stripe Connect.",
+            "Online checkout needs the module, the payments master switch, the matching area switch such as payments for events, and valid provider credentials.",
+            "Refunds, full or partial, go through the same provider as ledger lines that never edit the original charge.",
+            "With the mobile apps module on, members can pay in the app through the native payment sheet.",
+            "Late, duplicate or mismatched captures are accepted but flagged, and their receipt is held for a staff decision; disputes are recorded without automatic action.",
+            "Test keys show a Test mode badge on payment screens and keep test money out of live totals.",
+            "A charge raised with no gateway is marked unclaimed and is claimed by the first checkout that reaches a provider."
+          ],
+          "how": [
+            "Install the Payments module and turn on the payments master switch.",
+            "Save your Stripe or Razorpay keys and set up the provider's webhooks.",
+            "Turn on online payment per area, for example membership, events, bookings, machines, loans or the shop.",
+            "Payers open a hosted checkout or the in-app sheet; the provider's webhook settles the charge and a receipt is issued."
+          ],
+          "roles": [
+            {
+              "name": "Payer",
+              "can": "Pays their own charges online and downloads receipts."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Saves provider credentials and decides which areas offer online checkout."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Do I need online payments to charge members in Space Works?",
+              "a": "No. Space Works records charges, receipts and offline settlement without this module; it only adds the ability to pay online by card or UPI."
+            },
+            {
+              "q": "Which payment providers does Space Works support?",
+              "a": "Space Works supports Stripe, including Stripe Connect, and Razorpay, using the space's own account."
+            },
+            {
+              "q": "What happens to payment history if I remove online payments?",
+              "a": "It stays. Removing the Space Works online rail drops checkout, provider refunds, credentials and webhooks, but payments are never purged by a module purge."
+            }
+          ],
+          "keywords": [
+            "stripe payments for makerspace",
+            "razorpay integration for community space",
+            "online membership payments open source",
+            "event ticket payments stripe razorpay",
+            "upi payments for makerspace"
+          ],
+          "related": [
+            "charges-and-receipts",
+            "rate-cards-and-fees"
+          ],
+          "key": "payments",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "charges-and-receipts",
+          "name": "Charges and receipts",
+          "title": "Charge tracking, receipts and credit notes | Space Works",
+          "description": "Track what members owe without a payment gateway: Space Works records charges, offline settlement by cash, UPI or bank, numbered receipts and credit notes.",
+          "h1": "Charge tracking, offline settlement and receipts",
+          "definition": "Charges and receipts is the permanent Space Works money ledger that records what people owe, how they paid and the numbered receipts and credit notes that prove it, with or without online payments.",
+          "summary": "Many spaces take cash or UPI at the desk. Space Works keeps a full ledger for them anyway: an area raises a charge, the payer sees it, and staff settle it in person with a receipt written in the same transaction. Receipts are append-only, so a correction is a new document, never an edit.",
+          "items": [
+            "Each area has its own charge switch for loans, machines, bookings, events, membership, the shop and donations, so a space can lend free while charging for machines.",
+            "Staff record offline payments by cash, UPI, bank transfer, card machine or cheque, with method, reference and date.",
+            "Receipts and credit notes share one gapless sequence per space, and receipts can also be numbered per financial year, such as R26-27/0001.",
+            "With the two-person check on, a second person with payment authority confirms every offline settlement, and nobody confirms their own.",
+            "Payers can post an I paid claim with a UPI reference after scanning a QR code for the exact amount, which staff confirm or reject.",
+            "A collection sheet records up to 200 cash, UPI, bank or cheque payments in one go, each with its own receipt.",
+            "Refunds are cases that staff approve or decline, and money never moves automatically.",
+            "Tax can be a single named tax or India GST, frozen on each charge, with GSTR-1 and GSTR-3B reports."
+          ],
+          "how": [
+            "An area raises a charge with a due date when someone books, registers, joins, borrows or buys.",
+            "The payer sees it in their member area, pays online if offered or posts an I paid claim.",
+            "Staff mark it paid with a receipt; with the two-person check on, a second person confirms.",
+            "The payer receives a link to the receipt, and the money appears in the ledger and finance reports."
+          ],
+          "roles": [
+            {
+              "name": "Area manager",
+              "can": "Records offline payments and waivers for charges in their own area."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Sees the whole ledger, receipts, settlements, refunds and finance reports."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can Space Works track money owed without a payment gateway?",
+              "a": "Yes. Space Works records charges, offline settlement and receipts in a permanent ledger that needs no provider credentials."
+            },
+            {
+              "q": "Can a restricted member still pay what they owe?",
+              "a": "Yes. A Space Works account restricted over an unpaid or lost-item charge can still see and pay its own charges, because paying clears the restriction."
+            },
+            {
+              "q": "Which currencies does Space Works support?",
+              "a": "Space Works stores amounts with three decimals, so it handles two-decimal currencies, yen with no subunit and three-decimal currencies such as KWD, BHD, OMR, JOD and TND."
+            }
+          ],
+          "keywords": [
+            "cash payment tracking for makerspace",
+            "offline payment receipts software",
+            "gst invoice for makerspace india",
+            "credit notes and receipts for clubs",
+            "track member dues without payment gateway"
+          ],
+          "related": [
+            "online-payments",
+            "rate-cards-and-fees"
+          ],
+          "key": "charges.enabled",
+          "default": "on",
+          "depends": []
+        },
+        {
+          "slug": "rate-cards-and-fees",
+          "name": "Rate cards and fees",
+          "title": "Rate cards, prices and fees per area | Space Works",
+          "description": "Set rate cards per area in Space Works: rental, deposits and late fees for loans, machine time and material, hourly rooms, event prices and member discounts.",
+          "h1": "Rate cards, prices and fees for every area",
+          "definition": "Rate cards and fees is the Space Works pricing feature that sets default prices per area, per-item overrides and member discounts, then freezes a quote that becomes a payment record.",
+          "summary": "Every area can be free, paid offline or paid online, independently. One pattern prices everything: rate card, then item price, then loan waiver, then member discount, then a frozen quote. The default for a new component is free, so nothing changes until you save a rate.",
+          "items": [
+            "Inventory rate cards cover rental per loan or per day with a cap, a refundable deposit, a late fee with cap and grace, and damage and lost charges.",
+            "Machine rate cards cover time per hour with a billing increment and minimum, material per unit and a per-job price.",
+            "Bookings are priced per booking or per hour, rounded up to the increment and capped per day; events take a default per-registration price.",
+            "Each item, machine, material or room can inherit the default, be free or carry its own custom price.",
+            "An impact preview lists every item whose price would move before you save a new default.",
+            "Member discounts apply to all members, one plan's members or one member; the single best automatic rule applies, then an event promo code.",
+            "Staff who take returns can waive a loan's rental, late, damage or lost fee with a recorded reason, but never the deposit.",
+            "When staff lower a price after people paid, the save can open a refund case for each affected item not yet used."
+          ],
+          "how": [
+            "Turn on charges and pricing, plus the area's own charge switch.",
+            "Open the pricing settings, where each area has its own tab, and set its rate card.",
+            "Read the impact preview, then set per-item prices to inherit, free or custom.",
+            "Add member discounts and taxes if you need them; new charges use the frozen quote."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Sets rate cards, per-item prices, discounts and taxes, because pricing is a finance setting."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can one area be free while another charges in Space Works?",
+              "a": "Yes. Each Space Works area chooses free, paid offline or paid online on its own, so a space can lend tools for free and charge for laser time."
+            },
+            {
+              "q": "Does changing a price affect bookings already requested?",
+              "a": "No. A Space Works booking awaiting approval keeps the price quoted when it was requested, and a machine session keeps the price shown at start."
+            },
+            {
+              "q": "How does Space Works round prices?",
+              "a": "Space Works rounds half-up to each currency's precision: no decimals for yen and three decimals for KWD, BHD, OMR, JOD and TND."
+            }
+          ],
+          "keywords": [
+            "makerspace pricing rate card",
+            "tool library late fees and deposits",
+            "laser cutter hourly pricing software",
+            "room booking hourly rates",
+            "member discount pricing rules"
+          ],
+          "related": [
+            "charges-and-receipts",
+            "online-payments"
+          ],
+          "key": "charges.pricing",
+          "default": "on",
+          "depends": []
+        }
+      ]
+    },
+    {
+      "slug": "notifications",
+      "name": "Notifications",
+      "title": "Notifications: email, chat, SMS and webhooks | Space Works",
+      "description": "Route Space Works notices to the in-app inbox, email, Telegram, Slack, Mattermost, Discord, SMS, WhatsApp or signed webhooks, event by event.",
+      "h1": "Notifications across email, chat, SMS and webhooks",
+      "definition": "Notifications is the Space Works area where every module's notices are routed, by a matrix of events and channels, to the inbox, email, chat apps, SMS, WhatsApp or your own webhooks.",
+      "summary": "Each channel is its own module, so a space that lives in Discord carries no Slack surface at all. Turning a channel on never makes it send by itself: you still add the credential and enable the events you want. Turning it off stops delivery but keeps the credential, so switching back on needs no re-entry.",
+      "items": [
+        "One notification system for every area, with a matrix of event families and channels.",
+        "An in-app inbox with snooze, web push, quiet hours, daily digests and per-person preferences.",
+        "Email through the space's own SMTP or an API provider, or the platform sender.",
+        "Staff chat rooms in Telegram, Slack, Mattermost and Discord, narrowed by machine or category.",
+        "Consent-based personal SMS through Twilio and WhatsApp through Twilio or Meta.",
+        "Signed JSON webhooks to your own systems, with retries and a delivery log.",
+        "Notices written in each recipient's own language and delivered by a background worker."
+      ],
+      "faqs": [
+        {
+          "q": "Which chat apps does Space Works support?",
+          "a": "Space Works sends staff alerts to Telegram, Slack, Mattermost and Discord, each as its own module, plus signed webhooks for your own systems."
+        },
+        {
+          "q": "Can members turn notifications off?",
+          "a": "Members choose their own channels and categories in Space Works and can unsubscribe in one click, while safety and account mail always stays on."
+        }
+      ],
+      "keywords": [
+        "makerspace notifications",
+        "slack discord telegram alerts",
+        "sms whatsapp notifications for members",
+        "community space email notifications"
+      ],
+      "modules": [
+        {
+          "slug": "in-app-inbox",
+          "name": "In-app inbox and notification rules",
+          "title": "In-app notification inbox and matrix | Space Works",
+          "description": "The Space Works notifications module runs the in-app inbox and the rules that decide which event goes to which channel, with quiet hours, digests and web push.",
+          "h1": "The in-app inbox and the notification matrix",
+          "definition": "The notifications module is the Space Works in-app inbox and the shared system that every area uses to emit notices, routed by a matrix of events and channels.",
+          "summary": "Every area in Space Works emits notices through one notification system; areas emit, they do not send. The space decides per kind of event which channel carries it, and each person decides which of their own channels they want. Notices are written in the recipient's own language and delivered by the background worker, so a slow channel never holds anyone up.",
+          "items": [
+            "The matrix sets, for each event family and channel, whether it is on; for payments only the payer's receipt email is on by default.",
+            "Members can mute optional families per personal channel, use one-click unsubscribe and keep safety mail on.",
+            "Quiet hours defer non-urgent deliveries to the end of the window in the space's time zone, and a daily digest batches optional emails.",
+            "Inbox messages can be snoozed for up to 30 days or archived, and opt-in browser notifications use standard Web Push.",
+            "An urgent staff notice unseen for 30 minutes can re-ping the space's general rooms and opted-in browsers once.",
+            "A chat room whose last five deliveries all failed is switched off automatically with a staff notice.",
+            "A notice from an area that is switched off is never produced: no inbox row, post, email or push.",
+            "Fresh installs send straight away, while an upgraded server holds sending until an operator activates the new system."
+          ],
+          "how": [
+            "Something happens in an area, such as a booking confirmed or a renewal due.",
+            "The notification system checks that the source module or feature is on.",
+            "The matrix and personal preferences decide who is told, on which channels, respecting consent and quiet hours.",
+            "Each channel delivers or fails, and the result is logged and retried."
+          ],
+          "roles": [
+            {
+              "name": "Member",
+              "can": "Reads their inbox, connects personal channels, mutes optional families and picks quiet hours or a digest."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Configures channel credentials and the matrix of which event goes where."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can members choose how Space Works notifies them?",
+              "a": "Yes. Members choose categories per personal channel, can unsubscribe in one click and can pick a daily digest, while safety mail always stays on."
+            },
+            {
+              "q": "Does switching a channel off delete its settings?",
+              "a": "No. Turning a Space Works channel off stops delivery but keeps the stored credential, so re-enabling needs no re-entry."
+            },
+            {
+              "q": "Are notifications translated?",
+              "a": "Yes. Each Space Works notice is built in the recipient's language: their own choice, then the space default, then the system default."
+            }
+          ],
+          "keywords": [
+            "notification system for makerspace software",
+            "in-app inbox for members",
+            "notification matrix per channel",
+            "quiet hours and digest notifications",
+            "web push notifications open source"
+          ],
+          "related": [
+            "email",
+            "telegram",
+            "sms",
+            "whatsapp",
+            "signed-webhooks"
+          ],
+          "key": "notifications",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "email",
+          "name": "Email",
+          "title": "Email from your own SMTP or provider | Space Works",
+          "description": "Send a space's notification email through its own SMTP server or Resend, Postmark, Amazon SES, Brevo, Mailgun or SendGrid, with templates, logs and a test.",
+          "h1": "Email notifications through your own provider",
+          "definition": "The email module is the Space Works switch for a space's own outbound email, sent through the space's SMTP account or an email API provider, or the platform's sender.",
+          "summary": "Email carries most member-facing notices: confirmations, receipts, reminders and lifecycle mail. A space can send from its own address or inherit the platform's sender. Some mail always sends whatever this switch says, because switching a module off must never lock people out of their accounts or hide an overdue loan.",
+          "items": [
+            "Providers include SMTP, Resend, Postmark, Amazon SES over HTTP, Brevo, Mailgun and SendGrid, or inheriting the platform's email.",
+            "A space's own SMTP account is used only after it passes a test message, and editing any SMTP setting means testing again.",
+            "A space can set its own sender name and Reply-To address while the From address stays the verified one.",
+            "Secrets are stored encrypted and never shown again; leaving a field blank keeps what is saved.",
+            "Email templates for hardware, printing, events, bookings, maintenance and membership can be edited with variables and previewed against sample data.",
+            "Email logs show each attempt and its error, so staff can check that mail leaves the building.",
+            "Password resets, email verification, sign-in security alerts, unusual sign-in codes and overdue-loan reminders always send, even with the module off."
+          ],
+          "how": [
+            "Turn on the Email add-on for the space.",
+            "Under Email sending, pick a provider, enter a verified From address and the provider's credentials.",
+            "Send a test message to your own address; the space's account is used once the test is accepted.",
+            "Trigger a notification and confirm it in Email logs."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Chooses the space's provider, sender identity and which managers receive lifecycle emails."
+            },
+            {
+              "name": "Platform superadmin",
+              "can": "Sets the platform sender that spaces inherit and that carries all authentication mail."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can each space send email from its own domain?",
+              "a": "Yes. Each Space Works space can use its own SMTP account or an email API provider with a verified sender, or inherit the platform's sender."
+            },
+            {
+              "q": "Which email always sends in Space Works?",
+              "a": "Password resets, email verification, sign-in security alerts, the unusual sign-in code and overdue-loan return reminders always send, and authentication mail always uses the platform configuration."
+            },
+            {
+              "q": "What if my SMTP settings are wrong?",
+              "a": "Space Works only uses a space's own SMTP account after it passes a test message; until then the space sends through the platform account if the Space Manager allows it."
+            }
+          ],
+          "keywords": [
+            "smtp email for makerspace notifications",
+            "brevo postmark sendgrid integration",
+            "email templates for member notices",
+            "custom sender email per space",
+            "transactional email for community software"
+          ],
+          "related": [
+            "in-app-inbox",
+            "sms",
+            "whatsapp"
+          ],
+          "key": "email",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "sms",
+          "name": "SMS",
+          "title": "SMS notifications through Twilio | Space Works",
+          "description": "Send consented personal SMS notices through Twilio with Space Works, kept separate from sign-in codes, with STOP handling, daily limits and a delivery log.",
+          "h1": "SMS notifications through Twilio",
+          "definition": "The SMS module is the opt-in Space Works channel that sends personal text messages through Twilio to people who have given explicit consent for that space.",
+          "summary": "SMS reaches people who do not open email or apps. It is off by default and independent of phone sign-in codes and the inbox. Turning it on never starts sending by itself: the space needs a configured sender, and each person must give in-app consent for that space.",
+          "items": [
+            "Messages go through Twilio with the space's Account SID, auth token and sender number in E.164 format.",
+            "The notification number should be separate from any number used for sign-in codes, so a STOP reply never disables login or recovery.",
+            "Consent binds the verified phone, the sender and the configuration; verifying a phone alone does not subscribe anyone.",
+            "STOP replies are honoured, while START or YES typed at the provider never subscribes a person; only in-app consent does.",
+            "Each channel can set its own messages per day and messages per person per day, and a managed platform defaults to 100 per space per day.",
+            "The delivery log separates accepted from delivered, so accepted is never treated as proof of delivery.",
+            "A space's own credentials always win, and incomplete own credentials refuse delivery instead of falling back to the platform."
+          ],
+          "how": [
+            "Buy an SMS-capable notification number in Twilio and enable Advanced Opt-Out.",
+            "Enter the Account SID, auth token and sender number under Communication channels, SMS.",
+            "Point the number's inbound and status callbacks at the URLs the settings page shows, then send a test.",
+            "Members opt in on their Channels page; notices then reach them by SMS."
+          ],
+          "roles": [
+            {
+              "name": "Member",
+              "can": "Verifies a phone and gives explicit consent before receiving SMS from the space."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Configures the Twilio sender, daily limits and whether the platform sender may be used."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Is Space Works SMS the same as phone sign-in codes?",
+              "a": "No. Space Works SMS notifications are a separate, default-off module; phone sign-in codes use their own platform number and transport."
+            },
+            {
+              "q": "Do members have to opt in to SMS?",
+              "a": "Yes. Space Works sends SMS only after a person verifies their phone and gives explicit in-app consent for that space."
+            },
+            {
+              "q": "Can I use the platform's Twilio account?",
+              "a": "Yes, if the platform operator supplies one and the space ticks Allow the operator's platform sender. A space's own credentials always take precedence."
+            }
+          ],
+          "keywords": [
+            "twilio sms notifications for makerspace",
+            "sms reminders for members",
+            "consent based sms alerts",
+            "sms opt out stop handling",
+            "community space text message notifications"
+          ],
+          "related": [
+            "whatsapp",
+            "in-app-inbox",
+            "email"
+          ],
+          "key": "sms",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "whatsapp",
+          "name": "WhatsApp",
+          "title": "WhatsApp notifications via Twilio or Meta | Space Works",
+          "description": "Send personal WhatsApp notices with approved templates through Twilio or the Meta WhatsApp Cloud API, only to people who linked and consented, with Space Works.",
+          "h1": "WhatsApp notifications through Twilio or Meta",
+          "definition": "The WhatsApp module is the opt-in Space Works channel that sends personal WhatsApp messages through Twilio or the Meta WhatsApp Cloud API to people who have linked and consented.",
+          "summary": "WhatsApp is where many members already are. In Space Works it is personal-only: it never posts to groups, and it is off by default. A message needs the module on, a configured sender, an approved template or an open session window, the person's consent and no suppression; if any piece is missing the message is held or skipped.",
+          "items": [
+            "A space chooses Twilio, with approved Content SIDs, or Meta WhatsApp Cloud, with WhatsApp Business templates.",
+            "Meta setup needs an App ID, app secret, WhatsApp Business Account ID, a permanent access token and a webhook verify token.",
+            "A person links WhatsApp through a signed challenge; a typed number is only a candidate until it is proven.",
+            "An inbound message from the person opens a 24-hour session window; outside it, only approved templates are sent.",
+            "Template approvals are refreshed from the provider, and imported templates wait for review before use.",
+            "Phone sign-in does not establish WhatsApp consent, and STOP blocks further messages.",
+            "With Reports on, communications health shows WhatsApp progress, delivery and read rates and a labelled consent snapshot."
+          ],
+          "how": [
+            "Turn on the WhatsApp add-on and choose Twilio or Meta in the WhatsApp section.",
+            "Enter the provider's credentials and register the callback URLs the page shows.",
+            "Refresh template approvals so lifecycle messages have an approved template.",
+            "Members link WhatsApp from their Channels page and consent; personal notices then reach them there."
+          ],
+          "roles": [
+            {
+              "name": "Member",
+              "can": "Links their WhatsApp number through a signed challenge and gives consent."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Configures the provider, templates and daily limits for the space."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can Space Works post to WhatsApp groups?",
+              "a": "No. The Space Works WhatsApp channel is personal-only and sends to individuals who linked their number and consented."
+            },
+            {
+              "q": "Why was a WhatsApp message not sent?",
+              "a": "Space Works needs the module on, a configured sender, an approved template or open 24-hour window, the person's consent and no suppression. A missing piece holds or skips the message."
+            },
+            {
+              "q": "Which WhatsApp providers does Space Works support?",
+              "a": "Space Works supports Twilio and the Meta WhatsApp Cloud API, each with its own credentials and templates."
+            }
+          ],
+          "keywords": [
+            "whatsapp notifications for makerspace",
+            "whatsapp business api for community",
+            "twilio whatsapp templates",
+            "meta whatsapp cloud api integration",
+            "member reminders on whatsapp"
+          ],
+          "related": [
+            "sms",
+            "in-app-inbox",
+            "telegram"
+          ],
+          "key": "whatsapp",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "telegram",
+          "name": "Telegram alerts",
+          "title": "Telegram group alerts for staff | Space Works",
+          "description": "Post staff alerts from Space Works into Telegram groups with your own bot, route rooms by machine or category, and let people link Telegram for private notices.",
+          "h1": "Telegram alerts for staff groups and members",
+          "definition": "The Telegram module is the Space Works channel that posts outbound alerts into a space's Telegram groups through its own bot and sends private messages to people who linked their Telegram.",
+          "summary": "Telegram is a notification channel, not a decision surface. Alerts name the request and point staff at the console; nobody accepts or rejects anything from chat. Rooms receive only staff wording, while member-facing text goes to email and to the member's own linked account.",
+          "items": [
+            "All Telegram rooms in a space share that space's one bot, created with BotFather, whose token is stored encrypted and never shown again.",
+            "Each room is a Telegram group identified by its chat ID, and a space can run several rooms.",
+            "A room can be narrowed to machines, machine types or inventory categories, and selections add up, such as all the 3D printers plus the laser.",
+            "Alerts carry no buttons, and any button press that reaches the webhook is acknowledged and ignored.",
+            "Members and staff can link their own Telegram through a private start message for personal notices.",
+            "For Space Managers, personal notifications default to a verified Telegram link when there is one, otherwise email.",
+            "Turning the module off stops alerts but keeps the stored token, while delivery logs survive as history."
+          ],
+          "how": [
+            "Turn on the Telegram add-on and create a bot with BotFather.",
+            "Enter the bot username and token under Communication channels, then add the bot to each group.",
+            "Add a room per group with its chat ID, optionally narrowed to machines or categories.",
+            "Choose events in the notification matrix and press Send a test for the room."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Connects the bot, adds rooms and chooses which alerts each room hears."
+            },
+            {
+              "name": "Machine Manager",
+              "can": "Follows a room narrowed to the machines they look after."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can staff approve requests from Telegram?",
+              "a": "No. Space Works Telegram alerts carry no buttons; decisions are made in the staff console, and alerts point staff there."
+            },
+            {
+              "q": "Why did a Telegram test reach nobody?",
+              "a": "Usually the bot was not added to the group or the chat ID is wrong. Space Works rooms also stay quiet for events muted in the matrix."
+            },
+            {
+              "q": "Do members' names appear in Telegram groups?",
+              "a": "Rooms receive only staff wording in Space Works. Member-facing messages go to email and to the member's own linked account, never a shared room."
+            }
+          ],
+          "keywords": [
+            "telegram bot alerts for makerspace",
+            "telegram group notifications for staff",
+            "3d printer alerts telegram",
+            "makerspace request notifications chat",
+            "telegram integration open source"
+          ],
+          "related": [
+            "slack",
+            "discord",
+            "mattermost",
+            "in-app-inbox"
+          ],
+          "key": "telegram",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "slack",
+          "name": "Slack alerts",
+          "title": "Slack alerts for makerspace staff | Space Works",
+          "description": "Send Space Works staff alerts to Slack channels through incoming webhooks, route each channel by machine or category, and connect personal Slack messages.",
+          "h1": "Slack alerts for your makerspace team",
+          "definition": "The Slack module is the Space Works channel that sends a space's staff alerts to Slack channels through incoming webhooks and adds Slack as a destination in the notification matrix.",
+          "summary": "A team that coordinates in Slack can see requests, bookings and maintenance alerts where it already works. Each channel is its own module, so a space that uses only Slack carries no Discord or Telegram surface. Turning Slack on never starts sending by itself: you still add the webhook and enable events in the matrix.",
+          "items": [
+            "Each room is a Slack channel with its own incoming webhook URL, stored encrypted and never shown again.",
+            "A room with nothing selected receives everything; narrowing to a machine, machine type or category sends only those alerts.",
+            "Chat wording is one editable body per event shared by all chat channels, so you edit it once rather than for each app.",
+            "Rooms receive staff wording only, and financial amounts never go to staff chat.",
+            "People can connect their own Slack for personal notices after the space installs its Slack app through an authenticated OAuth flow.",
+            "Webhook endpoints are checked against private and loopback addresses when saved and again at send time.",
+            "Retries and the durable delivery log are shared with every non-email channel, and a daily slack limit can be set per space."
+          ],
+          "how": [
+            "Turn on the Slack add-on for the space.",
+            "Create an incoming webhook in Slack for each channel you want to use.",
+            "Add a room per channel under Notification channels, Rooms, and narrow it if needed.",
+            "Enable the events you want in the matrix and send a test."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Adds Slack rooms, their webhooks and the events each one receives."
+            },
+            {
+              "name": "Staff",
+              "can": "Read alerts in their Slack channels and act on them in the console."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Does Space Works need a Slack bot to send alerts?",
+              "a": "No. Space Works room alerts use Slack incoming webhooks; a Slack app install is only needed for personal messages."
+            },
+            {
+              "q": "Can different Slack channels get different alerts?",
+              "a": "Yes. Each Space Works room can be narrowed to machines, machine types or inventory categories, and a room with nothing selected gets everything."
+            },
+            {
+              "q": "What happens to the Slack webhook if I turn the module off?",
+              "a": "Space Works stops sending but keeps the stored webhook, so switching Slack back on needs no re-entry."
+            }
+          ],
+          "keywords": [
+            "slack notifications for makerspace",
+            "slack incoming webhook alerts",
+            "booking alerts in slack",
+            "maintenance alerts slack channel",
+            "slack integration community space"
+          ],
+          "related": [
+            "mattermost",
+            "discord",
+            "telegram",
+            "signed-webhooks"
+          ],
+          "key": "slack",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "mattermost",
+          "name": "Mattermost alerts",
+          "title": "Mattermost alerts for self-hosted teams | Space Works",
+          "description": "Send Space Works staff alerts to Mattermost channels through incoming webhooks, ideal for self-hosted teams, with rooms, routing and personal connections.",
+          "h1": "Mattermost alerts for self-hosted teams",
+          "definition": "The Mattermost module is the Space Works channel that sends a space's staff alerts to Mattermost channels through incoming webhooks and adds Mattermost to the notification matrix.",
+          "summary": "Mattermost suits spaces that keep their chat on their own servers. In Space Works it works like the other chat channels: rooms, narrowing by machine or category and the shared matrix, with no Mattermost surface at all for spaces that leave it off.",
+          "items": [
+            "Each room is a Mattermost channel with an incoming webhook URL, stored encrypted and write-only.",
+            "Rooms can be narrowed to machines, machine types or inventory categories, and selections combine as a union.",
+            "Personal notices use the configured Mattermost server's OAuth to prove who a person is before linking them.",
+            "The Mattermost server is identified by its validated HTTPS origin, so personal links stay tied to that server.",
+            "Private self-hosted Mattermost addresses are refused by default and are allowed only when the operator explicitly turns that on.",
+            "Messages use the same staff wording as the other chat channels and never carry member-facing text.",
+            "Switching the module off stops delivery, while stored webhooks and delivery logs are kept."
+          ],
+          "how": [
+            "Turn on the Mattermost add-on for the space.",
+            "Create an incoming webhook in each Mattermost channel you want to alert.",
+            "Add a room per channel with its webhook URL and optional machine or category narrowing.",
+            "Enable events in the matrix and send a test to the room."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Connects Mattermost channels and chooses the alerts each receives."
+            },
+            {
+              "name": "Host operator",
+              "can": "Decides whether private Mattermost server addresses may be used."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can Space Works send alerts to a self-hosted Mattermost server?",
+              "a": "Yes. Space Works posts to Mattermost incoming webhooks; a server on a private network address needs the operator to allow private Mattermost hosts first."
+            },
+            {
+              "q": "Is Mattermost different from Slack in Space Works?",
+              "a": "It works the same way, as its own module with rooms and the shared matrix, so a space can run Mattermost without carrying any Slack surface."
+            },
+            {
+              "q": "Is Mattermost delivery logged?",
+              "a": "Yes. Space Works keeps the same retries and durable delivery log for Mattermost as for every other non-email channel."
+            }
+          ],
+          "keywords": [
+            "mattermost notifications integration",
+            "self hosted chat alerts for makerspace",
+            "mattermost incoming webhook alerts",
+            "open source team chat notifications",
+            "mattermost staff alerts"
+          ],
+          "related": [
+            "slack",
+            "discord",
+            "telegram"
+          ],
+          "key": "mattermost",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "discord",
+          "name": "Discord alerts",
+          "title": "Discord alerts for makerspace communities | Space Works",
+          "description": "Post Space Works staff alerts into Discord channels through incoming webhooks, route each channel by machine or category, and connect personal Discord messages.",
+          "h1": "Discord alerts for your community server",
+          "definition": "The Discord module is the Space Works channel that sends a space's staff alerts to Discord channels through incoming webhooks and adds Discord to the notification matrix.",
+          "summary": "Many maker communities live on Discord. Space Works can post staff alerts straight into the channels your team already watches, as its own module, so a space that lives in Discord ships no Slack surface at all.",
+          "items": [
+            "Each room is a Discord channel with its own incoming webhook URL, stored encrypted and never shown again.",
+            "Rooms can be narrowed to machines, machine types or inventory categories, such as a channel only for the laser cutter.",
+            "Personal notices link a person through Discord's identify sign-in, so the account is proven before anything is sent.",
+            "Setup for personal delivery uses the Discord application ID, server (guild) ID, bot token and public key.",
+            "Chat rooms get the staff wording only; member names and member-facing text stay out of shared channels.",
+            "Webhook addresses are validated against private and loopback ranges when saved and re-resolved at send time.",
+            "Turning Discord off stops delivery and keeps the webhooks, and a daily discord limit can be set per space."
+          ],
+          "how": [
+            "Turn on the Discord add-on for the space.",
+            "Create an incoming webhook in each Discord channel that should hear alerts.",
+            "Add a room per channel with its webhook and any narrowing.",
+            "Enable the events in the matrix and send a test."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Adds Discord rooms and chooses which alerts reach each channel."
+            },
+            {
+              "name": "Member",
+              "can": "Links their own Discord account for personal notices if the space offers it."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can Space Works send makerspace alerts to Discord?",
+              "a": "Yes. Space Works posts staff alerts to Discord channels through incoming webhooks once the Discord module is on and events are enabled in the matrix."
+            },
+            {
+              "q": "Can I accept requests from Discord?",
+              "a": "No. Chat is a notification channel in Space Works; decisions are made in the staff console."
+            },
+            {
+              "q": "Will my other chat apps still appear if I only use Discord?",
+              "a": "No. Each Space Works chat channel is a separate module, so a space using only Discord shows no Slack, Mattermost or Telegram surface."
+            }
+          ],
+          "keywords": [
+            "discord notifications for makerspace",
+            "discord webhook alerts",
+            "discord bot for community space",
+            "machine queue alerts discord",
+            "discord integration open source"
+          ],
+          "related": [
+            "slack",
+            "mattermost",
+            "telegram"
+          ],
+          "key": "discord",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "signed-webhooks",
+          "name": "Signed webhooks",
+          "title": "Signed JSON webhooks to your own systems | Space Works",
+          "description": "Send Space Works notifications as signed JSON webhooks to your ERP, bot or spreadsheet bridge, with HMAC-SHA256 signatures, retries and secret rotation.",
+          "h1": "Signed JSON webhooks for your own systems",
+          "definition": "The webhook module is the Space Works channel that delivers each routed notification as signed JSON to an HTTPS endpoint of your own, verified with an HMAC-SHA256 signature.",
+          "summary": "Signed webhooks connect Space Works to systems you run, such as an ERP, a bot you wrote or a spreadsheet bridge. A webhook destination sits in the same matrix as the chat rooms and receives exactly the notification a room would, as JSON. Delivery is at least once, so receivers deduplicate by delivery ID.",
+          "items": [
+            "Each delivery carries X-SpaceWorks-Signature with a timestamp and an HMAC-SHA256 over the timestamp and exact body, plus event and delivery headers.",
+            "The server generates the signing secret, shown once when the destination is created or rotated, and stores it encrypted.",
+            "Rotation keeps the old secret valid for a grace window of 0 to 168 hours, 24 by default, signing with both secrets meanwhile.",
+            "Payload format 2 carries only stable event keys and positive integer IDs, never chat text, contact details or credentials.",
+            "A JSON Schema catalogue describes every event, so receivers can validate payloads.",
+            "Endpoints are checked against private and loopback ranges, with the connection pinned to the checked address.",
+            "Failed deliveries are retried and logged, and a superadmin can re-queue them from the control plane."
+          ],
+          "how": [
+            "Turn on the webhook add-on and add a webhook destination with your HTTPS endpoint.",
+            "Copy the generated secret into your receiver straight away.",
+            "Enable the events the destination should receive in the matrix and send a delivery test.",
+            "Your receiver checks the timestamp and signature before parsing, then fetches any detail it needs through the API."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Creates destinations, chooses their events and rotates signing secrets."
+            },
+            {
+              "name": "Developer",
+              "can": "Builds the receiver that verifies signatures and deduplicates deliveries."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "How do I verify a Space Works webhook?",
+              "a": "Compute HMAC-SHA256 with your secret over the timestamp, a dot and the exact body bytes, compare it in constant time with the v1 value in X-SpaceWorks-Signature and reject stale timestamps."
+            },
+            {
+              "q": "What if I lose a webhook signing secret?",
+              "a": "Rotate it. Space Works never shows a secret again, and rotation can keep the old one valid for a grace window so your receiver can switch over."
+            },
+            {
+              "q": "Do Space Works webhooks include personal data?",
+              "a": "No. Version 2 payloads carry event keys and record IDs only, and receivers fetch detail through the API with their own credentials."
+            }
+          ],
+          "keywords": [
+            "signed webhooks hmac sha256",
+            "makerspace webhook integration",
+            "erp integration webhooks",
+            "webhook secret rotation",
+            "outbound webhooks open source platform"
+          ],
+          "related": [
+            "in-app-inbox",
+            "slack",
+            "telegram"
+          ],
+          "key": "webhook",
+          "default": "off",
+          "depends": []
+        }
+      ]
+    },
+    {
+      "slug": "reports",
+      "name": "Reports and analytics",
+      "title": "Reports, exports and analytics dashboards | Space Works",
+      "description": "See every area's figures in the Space Works Reports hub, export CSV or XLSX with provenance, schedule deliveries and connect Metabase or Grafana dashboards.",
+      "h1": "Reports and analytics for every area",
+      "definition": "Reports and analytics is the Space Works area that provides built-in reports and exports for every module and optional Metabase or Grafana dashboards over curated, read-only views.",
+      "summary": "There are two layers. Reports live inside the staff console as tables, charts and exports, grouped by module and filtered to each role. Analytics adds your own dashboards in Metabase or Grafana, fed from a read-only login that can only see its own space.",
+      "items": [
+        "A Reports hub grouping every report by module, with search, pins and role-based visibility.",
+        "CSV and XLSX exports that record who generated them, when, for which space and with which filters.",
+        "Scheduled deliveries daily, weekly or monthly as private, expiring download links.",
+        "Membership cohorts, retention and MRR, finance ledgers, inventory, machine and event reports.",
+        "Per-space Metabase and Grafana dashboards embedded in the console, isolated by row-level security.",
+        "A platform overview and platform-wide dashboards for the superadmin that never show member details."
+      ],
+      "faqs": [
+        {
+          "q": "Are Space Works reports part of Inventory?",
+          "a": "No. Reports is a standalone Space Works area, so switching Inventory off never takes machine or event reports with it."
+        },
+        {
+          "q": "Does Space Works work with Metabase and Grafana?",
+          "a": "Yes. The Space Works analytics module gives each space a read-only login over curated views for Metabase, Grafana or both."
+        }
+      ],
+      "keywords": [
+        "makerspace reports",
+        "makerspace analytics dashboards",
+        "metabase grafana for makerspace",
+        "membership retention reports"
+      ],
+      "modules": [
+        {
+          "slug": "reports-and-exports",
+          "name": "Reports and exports",
+          "title": "Reports hub, CSV exports and schedules | Space Works",
+          "description": "The Space Works reports module adds a reports hub for every area, charts with table fallbacks, CSV and XLSX exports with provenance, and scheduled deliveries.",
+          "h1": "Reports, exports and scheduled deliveries",
+          "definition": "The reports module is the Space Works report catalogue, with dashboards, charts and CSV or XLSX exports for every area and scheduled delivery to staff.",
+          "summary": "Reports is a standalone area on purpose: switching Inventory off would otherwise take machine and event reports with it. The Reports hub groups every report by the same module groups as the settings screens and shows each role only the reports for actions it holds. A report whose area is switched off is hidden, not listed as disabled.",
+          "items": [
+            "The hub has search and pins, and each module links straight to its group of reports.",
+            "Dashboards use accessible charts, and every chart comes with a table fallback beside it.",
+            "Every CSV or XLSX export carries provenance: who generated it, when, for which space, which report version and which filters.",
+            "Schedules deliver a report daily, weekly or monthly to a notification destination or email list as a short-lived signed download link.",
+            "A schedule can require non-empty rows or a metric threshold, and role recipients are resolved at send time.",
+            "Saved views keep personal filters and columns, and a manager can share a view with the whole space.",
+            "Table reports for area managers include inventory valuation, overdue items by borrower, the incidents register, the machine jobs register and staff roster exports.",
+            "Web and app use shows active sessions and calls by channel (web, iOS, Android, API client) as counts only."
+          ],
+          "how": [
+            "Turn on Reports for the space.",
+            "Open the Reports hub; each role sees only its own areas' reports.",
+            "Filter a report, save the view and export it as CSV or XLSX.",
+            "Schedule it to a destination or email list, with an optional threshold before a file is made."
+          ],
+          "roles": [
+            {
+              "name": "Area manager",
+              "can": "Reads and exports reports for their own area only."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Reads every report for the space, shares saved views and schedules deliveries."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Who can see which reports in Space Works?",
+              "a": "Each role sees only the reports for actions it holds: an Inventory Manager sees inventory reports, a Machine Manager only their machine types, and the Space Manager sees everything."
+            },
+            {
+              "q": "Can Space Works email reports automatically?",
+              "a": "Yes. Space Works schedules a report daily, weekly or monthly to a notification destination or a list of email addresses, delivered as a private, expiring download link."
+            },
+            {
+              "q": "Do switched-off modules still report?",
+              "a": "No. A Space Works report whose source module or feature is off is hidden from the hub."
+            }
+          ],
+          "keywords": [
+            "makerspace reports and analytics",
+            "csv xlsx export with audit provenance",
+            "scheduled reports by email",
+            "membership retention and mrr report",
+            "inventory utilisation report software"
+          ],
+          "related": [
+            "analytics-dashboards"
+          ],
+          "key": "reports",
+          "default": "off",
+          "depends": []
+        },
+        {
+          "slug": "analytics-dashboards",
+          "name": "Metabase and Grafana analytics",
+          "title": "Metabase and Grafana dashboards per space | Space Works",
+          "description": "Connect Metabase or Grafana to curated, read-only views of a space's data, embed dashboards in the staff console and keep strict isolation between spaces.",
+          "h1": "Metabase and Grafana analytics for each space",
+          "definition": "The analytics module is the Space Works add-on that gives each space a read-only database login over curated views and embeds its Metabase or Grafana dashboards in the staff console.",
+          "summary": "Analytics is for spaces that want their own dashboards beyond the built-in reports. It is off by default and needs no other module. A per-space login reads only that space's curated views, enforced by row-level security, and the platform superadmin has a separate connection across all spaces that never sees member details.",
+          "items": [
+            "The Space Manager creates, rotates and revokes a per-space read-only login; the password is shown once and kept only as ciphertext.",
+            "Curated, versioned views cover inventory and loans, machines and jobs, bookings, events, tickets and orders, membership, the payments ledger (amounts only) and To-Buy.",
+            "Views carry no secrets, tokens, evidence keys, contact fields or free text, and member names appear only when the space turns on Show member details.",
+            "A view for an area or feature that is switched off returns no rows at all.",
+            "Metabase dashboards open inside the console through a signed embed URL that expires after ten minutes, so the embedding secret never reaches the browser.",
+            "Grafana can sit beside or instead of Metabase, with a downloadable provisioning bundle holding a data source and a starter dashboard per area.",
+            "An optional web telemetry provider (Plausible, Umami, GA4, Firebase Analytics or PostHog) stays off until configured and the visitor consents."
+          ],
+          "how": [
+            "Turn on Analytics and create the space's read-only login.",
+            "Point Metabase or Grafana at the curated views with that login.",
+            "Paste the Metabase site URL and embedding secret, or the Grafana URL and service-account token, and list the dashboards to show.",
+            "Staff with analytics permission open the dashboards inside the console; every view and change is audited."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Creates the login, connects Metabase or Grafana and chooses which dashboards staff see."
+            },
+            {
+              "name": "Platform superadmin",
+              "can": "Runs one platform-wide Metabase or Grafana across all spaces without member details."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can one space's dashboards see another space's data?",
+              "a": "No. A Space Works analytics login is pinned to its space by row-level security and reads only that space's curated views."
+            },
+            {
+              "q": "Does Space Works analytics work on every database host?",
+              "a": "Creating logins needs a database owner that can create roles. Where it cannot, Space Works says analytics is not available on that hosting and nothing else is affected."
+            },
+            {
+              "q": "Do I have to choose between Metabase and Grafana?",
+              "a": "No. A Space Works space can use Metabase, Grafana or both, fed by the same login and views."
+            }
+          ],
+          "keywords": [
+            "metabase for makerspace data",
+            "grafana dashboards community space",
+            "read only analytics database login",
+            "embedded dashboards staff console",
+            "privacy friendly web analytics plausible umami"
+          ],
+          "related": [
+            "reports-and-exports"
+          ],
+          "key": "analytics",
+          "default": "off",
+          "depends": []
+        }
+      ]
+    },
+    {
+      "slug": "operations",
+      "name": "Running Space Works",
+      "title": "Running Space Works: hosting and security | Space Works",
+      "description": "Run Space Works with many spaces on one server, fixed staff roles, an audit log, encrypted backups, safe updates, sign-in security, limits and a documented API.",
+      "h1": "Running Space Works: spaces, security, backups and updates",
+      "definition": "Running Space Works is the set of platform capabilities a host operator and superadmin use to run the hub: many spaces, roles, audit, backups, migration, updates, sign-in security, limits and the API.",
+      "summary": "These capabilities are not modules a space switches on; they are how the platform itself works. The platform superadmin looks after the install: creating spaces, setting limits if wanted and keeping everything recoverable. There is one self-hosted deployment mode, and every capability here is available in every install.",
+      "items": [
+        "Many makerspaces and organisation workspaces on one deployment, isolated down to PostgreSQL row-level security.",
+        "A fixed catalogue of built-in staff roles, combined per person and audited.",
+        "An append-only audit log per space with a cross-space view for the superadmin.",
+        "Signed, encrypted nightly backups, verified offsite copies and one-space restore with a preview.",
+        "Tenant migration to move a space between servers with identities intact.",
+        "Verified updates from GitHub Releases with automatic image rollback.",
+        "Password, passkey, social, phone and OIDC sign-in, with two-step sign-in required for staff.",
+        "No limits by default, optional hosting of other makerspaces, and a documented REST API with signed webhooks."
+      ],
+      "faqs": [
+        {
+          "q": "Is Space Works self-hosted?",
+          "a": "Yes. Space Works has one self-hosted deployment mode; hosting other makerspaces is an optional switch for the platform owner."
+        },
+        {
+          "q": "What licence is Space Works under?",
+          "a": "Space Works is free and open source under AGPL-3.0-or-later."
+        },
+        {
+          "q": "Who runs the platform side of Space Works?",
+          "a": "The platform superadmin, a separate account, creates spaces, sets any limits and handles backups and restores, while the host operator installs and updates the server."
+        }
+      ],
+      "keywords": [
+        "self hosted makerspace platform",
+        "makerspace software administration",
+        "multi tenant community platform security",
+        "open source makerspace hosting"
+      ],
+      "modules": [
+        {
+          "slug": "many-spaces",
+          "name": "Many spaces and organisations",
+          "title": "Run many makerspaces on one server | Space Works",
+          "description": "One Space Works server can host many makerspaces and organisation workspaces, each with its own staff, data and public pages, isolated down to the database.",
+          "h1": "Many spaces and organisations on one server",
+          "definition": "Multi-space hosting is the Space Works platform capability that runs many makerspaces and organisation workspaces on one deployment, each isolated from the others.",
+          "summary": "A university, network or chain can run every site from one install. Each space owns its inventory, public address, staff, chat rooms, QR namespace and audit scope, and none can see another's data. Organisations sit above spaces as shared profiles for clubs, colleges and companies that work with one or more of them.",
+          "items": [
+            "Spaces are served under /m/<slug> paths or on subdomains, and spaces are unlimited by default.",
+            "Isolation is layered: shared scoping helpers, origin scoping for public sites and API clients, PostgreSQL row-level security and per-space encryption of selected personal data.",
+            "Every new space gets an owner organisation, chosen or created in the same step that creates the space.",
+            "Organisations link to spaces as owner, manager or affiliate, with at most one owner per space, and have a public page at /o/<slug>.",
+            "An organisation workspace lets a club run Events, Memberships and Bookings without a makerspace, with Inventory and Machines off until wanted.",
+            "Organisation grants confer actions, never identity, so an organisation admin can manage events across spaces without being Space Manager of any.",
+            "The superadmin can pause a space, make it read-only, transfer ownership, or schedule archive and purge with reminders 30, 7 and 1 days before deletion."
+          ],
+          "how": [
+            "The platform superadmin creates a space, choosing makerspace or organisation workspace; the kind cannot change later.",
+            "An owner organisation is assigned and a Space Manager is invited.",
+            "The space switches on the areas it needs, independently of every other space.",
+            "Organisations link to further spaces as owner, manager or affiliate when the superadmin approves the link."
+          ],
+          "roles": [
+            {
+              "name": "Platform superadmin",
+              "can": "Creates spaces and organisations, approves links and uses the lifecycle controls."
+            },
+            {
+              "name": "Organisation governor",
+              "can": "Edits the organisation's profile, invites people and runs what its grants allow across linked spaces."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can one Space Works install run several makerspaces?",
+              "a": "Yes. One Space Works deployment can host many spaces, each with its own staff, data, public address and audit scope, and none can see another's data."
+            },
+            {
+              "q": "Can a club use Space Works without a makerspace?",
+              "a": "Yes. An organisation workspace runs Events, Memberships and Bookings for a club or society, with Inventory and Machines off until it needs them."
+            },
+            {
+              "q": "What does pausing a space do?",
+              "a": "Staff and members see that the space is paused, public pages go offline and scheduled jobs and messages stop. Nothing is deleted, and unblocking restores everything."
+            }
+          ],
+          "keywords": [
+            "multi tenant makerspace software",
+            "manage multiple makerspaces one platform",
+            "university makerspace network software",
+            "organisation workspace for clubs",
+            "makerspace chain management"
+          ],
+          "related": [
+            "roles-and-permissions",
+            "limits-and-hosting",
+            "move-a-space"
+          ],
+          "key": "platform.multi_space",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "roles-and-permissions",
+          "name": "Roles and permissions",
+          "title": "Staff roles and permissions for makerspaces | Space Works",
+          "description": "Space Works gives each space a fixed catalogue of built-in staff roles that combine, machine scope per person, email invitations and audited grants and revokes.",
+          "h1": "Staff roles, permissions and handover",
+          "definition": "Roles and permissions in Space Works is a fixed catalogue of built-in staff roles, granted on a person's own account per space, where authority comes from actions rather than role names.",
+          "summary": "Every space uses the same ten built-in roles, so permissions behave predictably across a network. Roles are bundles of actions, and each area manager sees only what they manage, enforced on the server rather than just hidden in the console. Roles cannot be created or edited; you grant and combine them.",
+          "items": [
+            "The roles are Space Manager, Inventory Manager, Machine Manager, Event Manager, Booking Manager, Handover, Technician, Shop Manager, Fundraising and Member.",
+            "Everything except Space Manager and Member can be combined, and the person gets the union of what the roles allow.",
+            "Machine Manager and Technician reach is set per person, by machine type or individual machine; a type covers machines added to it later.",
+            "The Handover role is a narrow front-desk console that issues accepted requests, takes returns and uploads evidence, and cannot accept requests or edit inventory.",
+            "Email invitations carry the roles and machine scope, go only to the invited address and are accepted while signed in with a fresh emailed code.",
+            "Revoking a role ends that space's staff access straight away, while the person's account, membership and history stay; a revoked role can be restored.",
+            "Only the platform administrator handles the Space Manager role, nobody can change their own staff row and the last active Space Manager cannot be revoked.",
+            "Every staff role requires two-step sign-in, and staff ID cards can show each person's roles and machine scope."
+          ],
+          "how": [
+            "Open Staff and roles and press Add staff.",
+            "Pick a member of the space, or invite people by email if they have no membership.",
+            "Tick the roles, and for machine roles choose the machine types or machines they cover.",
+            "Save; the grant is audited and the person gets a private notice."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Manages every staff row except other Space Managers, including invitations and revokes."
+            },
+            {
+              "name": "Platform superadmin",
+              "can": "Grants, changes and transfers the Space Manager role and can disable an account everywhere."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can I create custom roles in Space Works?",
+              "a": "No. Space Works uses a fixed catalogue of built-in roles that you grant and combine; their names and permissions cannot be edited."
+            },
+            {
+              "q": "Do staff need a separate account?",
+              "a": "No. A Space Works staff role is a grant on the person's own account for one space, so the same person can be a member in one space and Event Manager in another with one sign-in."
+            },
+            {
+              "q": "How do I set up a front desk?",
+              "a": "Grant the Handover role. In Space Works a person holding only Handover sees the narrow counter console; add Inventory Manager if they also review requests."
+            }
+          ],
+          "keywords": [
+            "makerspace staff roles permissions",
+            "role based access control makerspace",
+            "front desk handover role",
+            "machine manager permissions per machine",
+            "staff invitations by email"
+          ],
+          "related": [
+            "sign-in-and-security",
+            "audit-log",
+            "many-spaces"
+          ],
+          "key": "platform.roles",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "audit-log",
+          "name": "Audit log",
+          "title": "Append-only audit log for every change | Space Works",
+          "description": "Space Works records who changed what and when in an append-only audit log per space, searchable by action, actor and target, with a platform-wide view.",
+          "h1": "An append-only audit log for every space",
+          "definition": "The Space Works audit log is an append-only record, kept per space, of who did what to which record and when, from handovers to settings changes.",
+          "summary": "Accountability is central to Space Works: every handover, money movement, role change and settings switch leaves an audit entry. Rows are append-only during normal operation, so the trail cannot be quietly rewritten, and screens show only each action's reviewed fields so the log never leaks secrets.",
+          "items": [
+            "The staff console's Audit log can be filtered by time, action, actor and target, and access follows your role in that space.",
+            "A loan's request timeline also shows the audit events linked to that request.",
+            "The platform superadmin can search the audit log across every space or show platform-level rows only.",
+            "A catalogue of more than 1,400 action keys gives each action a readable label and a reviewed list of fields that may be displayed.",
+            "Database triggers block updates to append-only rows, and archiving a space keeps its audit trail.",
+            "When the superadmin views a member's protected personal details, a reason is required and the space's managers can see the audit row.",
+            "Restoring a space from backup keeps the live audit history rather than rolling it back.",
+            "Each response carries an X-Request-ID that links application and worker logs for an incident."
+          ],
+          "how": [
+            "Something changes: a loan is issued, a role granted, a switch flipped or a payment recorded.",
+            "Space Works writes an audit row with the actor, action, target and reviewed metadata.",
+            "Staff open the Audit log and filter to the record or person they care about.",
+            "For deeper investigation, operators search logs for the request ID."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Reviews the space's audit trail and exports entries."
+            },
+            {
+              "name": "Platform superadmin",
+              "can": "Searches across spaces and platform-level actions."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can audit entries be edited or deleted in Space Works?",
+              "a": "Audit rows in Space Works are append-only in normal operation and database triggers block updates. Only a break-glass whole-space purge removes them, and that purge is itself recorded in the platform trail."
+            },
+            {
+              "q": "Does the audit log show passwords or tokens?",
+              "a": "No. Space Works shows only each action's reviewed metadata fields, and unknown actions withhold metadata."
+            },
+            {
+              "q": "Is switching a module on or off audited?",
+              "a": "Yes. Every module and feature switch in Space Works is audited, along with roles, money, backups and settings changes."
+            }
+          ],
+          "keywords": [
+            "makerspace audit log",
+            "append only audit trail software",
+            "who changed what audit history",
+            "tool handover accountability log",
+            "tenant audit log open source"
+          ],
+          "related": [
+            "roles-and-permissions",
+            "backups-and-restore",
+            "sign-in-and-security"
+          ],
+          "key": "platform.audit_log",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "backups-and-restore",
+          "name": "Backups and restore",
+          "title": "Encrypted backups, offsite copies and restore | Space Works",
+          "description": "Space Works makes signed, encrypted nightly backups of the whole server and of each space, copies them offsite with verification, and restores one space safely.",
+          "h1": "Encrypted backups, offsite copies and safe restore",
+          "definition": "Backups and restore in Space Works is an always-on platform duty that makes signed, encrypted archives of the whole deployment and of each space, copies them offsite and restores them with a preview.",
+          "summary": "Backup has no switch: a space cannot opt out of being backed up, and the superadmin's platform key always unlocks every archive. Space Managers see a read-only Last backup line and use data export for their own copy, while the superadmin restores and runs drills.",
+          "items": [
+            "A whole-deployment archive of the database and object files is signed and encrypted to the platform key nightly at 02:00 and on demand.",
+            "Each space also gets a nightly one-space archive, plus a Back up now button for the superadmin.",
+            "Nightly archives keep 7 daily and 4 weekly copies, and every update first takes a pre-update database dump.",
+            "Offsite copies go to any S3-compatible bucket you own, such as R2, B2, S3, Supabase Storage or MinIO, and count only after a read-back and SHA-256 check.",
+            "Verified copies are re-checked every 30 days, and the newest verified copy of each destination is never pruned.",
+            "Restoring one space shows a preview, needs a recent sign-in and the space's slug, and takes a safety backup first.",
+            "Append-only records are never rolled back: the live audit history, payments and newer evidence photos are kept and flagged.",
+            "The server drills one space weekly by restoring it into a throwaway database, and failures email the superadmins."
+          ],
+          "how": [
+            "Nightly archives run automatically; add an offsite destination under Data and recovery and test it.",
+            "Keep the platform key and a copy of the environment file off the server.",
+            "To restore one space, choose it, pick a restore point and read the preview of what is replaced and kept.",
+            "Confirm with a recent sign-in; the Space Managers are told when the restore completes or fails."
+          ],
+          "roles": [
+            {
+              "name": "Platform superadmin",
+              "can": "Takes and restores backups, manages offsite destinations and watches restore drills."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Sees the last backup and requests a readable data export of the space."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Are Space Works backups encrypted?",
+              "a": "Yes. Space Works archives are encrypted to the platform key, and whole-deployment archives are also signed. Keep that key off the server."
+            },
+            {
+              "q": "Can I restore just one space?",
+              "a": "Yes. Space Works restores one space from its own restore points with a preview and a safety backup first, and other spaces are never changed."
+            },
+            {
+              "q": "Where can offsite backups go?",
+              "a": "Any S3-compatible bucket you own, such as Cloudflare R2, Backblaze B2, Amazon S3, Supabase Storage or MinIO elsewhere."
+            }
+          ],
+          "keywords": [
+            "makerspace software backups",
+            "encrypted offsite backups s3",
+            "restore one tenant from backup",
+            "self hosted backup and restore",
+            "disaster recovery for community platform"
+          ],
+          "related": [
+            "move-a-space",
+            "updates",
+            "audit-log"
+          ],
+          "key": "platform.backups",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "move-a-space",
+          "name": "Move a space",
+          "title": "Move a space to another server | Space Works",
+          "description": "Export one space from a Space Works server and import it on another, encrypted to the destination's key, with identities, roles and evidence intact.",
+          "h1": "Move a space to another Space Works server",
+          "definition": "Moving a space is the Space Works tenant migration that exports one space as an encrypted portable archive and imports it on another server, with a preview and checks first.",
+          "summary": "Tenant migration moves one space between servers. The most common case is a space leaving a hosted platform to run on its own server. The space is frozen while the move is prepared, and the archive is encrypted to the destination server's key, so only that server can open it.",
+          "items": [
+            "The Space Manager asks for the move from Backup and restore, and the source superadmin approves it.",
+            "The export is encrypted with the destination's public key and copied with its SHA-256 digest.",
+            "While the move is prepared the space is frozen for writes, and clients receive HTTP 423.",
+            "Every person is created on the target; staff keep their roles, and passwords, authenticators and recovery codes travel.",
+            "Sessions and devices never travel, so everyone signs in again; passkeys travel only when the target answers on the same domain.",
+            "If an email already exists on the destination, the import refuses until a decisions file links that person.",
+            "Integration secrets, wallet credentials, request-rate overrides and hosting settings never travel and are re-entered on the target."
+          ],
+          "how": [
+            "Prepare a destination on the same release or newer with its migration key, and verify a backup of the source.",
+            "Request the move; the source superadmin approves it and exports with the destination key.",
+            "Copy the encrypted file and its digest, and import it on the destination, optionally with a new slug.",
+            "Check members, loans and evidence, re-issue kiosk station links and PINs, then retire the source space."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Requests the move and checks the space on its new server."
+            },
+            {
+              "name": "Platform superadmin",
+              "can": "Approves, exports and imports the space on each server."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can a hosted space move to its own Space Works server?",
+              "a": "Yes. That is the most common Space Works tenant migration: the space is exported encrypted to the new server's key and imported there."
+            },
+            {
+              "q": "Do members need new passwords after a move?",
+              "a": "No. Space Works carries passwords, authenticators and recovery codes, but sessions do not travel, so everyone signs in again."
+            },
+            {
+              "q": "Is a data export the same as moving a space?",
+              "a": "No. A Space Works data export is a readable copy that cannot be restored; moving a space uses the portable tenant archive."
+            }
+          ],
+          "keywords": [
+            "migrate makerspace to own server",
+            "tenant migration self hosted",
+            "export import makerspace data",
+            "leave hosted platform self host",
+            "move community platform data between servers"
+          ],
+          "related": [
+            "backups-and-restore",
+            "many-spaces",
+            "updates"
+          ],
+          "key": "platform.tenant_migration",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "updates",
+          "name": "Updates",
+          "title": "Safe, verified updates from GitHub Releases | Space Works",
+          "description": "Update Space Works from verified GitHub Releases: checksums and a keyless signature, a pre-update backup, readiness checks and automatic image rollback.",
+          "h1": "Update Space Works safely",
+          "definition": "Updating Space Works is a forward-only process that installs a verified GitHub release, backs up the database first and rolls the images back by itself if the new release is not healthy.",
+          "summary": "Updates are designed so preparation is what makes them safe. The updater refuses an older target release and never points an old release at a database a newer one has migrated. You can update from the installer, by hand or through automatic deploys on your own server.",
+          "items": [
+            "Every release publishes the installer, a deploy bundle, release metadata, SHA256SUMS and a keyless cosign signature from the release workflow.",
+            "The installer always checks the bundle against SHA256SUMS and also checks the signature when cosign is installed.",
+            "The updater takes a lock, backs up PostgreSQL, pulls pinned images, runs migrations and orchestration checks and waits for readiness.",
+            "A failed update restarts the previous application images by itself, while forward migrations stay applied and the pre-update dump is kept.",
+            "A downgrade is refused before anything is touched, even with the force option.",
+            "Automatic deploys can run through a GitHub Actions runner on your own server, which updates after each release without changing modules.",
+            "Updates keep your area and module choices, and options let you update images only or change modules only.",
+            "Each release ships exactly two container images, backend and frontend, built for both amd64 and arm64."
+          ],
+          "how": [
+            "Read the upgrade guide for the target release and verify a database and object-storage backup.",
+            "Pause automatic deploys and other writers for the maintenance window.",
+            "Run the installer again and choose Update, or run the update script.",
+            "Check that the readiness endpoint reports ready and spot-check a loan, an event and a receipt."
+          ],
+          "roles": [
+            {
+              "name": "Host operator",
+              "can": "Runs updates, keeps backups and the environment file safe, and sets up automatic deploys."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can I roll back a Space Works update?",
+              "a": "Space Works updates are forward-only. A failed update rolls the images back by itself; going back on purpose means restoring the pre-update dump and deploying the release it came from."
+            },
+            {
+              "q": "How do I know a Space Works release has not been tampered with?",
+              "a": "The installer checks every bundle against the release's SHA256SUMS and, when cosign is installed, verifies its keyless signature before running anything."
+            },
+            {
+              "q": "Can Space Works update itself automatically?",
+              "a": "Yes. A GitHub Actions runner installed on your server can receive a deploy job after each release and run the update without changing modules."
+            }
+          ],
+          "keywords": [
+            "update self hosted makerspace software",
+            "verified release cosign checksum",
+            "safe upgrade with automatic rollback",
+            "github actions auto deploy self hosted",
+            "docker update open source platform"
+          ],
+          "related": [
+            "backups-and-restore",
+            "editions-and-install-profiles",
+            "front-page-and-features"
+          ],
+          "key": "platform.updates",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "editions-and-install-profiles",
+          "name": "Editions and install profiles",
+          "title": "Editions, install profiles and modules | Space Works",
+          "description": "Pick a Space Works edition and install profile, from a minimal core to everything, and switch areas per space later without losing data.",
+          "h1": "Editions, install profiles and module choices",
+          "definition": "Editions and install profiles are the Space Works settings that decide what a server is for and which modules it starts with, before each space switches areas on or off.",
+          "summary": "Space Works is built from modules. An edition answers what the box is for one level above modules, and an install profile picks a starting set. Neither deletes anything: switching off hides an area and keeps its data, and deleting data is always a separate, deliberate superadmin step.",
+          "items": [
+            "Four editions exist: makerspace (the default), events, bookings and organisation, set by SPACEWORKS_EDITION.",
+            "The events and bookings editions hide the loan, scanner and machine surfaces and make their public routes answer 404, without deleting tables or data.",
+            "Profiles range from minimal (6 core modules) through workshop, lending, recommended (the default) and cloud to everything, which installs all modules.",
+            "Events and bookings profiles each install 12 modules, including notifications, email, member accounts, payments and reports.",
+            "Installing without a profile gives the six core modules plus member accounts.",
+            "Setup asks about eight areas (Inventory, Machines and Reports default to yes) and its follow-up questions, and updates keep your choices.",
+            "Switched-off modules answer a typed 404 and keep their data; purging a module's data is superadmin-only, needs the slug typed back and never deletes payment records.",
+            "A deployment that will never use an area can drop its app from the build entirely, with a command that suggests which apps are safe to remove."
+          ],
+          "how": [
+            "Choose an edition and an install profile when you run setup, or let it ask about each area.",
+            "After install, the Space Manager opens Areas and add-ons to turn areas on or off for the space.",
+            "Finer feature switches live under the space's features, each hiding its screens when off.",
+            "Only if data must go, the superadmin purges an uninstalled module separately."
+          ],
+          "roles": [
+            {
+              "name": "Host operator",
+              "can": "Chooses the edition and install profile for the server."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Switches areas and features on or off for their own space."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can I run Space Works just for events?",
+              "a": "Yes. The Space Works events edition hides the loan, scanner and machine surfaces, and the events profile installs events with notifications, email, member accounts, payments and reports."
+            },
+            {
+              "q": "Does switching a module off delete its data?",
+              "a": "No. Switching off in Space Works hides the area and keeps its data. Deleting data is a separate superadmin purge that cannot be undone."
+            },
+            {
+              "q": "Which modules can never be switched off?",
+              "a": "The six core Space Works modules, the hardware-loan spine, cannot be uninstalled; editions can hide them instead."
+            }
+          ],
+          "keywords": [
+            "makerspace software modules",
+            "events only installation profile",
+            "bookings only edition",
+            "modular open source makerspace platform",
+            "turn features on and off per space"
+          ],
+          "related": [
+            "updates",
+            "front-page-and-features",
+            "limits-and-hosting"
+          ],
+          "key": "platform.editions",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "sign-in-and-security",
+          "name": "Sign-in and security",
+          "title": "Sign-in methods, MFA and single sign-on | Space Works",
+          "description": "Space Works offers password, passkey, Google, Apple, GitHub, phone and OIDC single sign-on, requires two-step sign-in for staff and blocks risky sign-ins.",
+          "h1": "Sign-in methods, two-step sign-in and single sign-on",
+          "definition": "Sign-in and security in Space Works is the set of sign-in methods, the two-step sign-in every staff role requires and the protections against risky sign-ins.",
+          "summary": "Space Works has one account per person, and whichever way someone signs in they land in the same account. The platform superadmin decides which methods the whole server offers, because sign-in happens before anyone picks a space. What a person can do depends on their roles, never on how they signed in.",
+          "items": [
+            "Methods include password, email codes, passkeys, Google, Apple, GitHub, phone codes by SMS and your own OIDC identity provider such as Keycloak, Authentik, Azure AD or Okta.",
+            "Every staff role needs an authenticator app or a passkey; new staff get three days to set one up, and members can opt in.",
+            "Each person who enables two-step sign-in gets ten one-time recovery codes to use if they lose their device.",
+            "New passwords can be checked against a list of passwords known from public data breaches.",
+            "A sign-in from a new device and network without two-step sign-in triggers an emailed code, valid for ten minutes with five tries.",
+            "A switch that would strand someone with no way in is refused, and staff always keep password sign-in.",
+            "OIDC providers cannot be deleted once people link to them, only turned off, and linking by verified email is a choice you make.",
+            "Automatic sign-in blocks by address can be listed, lifted or allow-listed from the server."
+          ],
+          "how": [
+            "The superadmin enters provider credentials under Sign-in providers or Single sign-on.",
+            "They choose which methods are on: password, social, phone, self sign-up and passkeys.",
+            "Staff enrol an authenticator or passkey on the Account security page and save recovery codes.",
+            "If someone loses their factor, a manager or superadmin resets it with a recorded reason."
+          ],
+          "roles": [
+            {
+              "name": "Platform superadmin",
+              "can": "Configures sign-in providers and methods for the whole server and recovers locked-out accounts."
+            },
+            {
+              "name": "Staff member",
+              "can": "Enrols a second factor and keeps recovery codes safe."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Is two-step sign-in required in Space Works?",
+              "a": "Yes for staff. Every Space Works staff role needs an authenticator app or passkey after a three-day grace period; for members it is optional."
+            },
+            {
+              "q": "Can Space Works use our university or company login?",
+              "a": "Yes. Space Works supports your own OIDC identity provider, such as Keycloak, Authentik, Azure AD or Okta, configured once for the whole server."
+            },
+            {
+              "q": "What if the only superadmin loses their authenticator?",
+              "a": "A server command discards the lost authenticator so the Space Works superadmin can sign in with a password and enrol again."
+            }
+          ],
+          "keywords": [
+            "makerspace software single sign on",
+            "oidc login keycloak authentik",
+            "passkey login open source",
+            "mfa for staff accounts",
+            "google apple github sign in"
+          ],
+          "related": [
+            "roles-and-permissions",
+            "audit-log",
+            "api-and-webhooks"
+          ],
+          "key": "platform.sign_in",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "front-page-and-features",
+          "name": "Front page and Features page",
+          "title": "Product front page, Features page and help | Space Works",
+          "description": "Every Space Works site opens on a product page and lists every area, module and switch on a Features page built from the app's own catalogue, plus in-app help.",
+          "h1": "The front page, the Features page and in-app help",
+          "definition": "The Space Works front page is the scrolling product page a server shows at its root, and the Features page is a public list of every area, module and feature switch built from the software's own catalogue.",
+          "summary": "A new server explains itself. The front page tells the story of Space Works for visitors, the Features page shows what is actually installed and possible, and the help centre gives each reader the articles that match their role. A space that wants its own home at the root can switch the product page off.",
+          "items": [
+            "The front page is one scrolling story: an opening scene, a sample loan told step by step, the areas, self-hosting, the licence, the docs and common questions.",
+            "It becomes a plain static page for visitors who prefer reduced motion and on narrow screens, and has a calm dark theme.",
+            "The Features page lists every area with its modules, whether each is always on, on in a new setup or off until turned on, and every feature switch.",
+            "Each module has its own page under /features/<module> with its features, reports, analytics, limits and integrations.",
+            "Because it comes from the app's feature catalogue, the Features page cannot drift from the software.",
+            "The help centre at /help shows member and organisation guides to everyone and staff sections that follow the reader's roles, with a Help link on every staff screen.",
+            "With the front page off, the root opens the only public space, or the spaces directory when there are several or none."
+          ],
+          "how": [
+            "Setup asks whether to show the product page at the front page; the default is yes.",
+            "Later, the operator turns it on or off with the apply-settings script, without touching data.",
+            "Visitors open /features, /docs, /spaces and /about whether the front page is on or off.",
+            "Staff follow Help links from any console screen to the matching article."
+          ],
+          "roles": [
+            {
+              "name": "Host operator",
+              "can": "Decides whether the product page shows at the server's root."
+            },
+            {
+              "name": "Visitor",
+              "can": "Reads the product story and the Features page to see what the server offers."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Can I use my own home page instead of the Space Works product page?",
+              "a": "Yes. Turn the front page off with the apply-settings script; the root then opens your space's home page, or the spaces directory if there are several."
+            },
+            {
+              "q": "Is the Space Works Features page accurate?",
+              "a": "Yes. It is built from the app's own feature catalogue, so it lists exactly the areas, modules and switches the software has, with their defaults."
+            },
+            {
+              "q": "Is the help centre a security boundary?",
+              "a": "No. Space Works shows the help articles relevant to a reader's roles, but articles never contain secrets or anything a member must not read."
+            }
+          ],
+          "keywords": [
+            "makerspace software features list",
+            "self hosted platform landing page",
+            "in app help centre for staff",
+            "open source makerspace product page",
+            "feature catalogue per module"
+          ],
+          "related": [
+            "editions-and-install-profiles",
+            "updates",
+            "limits-and-hosting"
+          ],
+          "key": "platform.front_page",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "limits-and-hosting",
+          "name": "Limits and hosting",
+          "title": "Usage limits, managed hosting and requests | Space Works",
+          "description": "Space Works has no limits by default. Set per-space limits, warn at 80 percent, and optionally host other makerspaces with plans, trials and hosting requests.",
+          "h1": "Usage limits, managed hosting and hosting requests",
+          "definition": "Limits and hosting in Space Works is the set of optional per-space quotas a superadmin can set plus the optional capability to host other makerspaces with plans, trials and a public request form.",
+          "summary": "A plain install is never restricted by surprise: every limit is unlimited until the superadmin sets one. Platform owners who want to host spaces for others can turn on Hosting other makerspaces, which adds plans, trials and hosting billing. One install can mix Own spaces with no limits and Hosted spaces on plans.",
+          "items": [
+            "Every countable resource has a limit key, such as members, staff, storage, machines, bookings, shop orders, API clients and messages per channel.",
+            "A limit resolves as the space's override, then its hosted plan, then the platform default, then unlimited.",
+            "Staff see a warning from 80 percent, and at 100 percent only new items are refused with a clear message; existing data is never touched.",
+            "A limit never blocks reading or exporting data, settling or refunding a payment, returning items or a member's privacy request.",
+            "Space Managers see Limits and usage by module, read-only, and area managers see only their own areas' keys.",
+            "Hosted plans bundle limits and allowed modules, and an ended trial makes the space read-only until a plan is chosen.",
+            "Hosting invoices record fee, due date and offline receipt, with optional online payment through the platform's own Stripe or Razorpay keys.",
+            "The public hosting request form verifies the applicant's email, deletes unconfirmed requests after 48 hours and wipes personal details 90 days after a request ends."
+          ],
+          "how": [
+            "The superadmin sets platform defaults or per-space limits, for up to 50 spaces at once.",
+            "Staff are warned as usage nears a limit, and the Space Managers get one notice per crossing.",
+            "To host others, the superadmin turns on Hosting other makerspaces and defines plans.",
+            "Applicants send a hosting request; approving it creates the space, its owner organisation and the invitations in one step, or nothing at all."
+          ],
+          "roles": [
+            {
+              "name": "Platform superadmin",
+              "can": "Sets limits, defines plans, reviews hosting requests and creates hosted spaces."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Reads the space's usage against any limits and plan."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Does Space Works limit my space by default?",
+              "a": "No. Every Space Works limit is unlimited until the superadmin sets one; built-in fair-use values are only suggestions in the console."
+            },
+            {
+              "q": "What happens when a space reaches a limit?",
+              "a": "Space Works refuses only new items at 100 percent with a message naming the limit. Existing data, payments, returns and privacy requests keep working."
+            },
+            {
+              "q": "Can I offer hosted makerspaces to other groups?",
+              "a": "Yes. Turn on Hosting other makerspaces in Space Works to unlock Hosted spaces, plans, trials, hosting billing and the public request form."
+            }
+          ],
+          "keywords": [
+            "makerspace hosting platform",
+            "usage quotas per tenant",
+            "managed hosting plans for community spaces",
+            "host other makerspaces software",
+            "saas plans self hosted platform"
+          ],
+          "related": [
+            "many-spaces",
+            "editions-and-install-profiles",
+            "api-and-webhooks"
+          ],
+          "key": "platform.limits",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "api-and-webhooks",
+          "name": "API and webhooks",
+          "title": "REST API, API clients and webhooks | Space Works",
+          "description": "Integrate with Space Works through a documented REST API with an OpenAPI schema, signed API clients, personal tokens, OAuth app connections and signed webhooks.",
+          "h1": "The REST API, API clients and signed webhooks",
+          "definition": "The Space Works API is a documented HTTP API under /api/v1/ with an OpenAPI schema, used through signed API clients, personal access tokens or OAuth app connections, alongside signed outbound webhooks.",
+          "summary": "Everything the web app does goes through the same API, and every deployment publishes its interactive reference. Four kinds of credential let other systems use it, and none can do more than its owner may do at that moment. For being told about events instead of polling, signed webhooks push notifications to your endpoint.",
+          "items": [
+            "The reference is served on every deployment at /docs/ (Swagger), /redoc/ and /schema/, always matching the running version.",
+            "API clients sign each request with HMAC-SHA256 using X-Client-Id, X-Timestamp and X-Signature headers, plus an optional nonce.",
+            "A peer client of type Another space can read another space's public catalogue, events and stats, and nothing else.",
+            "Personal access tokens carry scopes and an expiry, 90 days by default and at most a year, and are stored only as a digest.",
+            "App connections use OAuth 2.0 and OIDC with the authorisation code flow and required PKCE.",
+            "Rotating a client secret keeps the old one working for 24 hours, and revoking stops it at once.",
+            "Tokens and app connections never reach sign-in, security settings, API clients, backups or superadmin routes, and never read payout details.",
+            "Signed clients are rate limited by tier (30, 120 or 600 requests a minute by default), and lists page at 24 rows or by cursor."
+          ],
+          "how": [
+            "A Space Manager creates an API client or app connection for the space, choosing scopes.",
+            "Copy the secret, shown once, into your system.",
+            "Sign requests or run the OAuth flow, and read the schema at /schema/ for exact shapes.",
+            "Add a signed webhook destination so Space Works tells your system when events happen."
+          ],
+          "roles": [
+            {
+              "name": "Developer",
+              "can": "Builds integrations with API clients, tokens, app connections and webhooks."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Creates clients and app connections for the space and decides their scopes."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Does Space Works have an OpenAPI specification?",
+              "a": "Yes. Every Space Works deployment serves its OpenAPI schema at /schema/, with Swagger at /docs/ and ReDoc at /redoc/."
+            },
+            {
+              "q": "Can an API token do more than the person who made it?",
+              "a": "No. Space Works replays the owner's live permissions on every request, so a credential never exceeds its owner."
+            },
+            {
+              "q": "Will the API change under me?",
+              "a": "Additive changes land in /api/v1/; a breaking change gets a new prefix and the old one is kept for at least one release."
+            }
+          ],
+          "keywords": [
+            "makerspace api rest openapi",
+            "hmac signed api client",
+            "oauth app connection pkce",
+            "personal access tokens api",
+            "webhooks api integration makerspace"
+          ],
+          "related": [
+            "sign-in-and-security",
+            "limits-and-hosting",
+            "many-spaces"
+          ],
+          "key": "platform.api",
+          "default": "core",
+          "depends": []
+        }
+      ]
+    }
+  ]
+}

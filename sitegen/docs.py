@@ -1,0 +1,282 @@
+"""Product docs at /docs/<product>/<page>/, rendered from the Markdown vendored by scripts/sync_docs.py."""
+from html import unescape
+from pathlib import Path, PurePosixPath
+import os
+import re
+import shutil
+import markdown
+from . import blocks as b, schema
+from .content import DOCS, DOCS_LOCK
+from .core import VENDOR, ORG, e, Page
+from .icons import icon
+from .sanitise import clean
+
+PREFIXES = ("frontend/src/help-content/en/", "docs/")
+IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg"}
+SHORT = {"space-works": "Space Works"}
+IN_APP = "in-app:"
+
+
+def matches(path, pattern):
+    return len(PurePosixPath(path).parts) == len(PurePosixPath(pattern).parts) and PurePosixPath(path).match(pattern)
+
+
+def front_matter(text):
+    text = text.replace("\r\n", "\n")
+    meta = {}
+    if text.startswith("---\n"):
+        end = text.find("\n---", 4)
+        if end != -1:
+            for line in text[4:end].splitlines():
+                if ":" in line and not line.startswith(" "):
+                    k, v = line.split(":", 1)
+                    meta[k.strip()] = v.strip().strip('"').strip("'")
+            text = text[end + 4:].lstrip("\n")
+    return meta, text
+
+
+def slug_for(path):
+    if path == "README.md":
+        return "overview"
+    p = path
+    for prefix in PREFIXES:
+        if p.startswith(prefix):
+            p = p[len(prefix):]
+            break
+    p = re.sub(r"\.md$", "", p).replace("/README", "").replace("/index", "-overview")
+    return re.sub(r"[^a-z0-9]+", "-", p.lower()).strip("-") or "overview"
+
+
+def plain(html):
+    return re.sub(r"\s+", " ", unescape(re.sub(r"<[^>]+>", " ", html))).strip()
+
+
+def clip(text, limit=158):
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(",;:")
+    return cut + "…"
+
+
+class Doc:
+    def __init__(self, product, section, path):
+        self.product, self.section, self.path = product, section, path
+        raw = (VENDOR / product["key"] / path).read_text(encoding="utf-8", errors="replace")
+        self.meta, body = front_matter(raw)
+        h1 = re.search(r"^#\s+(.+?)\s*#*\s*$", body, re.M)
+        self.title = self.meta.get("title") or (h1.group(1).strip() if h1 else PurePosixPath(path).stem.replace("-", " ").replace("_", " ").title())
+        self.title = re.sub(r"[`*_]", "", self.title)
+        if path == "README.md":
+            self.title = "Overview"
+        if h1 and h1.start() < 400:
+            body = body[:h1.start()] + body[h1.end():]
+        self.markdown = body
+        self.slug = slug_for(path)
+        self.order = int(self.meta["order"]) if self.meta.get("order", "").isdigit() else 10_000
+
+    @property
+    def href(self):
+        return f"/docs/{self.product['key']}/{self.slug}/"
+
+
+def collect():
+    out = {}
+    for product in DOCS["products"]:
+        base = VENDOR / product["key"]
+        files = sorted(str(p.relative_to(base)).replace(os.sep, "/") for p in base.rglob("*.md"))
+        docs, seen = [], set()
+        for section in product["sections"]:
+            picked = [f for f in files if any(matches(f, w) for w in section["files"]) and f not in seen]
+            ordered = []
+            for pattern in section["files"]:
+                group = [Doc(product, section["title"], f) for f in picked if matches(f, pattern) and f not in seen]
+                group.sort(key=lambda d: (d.order, d.title.lower()))
+                for d in group:
+                    seen.add(d.path)
+                ordered += group
+            docs += ordered
+        slugs = set()
+        for d in docs:
+            base, n = d.slug, 2
+            while d.slug in slugs:
+                d.slug, n = f"{base}-{n}", n + 1
+            slugs.add(d.slug)
+        out[product["key"]] = docs
+    return out
+
+
+def rewrite_links(html, doc, by_path, lock):
+    repo, sha = doc.product["repo"], lock["sha"]
+    here = PurePosixPath(doc.path).parent
+
+    def fix(match):
+        attr, url = match.group(1), match.group(2)
+        if url.startswith("/") and not url.startswith("//"):
+            public = "public" + url.split("#")[0].split("?")[0]
+            if (VENDOR / doc.product["key"] / public).exists():
+                return f'{attr}="/docs-assets/{doc.product["key"]}/{public}"'
+            return f'{attr}="{IN_APP}{url}"'
+        if re.match(r"^(https?:|mailto:|#|//)", url):
+            return match.group(0)
+        target, _, frag = url.partition("#")
+        target = target.split("?")[0]
+        resolved = os.path.normpath(str(here / unescape(target))).replace(os.sep, "/")
+        if resolved.startswith("../") or resolved == "..":
+            return f'{attr}="{ORG}/{repo}"'
+        frag = f"#{frag}" if frag else ""
+        if resolved in by_path:
+            return f'{attr}="{by_path[resolved].href}{frag}"'
+        if PurePosixPath(resolved).suffix.lower() in IMAGE_EXT and (VENDOR / doc.product["key"] / resolved).exists():
+            return f'{attr}="/docs-assets/{doc.product["key"]}/{resolved}"'
+        kind = "blob" if PurePosixPath(resolved).suffix else "tree"
+        return f'{attr}="{ORG}/{repo}/{kind}/{sha}/{resolved}{frag}"'
+    html = re.sub(r'(href|src)="([^"]+)"', fix, html)
+    # Root links inside a product's docs point at that product's own routes; they mean nothing on this site.
+    html = re.sub(r'<a href="' + IN_APP + r'[^"]*"[^>]*>(.*?)</a>', r'<span class="in-app">\1</span>', html, flags=re.S)
+    return re.sub(r'<img [^>]*src="' + IN_APP + r'[^"]*"[^>]*>', "", html)
+
+
+def title_for(doc):
+    short = SHORT.get(doc.product["key"], doc.product["name"].replace("Space Works ", ""))
+    head = re.split(r" [—–-] |: ", doc.title)[0] if len(doc.title) > 44 else doc.title
+    for candidate in (f"{doc.title} | {doc.product['name']} docs", f"{doc.title} · {short} docs", f"{head} · {short} docs", doc.title, head):
+        if len(candidate) <= 60:
+            return candidate
+    return clip(doc.title, 58)
+
+
+def sidebar(product, docs, current=None):
+    groups, out = {}, []
+    for d in docs:
+        groups.setdefault(d.section, []).append(d)
+    for name, items in groups.items():
+        links = "".join(f'<li><a href="{d.href}"{" aria-current=page" if d is current else ""}>{e(d.title)}</a></li>' for d in items)
+        out.append(f'<details class="side-group"{" open" if current is None or current in items else ""}><summary>{e(name)}</summary><ul>{links}</ul></details>')
+    return (f'<nav class="docs-side" aria-label="{e(product["name"])} docs"><a class="side-home" href="/docs/{product["key"]}/">{e(product["name"])}</a>'
+            + "".join(out) + '<a class="side-all" href="/docs/">All docs</a></nav>')
+
+
+MOVED = [(re.compile(r"github\.com/SpaceWorks-HQ/", re.I), "github.com/SpaceWorks-Labs/"),
+         (re.compile(r"https?://spaceworks-labs\.github\.io/SpaceWorks-Design(?:-System)?/?"), "https://system.spaceworkslabs.tech/"),
+         (re.compile(r"spaceworks-labs\.github\.io/SpaceWorks-Design(?:-System)?/?"), "system.spaceworkslabs.tech")]
+
+
+def moved(text):
+    """The organisation moved from SpaceWorks-HQ and the design site to its own host; point old links at the new homes."""
+    for pattern, new in MOVED:
+        text = pattern.sub(new, text)
+    return text
+
+
+def doc_page(doc, docs, by_path):
+    lock = DOCS_LOCK[doc.product["key"]]
+    md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "attr_list", "sane_lists"],
+                           extension_configs={"toc": {"toc_depth": "2-3"}})
+    html = rewrite_links(clean(md.convert(moved(doc.markdown))), doc, by_path, lock)
+    html = html.replace("<table>", '<div class="table-wrap"><table class="table">').replace("</table>", "</table></div>")
+    toc = "".join(f'<li><a href="#{t["id"]}">{e(plain(t["name"]))}</a></li>' for t in md.toc_tokens for t in [t] + t.get("children", []))
+    first = re.search(r"<p>(.*?)</p>", html, re.S)
+    desc = doc.meta.get("summary") or (plain(first.group(1)) if first else "")
+    desc = clip(desc or f"{doc.title}: {doc.product['name']} documentation.")
+    if len(desc) < 70:
+        desc = clip(f"{desc} Part of the {doc.product['name']} documentation, {doc.section.lower()}.")
+    source = f"{ORG}/{doc.product['repo']}/blob/{lock['sha']}/{doc.path}"
+    idx = docs.index(doc)
+    nav = "".join(f'<a class="pager-{k}" href="{d.href}"><span>{label}</span>{e(d.title)}</a>' for k, label, d in
+                  (("prev", "Previous", docs[idx - 1] if idx else None), ("next", "Next", docs[idx + 1] if idx + 1 < len(docs) else None)) if d)
+    body = f'''<div class="wrap docs-layout">
+  {sidebar(doc.product, docs, doc)}
+  <article class="docs-article">
+    <p class="eyebrow">{e(doc.product["name"])} · {e(doc.section)}</p>
+    <h1 id="page-title">{e(doc.title)}</h1>
+    <div class="prose">{html}</div>
+    <p class="doc-source">From <a href="{source}">{e(doc.product["repo"])}/{e(doc.path)}</a> at {lock["sha"][:7]}, updated {lock["date"]}. {f'<a href="{ORG}/{doc.product["repo"]}/edit/{lock["ref"]}/{doc.path}">Suggest a change{icon("arrow-up-right", 16)}</a>'}</p>
+    <nav class="pager" aria-label="Docs pages">{nav}</nav>
+  </article>
+  {f'<aside class="docs-toc" aria-label="On this page"><p class="small-title">On this page</p><ul>{toc}</ul></aside>' if toc else ""}
+</div>'''
+    page = Page(path=doc.href.lstrip("/"), title=title_for(doc), description=desc, body=body, lastmod=lock["date"],
+                crumbs=[("Docs", "docs/"), (doc.product["name"], f"docs/{doc.product['key']}/"), (doc.title, doc.href.lstrip("/"))],
+                body_class="docs", og_type="article")
+    page.graph = [schema.article(page, doc.title, doc.section, source, lock["date"])]
+    page.search = {"t": doc.title, "u": doc.href, "p": doc.product["name"], "s": doc.section, "d": desc}
+    return page
+
+
+def summary(d):
+    return f"<p>{e(d.meta['summary'])}</p>" if d.meta.get("summary") else ""
+
+
+def product_index(product, docs):
+    groups = {}
+    for d in docs:
+        groups.setdefault(d.section, []).append(d)
+    secs = "".join(f'<section class="docs-group" aria-labelledby="g-{i}"><h2 id="g-{i}">{e(name)}</h2><ul class="doc-list">'
+                   + "".join(f'<li><a href="{d.href}">{e(d.title)}</a>{summary(d)}</li>' for d in items)
+                   + "</ul></section>" for i, (name, items) in enumerate(groups.items()))
+    lock = DOCS_LOCK[product["key"]]
+    body = f'''<div class="wrap docs-layout docs-layout-index">{sidebar(product, docs)}
+  <div class="docs-article"><p class="eyebrow">Documentation</p><h1 id="page-title">{e(product["name"])} docs</h1>
+    <p class="lead">{e(product["intro"])}</p><p class="note">{len(docs)} pages from <a href="{ORG}/{product["repo"]}">{e(product["repo"])}</a> at {lock["sha"][:7]}, updated {lock["date"]}.</p>{secs}</div></div>'''
+    title = f"{product['name']} documentation"
+    page = Page(path=f"docs/{product['key']}/", title=title if len(title) > 30 else f"{title} and guides", description=clip(f"{product['intro']} {len(docs)} pages, updated {lock['date']}."),
+                body=body, crumbs=[("Docs", "docs/"), (product["name"], f"docs/{product['key']}/")], body_class="docs", lastmod=lock["date"])
+    page.graph = [schema.item_list(page.url + "#pages", f"{product['name']} docs", [(d.title, d.href.lstrip("/")) for d in docs])]
+    return page
+
+
+def hub_page(collected):
+    cards = b.cards([{"href": f"/docs/{p['key']}/", "title": p["name"], "text": p["intro"], "meta": f"{len(collected[p['key']])} pages"} for p in DOCS["products"]], "cards-3")
+    search = f'''<form class="docs-search" role="search" data-docs-search action="/docs/">
+  <label for="docs-q" class="sr-only">Search the docs</label>{icon("search", 20)}<input id="docs-q" type="search" placeholder="Search every guide, for example shelf pointer" autocomplete="off" data-docs-input>
+</form><ul class="search-results" data-docs-results aria-live="polite"></ul>'''
+    total = sum(len(v) for v in collected.values())
+    body = (b.hero("Space Works documentation", f"Every guide for the Space Works platform, the six standalone apps and the mobile apps, {total} pages in one place.",
+                   eyebrow="Docs", para="Docs are built from each repository at a pinned commit, so what you read matches the code.")
+            + f'<section class="section section-tight"><div class="wrap">{search}</div></section>'
+            + b.section("products", "Choose a product", cards, eyebrow="By product"))
+    page = Page(path="docs/", title="Space Works docs: guides for every product",
+                description=f"Search {total} Space Works guides: getting started, modules, how-to guides, role manuals, self-hosting and APIs for the platform and every app.",
+                body=body, crumbs=[("Docs", "docs/")], scripts=["/assets/docs-search.js"], styles=["/assets/box-open.css"])
+    return page
+
+
+def all_pages():
+    collected = collect()
+    pages = [hub_page(collected)]
+    for product in DOCS["products"]:
+        docs = collected[product["key"]]
+        by_path = {d.path: d for d in docs}
+        pages.append(product_index(product, docs))
+        pages += [doc_page(d, docs, by_path) for d in docs]
+    counts = {}
+    for page in pages:
+        counts[page.title] = counts.get(page.title, 0) + 1
+    for page in pages:
+        if counts[page.title] > 1 and hasattr(page, "search"):
+            s = page.search
+            for candidate in (f"{s['t']}: {s['s']} | {s['p']}", f"{s['t']} · {s['s']}", f"{s['t']} ({s['s']})"):
+                if len(candidate) <= 60:
+                    page.title = candidate
+                    break
+            else:
+                page.title = clip(f"{s['t']} · {s['s']}", 58)
+    for field in ("title", "description"):
+        seen = {}
+        for page in pages:
+            value = getattr(page, field)
+            if value in seen and hasattr(page, "search"):
+                tail = page.path.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
+                setattr(page, field, (value[:44].rstrip() + f" ({tail})") if field == "title" else f"{clip(value.rstrip('…'), 110)} ({page.search['p']}: {tail})")
+            seen[getattr(page, field)] = page
+    return pages
+
+
+def copy_images(out: Path):
+    for product in DOCS["products"]:
+        base = VENDOR / product["key"]
+        for f in base.rglob("*"):
+            if f.suffix.lower() in IMAGE_EXT:
+                target = out / "docs-assets" / product["key"] / f.relative_to(base)
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(f, target)

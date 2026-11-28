@@ -1,0 +1,647 @@
+{
+  "slug": "organization",
+  "short": "Organization",
+  "name": "Space Works Organization",
+  "repo": "SpaceWorks-Organization",
+  "category": "Membership management software for clubs and associations",
+  "card": "Membership software for clubs, associations, alumni bodies and federations: plans, fees, GST receipts, cards and renewals.",
+  "title": "Membership software for associations | Space Works",
+  "description": "Space Works Organization is free, open-source membership software for clubs and associations: join forms, fees, GST receipts, member cards and renewals.",
+  "h1": "Space Works Organization: membership software for associations",
+  "definition": "Space Works Organization is free, open-source, self-hosted membership software for clubs, associations, alumni bodies and federations that handles plans, join applications, fees, GST-correct receipts, member cards, certificates and renewals in one app.",
+  "summary": "Space Works Organization is built for the secretaries and treasurers who keep a member register by hand today, with spreadsheets, UPI screenshots and receipt books. Organisations publish plans, take join applications, approve members, collect fees online or in hand, issue GST-correct receipts and member cards anyone can verify with a scan, and chase renewals on every channel members use. It is built for Indian organisations first, with the April to March year, GST and UPI included. One installation hosts many organisations, each with its own plans, members, money and pages, fully isolated from the others. Money is never edited, only reversed: receipt numbers are gapless and corrections are credit notes.",
+  "audience": [
+    "clubs",
+    "associations and societies",
+    "alumni bodies",
+    "federations with regions and chapters",
+    "professional associations",
+    "makerspaces and communities",
+    "platform operators hosting many organisations"
+  ],
+  "status": "In development",
+  "version": "0.11.0",
+  "released": "2026-11-21",
+  "stack": "Next.js 16, React 19 and TypeScript on PostgreSQL 16 through Prisma 6, with Redis 7, BullMQ or Inngest background jobs, S3-compatible storage and a SQL outbox for email and messages.",
+  "license": "AGPL-3.0-or-later",
+  "install": "curl -fsSL https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks-Organization/main/install.sh | bash",
+  "render": "https://render.com/deploy?repo=https://github.com/SpaceWorks-Labs/SpaceWorks-Organization",
+  "requirements": "A 64-bit Linux server (or macOS or Windows with Docker Desktop) with at least 8 GiB free disk, an SMTP relay or email service, and a domain with ports 80 and 443 open for HTTPS.",
+  "relationship": "Space Works Organization is a standalone app with its own installation and its own PostgreSQL database, and one installation can host many organisations. It has no public REST API yet; it connects outward through payment, email, SMS and chat providers and signed team webhooks, and it is part of the Space Works family, sharing the hub's design system, installer and release pipeline.",
+  "roles": [
+    {
+      "name": "Super admin",
+      "can": "Runs the platform, reviews organisations, configures sign-in and channels, and reads aggregate platform analytics."
+    },
+    {
+      "name": "Owner",
+      "can": "Holds every permission in an organisation and approves card and certificate designs."
+    },
+    {
+      "name": "Manager",
+      "can": "Manages plans, members, approvals, cards, payments and settings."
+    },
+    {
+      "name": "Treasurer",
+      "can": "Handles payments, receipts, refunds and finance reports, and reads members."
+    },
+    {
+      "name": "Viewer",
+      "can": "Reads members and membership reports with contact details hidden."
+    },
+    {
+      "name": "Member",
+      "can": "Joins, pays, renews and downloads cards, certificates and receipts from the member portal."
+    }
+  ],
+  "public_urls": [
+    {
+      "path": "/o/<slug>",
+      "what": "The organisation's public page with its plans and join buttons."
+    },
+    {
+      "path": "/o/<slug>/join/<plan>",
+      "what": "The join form for one membership plan."
+    },
+    {
+      "path": "/o/<slug>/a/<CODE>",
+      "what": "A unit's own public page with its plans, numbers and contact details."
+    },
+    {
+      "path": "/verify/<token>",
+      "what": "The check page a member card's QR code opens."
+    },
+    {
+      "path": "/verify/certificate/<token>",
+      "what": "The public check page for a certificate."
+    },
+    {
+      "path": "/pay/<token>",
+      "what": "A signed pay link for one membership, used when member accounts are off."
+    },
+    {
+      "path": "/docs",
+      "what": "In-app documentation with quickstarts, role manuals and hosting guides."
+    }
+  ],
+  "integrations": [
+    {
+      "group": "Payments",
+      "items": [
+        "Razorpay",
+        "Stripe",
+        "UPI QR",
+        "Bank transfer",
+        "Cash and cheque"
+      ]
+    },
+    {
+      "group": "Email",
+      "items": [
+        "SMTP",
+        "Amazon SES",
+        "Resend",
+        "Postmark"
+      ]
+    },
+    {
+      "group": "SMS",
+      "items": [
+        "Twilio",
+        "MSG91"
+      ]
+    },
+    {
+      "group": "Member and team chat",
+      "items": [
+        "WhatsApp",
+        "Telegram",
+        "Slack",
+        "Discord",
+        "Mattermost",
+        "Signed webhooks"
+      ]
+    },
+    {
+      "group": "Sign-in",
+      "items": [
+        "Passkeys",
+        "Phone codes",
+        "Google",
+        "Apple",
+        "GitHub",
+        "OpenID Connect",
+        "SAML 2.0",
+        "Supabase Auth",
+        "Firebase Auth"
+      ]
+    },
+    {
+      "group": "Background jobs",
+      "items": [
+        "BullMQ with Redis",
+        "Inngest",
+        "Cloudflare Worker cron"
+      ]
+    },
+    {
+      "group": "Storage",
+      "items": [
+        "Silo",
+        "Cloudflare R2",
+        "S3-compatible buckets"
+      ]
+    },
+    {
+      "group": "Web analytics",
+      "items": [
+        "Plausible",
+        "Umami",
+        "GA4",
+        "PostHog",
+        "Clarity",
+        "Sentry",
+        "Mixpanel",
+        "Firebase Analytics"
+      ]
+    },
+    {
+      "group": "Import",
+      "items": [
+        "CSV",
+        "Google Sheets"
+      ]
+    }
+  ],
+  "api": null,
+  "hardware": [],
+  "features": [
+    {
+      "slug": "plans-and-join-forms",
+      "name": "Plans and join forms",
+      "title": "Membership plans and join forms | Space Works",
+      "description": "Publish free or paid membership plans with their own join forms, questions, approval rules and invitations in Space Works Organization.",
+      "h1": "Membership plans and join forms for clubs and associations",
+      "definition": "Plans and join forms in Space Works Organization is the part of the app where an organisation defines what people can join, what it costs, how long it lasts and what each plan's join form asks.",
+      "summary": "Each plan sets its price, length, payment mode and who may join, and gets its own public join page. The join form asks only what that plan needs, from a photo to a question shown only after a matching answer. Secretaries stop chasing missing details, and applicants see one clear way to join.",
+      "items": [
+        "Plans run for the financial year, a fixed number of months, until a set date such as a season, or for a lifetime with no renewals.",
+        "Each plan is free, paid online or in hand, or paid in hand only, with a joining fee and a separate renewal price if you need one.",
+        "Joining can be open to all, apply and approve, invite only or closed, while existing members on a closed plan can still renew.",
+        "Join forms hold up to 40 questions per plan, including choose several, dates, numbers, grouping choices and section headings.",
+        "Questions can be required, kept for managers only, or shown only when an earlier question is answered a certain way.",
+        "A photo, phone and state can each be off, optional or required, and an under-18 option collects a parent or guardian's details and consent.",
+        "Invitations go to one email address or as a shared link with a number of uses, optionally tied to a unit, and expire after 30 days."
+      ],
+      "how": [
+        "Open Membership plans, choose New plan and fill in the price, length, payment mode and how people join.",
+        "Add join-form questions on the plan's page and save them.",
+        "Share the plan's join link at /o/<slug>/join/<plan>, or show the plan on your public page.",
+        "People sign in with a verified email, choose their unit if needed and answer the form.",
+        "Apply and approve plans wait in the approval queue, where staff verify or decline each person."
+      ],
+      "faqs": [
+        {
+          "q": "Can a membership plan be free in Space Works Organization?",
+          "a": "Yes. A free plan in Space Works Organization has no payment step, writes no payment and uses no receipt number; the membership starts at once or after approval if the plan needs it."
+        },
+        {
+          "q": "What happens to answers when I change a join-form question?",
+          "a": "Space Works Organization keeps answers already given on each member under the question's key, so removing or changing a question never deletes past answers."
+        }
+      ],
+      "keywords": [
+        "membership plan software",
+        "online membership join form",
+        "club membership application form",
+        "association member registration software",
+        "membership approval workflow"
+      ],
+      "related": [
+        "members-units-and-groupings",
+        "payments-and-gst-receipts",
+        "public-pages"
+      ]
+    },
+    {
+      "slug": "members-units-and-groupings",
+      "name": "Members, units and groupings",
+      "title": "Member register, units and groupings | Space Works",
+      "description": "Keep one member register, divide it into regions and chapters, add groupings like profession or batch, and build smart groups in Space Works Organization.",
+      "h1": "A member register with units, groupings and smart groups",
+      "definition": "Members, units and groupings in Space Works Organization is the member register plus the two ways to divide it: units for a regional or chapter structure, and groupings for any other dimension such as profession or batch.",
+      "summary": "The register shows who is active, waiting, in grace or lapsed, with search, filters, bulk approvals and imports. Units give federations and alumni bodies a tree of up to four levels, and groupings cover everything else. Staff can be limited to a unit or a grouping value, so a chapter committee sees only its own members.",
+      "items": [
+        "Import members from CSV or Google Sheets, approve in bulk and export the full register.",
+        "Units go up to four levels deep, such as State, District and Chapter, with up to 2,000 units per organisation.",
+        "Each unit has its own code, join links, offline payment instructions and email, phone and website for card backs and its public page.",
+        "An organisation can create up to 30 groupings, each a list or a tree up to six levels deep, with one or several values per member.",
+        "Smart groups combine conditions on plan, status, unit, grouping, answers, dates and age with all, any or none, and are always worked out fresh.",
+        "Smart groups filter the members list, exports and card downloads, and decide who may renew a plan.",
+        "A background sweep moves memberships through grace and lapse every minute and writes a status event for each change."
+      ],
+      "how": [
+        "Name your levels under Settings, Units and roles, starting from a template or your own names.",
+        "Add units and codes, then share each unit's join link so people land in the right place.",
+        "Create groupings under Settings, Groupings, and add a Grouping question to a plan's join form.",
+        "Invite staff with a role limited to a unit or a grouping value; they see and act only inside that reach."
+      ],
+      "faqs": [
+        {
+          "q": "What is the difference between units and groupings in Space Works Organization?",
+          "a": "In Space Works Organization, units are the structure an organisation is run through, such as regions and chapters, while groupings describe members in other ways, such as profession or interests. Both can limit what a member of staff sees."
+        },
+        {
+          "q": "Can I import an existing member list into Space Works Organization?",
+          "a": "Yes. Space Works Organization imports members from CSV or Google Sheets, and the preview flags any cell that does not match before anything is written."
+        }
+      ],
+      "keywords": [
+        "member database software for associations",
+        "chapter management software",
+        "alumni association member register",
+        "federation membership management",
+        "membership segmentation smart groups"
+      ],
+      "related": [
+        "plans-and-join-forms",
+        "messaging-and-reports",
+        "member-cards"
+      ]
+    },
+    {
+      "slug": "payments-and-gst-receipts",
+      "name": "Payments and GST receipts",
+      "title": "Membership payments and GST receipts | Space Works",
+      "description": "Collect fees by Razorpay, Stripe, UPI, bank transfer or cash and issue gapless GST tax invoices, receipts and credit notes in Space Works Organization.",
+      "h1": "Membership fee collection with GST-correct receipts",
+      "definition": "Payments and GST receipts in Space Works Organization is the money side of membership: fees collected online or in hand, with gapless receipt numbers, GST tax invoices, credit notes and a receipts and payments account.",
+      "summary": "Treasurers collect fees through the organisation's own Razorpay or Stripe account, or record UPI, bank transfer, cash and cheque payments. Every paid payment gets a document numbered without gaps per financial year, and paid rows are never edited, only reversed with a credit note. It replaces receipt books and UPI screenshots with records the committee and the accountant can trust.",
+      "items": [
+        "Money goes straight to the organisation's own Razorpay or Stripe account, and test keys put the gateway in a clearly marked test mode.",
+        "Members can pay by UPI with a QR code for the exact amount, then press I've paid with their reference for staff to confirm.",
+        "An optional maker-checker rule means one person records an offline payment and a different member of staff confirms it.",
+        "Indian GST mode issues tax invoices with CGST and SGST or IGST, bills of supply under the composition scheme, and a default SAC of 999599.",
+        "Receipt numbers are gapless per organisation per financial year, April to March by default, with a separate series for credit notes.",
+        "Refunds issue credit notes with the tax shared over the original lines, and a refund policy can let members request one from their account.",
+        "An accounts ledger records other income and expenses and produces a receipts and payments account per currency and year."
+      ],
+      "how": [
+        "Choose Razorpay, Stripe or offline only, and set the tax mode under Settings, Payments and tax.",
+        "Members pay from the pay page or an emailed pay link, or staff record money received in hand.",
+        "The receipt number is given the moment a payment is paid or confirmed, and the PDF is attached to the payment email.",
+        "Mistakes are reversed with a refund and a credit note, never by editing the paid record."
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works Organization take a cut of membership fees?",
+          "a": "No. Space Works Organization sends online payments straight to the organisation's own Razorpay or Stripe account, and offline payments never touch a gateway at all."
+        },
+        {
+          "q": "Can I correct a receipt after it is issued in Space Works Organization?",
+          "a": "Not by editing it. Space Works Organization keeps paid rows immutable and reverses mistakes with a refund, which issues a credit note so every column still adds up."
+        }
+      ],
+      "keywords": [
+        "gst receipt software for associations",
+        "membership fee collection razorpay",
+        "upi membership payments",
+        "club receipt book software",
+        "gapless receipt numbering"
+      ],
+      "related": [
+        "plans-and-join-forms",
+        "member-portal",
+        "messaging-and-reports"
+      ]
+    },
+    {
+      "slug": "member-cards",
+      "name": "Member cards",
+      "title": "Digital member cards with QR verification | Space Works",
+      "description": "Design member cards in a Canva-style editor and issue one live card per member that anyone can verify with a QR scan in Space Works Organization.",
+      "h1": "Digital member cards with a verify QR code",
+      "definition": "Member cards in Space Works Organization are live digital and printable cards, one per member and plan, drawn from an owner-approved design and carrying a QR code that shows whether the membership is valid right now.",
+      "summary": "A card is issued when a membership first becomes active and keeps working across renewals, because its QR code always shows the membership as it is today. Staff design the front and back in a Canva-style editor, and the owner approves each design before members see it. Anyone who scans a card sees Valid, Expired, Revoked or Replaced.",
+      "items": [
+        "The QR code opens a check page at /verify/<token>; staff of the organisation who scan it also see the member.",
+        "Reissuing a card revokes the old one, so an old QR shows Card replaced.",
+        "The editor adds shapes, bands, badges, icons, a QR code, a barcode of the card number and photo frames, with snapping, rulers and groups.",
+        "A brand kit, a logo maker, your own templates and 30 saved versions per design keep cards consistent.",
+        "Designs exist for the organisation, a plan, a member role or an area, and a card uses the most specific one that applies.",
+        "Card numbers follow a pattern with a running sequence and can print unit codes; numbers already issued never change.",
+        "Card text is shaped for extended Latin, the rupee sign, Malayalam and Devanagari.",
+        "Bulk downloads give A4 print sheets or a ZIP of PDFs, and members download their own cards as PDF or PNG."
+      ],
+      "how": [
+        "Open Settings, Cards and start from a template or one of your own.",
+        "Edit the front and back, then preview the card with a real member from your units.",
+        "Save the draft; the owner approves it and it becomes the live design.",
+        "Members see their card in their account, and anyone can check it by scanning the QR code."
+      ],
+      "roles": [
+        {
+          "name": "Owner",
+          "can": "Approves every card design before it goes live."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do member cards in Space Works Organization need reissuing every year?",
+          "a": "No. A card in Space Works Organization stays the same across renewals and reinstatements, because its QR code always shows the membership's current status."
+        },
+        {
+          "q": "Can a chapter have its own card design in Space Works Organization?",
+          "a": "Yes. Any unit in Space Works Organization can have its own card design, card number series and contact details on the card back, approved by the owner like any other design."
+        }
+      ],
+      "keywords": [
+        "digital membership card software",
+        "member id card designer",
+        "qr code membership verification",
+        "printable member cards",
+        "membership card generator for clubs"
+      ],
+      "related": [
+        "certificates",
+        "member-portal",
+        "members-units-and-groupings"
+      ]
+    },
+    {
+      "slug": "certificates",
+      "name": "Certificates",
+      "title": "Numbered certificates with QR checks | Space Works",
+      "description": "Design, approve and issue numbered certificates to members, plans or smart groups, each with a QR code to a public check page, in Space Works Organization.",
+      "h1": "Numbered member certificates with a public QR check",
+      "definition": "Certificates in Space Works Organization are numbered one-page documents, designed in the card editor's layers and approved by the owner, issued to members with a QR code that opens a public page saying whether each certificate is genuine and still valid.",
+      "summary": "Organisations issue certificates of membership, appreciation or course completion without a separate design tool. Staff design an A4 or US Letter page, the owner approves it, and certificates go to chosen members, a whole plan or a smart group. A certificate that should no longer count is revoked with a reason and its check page says so.",
+      "items": [
+        "Pages are A4 or US Letter, landscape or portrait, with Classic border, Modern band and Minimal starting layouts and a background picture.",
+        "Placeholders print the member's name and number, the certificate number, title, reason, date, plan, unit and organisation details.",
+        "Each design has its own number series using the card pattern tokens, and a pattern with the year restarts each year.",
+        "One issue request covers up to 200 members and is refused rather than cut short when more match.",
+        "A member who already holds a valid certificate of the same design and title is skipped.",
+        "Staff email each member the PDF, download PDF or PNG, or take a batch as a ZIP of PDFs or one combined PDF.",
+        "The public check page shows the holder's name only while the certificate is valid, and never the reason.",
+        "Members see their certificates at /account/certificates when member accounts are switched on."
+      ],
+      "how": [
+        "Open Certificates, choose New design and pick a page size, orientation and layout.",
+        "Add text, pictures, shapes and a QR code as layers; changes autosave as a draft.",
+        "The owner selects Approve and publish, which makes the draft the live design.",
+        "Issue the certificate to chosen members, a plan or a smart group, with an optional title and reason."
+      ],
+      "roles": [
+        {
+          "name": "Owner",
+          "can": "Approves certificate designs before anything is issued from them."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How does someone check a Space Works Organization certificate is real?",
+          "a": "They scan its QR code, which opens a public check page in Space Works Organization showing whether it is valid or revoked, its title, number and date, and the holder's name while it is valid."
+        },
+        {
+          "q": "Are certificates stored as files in Space Works Organization?",
+          "a": "No. Space Works Organization draws each certificate on demand from the live design and the stored details, so an approved design change restyles certificates already issued."
+        }
+      ],
+      "keywords": [
+        "certificate generator for associations",
+        "bulk certificate issuing software",
+        "qr verified certificates",
+        "certificate of appreciation maker for clubs",
+        "membership certificate software"
+      ],
+      "related": [
+        "member-cards",
+        "member-portal",
+        "members-units-and-groupings"
+      ]
+    },
+    {
+      "slug": "member-portal",
+      "name": "Member portal",
+      "title": "Member portal for renewals and receipts | Space Works",
+      "description": "Members sign in once to see every organisation they belong to, pay and renew, download cards and receipts, and manage their data in Space Works Organization.",
+      "h1": "A member portal for renewals, receipts and cards",
+      "definition": "The member portal in Space Works Organization is the Account area where a member signs in once and sees every organisation they belong to, with their memberships, cards, certificates, receipts and privacy controls.",
+      "summary": "Members find their own records by their verified email address, so nobody reaches a record by guessing an id. From one account they pay what is due, renew, update their details and download receipts and cards, across every organisation on the platform. Organisations that prefer not to use member accounts can switch them off and email a secure pay link instead.",
+      "items": [
+        "Tabs cover Memberships, Payments and receipts, Profile, Data and privacy, Organisations, Notifications and Security.",
+        "Buttons appear only when they apply: Pay now, Renew or Rejoin, Cancel renewal, Withdraw application and Leave.",
+        "Renewing can ask the member to confirm their answers or add a current photo, as the plan's renewal rules require.",
+        "Members change their name, phone, state, guardian details and public answers, while email, unit and managers-only answers stay with the organisation.",
+        "Download your data gives everything as JSON or memberships as CSV, up to five downloads an hour.",
+        "Members can withdraw consent, and ask an organisation to erase their details, which staff approve or decline with a note.",
+        "Cancel and request a refund appears where the organisation's refund policy allows it.",
+        "Members link SMS, WhatsApp, Telegram, Slack, Discord or Mattermost under Notifications and choose which organisations may use them."
+      ],
+      "how": [
+        "A member signs in and verifies their email address.",
+        "Their records in every organisation that holds that email are found and linked to the account.",
+        "They open an organisation's page to pay, renew, update details or download cards and receipts.",
+        "Privacy requests such as erasure go to that organisation's staff, who decide and reply by email."
+      ],
+      "faqs": [
+        {
+          "q": "Can one person belong to several organisations in Space Works Organization?",
+          "a": "Yes. One account in Space Works Organization sees its memberships in every organisation that has member accounts switched on, including ones since suspended or archived."
+        },
+        {
+          "q": "What does erasure remove in Space Works Organization?",
+          "a": "Approving an erasure in Space Works Organization anonymises the person in that organisation: name, email, phone, photo, answers and notes are cleared, while the member number, history and money records are kept so accounts still add up."
+        }
+      ],
+      "keywords": [
+        "member self service portal",
+        "online membership renewal portal",
+        "member login for associations",
+        "download membership receipt online",
+        "club member account area"
+      ],
+      "related": [
+        "payments-and-gst-receipts",
+        "member-cards",
+        "sign-in-options"
+      ]
+    },
+    {
+      "slug": "public-pages",
+      "name": "Public pages",
+      "title": "Visual page builder for organisations | Space Works",
+      "description": "Build your organisation's public page in a live visual editor with 28 block types, autosaved drafts, version history and a page for every area.",
+      "h1": "A visual page builder for your organisation's public page",
+      "definition": "Public pages in Space Works Organization are the organisation's own website page at /o/<slug>, built in a live visual editor from 28 block types, with a matching page generated for every unit.",
+      "summary": "Committees build a page that shows their plans, numbers and people without a separate website tool. The editor draws the page as visitors see it, so you click text to change it, drag sections into order and preview in light or dark at desktop, tablet or phone width. Publishing updates the organisation's page and every area page together.",
+      "items": [
+        "Twenty-eight block types include hero, call to action, membership plans, live numbers, areas directory, columns, committee, testimonials, timeline and video.",
+        "Live numbers count from your members, such as total members, joined this year, growth and members by area, plan or grouping.",
+        "Drafts autosave about a second after your last change, and visitors never see a draft.",
+        "The last 20 published versions are kept and can be previewed and restored to the draft.",
+        "Templates for a club, alumni association, professional association, makerspace or community, sports club and cultural society fill a draft to rewrite.",
+        "Every unit gets a page at /o/<slug>/a/<CODE> with its own plans, numbers, contact details and join buttons that carry its code.",
+        "Area pages are listed in the sitemap for listed organisations with a published page.",
+        "Undo and redo, keyboard reordering with Alt and the arrow keys, and a phone settings sheet make the editor usable on any screen."
+      ],
+      "how": [
+        "Open Settings, Public page and start from a template or the starter page.",
+        "Click a section or its text to change it, and add blocks from the searchable library.",
+        "Check the draft in light and dark at each preview width.",
+        "Select Publish; the page goes live at /o/<slug> and on every area page at once."
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works Organization give each chapter its own web page?",
+          "a": "Yes. Every active unit in Space Works Organization has a page at /o/<slug>/a/<CODE>, built from the organisation's published page and scoped to that unit's plans, numbers and contacts."
+        },
+        {
+          "q": "Can two people edit the public page at once in Space Works Organization?",
+          "a": "They can, but autosave in Space Works Organization is last write wins, so two people editing the same draft at once can overwrite each other."
+        }
+      ],
+      "keywords": [
+        "website builder for associations",
+        "club landing page builder",
+        "membership organisation website",
+        "chapter pages for federations",
+        "no code page editor for clubs"
+      ],
+      "related": [
+        "plans-and-join-forms",
+        "members-units-and-groupings",
+        "messaging-and-reports"
+      ]
+    },
+    {
+      "slug": "messaging-and-reports",
+      "name": "Messaging and reports",
+      "title": "Member reminders and membership reports | Space Works",
+      "description": "Send renewal reminders by email, SMS, WhatsApp, Telegram, Slack, Discord or Mattermost and read renewal, money and GST reports in Space Works Organization.",
+      "h1": "Renewal reminders on every channel, and reports for the committee",
+      "definition": "Messaging and reports in Space Works Organization covers member messages on email, SMS and chat apps, team chat alerts for staff, and reports on membership, renewals, money and GST for each organisation and unit.",
+      "summary": "Renewal reminders, receipts and notices reach each member once, on the first channel they have linked and agreed to, with the others as fallback. Staff get short alerts in their own chat channels. The committee reads the year at a glance, with every figure drilling down to the exact members it counted.",
+      "items": [
+        "Member email goes through the organisation's own SMTP, Amazon SES, Resend or Postmark account, or the platform's address in the organisation's name.",
+        "Member messages also go by SMS through Twilio or MSG91, WhatsApp approved templates, Telegram, Slack, Discord or Mattermost.",
+        "Eighteen message kinds, from application received to certificate issued, each have the organisation's own wording and an SMS version.",
+        "Quiet hours hold texts and chat messages overnight, and every text and chat message ends with a stop link.",
+        "Up to ten team chat channels per organisation receive alerts such as new applications, payments to confirm and refund requests.",
+        "Reports cover membership change, renewal rate, churn, applications, money net of refunds, cash in hand and team activity.",
+        "Tax reports include a numbering check, a documents register, GSTR-1 tables with a JSON file for the GST offline tool, and GSTR-3B.",
+        "Reports export as CSV with every download written to the audit log, and the overview prints as an A4 PDF."
+      ],
+      "how": [
+        "Connect email and any other channels under Settings, Messaging, or use the ones the platform provides.",
+        "Choose, for each message kind, up to four channels in the order to try them.",
+        "Members link their channels and opt in from their account.",
+        "Open Reports, pick a period, plan or unit, and drill into any tile to see the members behind it."
+      ],
+      "faqs": [
+        {
+          "q": "Will a member get the same reminder twice in Space Works Organization?",
+          "a": "No. Space Works Organization sends each member message once, on the first channel the member can be reached on, and uses the other channels only as fallback."
+        },
+        {
+          "q": "Are reports in Space Works Organization calculated by an outside service?",
+          "a": "No. Space Works Organization counts every figure from its own records, never adds different currencies together, and counts members in grace separately from active members."
+        }
+      ],
+      "keywords": [
+        "membership renewal reminder software",
+        "whatsapp reminders for club members",
+        "sms renewal reminders",
+        "membership reports and churn",
+        "gstr-1 report for associations"
+      ],
+      "related": [
+        "members-units-and-groupings",
+        "payments-and-gst-receipts",
+        "member-portal"
+      ]
+    },
+    {
+      "slug": "sign-in-options",
+      "name": "Sign-in options",
+      "title": "Passkeys, SAML and OIDC sign-in | Space Works",
+      "description": "Let members sign in with email and password, passkeys, phone codes, Google, Apple, GitHub, OpenID Connect or SAML in Space Works Organization.",
+      "h1": "Sign-in options: passkeys, phone codes, OIDC and SAML",
+      "definition": "Sign-in options in Space Works Organization are the ways people open their account: email and password by default, plus passkeys, phone codes, Google, Apple, GitHub, OpenID Connect, SAML 2.0, Supabase Auth and Firebase Auth when the platform operator switches them on.",
+      "summary": "Every method except email and password is off until the person running the platform turns it on. Federations with a company or university identity provider add OpenID Connect or SAML, members without a password manager use passkeys, and members who rely on their phone get a texted code. Staff add an authenticator app on top, whichever way they sign in.",
+      "items": [
+        "Passkeys sign people in with a fingerprint, face or screen lock and are added by each person under Security in their account.",
+        "Phone codes text a six-digit code that works once, for 10 minutes, with five tries, through Twilio or MSG91.",
+        "Any number of OpenID Connect and SAML 2.0 providers can be added by the super admin, each with its own Enabled switch.",
+        "SAML and OIDC sign-ins never take over an existing account by email; people link them from their account instead.",
+        "New passwords found in known data breaches are refused, and only the first five characters of the password's hash leave the server.",
+        "Repeated failures slow down an email address, and 20 failures from one address in 15 minutes block it for an hour.",
+        "A sign-in from a new device emails an alert, and accounts without an authenticator confirm a code sent by email.",
+        "Every member of staff must set up an authenticator app and receives 10 one-time recovery codes."
+      ],
+      "how": [
+        "The installer asks which sign-in options to offer besides email and password.",
+        "The super admin adds client details or providers under Super admin, Auth, and tests OIDC providers before use.",
+        "People add passkeys, phones or linked accounts under Security in their account.",
+        "The sign-in page shows the enabled methods first, then the email and password fields."
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works Organization support single sign-on?",
+          "a": "Yes. Space Works Organization supports any OpenID Connect provider and SAML 2.0, alongside Google, Apple and GitHub, all switched off until the platform operator enables them."
+        },
+        {
+          "q": "Can members sign in to Space Works Organization without email?",
+          "a": "With phone codes on and an SMS provider set up, members of Space Works Organization can sign in with a texted code to a phone number already linked to their account, even when no email service is configured."
+        }
+      ],
+      "keywords": [
+        "passkey login membership software",
+        "saml sso for associations",
+        "oidc sign in self hosted",
+        "phone otp login for members",
+        "two factor authentication for club staff"
+      ],
+      "related": [
+        "member-portal",
+        "members-units-and-groupings",
+        "messaging-and-reports"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is Space Works Organization free?",
+      "a": "Yes. Space Works Organization is free and open source under the AGPL-3.0-or-later licence, and you host it yourself or use a shared platform someone else runs."
+    },
+    {
+      "q": "Who is Space Works Organization for?",
+      "a": "Space Works Organization is for clubs, associations, societies, alumni bodies and federations that collect fees and keep a member register, and for operators who host many organisations on one server."
+    },
+    {
+      "q": "Does Space Works Organization handle GST?",
+      "a": "Yes. Space Works Organization issues GST tax invoices with CGST and SGST or IGST, bills of supply and credit notes, with gapless numbering per financial year, though it is not tax advice."
+    },
+    {
+      "q": "Does Space Works Organization have an API?",
+      "a": "Not yet. Space Works Organization has no public REST API; its /api routes serve payment gateways, email, SMS and chat providers, the job scheduler and health checks, and a public API with an OpenAPI description is on the roadmap."
+    },
+    {
+      "q": "How do I install Space Works Organization?",
+      "a": "Run the one-line installer on a 64-bit Linux server, which asks every question first and changes nothing until you confirm. Space Works Organization also deploys to Render, behind Cloudflare Tunnel, on managed cloud services or with the website on Netlify."
+    },
+    {
+      "q": "Can one Space Works Organization install host several organisations?",
+      "a": "Yes. One Space Works Organization installation hosts many organisations, each with its own plans, members, money and pages, and cross-organisation access answers not found."
+    }
+  ],
+  "keywords": [
+    "membership management software",
+    "open source membership software",
+    "association management software india",
+    "club membership software with gst",
+    "alumni association software",
+    "self hosted membership platform"
+  ]
+}

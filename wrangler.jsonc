@@ -1,0 +1,16 @@
+// Cloudflare Workers Static Assets: the site is fully prerendered by build.py, so the Worker only serves dist/.
+// Build first (`npm run build`), then `npm run preview` locally or `npm run deploy`.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "spaceworks-labs-website",
+  "compatibility_date": "2026-11-20",
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [{ "pattern": "spaceworkslabs.tech", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}

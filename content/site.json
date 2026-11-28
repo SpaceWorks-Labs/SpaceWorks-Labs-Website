@@ -1,25 +1,42 @@
 {
-  "url": "https://spaceworks-labs.github.io/SpaceWorks-Website/",
+  "url": "https://spaceworkslabs.tech/",
   "name": "Space Works",
-  "updated": "2026-11-08",
+  "updated": "2026-11-28",
   "org": "https://github.com/SpaceWorks-Labs",
-  "docs": "https://spaceworks-labs.github.io/SpaceWorks-Docs/",
-  "design": "https://spaceworks-labs.github.io/SpaceWorks-Design/",
+  "design": "https://system.spaceworkslabs.tech/",
+  "legacy_pages": "https://spaceworks-labs.github.io/SpaceWorks-Labs-Website/",
+  "verification": {
+    "google": "",
+    "bing": ""
+  },
+  "indexnow_key": "7df706e710ff6cc9e938ebb52fef44b8",
   "hub": {
     "repo": "SpaceWorks",
-    "version": "0.9.3",
-    "released": "2026-11-08",
+    "version": "1.0",
     "install": "curl -fsSL https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks/main/install.sh | bash",
     "stack": "Django, Django REST Framework, React, TypeScript, PostgreSQL, Redis, Celery, S3-compatible storage, Docker Compose",
-    "definition": "Space Works is free, open-source, self-hosted management software for makerspaces, fab labs, hackerspaces and tool libraries. One install covers inventory and QR tool lending, machines and 3D printing, events, room bookings and memberships, for one space or many.",
+    "definition": "Space Works is free, open-source, self-hosted management software for makerspaces, fab labs, hackerspaces and tool libraries that covers inventory and QR tool lending, machines and 3D printing, events, bookings, memberships and a shop in one install, for one space or many.",
     "features": [
       "Public catalogue, borrow requests and QR check-out with photo evidence at every handover",
-      "Machine registry, certifications, service queue and 3D-printing requests with filament tracking",
-      "Events with registration, waitlists, offline QR check-in, badges and certificates",
-      "Bookable rooms and resources with recurring slots and calendar feeds",
-      "Personal accounts, membership plans and renewals, optional Stripe or Razorpay payments",
-      "Many makerspaces on one server, roles you define, an append-only audit log",
-      "Encrypted, signed backups and updates from GitHub releases with automatic rollback"
+      "Machine registry, machine access grants, a service queue with 3D printing, consumables and maintenance",
+      "Events and hackathons with ticketing, offline QR check-in, badges and certificates",
+      "Bookable rooms and resources with recurring slots, passes and calendar feeds",
+      "Membership plans, renewals, guest passes, member cards and wallet passes",
+      "A shop for kits, consumables and merch with desk sales and pickup orders",
+      "A vendor-neutral Device Adapter API for printers, label printers, shelf pointers and kiosks",
+      "Many makerspaces on one server, a role for every job, an append-only audit log and encrypted backups"
     ]
+  },
+  "founder": {
+    "name": "Shaan Shoukath",
+    "url": "https://shaans.works/",
+    "github": "https://github.com/Shaan-Shoukath",
+    "role": "Founder of Space Works, backend engineer and solution architect in Kochi, and a core organiser of Maker Faire Kochi."
+  },
+  "tinkerhub": {
+    "name": "TinkerHub",
+    "url": "https://tinkerhub.org/",
+    "tinkerspace": "https://tinkerhub.org/tinkerspace",
+    "github": "https://github.com/tinkerhub"
   }
 }

@@ -1,0 +1,597 @@
+{
+  "slug": "bookings",
+  "short": "Bookings",
+  "name": "Space Works Bookings",
+  "repo": "SpaceWorks-Bookings",
+  "category": "Room and space booking software",
+  "card": "Rooms, studios, desks and halls: live availability, approvals, check-in, payments and cancellation policies.",
+  "title": "Open-source room & space booking software | Space Works",
+  "description": "Space Works Bookings is free, open-source, self-hosted booking software for makerspace rooms, studios, desks and halls, with payments, refunds and check-in.",
+  "h1": "Room and space booking for makerspaces",
+  "definition": "Space Works Bookings is a free, open-source, self-hosted booking system for a makerspace's rooms, studios, desks and halls that publishes spaces with hours and prices, takes online bookings and payments, and runs the front desk.",
+  "summary": "Space Works Bookings publishes your spaces with their own hours, prices and rules, lets members and guests book them online, and runs the front desk from a day sheet: approvals, check-in, no-shows and reschedules. Every booking can be free or paid, with Razorpay, Stripe, payments at the desk or pay later, and refunds that follow your own cancellation policy. Staff and customers can report problems with a space, and a technician directory, finance ledger and reports keep the spaces working. One self-hosted install runs several makerspaces, each with its own team, money and branding, and your customers' data stays in your own database.",
+  "audience": [
+    "makerspaces",
+    "fab labs",
+    "coworking spaces",
+    "community centres"
+  ],
+  "status": "In development",
+  "version": "0.6.0",
+  "released": "2026-10-30",
+  "stack": "Next.js 16, React 19, TypeScript, Prisma 6, PostgreSQL 16, Redis, BullMQ, Silo object storage, Caddy, Docker Compose (Node 22)",
+  "license": "AGPL-3.0-or-later",
+  "install": "curl -fsSL https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks-Bookings/main/install.sh | bash",
+  "render": "https://render.com/deploy?repo=https://github.com/SpaceWorks-Labs/SpaceWorks-Bookings",
+  "requirements": "A dedicated 64-bit Linux server (x86_64 or arm64, Debian, Ubuntu, Fedora or RHEL family) with about 4 GB of RAM plus swap; the installer adds Docker if needed.",
+  "relationship": "Space Works Bookings is a standalone app with its own installer, database and accounts, and its booking and payment rules are ported from the original Space Works app. It connects to the Space Works hub, the other Space Works apps or your own tools only through its REST API and signed webhooks.",
+  "roles": [
+    {
+      "name": "Bookings manager",
+      "can": "Runs the whole makerspace: spaces, rules, team, payments, refunds, finance, reports, integrations and the audit log."
+    },
+    {
+      "name": "Front desk",
+      "can": "Takes bookings for customers, checks people in, marks no-shows and records payments taken at the desk."
+    },
+    {
+      "name": "Viewer",
+      "can": "Reads bookings, the calendar and non-money reports, with customer contact details hidden."
+    },
+    {
+      "name": "Technician",
+      "can": "Sees and works only on the repairs sent to them, with the amount they asked for."
+    },
+    {
+      "name": "Customer",
+      "can": "Books and pays online, then manages the booking from a private link: cancel, reschedule, calendar and statement."
+    }
+  ],
+  "public_urls": [
+    {
+      "path": "/m/<makerspace>",
+      "what": "The makerspace's public page with its name, logo, contact details and published spaces."
+    },
+    {
+      "path": "/m/<makerspace>/spaces/<space>",
+      "what": "A space page with photos, rates, live availability and a quote that updates as you choose."
+    },
+    {
+      "path": "/m/<makerspace>/bookings/<reference>",
+      "what": "The customer's booking page: check-in code, payment, cancel, reschedule, calendar and statement."
+    },
+    {
+      "path": "/m/<makerspace>/bookings/find",
+      "what": "Lets a customer find their booking and get its manage link by email."
+    },
+    {
+      "path": "/repair/<token>",
+      "what": "A private page where an outside technician works on a repair without an account."
+    },
+    {
+      "path": "/start",
+      "what": "Where a new makerspace applies to join the installation, for the super admin to review."
+    }
+  ],
+  "integrations": [
+    {
+      "group": "Payments",
+      "items": [
+        "Razorpay",
+        "Stripe",
+        "Cash, UPI, bank transfer and cheque recorded at the desk"
+      ]
+    },
+    {
+      "group": "Team chat alerts",
+      "items": [
+        "Slack",
+        "Discord",
+        "Mattermost",
+        "Telegram",
+        "WhatsApp Business Cloud API"
+      ]
+    },
+    {
+      "group": "Calendars",
+      "items": [
+        "ICS calendar invites",
+        "Private ICS feeds for customers and staff"
+      ]
+    },
+    {
+      "group": "Email",
+      "items": [
+        "Any SMTP relay",
+        "A makerspace's own SMTP server"
+      ]
+    },
+    {
+      "group": "Storage and hosting",
+      "items": [
+        "Silo object storage",
+        "Any S3-compatible bucket such as Cloudflare R2",
+        "Render",
+        "DigitalOcean App Platform",
+        "Netlify for the website"
+      ]
+    }
+  ],
+  "api": {
+    "summary": "A REST API at /api/v1 for spaces, availability, bookings and the member-rate list, described in an OpenAPI 3.1 document, plus signed outbound webhooks relayed from the booking timeline with retries and a delivery log.",
+    "auth": "Bearer API keys (swb_<prefix>_<secret>) created by a bookings manager, scoped to one makerspace with read and/or write scope; only a SHA-256 of the secret is stored.",
+    "resources": [
+      "Spaces and rates",
+      "Availability by date, duration and quantity",
+      "Bookings (list, read, create, cancel)",
+      "Member-rate list (add, update, remove)",
+      "OpenAPI document"
+    ],
+    "webhooks": [
+      "booking.requested",
+      "booking.confirmed",
+      "booking.declined",
+      "booking.expired",
+      "booking.cancelled",
+      "booking.rescheduled",
+      "booking.moved",
+      "booking.checked_in",
+      "booking.no_show",
+      "booking.completed",
+      "booking.written_off",
+      "payment.received",
+      "refund.created",
+      "issue.reported",
+      "issue.resolved",
+      "repair.paid",
+      "finance.entry_posted",
+      "ping"
+    ]
+  },
+  "hardware": [
+    {
+      "name": "QR check-in code",
+      "status": "shipped",
+      "detail": "Each confirmed booking shows a check-in code as text and a QR code on the customer's booking page; staff type it or read it with a keyboard-style scanner, and no scanner hardware ships."
+    }
+  ],
+  "features": [
+    {
+      "slug": "rooms-and-resources",
+      "name": "Rooms, studios, desks and halls",
+      "title": "Bookable rooms, studios and desks | Space Works",
+      "description": "Publish rooms, studios, desks and halls with photos, capacity, amenities and identical units, so members and guests can book them online.",
+      "h1": "Publish rooms, studios, desks and halls for booking",
+      "definition": "Rooms and resources in Space Works Bookings is the catalogue of bookable spaces a makerspace publishes, each a room, studio, desk, hall or other space with its own capacity, units, photos and rules.",
+      "summary": "Every bookable thing in Space Works Bookings is a space inside your makerspace. You describe it once, with photos, capacity and amenities, and decide how many identical units it has, so eight hot desks share one listing instead of eight. Each space can follow the makerspace's booking rules or override any of them. Space Works Bookings books spaces only; it has no machine booking.",
+      "items": [
+        "Five space kinds: room, studio, desk, hall and other, each with a name, short summary and a longer description.",
+        "Set any number of identical units per space, so a block of hot desks books as one listing with live counts.",
+        "Capacity per unit sets the attendee limit, and a booking can take several units of the same space at once.",
+        "Photos with alt text, a list of amenities and an optional brand colour help customers pick the right space.",
+        "Spaces stay unpublished until you are ready, and archiving keeps their booking and money history intact.",
+        "Every booking rule is a makerspace default that a single space can override, and each change is audited.",
+        "Each makerspace gets its own public page listing its published spaces, with a page per space under it."
+      ],
+      "how": [
+        "A bookings manager adds a space, picks its kind and sets capacity, units, photos and amenities.",
+        "They set rates and decide which makerspace rules the space follows and which it overrides.",
+        "Publishing the space puts it on the makerspace's public page with live availability.",
+        "Customers open the space page, choose a time and number of units, and see a quote before they book."
+      ],
+      "roles": [
+        {
+          "name": "Bookings manager",
+          "can": "Creates, edits, publishes and archives spaces and sets their rules and rates."
+        },
+        {
+          "name": "Front desk",
+          "can": "Sees every space and books any of them on behalf of a customer."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can Space Works Bookings handle hot desks?",
+          "a": "Yes. In Space Works Bookings a desk space can have any number of identical units, so a block of hot desks is one listing and customers book one or more units at a time."
+        },
+        {
+          "q": "Does Space Works Bookings book machines or equipment?",
+          "a": "No. Space Works Bookings books spaces only: rooms, studios, desks, halls and other spaces. Machine and 3D printer jobs are handled by Space Works Machines."
+        }
+      ],
+      "keywords": [
+        "makerspace room booking software",
+        "hot desk booking system",
+        "studio booking software",
+        "community hall booking system",
+        "meeting room booking open source"
+      ],
+      "related": [
+        "availability-rules",
+        "pricing-and-gst",
+        "front-desk"
+      ]
+    },
+    {
+      "slug": "availability-rules",
+      "name": "Availability rules",
+      "title": "Opening hours and booking rules for spaces | Space Works",
+      "description": "Set opening hours, holiday exceptions, blackouts, buffers, lead time and an advance window per makerspace or per space in Space Works Bookings.",
+      "h1": "Opening hours, buffers and booking windows for every space",
+      "definition": "Availability rules in Space Works Bookings are the opening hours, exceptions, blackouts, buffers, lead time, advance window and duration limits that decide which start times a customer can book.",
+      "summary": "Space Works Bookings works out free times from rules you set once for the makerspace and adjust per space where needed. Weekly opening hours, special days, closures and buffers all feed the same calculation, so the public page, the front desk and the REST API offer exactly the same slots. Times are held in the makerspace's time zone and stay correct across daylight saving changes.",
+      "items": [
+        "Weekly opening hours per makerspace, or per space when one keeps different hours, including hours that run to midnight.",
+        "Hours exceptions for single dates, either closed all day or open for special intervals, each with a reason.",
+        "Blackouts that close a space or the whole makerspace for whole days or for exact start and end times.",
+        "Buffers before and after each booking block turnaround time, so cleaning or setup never overlaps the next customer.",
+        "A lead time stops last-minute bookings, and an advance window, 90 days by default, caps how far ahead people can book.",
+        "Minimum and maximum durations and a slot step, 30 minutes by default, shape the start times on offer.",
+        "Two people can never get the same unit at the same time: the database refuses overlapping bookings."
+      ],
+      "how": [
+        "Set the makerspace's weekly hours and default rules, then add holidays as exceptions or blackouts.",
+        "Override hours, buffers or windows on any space that works differently.",
+        "Space Works Bookings combines hours, exceptions, blackouts, existing bookings and buffers into free start times.",
+        "Customers, staff and API clients all see the same availability for a date, duration and number of units."
+      ],
+      "faqs": [
+        {
+          "q": "Can I close a room for a holiday in Space Works Bookings?",
+          "a": "Yes. Space Works Bookings supports hours exceptions for single dates and blackouts over whole days or exact times, for one space or the whole makerspace."
+        },
+        {
+          "q": "How does Space Works Bookings stop double bookings?",
+          "a": "Space Works Bookings stores each booked unit's time, including its buffers, under a database exclusion constraint, so two overlapping bookings for the same unit are refused even if they arrive at the same moment."
+        },
+        {
+          "q": "Does Space Works Bookings handle daylight saving time?",
+          "a": "Yes. Space Works Bookings keeps opening hours and recurring bookings in the makerspace's local time zone, so a 09:00 booking stays at 09:00 across a clock change."
+        }
+      ],
+      "keywords": [
+        "room booking opening hours rules",
+        "booking buffer time between bookings",
+        "advance booking window software",
+        "space booking availability calendar",
+        "prevent double booking rooms"
+      ],
+      "related": [
+        "rooms-and-resources",
+        "recurring-bookings-and-holds",
+        "api-and-webhooks"
+      ]
+    },
+    {
+      "slug": "pricing-and-gst",
+      "name": "Pricing and GST",
+      "title": "Space booking pricing, member rates and GST | Space Works",
+      "description": "Hourly, half-day and day rates, member rates, peak surcharges, add-ons and Indian GST with SAC codes, tax invoices and bills of supply for space bookings.",
+      "h1": "Space booking prices, member rates and GST invoices",
+      "definition": "Pricing and GST in Space Works Bookings is how each space's public and member rates, peak surcharges and add-ons become a live quote, then a receipt, tax invoice or bill of supply with the right tax.",
+      "summary": "Each space in Space Works Bookings carries hourly, half-day and day rates, with optional member rates for people on your member-rate list. Peak rules and add-ons adjust the price, and the customer sees the quote update as they choose. Tax follows your makerspace's setup: no tax, one named tax rate such as VAT, or Indian GST with CGST and SGST or IGST, and every price is frozen on the booking so later changes never rewrite it. Space Works Bookings follows GST rules as commonly applied to renting space, but it is not tax advice, so check your setup with your accountant.",
+      "items": [
+        "Public hourly, half-day and day rates per space, with half-day and day lengths you choose.",
+        "Member rates for customers whose verified email is on the makerspace's member-rate list, never above the public rate.",
+        "Peak rules add a percentage surcharge to the minutes a booking spends inside a weekday time window.",
+        "Add-ons priced per booking, per hour or per person, with an optional member price and their own SAC code.",
+        "Prices inclusive or exclusive of tax, with a tax rate and SAC per space; the default SAC is 997212.",
+        "Indian GST issues a tax invoice, a bill of supply under the composition scheme or exemption, or a receipt when unregistered.",
+        "Gapless document numbers per makerspace and financial year, with a separate series for credit notes."
+      ],
+      "how": [
+        "Set the makerspace's tax mode, GSTIN and pricing basis under payments and tax settings.",
+        "Add rates, member rates, peak rules and add-ons to each space.",
+        "The customer picks a time and extras, and the quote shows the total with tax as they go.",
+        "On payment, Space Works Bookings issues the matching document from the frozen price and tax snapshot."
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works Bookings support Indian GST?",
+          "a": "Yes. Space Works Bookings supports Indian GST with CGST and SGST or IGST, tax invoices, bills of supply and credit notes, a SAC per space and gapless numbering per financial year."
+        },
+        {
+          "q": "Can members pay a lower rate in Space Works Bookings?",
+          "a": "Yes. Space Works Bookings charges member rates to customers whose verified email is on the makerspace's member-rate list, which staff or the REST API can keep up to date."
+        }
+      ],
+      "keywords": [
+        "room booking software with GST",
+        "GST invoice for space rental",
+        "member rates room booking",
+        "peak pricing booking software",
+        "SAC 997212 space rental invoice"
+      ],
+      "related": [
+        "payments-and-refunds",
+        "rooms-and-resources",
+        "api-and-webhooks"
+      ]
+    },
+    {
+      "slug": "recurring-bookings-and-holds",
+      "name": "Recurring bookings and holds",
+      "title": "Recurring bookings, holds and approvals | Space Works",
+      "description": "Book a space daily or weekly with every clash listed first, hold a slot during checkout, and approve requests before they confirm in Space Works Bookings.",
+      "h1": "Recurring space bookings, checkout holds and approvals",
+      "definition": "Recurring bookings and holds in Space Works Bookings let a customer book a repeating series of times, keep a slot reserved while they check out, and send requests that staff approve or decline.",
+      "summary": "A weekly class or a daily stand-up should not take ten separate bookings. Space Works Bookings expands a daily or weekly series, lists any clashes before you commit, and books the rest together. While someone fills in details and pays, a hold keeps their time so nobody else can take it. For spaces that need a human decision, bookings arrive as requests that a bookings manager approves or declines.",
+      "items": [
+        "Repeat a booking daily or weekly, every one to twelve days or weeks, for a set count or until a date.",
+        "Clashes in a series are listed before booking, and the customer can book the free times and skip the rest.",
+        "A series keeps local wall-clock times across daylight saving changes and is capped at 52 bookings by default.",
+        "A hold reserves the chosen slot for 15 minutes by default, stretched to the checkout window while a payment is open.",
+        "Approval mode turns bookings into requests that expire after 48 hours by default if nobody answers.",
+        "Requests can block the slot while they wait, and no money is taken until a request is approved.",
+        "Guests can book without an account when the makerspace allows it, and every booking gets a private manage link."
+      ],
+      "how": [
+        "The customer picks a start time and, optionally, a daily or weekly repeat.",
+        "Space Works Bookings checks every slot, shows any clashes and holds the free ones.",
+        "The customer confirms, pays now, pays a deposit or chooses pay later, or sends a request.",
+        "For requests, a bookings manager approves or declines, and approved paid bookings become due within the approval window."
+      ],
+      "faqs": [
+        {
+          "q": "Can customers make weekly recurring bookings in Space Works Bookings?",
+          "a": "Yes. Space Works Bookings supports daily and weekly series, lists any clashes before booking and keeps each slot at the same local time."
+        },
+        {
+          "q": "What happens if a booking request is not answered?",
+          "a": "In Space Works Bookings a request expires after the makerspace's request expiry time, 48 hours by default, and the customer is told by email."
+        }
+      ],
+      "keywords": [
+        "recurring room booking software",
+        "weekly room booking system",
+        "booking approval workflow",
+        "hold slot during checkout",
+        "booking request approval makerspace"
+      ],
+      "related": [
+        "availability-rules",
+        "front-desk",
+        "payments-and-refunds"
+      ]
+    },
+    {
+      "slug": "front-desk",
+      "name": "Front desk",
+      "title": "Front desk check-in and no-shows for spaces | Space Works",
+      "description": "Run the front desk from a Today sheet: check people in by button or code, mark no-shows, book for customers, move bookings and see every space by day or week.",
+      "h1": "Front desk check-in, no-shows and the Today sheet",
+      "definition": "The front desk in Space Works Bookings is the Today sheet and calendar where staff check customers in by button or check-in code, mark no-shows and make, move or reschedule bookings.",
+      "summary": "The Today sheet groups the day's confirmed bookings and requests by space, with each customer's time, unit and attendee count. Staff check people in with one button or by typing the customer's check-in code, and mark no-shows once the grace period has passed. Check-in uses a code and QR shown on screen; Space Works Bookings ships no scanner hardware.",
+      "items": [
+        "A Today sheet of confirmed bookings and requests grouped by space, with times, units and attendees.",
+        "Check in by button, or type the customer's check-in code, or read it with a keyboard-style barcode scanner.",
+        "Each confirmed booking shows its check-in code as text and a QR code on the customer's booking page.",
+        "Optional self check-in lets customers check themselves in within a window around the start time.",
+        "Staff mark no-shows after the grace period, or an automatic job marks them, with a full or no charge rule.",
+        "Book on behalf of a customer, move a booking to another space and reschedule it; bookings managers also approve requests.",
+        "A calendar of every space by day or week, plus an overview of arrivals, requests and overdue payments."
+      ],
+      "how": [
+        "Front desk staff open Today to see who is due in each space.",
+        "When a customer arrives, staff press check in or enter the code from the customer's booking page.",
+        "After the grace period, anyone who did not arrive is marked as a no-show, by hand or automatically.",
+        "Moves, reschedules and staff bookings are recorded on each booking's timeline and in the audit log."
+      ],
+      "roles": [
+        {
+          "name": "Front desk",
+          "can": "Takes bookings, checks people in, marks no-shows and records payments taken at the desk."
+        },
+        {
+          "name": "Viewer",
+          "can": "Reads bookings and the calendar, with customer contact details hidden, without changing anything."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How does check-in work in Space Works Bookings?",
+          "a": "Each confirmed booking in Space Works Bookings has a check-in code shown as text and a QR code on the customer's booking page. Staff press check in on the Today sheet or type the code, and spaces can allow customers to check themselves in."
+        },
+        {
+          "q": "Does Space Works Bookings need scanner hardware?",
+          "a": "No. Space Works Bookings only displays the check-in code and QR; staff can type the code, and a keyboard-style barcode scanner also works, but no hardware ships with it."
+        }
+      ],
+      "keywords": [
+        "front desk booking check-in",
+        "room booking no-show tracking",
+        "QR check-in code for bookings",
+        "daily booking sheet software",
+        "coworking front desk software"
+      ],
+      "related": [
+        "recurring-bookings-and-holds",
+        "calendar-feeds-and-notifications",
+        "payments-and-refunds"
+      ]
+    },
+    {
+      "slug": "payments-and-refunds",
+      "name": "Payments and refunds",
+      "title": "Booking payments, refunds and credit notes | Space Works",
+      "description": "Take booking payments through Razorpay, Stripe, the desk or pay later, refund by your own cancellation tiers, issue credit notes and reconcile every attempt.",
+      "h1": "Booking payments, refund tiers and reconciliation",
+      "definition": "Payments and refunds in Space Works Bookings handle full payments, deposits and pay later through Razorpay, Stripe or the desk, refund cancellations by the makerspace's own policy tiers and record every movement with receipts and credit notes.",
+      "summary": "Every booking can be free or paid. Customers pay through the makerspace's own Razorpay or Stripe account, at the desk by cash, UPI or bank transfer, or later by a due date. When plans change, refunds follow the cancellation tiers frozen on the booking, and every processed refund gets a credit note. Only the bookings manager sees the money pages.",
+      "items": [
+        "Charge modes per makerspace or space: free, pay now, a percentage or fixed deposit, or pay later with a due date.",
+        "Razorpay Checkout or Stripe Checkout on the makerspace's own account, plus cash, UPI, bank transfer or cheque at the desk.",
+        "Cancellation tiers refund a set percentage by how many hours before the start the customer cancels.",
+        "Refunds for venue cancellations, cheaper reschedules, duplicate or late payments and refunds made in the provider's dashboard.",
+        "Payment reminders before the due date, then automatic cancellation or a staff alert when a payment is overdue.",
+        "A reconciliation page for open checkouts, payments to review and refunds to finish, plus an append-only finance ledger.",
+        "An optional maker-checker rule makes a second person confirm offline payments before they count."
+      ],
+      "how": [
+        "A bookings manager connects Razorpay or Stripe, sets charge modes and adds cancellation tiers.",
+        "Customers pay at booking, pay a deposit, or choose pay later and pay from their booking link.",
+        "A cancellation or reschedule recomputes what is owed and opens any refund that becomes due.",
+        "Refunds go to the provider after the change commits, and reconciliation jobs follow up until each one settles."
+      ],
+      "roles": [
+        {
+          "name": "Bookings manager",
+          "can": "Sets up gateways and refund tiers, refunds, writes off balances and sees payments, finance and money reports."
+        },
+        {
+          "name": "Front desk",
+          "can": "Records payments taken at the desk and sees that booking's own payments."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Which payment gateways does Space Works Bookings support?",
+          "a": "Space Works Bookings supports Razorpay and Stripe on each makerspace's own account, plus cash, UPI, bank transfer and cheque recorded at the desk, and pay later with a due date."
+        },
+        {
+          "q": "How are refunds calculated in Space Works Bookings?",
+          "a": "Space Works Bookings refunds customer cancellations by the space's cancellation tiers, frozen on the booking when it was made, and refunds everything when the makerspace cancels. Each processed refund gets a credit note."
+        }
+      ],
+      "keywords": [
+        "room booking payments Razorpay",
+        "Stripe room booking refunds",
+        "cancellation policy refund tiers",
+        "booking deposit and pay later",
+        "booking payment reconciliation"
+      ],
+      "related": [
+        "pricing-and-gst",
+        "front-desk",
+        "api-and-webhooks"
+      ]
+    },
+    {
+      "slug": "calendar-feeds-and-notifications",
+      "name": "Calendar feeds and notifications",
+      "title": "Booking emails, calendar feeds and alerts | Space Works",
+      "description": "Branded booking emails with calendar invites, private calendar feeds for customers and staff, and team alerts on Slack, Discord, Telegram or WhatsApp.",
+      "h1": "Booking emails, calendar feeds and team chat alerts",
+      "definition": "Calendar feeds and notifications in Space Works Bookings are the branded emails, calendar invites, private ICS subscriptions and team chat alerts that keep customers and staff up to date on every booking.",
+      "summary": "Customers hear from your makerspace at each step, from the confirmation to the reminder, in emails sent through your own mail server or from the platform in your makerspace's name. Bookings land in their calendar through invites and a private subscription feed, and staff can subscribe to the whole makerspace. Team chat alerts cover payments and repairs, keeping the team in the loop without opening the dashboard.",
+      "items": [
+        "Branded customer emails for received, requested, confirmed, approved, declined, expired, cancelled, rescheduled and checked-in bookings.",
+        "Booking reminders at the hours before the start you choose, plus payment-due and overdue notices.",
+        "Calendar invites for each booking, with updates when it is rescheduled or cancelled.",
+        "A private calendar feed of a customer's own bookings, and a staff feed of every live booking without customer details.",
+        "Feed links carry a random token stored only as a hash, and can be rotated or revoked at any time.",
+        "A makerspace can send customer email through its own SMTP server, or from the platform in its own name.",
+        "Up to ten chat channels per makerspace on Slack, Discord, Mattermost, Telegram or WhatsApp for payment and repair alerts."
+      ],
+      "how": [
+        "Optionally add the makerspace's own SMTP settings and send a test email.",
+        "Booking changes queue emails in the same transaction, and a background worker delivers them with retries.",
+        "Customers and staff copy their private feed link into any calendar app that reads ICS.",
+        "Bookings managers add chat channels and pick which alerts each one receives."
+      ],
+      "faqs": [
+        {
+          "q": "Can I subscribe to bookings in Google Calendar or Outlook?",
+          "a": "Yes. Space Works Bookings gives customers a private ICS feed of their own bookings and staff a feed of every live booking, which calendar apps that read ICS can subscribe to."
+        },
+        {
+          "q": "Can Space Works Bookings send email from my own address?",
+          "a": "Yes. Each makerspace can add its own SMTP server in Space Works Bookings; without one, customer emails come from the platform address in the makerspace's name with replies going to its contact email."
+        }
+      ],
+      "keywords": [
+        "room booking calendar feed ICS",
+        "booking confirmation emails",
+        "booking reminders email",
+        "Slack alerts for bookings",
+        "WhatsApp team alerts booking system"
+      ],
+      "related": [
+        "front-desk",
+        "payments-and-refunds",
+        "api-and-webhooks"
+      ]
+    },
+    {
+      "slug": "api-and-webhooks",
+      "name": "REST API and webhooks",
+      "title": "Space booking REST API and webhooks | Space Works",
+      "description": "Read spaces and availability, create and cancel bookings and keep member rates through a REST API, with signed webhooks for bookings, payments and repairs.",
+      "h1": "A REST API and signed webhooks for space bookings",
+      "definition": "The Space Works Bookings API is a makerspace-scoped REST API with read and write keys, plus signed outbound webhooks, that lets other systems read spaces, check availability, book, cancel and react to booking events.",
+      "summary": "Space Works Bookings connects to other Space Works apps and your own tools only through its REST API and webhooks. Keys belong to one makerspace, carry read or write scope and are documented in an OpenAPI 3.1 file. Webhooks are signed with HMAC-SHA256, retried on failure and logged, and their payloads carry ids, times and amounts only, never names, emails, phone numbers or notes.",
+      "items": [
+        "Read keys list published spaces with rates, free start times on a date, and bookings with their times and money.",
+        "Write keys create bookings for a customer, cancel them under the cancellation policy and keep the member-rate list.",
+        "Keys look like swb_ followed by a prefix and secret, are shown once and stored only as a SHA-256 hash.",
+        "Limits of 600 reads and 60 writes a minute per key, with JSON errors and 404 for anything of another makerspace.",
+        "Booking lifecycle webhook events are booking.requested, booking.confirmed, booking.declined, booking.expired, booking.cancelled, booking.rescheduled and booking.moved.",
+        "Attendance and money events are booking.checked_in, booking.no_show, booking.completed, booking.written_off, payment.received and refund.created, plus a ping test.",
+        "Repair and ledger events are issue.reported, issue.resolved and repair.paid, plus finance.entry_posted for every new finance ledger entry.",
+        "Failed deliveries retry for up to 24 hours, and the last 30 deliveries are listed on the Integrations page."
+      ],
+      "how": [
+        "A bookings manager creates a key under Settings, Integrations, choosing read, write or both.",
+        "Your system calls /api/v1 with the key as a bearer token, using the OpenAPI document as its reference.",
+        "Add a public https webhook endpoint, pick its events and store the signing secret shown once.",
+        "Verify each delivery's signature and timestamp, then de-duplicate on the event id."
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works Bookings have an API?",
+          "a": "Yes. Space Works Bookings has a REST API at /api/v1 with read and write keys per makerspace, described in an OpenAPI 3.1 document at /api/v1/openapi.json."
+        },
+        {
+          "q": "What do Space Works Bookings webhooks contain?",
+          "a": "Space Works Bookings webhooks carry ids, statuses, times and amounts, signed with HMAC-SHA256, and never include customer names, emails, phone numbers or notes; fetch the booking through the API when you need the customer."
+        }
+      ],
+      "keywords": [
+        "room booking API",
+        "space booking webhooks",
+        "booking system REST API OpenAPI",
+        "makerspace booking integration",
+        "signed webhooks booking events"
+      ],
+      "related": [
+        "rooms-and-resources",
+        "payments-and-refunds",
+        "calendar-feeds-and-notifications"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is Space Works Bookings free?",
+      "a": "Yes. Space Works Bookings is free, open-source software under the GNU AGPL v3.0 or later, so you can use, study, change and share it for your own makerspace."
+    },
+    {
+      "q": "Can I self-host Space Works Bookings?",
+      "a": "Yes. Space Works Bookings installs on your own Linux server with one curl command and runs with PostgreSQL, Redis, private object storage and Caddy for automatic HTTPS. It can also run on Render with managed services."
+    },
+    {
+      "q": "Can one Space Works Bookings install run several makerspaces?",
+      "a": "Yes. One Space Works Bookings installation runs several makerspaces, each with its own team, spaces, money, email settings and branding, isolated from the others."
+    },
+    {
+      "q": "Does Space Works Bookings take online payments?",
+      "a": "Yes. Space Works Bookings takes payments through each makerspace's own Razorpay or Stripe account, records cash, UPI and bank transfers at the desk, supports deposits and pay later, and refunds by your cancellation tiers."
+    },
+    {
+      "q": "Can Space Works Bookings book machines?",
+      "a": "No. Space Works Bookings books rooms, studios, desks, halls and other spaces only. Machines and 3D print jobs are handled by Space Works Machines."
+    },
+    {
+      "q": "Does Space Works Bookings work with the main Space Works platform?",
+      "a": "Space Works Bookings is fully standalone with its own installation and database. Its REST API and signed webhooks connect it to the Space Works hub, the other Space Works apps or anything else."
+    }
+  ],
+  "keywords": [
+    "open source room booking software",
+    "makerspace space booking system",
+    "self-hosted meeting room booking",
+    "hot desk booking software",
+    "room booking with Razorpay and GST",
+    "community hall booking software"
+  ]
+}

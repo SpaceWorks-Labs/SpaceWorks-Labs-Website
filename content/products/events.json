@@ -1,0 +1,703 @@
+{
+  "slug": "events",
+  "short": "Events",
+  "name": "Space Works Events",
+  "repo": "SpaceWorks-Events",
+  "category": "Event registration and ticketing platform",
+  "card": "Event pages, registration, free or paid tickets, live QR tickets, offline check-in, badges, hackathons and certificates.",
+  "title": "Open-source event registration and ticketing | Space Works",
+  "description": "Space Works Events is a free, open-source, self-hosted event platform: registrations, live QR tickets, offline check-in, badges, certificates, no platform fee.",
+  "h1": "Event registration, tickets and check-in",
+  "definition": "Space Works Events is a free, open-source, self-hosted event platform for maker and community events that handles event pages, registrations, paid or free tickets, live QR check-in, badges, hackathons, feedback and certificates.",
+  "summary": "Space Works Events lets you publish an event page, take registrations, send live QR tickets, check people in at the door and print badges, all from one self-hosted app you control. Events are free by default; when you charge, tickets are paid straight to your own Razorpay or Stripe account with no platform fee. It also runs hackathons with judging and a Mentor Desk, staged applications, crew and volunteer shifts, member ID programmes, feedback and certificates. There are no ads or third-party trackers, and guests' data stays in your own database.",
+  "audience": [
+    "makers",
+    "communities",
+    "event organisers",
+    "hackathon organisers",
+    "colleges and student clubs",
+    "organisations running member programmes"
+  ],
+  "status": "In development",
+  "version": "0.12.0",
+  "released": "2026-10-30",
+  "stack": "Next.js 16, React 19, TypeScript, Prisma 6, PostgreSQL 16, Auth.js v5, Redis 7, S3-compatible storage (Silo), Tailwind CSS 4, Caddy, Docker Compose (Node 22); Helm chart for Kubernetes",
+  "license": "AGPL-3.0-or-later",
+  "install": "curl -fsSL https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks-Events/main/install.sh | bash",
+  "render": "https://render.com/deploy?repo=https://github.com/SpaceWorks-Labs/SpaceWorks-Events",
+  "requirements": "A 64-bit Linux server (Ubuntu/Debian, Fedora/RHEL/Alma/Rocky, Arch or openSUSE) with 2 vCPU, 2 GB RAM and 30 GB SSD for a small instance, plus a domain and an SMTP relay.",
+  "relationship": "Space Works Events is a standalone app with its own installer, accounts and PostgreSQL database, derived from Yuyu by Abhiram N J and extended by Space Works with rules for applications, crew and mentoring ported from the Space Works platform. It runs without the Space Works hub and connects to it and other systems through its tenant-bound machine API and signed organisation webhooks.",
+  "roles": [
+    {
+      "name": "Owner",
+      "can": "Runs the organisation, including payment accounts, API clients and member roles."
+    },
+    {
+      "name": "Admin",
+      "can": "Manages every event and series in the organisation, its emails, webhooks and reports."
+    },
+    {
+      "name": "Member",
+      "can": "Opens every event dashboard read-only and acts only through grants on an event."
+    },
+    {
+      "name": "Co-organiser",
+      "can": "Holds exact grants on one event or series, such as Edit details, Manage registrations or Check-in."
+    },
+    {
+      "name": "Judge, mentor or reviewer",
+      "can": "Sees only their own judging, Mentor Desk or application review workspace."
+    },
+    {
+      "name": "Guest",
+      "can": "Registers, holds tickets and certificates, and exports their own data from their account."
+    },
+    {
+      "name": "Super admin",
+      "can": "Runs instance settings, operations and read-only insights, with a password set only from the server."
+    }
+  ],
+  "public_urls": [
+    {
+      "path": "/discover",
+      "what": "Paginated discovery of public events."
+    },
+    {
+      "path": "/<organisation>",
+      "what": "The organisation's public page and events."
+    },
+    {
+      "path": "/<organisation>/<event>",
+      "what": "The event page with registration."
+    },
+    {
+      "path": "/<short-code>",
+      "what": "A seven-character short link to an event that still applies its privacy rules."
+    },
+    {
+      "path": "/ticket/<token>",
+      "what": "The guest's live QR ticket, which tears off at check-in."
+    },
+    {
+      "path": "/<organisation>/<event>/check-in",
+      "what": "A PIN-locked door station for trusted volunteers."
+    },
+    {
+      "path": "/<organisation>/<event>/projects",
+      "what": "The hackathon project gallery, when the organiser makes it public."
+    },
+    {
+      "path": "/<organisation>/<event>/results",
+      "what": "Published hackathon results and awards."
+    },
+    {
+      "path": "/<organisation>/ids/<programme>",
+      "what": "A member ID programme's join form."
+    },
+    {
+      "path": "/verify/<token>",
+      "what": "The member ID verify page reached from a card's QR."
+    },
+    {
+      "path": "/embed/<organisation>/<event>",
+      "what": "An embeddable event page with registration for your own website."
+    },
+    {
+      "path": "/help",
+      "what": "The in-app guide for guests, organisers and operators."
+    }
+  ],
+  "integrations": [
+    {
+      "group": "Payments",
+      "items": [
+        "Razorpay",
+        "Stripe",
+        "Desk payments (cash, UPI, bank transfer, card terminal)"
+      ]
+    },
+    {
+      "group": "Team chat notifications",
+      "items": [
+        "Slack",
+        "Discord",
+        "Mattermost",
+        "Telegram",
+        "WhatsApp"
+      ]
+    },
+    {
+      "group": "Sign-in",
+      "items": [
+        "Email and password",
+        "Google (optional)",
+        "Authenticator apps"
+      ]
+    },
+    {
+      "group": "Imports",
+      "items": [
+        "CSV",
+        "Public Google Sheets"
+      ]
+    },
+    {
+      "group": "Email",
+      "items": [
+        "Any SMTP relay (Brevo prefilled)",
+        "Each organisation's own SMTP server"
+      ]
+    },
+    {
+      "group": "Storage",
+      "items": [
+        "Silo",
+        "Cloudflare R2",
+        "Any S3-compatible bucket"
+      ]
+    },
+    {
+      "group": "Hosting",
+      "items": [
+        "Docker Compose on a VPS",
+        "Render free plan",
+        "Helm on Kubernetes",
+        "Netlify for the website"
+      ]
+    }
+  ],
+  "api": {
+    "summary": "A read-only, tenant-bound machine API at /api/v1 for event metadata, minimal confirmed-participant rosters, order totals and application counts, plus signed organisation webhooks.",
+    "auth": "Bearer credentials for an API client bound to one organisation, with explicit scopes, shown once, stored as a SHA-256 digest, and able to expire, rotate and be revoked.",
+    "resources": [
+      "events",
+      "participants",
+      "orders",
+      "applications"
+    ],
+    "webhooks": [
+      "registration.created",
+      "registration.status_changed",
+      "checkin.created",
+      "checkin.undone",
+      "event.published",
+      "event.cancelled",
+      "feedback.submitted",
+      "application.status_changed",
+      "expense_claim.status_changed"
+    ]
+  },
+  "hardware": [
+    {
+      "name": "Camera QR scanning",
+      "status": "shipped",
+      "detail": "The check-in desk scans QR tickets with a phone or laptop camera, with no dedicated scanner needed."
+    },
+    {
+      "name": "Badge and ID card printing",
+      "status": "shipped",
+      "detail": "Badges and ID cards print on A6, 4 × 6 in, 3 × 4 in, 4 × 3 in or CR80 stock, singly at check-in or as one PDF."
+    }
+  ],
+  "features": [
+    {
+      "slug": "tickets-and-payments",
+      "name": "Tickets and payments",
+      "title": "Paid event tickets with no platform fee | Space Works",
+      "description": "Space Works Events sells tickets through your own Razorpay or Stripe account with no platform fee, plus promo codes, passes, refunds, receipts and reports.",
+      "h1": "Paid event tickets through your own Razorpay or Stripe",
+      "definition": "Tickets and payments in Space Works Events is the optional paid-ticket feature that lets each organisation sell tickets through its own Razorpay or Stripe account, with refunds, receipts and reporting built in.",
+      "summary": "Events are free by default. When the person running the server turns paid events on, each organisation connects its own payment account, and buyers pay on Razorpay's or Stripe's page. The money goes straight to the organisation: the installation never holds it and adds no fee. Holds, refunds and late payments are handled carefully, so a place is never sold twice and a cancelled event refunds everyone who paid.",
+      "items": [
+        "Ticket types have a price, capacity, sales window and per-order limits, and can be public, unlocked with an access code, or members only.",
+        "Prices can be fixed or pay what you want with a suggested and maximum amount, and a ticket can cover several seats.",
+        "Extras such as a T-shirt or lunch, percentage or fixed promo codes with limits and dates, booking fees and pay-at-the-desk tickets.",
+        "Recurring series can sell a ticket for a single date or a pass that covers every date in the series.",
+        "Seats are held for 30 minutes at checkout, and approval requests and waitlist places get a 24-hour payment link with one reminder.",
+        "Refund policies are none, full, or a percentage until a cut-off, fixed on each order, with buyer self-cancellation and ticket transfers.",
+        "Every paid order gets a PDF receipt with the organisation's registered details, and chargebacks are flagged on the guest list.",
+        "Money cards per event and series, an orders CSV, a Money section in the PDF report and the orders:read API show takings."
+      ],
+      "how": [
+        "The super admin turns paid events on for the installation.",
+        "An organisation owner connects Razorpay or Stripe keys and adds the webhook address shown on the page.",
+        "Organisers create ticket types, extras and promo codes on the event's Tickets tab.",
+        "Buyers pay on the provider's page, the webhook confirms the order and the ticket and receipt are emailed."
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works Events charge a fee on tickets?",
+          "a": "No. Space Works Events sends ticket money straight to the organisation's own Razorpay or Stripe account, and the installation adds no fee of its own."
+        },
+        {
+          "q": "What happens to paid tickets if an event is cancelled?",
+          "a": "Space Works Events refunds everyone who paid in full when an event or series date is cancelled, and emails every guest. A pass gets its share for that date."
+        }
+      ],
+      "keywords": [
+        "event ticketing with no platform fee",
+        "razorpay event tickets",
+        "stripe event ticketing self-hosted",
+        "sell tickets for community events",
+        "event promo codes and refunds"
+      ],
+      "related": [
+        "registration-forms",
+        "applications-and-teams",
+        "api-and-webhooks"
+      ]
+    },
+    {
+      "slug": "registration-forms",
+      "name": "Registration forms",
+      "title": "Custom event registration forms | Space Works",
+      "description": "Space Works Events builds registration forms with ten question types and show-only-if logic, plus capacity limits, waitlists, approvals and calendar invites.",
+      "h1": "Custom registration forms with waitlists and approvals",
+      "definition": "Registration forms in Space Works Events are per-event sign-up forms with custom questions, conditional logic and server-checked capacity, waitlists and approvals.",
+      "summary": "Ask exactly what you need and nothing more. Each event gets its own form, and the server enforces every rule, so a hidden question's answer is dropped and a full event never oversells. Guests register with just a name and email or from their account, get a confirmation with a calendar invite, and are told at every step, from waitlist to approval to a change of venue.",
+      "items": [
+        "Ten question types: text, long text, email, phone, select, multiselect, radio, checkbox, number and date.",
+        "Each question takes help text, a placeholder, length, number or date limits, maximum selections and an optional Other answer.",
+        "Show-only-if logic reveals a question based on an earlier choice or yes/no answer, and answers to hidden questions are dropped.",
+        "Capacity is checked under a lock, extra sign-ups go to the waitlist, and free seats fill in order within a minute.",
+        "Events can be public, hidden-link, invite-only with an email allowlist, or approval-required, and approval events can still be listed.",
+        "Removing a guest can be undone for five minutes, and declined registrations can be re-accepted without overselling.",
+        "Confirmation emails carry an .ics calendar invite, and a reminder goes out about a day before the event.",
+        "Organisers can ask confirmed guests \"Are you still coming?\" and optionally free the place when someone says No."
+      ],
+      "how": [
+        "An organiser adds questions to the event's registration form and sets capacity and privacy.",
+        "Guests open the event page or its short link and fill in the form.",
+        "The server checks every answer, then confirms, waitlists or holds the registration for approval.",
+        "Guests get the matching email and can cancel from their ticket or account."
+      ],
+      "roles": [
+        {
+          "name": "Owner or admin",
+          "can": "Build registration forms, set publishing and privacy, and approve or decline sign-ups."
+        },
+        {
+          "name": "Co-organiser with Manage registrations",
+          "can": "Approve, edit and remove guests and export the attendee CSV."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What question types do Space Works Events forms support?",
+          "a": "Space Works Events forms support text, long text, email, phone, select, multiselect, radio, checkbox, number and date questions, with help text, limits and show-only-if logic."
+        },
+        {
+          "q": "Does Space Works Events have waitlists?",
+          "a": "Yes. When an event is full, Space Works Events waitlists new sign-ups and fills free seats in order, within a minute of a cancellation or a capacity increase."
+        }
+      ],
+      "keywords": [
+        "custom event registration form",
+        "event rsvp with waitlist",
+        "event signup with approval",
+        "free event registration software",
+        "conditional registration questions"
+      ],
+      "related": [
+        "tickets-and-payments",
+        "check-in",
+        "applications-and-teams"
+      ]
+    },
+    {
+      "slug": "check-in",
+      "name": "Check-in",
+      "title": "QR event check-in with offline mode | Space Works",
+      "description": "Space Works Events checks guests in by QR, search or hand, tears off live tickets on the guest's phone, keeps working offline and runs PIN-locked door stations.",
+      "h1": "QR code event check-in that works offline",
+      "definition": "Check-in in Space Works Events is the door workflow that scans each guest's QR ticket, updates their live ticket instantly, keeps scanning offline and lets volunteers use PIN-locked stations without an account.",
+      "summary": "The door is where events go wrong, so check-in is built to keep moving. Scan a QR ticket with a phone or laptop camera, search by name, or check someone in by hand, with undo for mistakes. If the venue Wi-Fi drops, the desk keeps scanning from a downloaded roster and syncs later without checking anyone in twice.",
+      "items": [
+        "The check-in desk scans QR tickets with the device camera, searches attendees, checks in by hand and undoes a mistaken check-in.",
+        "Live tickets tear off their QR stub on the guest's phone the moment they are checked in, without a reload.",
+        "Offline mode downloads the roster to the browser, keeps scanning when Wi-Fi drops and syncs when the connection returns.",
+        "Offline sync is replay-safe: a retried check-in returns its stored outcome and never re-checks a guest after an undo.",
+        "PIN-locked door stations let trusted volunteers check people in without an account, from 24 hours before the event to one hour after.",
+        "Station PINs are rotating and hashed, and rotating or disabling a PIN signs every open station out at once.",
+        "Custom check-in lists such as swag collection, lunch or a workshop can be limited to buyers of an extra.",
+        "Arrivals by time window and how people were checked in (desk, door station or offline) appear in event analytics."
+      ],
+      "how": [
+        "An owner or admin sets a station PIN, or gives volunteers the Check-in grant.",
+        "Before doors open, the desk downloads the offline roster as a backup.",
+        "Staff scan tickets; each guest's live ticket tears off and a badge can print.",
+        "Any offline check-ins sync when the device is back online."
+      ],
+      "roles": [
+        {
+          "name": "Co-organiser with Check-in",
+          "can": "Run the check-in desk, print badges and scan into custom check-in lists."
+        },
+        {
+          "name": "Door volunteer",
+          "can": "Use a PIN-locked station for one event without an account."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can Space Works Events check people in without internet?",
+          "a": "Yes. Space Works Events downloads the roster for offline check-in, keeps scanning when the Wi-Fi drops and syncs later without checking anyone in twice."
+        },
+        {
+          "q": "Do volunteers need an account to check guests in?",
+          "a": "No. Space Works Events offers PIN-locked door stations for one event, usable from 24 hours before it starts until an hour after it ends."
+        }
+      ],
+      "keywords": [
+        "qr code event check-in app",
+        "offline event check-in",
+        "event check-in for volunteers",
+        "live qr tickets",
+        "event door scanning software"
+      ],
+      "related": [
+        "badges-and-id-cards",
+        "registration-forms",
+        "crew-and-volunteers"
+      ]
+    },
+    {
+      "slug": "badges-and-id-cards",
+      "name": "Badges and ID cards",
+      "title": "Event badge printing and member ID cards | Space Works",
+      "description": "Space Works Events designs colour badges on real stock sizes, prints them at check-in or as one PDF, and runs member ID programmes with cards anyone can verify.",
+      "h1": "Event badges and member ID cards with QR verification",
+      "definition": "Badges and ID cards in Space Works Events are a badge designer for event name badges and a member ID programme that issues numbered front-and-back cards with a verify QR.",
+      "summary": "Print a badge the moment a guest checks in, or download every badge as one print-ready PDF the night before. The same designer powers member ID programmes, so a community or college club can take join requests, approve them and issue numbered cards with an expiry date. Each card carries a QR that shows whether it is still valid.",
+      "items": [
+        "The badge designer offers Classic, Bold and Minimal templates, with the name always the largest text and long names shrinking to fit.",
+        "Stock sizes include A6, 4 × 6 in, 3 × 4 in, 4 × 3 in and CR80 ID card, in portrait or landscape, plus custom sizes.",
+        "Badges can show the organisation logo, chosen registration answers, the team and a Crew chip with role, and always the check-in QR.",
+        "Designs are saved on the server and autosave, so every desk prints the same badge, and print singly at check-in or as one PDF.",
+        "Member ID programmes take join requests with custom questions and an optional photo, or import from CSV or a public Google Sheet.",
+        "Approval issues an ID number such as PREFIX-YEAR-0001 and an expiry from the programme's rule.",
+        "Cards have a front and back from four presets (Community, Corporate, Event pass, Student) and download as PDF, 300 dpi PNG or ZIP.",
+        "Each card's QR opens /verify/<token> and shows Valid, Expired, Revoked or Card not found."
+      ],
+      "how": [
+        "An organiser picks a badge template and stock size and places the items.",
+        "With badge printing on, each check-in opens a print sheet for that guest.",
+        "For member IDs, an owner creates a programme, shares its join form and approves members.",
+        "Members keep their cards in Account, Your IDs, and anyone can scan the QR to verify."
+      ],
+      "faqs": [
+        {
+          "q": "What badge sizes does Space Works Events support?",
+          "a": "Space Works Events supports A6, 4 × 6 in, 3 × 4 in, 4 × 3 in and CR80 ID card stock, in portrait or landscape, plus custom sizes."
+        },
+        {
+          "q": "How does a Space Works Events member ID get verified?",
+          "a": "Every Space Works Events member ID carries a QR that opens a verify page showing Valid, Expired, Revoked or Card not found, with no sign-in needed."
+        }
+      ],
+      "keywords": [
+        "event badge printing software",
+        "member id card software",
+        "cr80 id card designer",
+        "print name badges at check-in",
+        "id card verification qr"
+      ],
+      "related": [
+        "check-in",
+        "ticket-designer-and-certificates",
+        "crew-and-volunteers"
+      ]
+    },
+    {
+      "slug": "hackathons",
+      "name": "Hackathons",
+      "title": "Hackathon submissions, judging and results | Space Works",
+      "description": "Space Works Events runs hackathons end to end: project submissions, weighted rubric judging, published results, entry fees, prize payouts and a Mentor Desk.",
+      "h1": "Hackathon management: submissions, judging and mentors",
+      "definition": "Hackathons in Space Works Events are one-off events that take project submissions, judge them against a weighted rubric, publish results and connect teams with mentors through the Mentor Desk.",
+      "summary": "Run a hackathon or game jam from sign-up to winners in one place. Teams submit projects inside a window, judges score them in a focused workspace that hides personal details, and organisers publish an awards page when judging closes. The Mentor Desk adds a help queue, mentor assignments, office hours and mentoring rounds.",
+      "items": [
+        "Projects have a title, a summary of up to 4000 characters and links to code, a demo and a video, saved as a draft until submitted.",
+        "Judges are owners, admins or invited co-organisers with the Judge grant, who see only the judging workspace and never entrant emails.",
+        "A rubric holds up to 20 weighted criteria, and judges registered on an entry can never see or score it.",
+        "Automatic assignment spreads judges evenly, and progress flags outlier scores and reviews left unsubmitted for over 24 hours.",
+        "An optional adjustment for harsh or generous judges rescales each judge's scores, while both scores stay visible.",
+        "Awards are placed by hand from the ranked table and published at a results page, with an optional public project gallery.",
+        "An optional entry fee is paid when a project is submitted, and prize money payouts go in an append-only ledger.",
+        "The Mentor Desk runs a help queue with timed claims, mentor-team assignments, bookable office hours and mentoring rounds."
+      ],
+      "how": [
+        "An organiser turns submissions on, sets the window and builds the rubric.",
+        "Teams submit projects from their team page or account.",
+        "Judges score assigned projects, pressing Score next project until they are caught up.",
+        "The organiser closes judging, places awards and publishes the results page."
+      ],
+      "roles": [
+        {
+          "name": "Judge",
+          "can": "Score the projects they may see and leave a private comment for organisers."
+        },
+        {
+          "name": "Mentor",
+          "can": "Claim help requests while on shift, run office hours and visit teams in rounds, after an authenticator check."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can Space Works Events run hackathon judging?",
+          "a": "Yes. Space Works Events lets judges score projects against a rubric of up to 20 weighted criteria, assigns judges automatically and publishes a results page with awards."
+        },
+        {
+          "q": "What is the Space Works Events Mentor Desk?",
+          "a": "The Mentor Desk in Space Works Events is an optional hackathon helper with a help queue, mentor-team assignments, office hours and mentoring rounds. It is off by default."
+        }
+      ],
+      "keywords": [
+        "hackathon management platform",
+        "hackathon judging software",
+        "hackathon project submission portal",
+        "open source hackathon platform",
+        "hackathon mentor queue"
+      ],
+      "related": [
+        "applications-and-teams",
+        "crew-and-volunteers",
+        "ticket-designer-and-certificates"
+      ]
+    },
+    {
+      "slug": "applications-and-teams",
+      "name": "Applications and teams",
+      "title": "Event applications, shortlisting and teams | Space Works",
+      "description": "Space Works Events turns registration into a staged application with reviewer panels and offers, and registers people in teams with matching for solo sign-ups.",
+      "h1": "Event applications, shortlisting and team registration",
+      "definition": "Applications and teams in Space Works Events let any one-off event review registrations in stages before offering places, and register people as teams with a set size and solo options.",
+      "summary": "Fellowships, selective workshops and hackathons often need to choose who comes. Applications put every registration through review stages with their own reviewer panels, then offer places that applicants accept, and pay for, before they are confirmed. Team registration counts each team as one place, so a team of five never takes five spots.",
+      "items": [
+        "Team events set a minimum and maximum size and allow teams only, solo sign-ups, or solo sign-ups with team matching.",
+        "Leaders get a private team page to rename the team, share a join link, add or remove members and hand over leadership.",
+        "Solo registrants can list themselves as looking for a team with a headline and up to eight skills.",
+        "Organisers approve whole teams, and paid team events let every member pay or the leader pay once for the team.",
+        "Applications run in stages with their own reviewer panels, criteria scored 1 to 5, optional blind review and a fresh-eyes rule.",
+        "Reviewers are assigned evenly or at random, conflicts are never assigned, and reviewers can step back from an application.",
+        "Organisers draft advance, accept, waitlist and reject decisions, then release the whole batch at once.",
+        "Offers carry a respond-by date of 1 to 30 days, paid places are held for a day, and no place is confirmed unpaid."
+      ],
+      "how": [
+        "An organiser turns on team mode or applications before the first registration.",
+        "People apply alone or as a team through the registration form.",
+        "Reviewers score applications in each open stage, and organisers release decisions in batches.",
+        "Offered applicants accept from their ticket page, paying if the place costs money."
+      ],
+      "roles": [
+        {
+          "name": "Application reviewer",
+          "can": "Score assigned applications in open stages, seeing names only when the stage is not blind."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can Space Works Events shortlist applicants?",
+          "a": "Yes. Space Works Events can make any one-off event an application with review stages, reviewer panels and decision batches, then send offers that applicants accept."
+        },
+        {
+          "q": "How does Space Works Events count team capacity?",
+          "a": "In team mode, Space Works Events counts each team and each solo registrant as one unit of capacity, so a team never takes more than one place."
+        }
+      ],
+      "keywords": [
+        "event application review software",
+        "hackathon team registration",
+        "applicant shortlisting tool",
+        "fellowship application management",
+        "team matching for hackathons"
+      ],
+      "related": [
+        "hackathons",
+        "registration-forms",
+        "tickets-and-payments"
+      ]
+    },
+    {
+      "slug": "crew-and-volunteers",
+      "name": "Crew and volunteers",
+      "title": "Event crew and volunteer shift management | Space Works",
+      "description": "Space Works Events keeps your event crew in one list with free crew tickets and a sign-up link, and runs volunteer shifts, verified hours and certificates.",
+      "h1": "Event crew lists, volunteer shifts and verified hours",
+      "definition": "Crew and volunteers in Space Works Events is the feature that lists an event's organising team with free crew tickets and runs volunteer shifts, hour verification and contributor certificates.",
+      "summary": "The people who run an event need tickets, badges and food too. The crew list gives every organiser, volunteer, mentor and judge a free confirmed ticket that never takes a guest's place. With volunteer shifts on, crew sign up for shifts, check in and out, and get hours verified by someone else and a contributor certificate.",
+      "items": [
+        "Organisers add crew with name, email, food preference, role, bio, photo and LinkedIn, and food preferences are grouped for catering.",
+        "Every crew member gets a free confirmed ticket that counts as going but never against capacity or paid seat holds.",
+        "Crew carry a Crew chip at the check-in desk, on the ticket page and on ID badges with their role.",
+        "A crew sign-up link lets people add themselves, hidden from the event page until an organiser reviews them.",
+        "An optional Crew section on the event page shows visible members' cards, never emails or food preferences.",
+        "Volunteer shifts have a title, zone, task, times of up to 12 hours, capacity, an optional waitlist and approval.",
+        "Volunteers check in and out of shifts, and an owner or admin who is not the volunteer verifies or adjusts the hours.",
+        "Contributor certificates use a layered design, one live certificate per crew member, and can be revoked with a reason."
+      ],
+      "how": [
+        "An organiser adds crew in Guests, Crew, or shares the crew sign-up link.",
+        "Each crew member is emailed a crew ticket.",
+        "With shifts on, crew pick shifts from their ticket and check in and out on the day.",
+        "Owners or admins verify hours and issue contributor certificates."
+      ],
+      "roles": [
+        {
+          "name": "Crew member",
+          "can": "Use their crew ticket, sign up for shifts and claim expenses when allowed, without dashboard access."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do crew tickets count against event capacity in Space Works Events?",
+          "a": "No. Space Works Events gives crew a free confirmed ticket that counts as going but never against the event's capacity or paid seat holds."
+        },
+        {
+          "q": "Can Space Works Events track volunteer hours?",
+          "a": "Yes. With volunteer shifts on, Space Works Events records shift check-in and check-out, and an owner or admin other than the volunteer verifies the hours."
+        }
+      ],
+      "keywords": [
+        "event volunteer management software",
+        "volunteer shift scheduling for events",
+        "event crew list",
+        "volunteer hours certificate",
+        "event staff tickets"
+      ],
+      "related": [
+        "check-in",
+        "badges-and-id-cards",
+        "hackathons"
+      ]
+    },
+    {
+      "slug": "ticket-designer-and-certificates",
+      "name": "Ticket designer and certificates",
+      "title": "Event ticket designer and certificates | Space Works",
+      "description": "Space Works Events designs tickets like a poster around one check-in QR, as PNG and PDF, and pairs feedback forms with layered certificates on your artwork.",
+      "h1": "Design event tickets and certificates of attendance",
+      "definition": "The ticket designer and certificates in Space Works Events are two layered editors: one for branded tickets built around a single check-in QR code, and one for certificates issued after feedback.",
+      "summary": "Tickets and certificates are what guests keep, so they should look like your event. The ticket designer works like a poster editor with text, images, shapes and merge fields, and the result shows on the ticket page and attaches to the confirmation email. After the event, a feedback form can hand out certificates built from your artwork.",
+      "items": [
+        "Ticket designs hold text with merge fields such as name, event, date, venue, ticket and team, plus images, shapes, lines and layers.",
+        "Editing has snapping guides, rotation, copy and paste, undo and redo, keyboard nudging and autosave about 1.5 seconds after a change.",
+        "Canvas presets include a ticket stub, wide, A6, phone and 4 × 6 in badge, or any custom size from 40 to 300 mm.",
+        "Every design has exactly one QR of at least 18 mm, drawn black on white and never hidden, rotated or faded.",
+        "A design is chosen by ticket type, then event, then the organisation default, then the built-in Classic design.",
+        "Designed tickets download as PNG or PDF, and the PDF is attached to the confirmation email.",
+        "Feedback forms start from quick pulse, event review or session-and-speaker templates, and are anonymous when certificates are off.",
+        "Certificates use up to 20 text and image layers on your artwork with merge tags like {{name}} and {{event}}, previewed by the server."
+      ],
+      "how": [
+        "An owner or admin creates ticket templates in the organisation's library and sets a default.",
+        "Event editors give an event or ticket type its own design.",
+        "After the event, organisers open feedback with certificates enabled.",
+        "Guests whose email matches a confirmed registration submit feedback and download their certificate."
+      ],
+      "faqs": [
+        {
+          "q": "Can I design my own tickets in Space Works Events?",
+          "a": "Yes. Space Works Events has a ticket designer with text, images, shapes and merge fields around one check-in QR code, with PNG and PDF downloads."
+        },
+        {
+          "q": "How do certificates work in Space Works Events?",
+          "a": "Space Works Events issues certificates after feedback: guests whose email matches a confirmed registration submit the form and download a certificate built from your layered design."
+        }
+      ],
+      "keywords": [
+        "event ticket designer",
+        "custom event ticket template",
+        "certificate of attendance generator",
+        "event feedback form with certificate",
+        "printable event tickets pdf"
+      ],
+      "related": [
+        "badges-and-id-cards",
+        "tickets-and-payments",
+        "crew-and-volunteers"
+      ]
+    },
+    {
+      "slug": "api-and-webhooks",
+      "name": "API and webhooks",
+      "title": "Event API and webhooks for organisations | Space Works",
+      "description": "Space Works Events offers a tenant-bound machine API with scoped, rotating credentials and signed organisation webhooks for registrations, check-ins and more.",
+      "h1": "Event platform API and signed webhooks",
+      "definition": "The Space Works Events API is a read-only, organisation-bound REST interface at /api/v1 with scoped credentials, paired with signed webhooks that tell your systems about registrations, check-ins and other changes.",
+      "summary": "Connect Space Works Events to a CRM, a door system or your own dashboard without sharing database access. API clients belong to one organisation and carry explicit scopes, and payloads are deliberately minimal: no emails, answers or ticket links. Webhooks push changes as they happen, signed so your receiver can trust them.",
+      "items": [
+        "API clients choose from five scopes: events:read, participants:read, participants:attendance:read, orders:read and applications:read.",
+        "Endpoints list and read events, list confirmed participants with an attendance filter, list orders as totals and count applications.",
+        "Credentials are shown once, stored as a SHA-256 digest, and can expire, be rotated without downtime, revoked or disabled.",
+        "Collections use opaque cursors with up to 100 items a page, and errors share one shape with a defined code.",
+        "Up to 10 webhook endpoints per organisation, each with its own whsec_ signing secret that can be rotated.",
+        "Webhook events: registration.created, registration.status_changed, checkin.created, checkin.undone, event.published, event.cancelled, feedback.submitted, application.status_changed and expense_claim.status_changed.",
+        "Deliveries carry an HMAC-SHA256 x-spaceworks-signature header and retry up to eight times over about a day.",
+        "Endpoints switch off after 20 failed attempts in a row, and the last 50 deliveries can be inspected and redelivered."
+      ],
+      "how": [
+        "An organisation owner creates an API client with only the scopes needed.",
+        "Your service calls /api/v1 with the credential as a bearer token.",
+        "An owner or admin adds a webhook endpoint and picks its event types.",
+        "Your receiver verifies the signature, de-duplicates on the event id and answers within 10 seconds."
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works Events have an API?",
+          "a": "Yes. Space Works Events has a read-only machine API at /api/v1 for events, confirmed participants, orders and application counts, with scoped credentials bound to one organisation."
+        },
+        {
+          "q": "Which webhooks does Space Works Events send?",
+          "a": "Space Works Events sends signed webhooks for registrations, status changes, check-ins and undos, event publishing and cancellation, feedback, applications and expense claims."
+        }
+      ],
+      "keywords": [
+        "event registration api",
+        "event check-in webhooks",
+        "event platform integration",
+        "self-hosted event api",
+        "rsvp webhook"
+      ],
+      "related": [
+        "tickets-and-payments",
+        "check-in",
+        "registration-forms"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is Space Works Events free?",
+      "a": "Yes. Space Works Events is free, open-source software under the GNU AGPL v3.0 or later, and events are free by default. It has no ads and no third-party trackers."
+    },
+    {
+      "q": "Does Space Works Events take a cut of ticket sales?",
+      "a": "No. When you charge for an event, buyers pay on Razorpay's or Stripe's page and the money goes straight to your own account, with no platform fee."
+    },
+    {
+      "q": "Can Space Works Events check people in without internet?",
+      "a": "Yes. Space Works Events can download the roster for offline check-in, keep scanning when the venue Wi-Fi drops and sync when you are back online."
+    },
+    {
+      "q": "How do I install Space Works Events?",
+      "a": "Run the one-line curl installer on a 64-bit Linux server; a small instance needs 2 vCPU, 2 GB RAM and 30 GB SSD. A Render Blueprint is also included for cloud hosting."
+    },
+    {
+      "q": "Can Space Works Events run a hackathon?",
+      "a": "Yes. Space Works Events handles team registration, project submissions, rubric judging, published results, entry fees, prize payouts and an optional Mentor Desk."
+    },
+    {
+      "q": "What is Space Works Events based on?",
+      "a": "Space Works Events is derived from Yuyu by Abhiram N J and extended by Space Works with paid tickets, badges, hackathons, applications, crew and more."
+    }
+  ],
+  "keywords": [
+    "open source event registration software",
+    "self-hosted event ticketing",
+    "qr code event check-in app",
+    "event badge printing software",
+    "hackathon management platform",
+    "community event management platform"
+  ]
+}

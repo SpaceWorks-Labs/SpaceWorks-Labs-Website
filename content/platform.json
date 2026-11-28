@@ -1,0 +1,33 @@
+{
+  "title": "Space Works platform: makerspace management software",
+  "description": "Space Works 1.0 is free, self-hosted makerspace management software: QR tool lending, machines, events, bookings, memberships, a shop and device adapters.",
+  "h1": "One platform to run your whole makerspace",
+  "summary": "Space Works is one install for the everyday work of a shared space: lending tools with evidence at every handover, running machines and print queues, hosting events, taking room bookings, keeping members, selling kits and merch, and connecting your own devices. Turn on only the areas you use; everything you leave off simply is not there. One server runs one makerspace or many, each fully separate.",
+  "surfaces": [
+    {"name": "Public pages", "what": "A front page, a public catalogue with honest availability, events, bookings, the shop and a public stats page for each space."},
+    {"name": "Member area", "what": "Each person's loans, returns, bookings, tickets, shop orders, fees, member card and notices, with one account across spaces."},
+    {"name": "Staff console", "what": "Requests, handovers, stock, machines, events, bookings, members, money and reports for the roles you grant."},
+    {"name": "Front-desk handover", "what": "A narrow console for issuing and taking back equipment with QR scans, photos and remarks."},
+    {"name": "Kiosk stations", "what": "PIN-opened counter screens for self-checkout and scanning, with an encrypted offline queue that syncs later."},
+    {"name": "Display screens", "what": "Paired TV screens showing who is here, machines now, events and announcements, with optional Anthias push."},
+    {"name": "REST API and webhooks", "what": "A documented REST API with OpenAPI, signed API clients and HMAC-signed webhooks to your own systems."},
+    {"name": "Native apps", "what": "Android and iOS apps for members and staff, in development, that connect to your own Space Works server."}
+  ],
+  "profiles": [
+    {"name": "Minimal", "what": "The core loan spine only: catalogue, requests, staff console, evidence, QR codes and the scanner."},
+    {"name": "Lending", "what": "A tool library: the core plus member accounts, asset units, containers, imports and stocktake."},
+    {"name": "Workshop", "what": "A machine shop: machines, the service queue and maintenance, without member accounts."},
+    {"name": "Recommended", "what": "The default for a makerspace: inventory, machines, members, notifications and reports."},
+    {"name": "Events or Bookings", "what": "An events-only or bookings-only site that hides the inventory spine entirely."},
+    {"name": "Everything", "what": "Every module installed, ready to switch on space by space."}
+  ],
+  "faqs": [
+    {"q": "Is the Space Works platform free?", "a": "Yes. Space Works is open source under AGPL-3.0-or-later. You pay only for your own hosting, and free tiers and offline settlement are supported."},
+    {"q": "Can I turn Space Works features off?", "a": "Yes. Space Works has six core modules and many optional ones, each with its own feature switches. A module that is off hides its pages and returns not found for its routes, and its data is kept."},
+    {"q": "Do members need accounts in Space Works?", "a": "Not necessarily. Member accounts can be switched off; requests then confirm a name and contact with a one-time code. Staff sign-in is never affected."},
+    {"q": "Why does Space Works require a scan and a photo to issue equipment?", "a": "Traceability of physical handovers is the core of Space Works. Issuing needs the QR scans the loan calls for and an issue photo; returning needs a return photo and a remark. Evidence is immutable and the audit log is append-only."},
+    {"q": "Does Space Works need Stripe or Razorpay?", "a": "No. Space Works records every charge without a payment provider, and staff settle at the desk with an append-only receipt. Online checkout through the space's own Stripe or Razorpay account is an optional module."},
+    {"q": "Can Space Works run an events-only or bookings-only site?", "a": "Yes. The events and bookings editions and their install profiles hide the inventory and machine spine entirely, so the site shows only what you run."},
+    {"q": "What happens to my data if I switch a Space Works module off?", "a": "Nothing is deleted. Switching a module off hides its surfaces and keeps every row. Deleting data is a separate, audited step for the platform administrator, and payment records are kept."}
+  ]
+}

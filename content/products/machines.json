@@ -1,0 +1,703 @@
+{
+  "slug": "machines",
+  "short": "Machines",
+  "name": "Space Works Machines",
+  "repo": "SpaceWorks-Machines",
+  "category": "Machine and 3D print job management software",
+  "card": "3D printers, laser cutters and CNC: fair job queues, pricing and payments, consumables, maintenance and repairs.",
+  "title": "Open-source makerspace machine management | Space Works",
+  "description": "Space Works Machines is free, open-source, self-hosted machine management for makerspaces and fab labs: 3D print and laser job queues, payments and maintenance.",
+  "h1": "Machine and job management for makerspaces",
+  "definition": "Space Works Machines is a free, open-source, self-hosted machine management app for makerspaces, fab labs and college workshops that runs job requests through a fair queue, takes payments and tracks consumables, maintenance and repairs.",
+  "summary": "Space Works Machines lists your 3D printers, laser cutters, CNC routers and the rest, and takes job requests with checked files and a fair queue. It prices jobs or keeps them free, and takes payment through your own Razorpay or Stripe account or at the desk. Consumables, maintenance, faults, warranties, repairs and money in and out sit in one place. One install runs many makerspaces, each with its own staff, makers, machines, prices and payment account, and your makers' data stays in your own database.",
+  "audience": [
+    "makerspaces",
+    "fab labs",
+    "college workshops",
+    "hackerspaces"
+  ],
+  "status": "In development",
+  "version": "0.6.0",
+  "released": "2026-10-30",
+  "stack": "Next.js 16, React 19, TypeScript, Prisma 6, PostgreSQL 16, Redis 7 with BullMQ, S3-compatible storage (Silo), Caddy, Docker Compose (Node 22)",
+  "license": "AGPL-3.0-or-later",
+  "install": "curl -fsSL https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks-Machines/main/install.sh | bash",
+  "render": "https://render.com/deploy?repo=https://github.com/SpaceWorks-Labs/SpaceWorks-Machines",
+  "requirements": "A 64-bit Linux server (Debian/Ubuntu, Fedora/RHEL/Alma/Rocky, Arch or SUSE) with at least 4 GiB RAM plus swap, a domain and an SMTP relay.",
+  "relationship": "Space Works Machines is a standalone app with its own installer, accounts and PostgreSQL database, split out of the Space Works platform with its machine, printing, maintenance and payment rules ported from it. It does not depend on the Space Works hub or the other apps and connects to them, and to printers and your own tools, only through its REST API and signed outbound webhooks.",
+  "roles": [
+    {
+      "name": "Machine manager",
+      "can": "Runs the whole makerspace: settings, the team, integrations, prices and all money."
+    },
+    {
+      "name": "Machine type manager",
+      "can": "Manages machines, jobs, printers, maintenance and reports for the machine types assigned to them."
+    },
+    {
+      "name": "Operator",
+      "can": "Runs jobs at the machines and manages consumable stock."
+    },
+    {
+      "name": "Technician",
+      "can": "Runs maintenance, takes repair requests and records fixes."
+    },
+    {
+      "name": "Viewer",
+      "can": "Reads machines, jobs and reports without changing anything."
+    },
+    {
+      "name": "Maker",
+      "can": "Requests jobs, pays for them and follows their progress."
+    },
+    {
+      "name": "Super admin",
+      "can": "Reviews space applications, sets limits and watches instance health from the server-created admin account."
+    }
+  ],
+  "public_urls": [
+    {
+      "path": "/spaces",
+      "what": "A searchable directory of the makerspaces on the install."
+    },
+    {
+      "path": "/s/<space>",
+      "what": "The space's public page with contact details and how to join."
+    },
+    {
+      "path": "/s/<space>/machines",
+      "what": "The public machine catalogue grouped by type, with status words."
+    },
+    {
+      "path": "/s/<space>/machines/<machine>",
+      "what": "One machine's photos, public specs, documents and request button."
+    },
+    {
+      "path": "/s/<space>/request",
+      "what": "The job request form."
+    },
+    {
+      "path": "/j/<token>",
+      "what": "A private job status link with no personal details or amounts."
+    }
+  ],
+  "integrations": [
+    {
+      "group": "Payments",
+      "items": [
+        "Razorpay",
+        "Stripe",
+        "Desk payments (cash, UPI, bank transfer, card terminal)"
+      ]
+    },
+    {
+      "group": "Team chat alerts",
+      "items": [
+        "Slack",
+        "Discord",
+        "Mattermost",
+        "Telegram",
+        "WhatsApp"
+      ]
+    },
+    {
+      "group": "Email",
+      "items": [
+        "Any SMTP relay",
+        "Each space's own SMTP server"
+      ]
+    },
+    {
+      "group": "Storage",
+      "items": [
+        "Silo",
+        "Cloudflare R2",
+        "Any S3-compatible bucket"
+      ]
+    },
+    {
+      "group": "Hosting",
+      "items": [
+        "Docker Compose on a VPS",
+        "Render"
+      ]
+    }
+  ],
+  "api": {
+    "summary": "A per-space REST API at /api/v1 for machines, types, jobs, consumables, usage, maintenance, faults and payments, with an OpenAPI 3.1 document and signed outbound webhooks.",
+    "auth": "Bearer API keys (swm_<prefix>_<secret>) scoped to one space, shown once and stored as a SHA-256 hash; writes also need the key creator's current permission.",
+    "resources": [
+      "machines",
+      "types",
+      "jobs",
+      "job transitions",
+      "consumables",
+      "usage",
+      "maintenance schedules",
+      "maintenance logs",
+      "faults",
+      "payments"
+    ],
+    "webhooks": [
+      "machine.created",
+      "machine.updated",
+      "machine.status_changed",
+      "machine.retired",
+      "job.submitted",
+      "job.approved",
+      "job.rejected",
+      "job.started",
+      "job.paused",
+      "job.resumed",
+      "job.completed",
+      "job.failed",
+      "job.collected",
+      "job.cancelled",
+      "job.reprinted",
+      "job.priority_changed",
+      "job.reassigned",
+      "job.noted",
+      "payment.paid",
+      "payment.refunded",
+      "consumable.low_stock",
+      "maintenance.due",
+      "maintenance.logged",
+      "fault.reported",
+      "fault.resolved",
+      "downtime.started",
+      "downtime.ended",
+      "repair.paid",
+      "finance.entry_posted"
+    ]
+  },
+  "hardware": [
+    {
+      "name": "Manual connection",
+      "status": "shipped",
+      "detail": "Works with any machine: staff run it by hand and move jobs through the queue, with commands kept in a log."
+    },
+    {
+      "name": "Simulated printer",
+      "status": "shipped",
+      "detail": "A built-in printer that heats up, prints over the job's estimate and completes the job from its telemetry, for trying the full flow."
+    },
+    {
+      "name": "OctoPrint",
+      "status": "planned",
+      "detail": "Coming soon: the REST request mapping with an API key is written and unit-tested, but the adapter cannot be enabled yet."
+    },
+    {
+      "name": "Moonraker / Klipper",
+      "status": "planned",
+      "detail": "Coming soon: the Moonraker HTTP request mapping is written and unit-tested, but the adapter cannot be enabled yet."
+    },
+    {
+      "name": "Bambu Lab",
+      "status": "planned",
+      "detail": "Coming soon: LAN mode over MQTT with TLS on port 8883 and FTPS uploads is mapped and unit-tested, but cannot be enabled yet."
+    },
+    {
+      "name": "PrusaLink",
+      "status": "planned",
+      "detail": "Coming soon: the PrusaLink local API with HTTP digest sign-in is mapped and unit-tested, but cannot be enabled yet."
+    }
+  ],
+  "features": [
+    {
+      "slug": "printer-connections",
+      "name": "Printer connections",
+      "title": "3D printer connections and job sync | Space Works",
+      "description": "Space Works Machines links each machine to a printer adapter: manual and simulated ship today, OctoPrint, Klipper, Bambu Lab and PrusaLink are coming soon.",
+      "h1": "3D printer connections for makerspace job tracking",
+      "definition": "Printer connections in Space Works Machines are per-machine adapters that read printer telemetry every 15 seconds, start queued jobs on the printer and complete or fail them when the print ends.",
+      "summary": "Every machine can have one printer connection, chosen from a set of adapters that all follow the same contract: test the connection, read status, upload a file, and start, pause, resume or cancel a print. Two adapters ship today: manual, for machines run by hand, and a simulated printer for trying the whole flow without hardware. OctoPrint, Moonraker/Klipper, Bambu Lab and PrusaLink are listed as coming soon and cannot be enabled yet.",
+      "items": [
+        "Each adapter reports the same telemetry: state, nozzle and bed temperatures with targets, progress, job name, and elapsed and remaining time.",
+        "The manual connection has no telemetry or control, so staff run the machine and move jobs through the queue by hand.",
+        "The simulated printer heats up, prints over the job's estimate, supports pause, resume and cancel, and can inject an error for testing.",
+        "A background poll runs every 15 seconds, stores each connection's telemetry and keeps the running job's progress percentage up to date.",
+        "With auto-complete on, the job completes or fails from the printer's telemetry, acting as the person who started it and recording actual minutes.",
+        "Starting a job asks a connected printer to start too, and a printer that refuses produces a warning rather than undoing the start.",
+        "OctoPrint, Moonraker/Klipper, Bambu Lab (LAN MQTT over TLS on port 8883 with FTPS uploads) and PrusaLink (HTTP digest) are coming-soon stubs."
+      ],
+      "how": [
+        "A machine type manager opens a machine's Printer page and picks an available adapter, manual or simulated.",
+        "They save the connection details; any secret is encrypted and never shown again.",
+        "When an operator starts a queued job, the app sends the start command and logs it in the command log.",
+        "Every 15 seconds the poll reads telemetry, updates progress and, when the print ends, completes or fails the job."
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works Machines work with OctoPrint or Bambu Lab printers?",
+          "a": "Not yet. Space Works Machines lists OctoPrint, Moonraker/Klipper, Bambu Lab and PrusaLink as coming soon; their request mapping is written and unit-tested, but they cannot be enabled until they are tested against real hardware."
+        },
+        {
+          "q": "How often does Space Works Machines poll a printer?",
+          "a": "Space Works Machines polls each enabled connection every 15 seconds by default, and a connection can be set to poll less often, up to once an hour."
+        }
+      ],
+      "keywords": [
+        "3d printer queue software with octoprint",
+        "klipper moonraker makerspace integration",
+        "bambu lab printer farm management",
+        "3d print job tracking telemetry",
+        "prusalink print queue"
+      ],
+      "related": [
+        "job-queue",
+        "machine-types",
+        "api-and-webhooks"
+      ]
+    },
+    {
+      "slug": "machine-types",
+      "name": "Machine types",
+      "title": "Machine types for 3D printers, lasers and CNC | Space Works",
+      "description": "Space Works Machines ships nine machine type presets, from FDM and resin printers to laser cutters, CNC and PCB mills, each with its own fields and file rules.",
+      "h1": "Machine types and presets for makerspace equipment",
+      "definition": "Machine types in Space Works Machines are editable templates that set the spec fields, request fields, file rules, materials, colours and queue rules for every machine of that kind.",
+      "summary": "A new space starts with every preset copied into its own machine types, so you can list equipment on day one and adjust the details later. Machine managers edit, duplicate or archive types and create their own from scratch. So a laser job asks for thickness and cut or engrave, while a print job asks for layer height and infill.",
+      "items": [
+        "3D printer (FDM): build volume, nozzle sizes, temperatures, enclosure and firmware, with STL, 3MF, OBJ, STEP and G-code files up to 100 MB.",
+        "3D printer (resin): build volume, XY resolution and layer range, resin measured in millilitres, and STL, 3MF, CTB and SL1 files.",
+        "Laser cutter: bed size, power, CO2, diode or fibre, and requests for material, thickness and cut, engrave or score, with SVG, DXF, PDF and LightBurn files.",
+        "CNC router and CNC mill: work area, spindle power, maximum RPM, three to five axes and collet sizes, with DXF, STEP, STL and G-code files.",
+        "Vinyl cutter: cutting width and force, stock measured in millimetres, and SVG, DXF, PDF, EPS and Silhouette Studio files.",
+        "PCB mill: work area, finest trace and tool sizes, single or double-sided boards, and Gerber, drill, ZIP and G-code files.",
+        "Soldering station: temperature range, power and station kind, with job requests switched off by default for walk-up benches.",
+        "Other: an empty type for anything else in the space, ready for your own spec and request fields."
+      ],
+      "how": [
+        "When a space is approved, all nine presets are copied into its own machine types.",
+        "A machine manager edits fields, materials, colours, metering units and queue rules, or creates a custom type.",
+        "Staff add machines under a type; the type is fixed once the machine exists."
+      ],
+      "faqs": [
+        {
+          "q": "Which machine types does Space Works Machines support?",
+          "a": "Space Works Machines ships presets for FDM and resin 3D printers, laser cutters, CNC routers, CNC mills, vinyl cutters, PCB mills, soldering stations and an Other type. You can edit any of them or create your own."
+        },
+        {
+          "q": "Can each machine type have its own request form?",
+          "a": "Yes. In Space Works Machines each type has its own request fields, file extensions, size and count limits, materials and colours, so makers only answer questions that matter for that machine."
+        }
+      ],
+      "keywords": [
+        "makerspace equipment list software",
+        "laser cutter booking request form",
+        "cnc router job request system",
+        "fab lab machine inventory",
+        "3d printer and laser cutter management"
+      ],
+      "related": [
+        "public-catalogue",
+        "job-queue",
+        "consumables"
+      ]
+    },
+    {
+      "slug": "job-queue",
+      "name": "Job queue",
+      "title": "Fair 3D print and laser job queue | Space Works",
+      "description": "Space Works Machines runs a fair job queue: makers request jobs with checked files, see their place and wait time, and staff approve, run and hand over work.",
+      "h1": "A fair job queue for 3D printing and laser cutting",
+      "definition": "The job queue in Space Works Machines is the request-to-collection workflow that orders jobs by priority, approval and submission time and shows each maker their position and an estimated wait.",
+      "summary": "Makers request a job from a machine's page with files that are checked against the type's rules, and every step from review to collection goes on a timeline. The queue is ordered the same way for everyone and shows an honest estimate, so the desk answers fewer \"when will my print be ready?\" questions.",
+      "items": [
+        "Queue order is priority first, then approved jobs ahead of those awaiting review, then submission time, with the same rules for everyone.",
+        "Makers see a line such as \"#3 in the queue · 2 approved jobs ahead · about 1 h 20 min\".",
+        "The estimate adds the minutes of jobs ahead and the time left on running jobs, divided by the active machines of that type.",
+        "Files are checked by extension, size, count and content, and STL and G-code files are read for size and slicer time and filament estimates.",
+        "Status moves from submitted to approved, running, paused, completed and collected, with rejected, cancelled and failed as exits.",
+        "Spaces choose who may submit (anyone, members only or staff only) and cap open jobs per requester, with a per-type override.",
+        "Types that skip approval auto-approve free or flat-priced jobs, and machines are picked by staff or as the first idle one.",
+        "Each requester gets a private status link showing status, title, queue position and times, never personal details or amounts."
+      ],
+      "how": [
+        "A maker chooses a type or machine, fills in the request fields and uploads files.",
+        "Staff review the job, add estimates and approve or reject it with a reason.",
+        "An operator starts the job on a machine, pauses or resumes it, and completes or fails it with actual minutes.",
+        "The maker collects the finished work, or staff reprint a failed job as a new approved job."
+      ],
+      "faqs": [
+        {
+          "q": "How does Space Works Machines decide queue order?",
+          "a": "Space Works Machines orders waiting jobs by priority, then puts approved jobs ahead of jobs awaiting review, then uses submission time. Each maker sees their position, approved jobs ahead and an estimated wait."
+        },
+        {
+          "q": "Can makers check job status without signing in?",
+          "a": "Yes. Space Works Machines gives each requester a private status link that shows the job's status, title, queue position and times, but never personal details or prices."
+        }
+      ],
+      "keywords": [
+        "3d print queue management software",
+        "makerspace job request system",
+        "laser cutter queue for fab labs",
+        "3d printing service request form",
+        "print job status tracking"
+      ],
+      "related": [
+        "pricing-and-payments",
+        "printer-connections",
+        "consumables"
+      ]
+    },
+    {
+      "slug": "pricing-and-payments",
+      "name": "Pricing and payments",
+      "title": "Pricing and payments for print jobs | Space Works",
+      "description": "Space Works Machines prices jobs as free, flat, time, material or both, takes payment upfront, on completion or later, and runs deposits and refunds your way.",
+      "h1": "Job pricing, deposits and refunds for makerspaces",
+      "definition": "Pricing and payments in Space Works Machines is the part of the app that quotes each job from your price rules, collects payment at the time you choose and refunds rejected, cancelled or failed work by your policy.",
+      "summary": "You decide whether a job costs anything and when it is paid. Prices come from rules set per machine, per type or for the whole space, with separate member and public rates. Online payments go to each space's own Razorpay or Stripe account, and the desk can record cash, UPI, bank transfers and card terminal payments.",
+      "items": [
+        "Five pricing modes: free, flat fee per job, time, material, or time and material, with setup fees, minimum charges and time rounded up to your increment.",
+        "Tax can be inclusive or exclusive, and every quote keeps a snapshot of the rule and tax used, so the final price follows the same terms.",
+        "Members and the public can have different rates, and public requests can fall back to member rates or be refused.",
+        "Payment timing is upfront, on completion or pay later, and upfront jobs cannot start until the charge is paid.",
+        "On completion and pay later can take a deposit, fixed or a percentage of the quote, that must be paid before the job starts.",
+        "Offline payments can require a second staff member to confirm them, and a payments manager can waive a charge with a reason.",
+        "Refunds on reject, cancel and failure follow your rule: full, a percentage, none, or decided by staff, with partial and overpayment refunds.",
+        "Turning payments off makes every new quote free, while money already received still settles."
+      ],
+      "how": [
+        "A machine manager connects the space's Razorpay or Stripe account and sets default prices and timing.",
+        "When staff approve a job, the app quotes it and creates a charge or deposit if one is due.",
+        "The maker pays online from the job page, or staff record a desk payment.",
+        "At completion the final price is worked out from actual time and material, and a balance or overpayment refund follows."
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works Machines take a fee on payments?",
+          "a": "No. Space Works Machines sends online payments to each space's own Razorpay or Stripe account, and desk payments are recorded by staff."
+        },
+        {
+          "q": "Can Space Works Machines charge a deposit for a print job?",
+          "a": "Yes. With on-completion or pay-later timing, Space Works Machines can ask for a fixed or percentage deposit that must be paid before the job starts."
+        }
+      ],
+      "keywords": [
+        "3d printing service pricing calculator",
+        "makerspace payment system razorpay",
+        "laser cutting job pricing software",
+        "fab lab billing for machine time",
+        "stripe payments for print jobs"
+      ],
+      "related": [
+        "job-queue",
+        "reports-and-finance",
+        "consumables"
+      ]
+    },
+    {
+      "slug": "consumables",
+      "name": "Consumables",
+      "title": "Filament, resin and sheet stock tracking | Space Works",
+      "description": "Space Works Machines tracks filament, resin and sheet stock in pools with an append-only ledger, reserves material for jobs and warns staff when stock runs low.",
+      "h1": "Consumable tracking for filament, resin and sheets",
+      "definition": "Consumables in Space Works Machines are stock pools of filament, resin, sheets or vinyl, each with an append-only ledger that the job queue reserves from and reconciles against.",
+      "summary": "Every spool, bottle or stack of sheets lives in a pool with its material, colour, brand, lot, unit and cost per unit. Jobs reserve material when they start and settle the real amount when they finish, so the remaining figure stays close to what is on the shelf. Low-stock alerts reach staff before a maker's job stalls, and the to-buy list closes the loop when new stock arrives.",
+      "items": [
+        "Pools record material, colour with a swatch, brand, lot, unit, starting quantity, low-stock threshold and cost per unit.",
+        "A pool can serve one machine, every machine of a type, or the whole space, and can be shown publicly.",
+        "Each change is a ledger row with the balance after it, and rows cannot be edited or deleted.",
+        "Starting a job reserves the planned quantity from a pool that matches the requested material and colour.",
+        "Completing a job settles the actual quantity, and a failed job uses the reserved amount times the percentage printed.",
+        "Staff restock, correct with a reason, or retire a pool, and remaining stock never goes below zero.",
+        "Crossing the threshold alerts staff once by email or chat and sends a consumable.low_stock webhook, until a restock clears it.",
+        "Items on the to-buy list move from asked for to approved, bought and received, and receiving a consumable restocks its pool."
+      ],
+      "how": [
+        "An operator creates pools for the materials the space keeps.",
+        "Approved jobs name a material and colour, and starting the job reserves stock.",
+        "Finishing or failing the job reconciles the pool and writes the ledger.",
+        "When stock runs low, staff add it to the to-buy list and receive it into the pool."
+      ],
+      "roles": [
+        {
+          "name": "Operator",
+          "can": "Create pools, restock, correct and run jobs that use stock."
+        },
+        {
+          "name": "Machine manager",
+          "can": "Approve purchases and see consumable costs in reports."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How does Space Works Machines track filament use?",
+          "a": "Space Works Machines reserves filament from a pool when a job starts and records the actual grams when it completes, in an append-only ledger with the balance after each change."
+        },
+        {
+          "q": "Does Space Works Machines warn when stock is low?",
+          "a": "Yes. When a pool drops to its threshold, Space Works Machines alerts staff once by email or chat and sends a webhook, and a restock above the threshold resets the alert."
+        }
+      ],
+      "keywords": [
+        "3d printer filament inventory tracker",
+        "makerspace consumables management",
+        "resin and filament stock software",
+        "laser cutter material inventory",
+        "low stock alerts for makerspaces"
+      ],
+      "related": [
+        "job-queue",
+        "maintenance-and-repairs",
+        "reports-and-finance"
+      ]
+    },
+    {
+      "slug": "maintenance-and-repairs",
+      "name": "Maintenance and repairs",
+      "title": "Machine maintenance and repair tracking | Space Works",
+      "description": "Space Works Machines schedules upkeep by date, hours or jobs, logs faults and downtime, tracks warranties and sends repairs to the first technician to accept.",
+      "h1": "Maintenance schedules, faults and repairs for machines",
+      "definition": "Maintenance and repairs in Space Works Machines covers scheduled upkeep, fault reports, downtime, warranties and a repair workflow that asks several technicians at once and pays the one who fixes it.",
+      "summary": "Machines in a shared workshop wear out faster than anyone plans for. Space Works Machines keeps upkeep on a schedule, lets makers report problems from the machine page, and records every repair in a service history. When something breaks, you can ask staff and outside technicians together, and the first to accept takes the job.",
+      "items": [
+        "Schedules run every so many days, machine hours or jobs, and show as fine, due soon or overdue, with daily reminders.",
+        "An overdue schedule can block the machine by setting it to maintenance and opening a downtime window.",
+        "Maintenance records are append-only, with summary, parts, cost, vendor, who did it and attachments.",
+        "Makers and staff report faults with severity and photos, and high or critical faults can take the machine offline.",
+        "Faults move from open to acknowledged, in progress, and resolved or won't fix, with an assignee and a resolution.",
+        "Each machine has one warranty record with vendor, coverage and expiry, and a reminder before it expires.",
+        "Repair requests reach technicians by email, plus WhatsApp or Telegram when set up, and outside technicians use a private link with no account.",
+        "The technician records the fix, parts, photos and amount; a manager closes or reopens it, and payouts are logged in parts or in full."
+      ],
+      "how": [
+        "A technician or manager sets maintenance schedules for each machine.",
+        "A maker reports a fault from the public machine page, or staff log it.",
+        "From the fault, a manager asks one or more technicians, and the first to accept takes it.",
+        "The fix is checked and closed, a corrective maintenance record is written and the payout is recorded."
+      ],
+      "roles": [
+        {
+          "name": "Technician",
+          "can": "Run maintenance, take repair requests and record fixes and the amount asked."
+        },
+        {
+          "name": "Machine manager",
+          "can": "Approve repair amounts and pay technicians by cash, bank transfer or UPI."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can makers report a broken machine in Space Works Machines?",
+          "a": "Yes. Signed-in members can report a fault with severity, description and photos from a machine's public page in Space Works Machines, and staff are alerted."
+        },
+        {
+          "q": "Do outside technicians need an account?",
+          "a": "No. Space Works Machines sends outside technicians a private link that opens exactly one repair request, so they can accept it and record the fix without an account."
+        }
+      ],
+      "keywords": [
+        "makerspace machine maintenance software",
+        "3d printer maintenance schedule tracker",
+        "equipment fault reporting system",
+        "fab lab repair tracking",
+        "machine warranty tracking"
+      ],
+      "related": [
+        "reports-and-finance",
+        "consumables",
+        "public-catalogue"
+      ]
+    },
+    {
+      "slug": "reports-and-finance",
+      "name": "Reports and finance",
+      "title": "Makerspace machine reports and finance | Space Works",
+      "description": "Space Works Machines reports on jobs, utilisation, consumables, revenue and repairs, and keeps every payment in and out in one append-only finance ledger.",
+      "h1": "Machine utilisation reports and a finance ledger",
+      "definition": "Reports and finance in Space Works Machines turn job, usage, stock, upkeep and payment records into exportable reports and a single append-only ledger of money in and out.",
+      "summary": "Reports answer the questions a lab lead gets asked: which machines are busy, which fail most, what materials cost and what repairs added up to. The finance ledger records every payment, refund, payout, maintenance cost and purchase as it happens, so the totals always trace back to their source. Money stays with the machine manager, and other roles see no totals.",
+      "items": [
+        "Jobs reports show counts by status, type and machine, with failure rate and turnaround over a date range.",
+        "Utilisation shows hours run, jobs, availability and downtime, plus mean time between failures and mean time to repair.",
+        "Consumables reports show material used by pool and its cost, and revenue is shown per currency, never added across currencies.",
+        "Maintenance, warranty, spend per machine and repair spend reports, each exportable to CSV and Excel.",
+        "The ledger records job payments and refunds, repair payouts, maintenance costs, purchases and your own entries such as rent.",
+        "Mistakes are corrected with a reversing entry, never by editing the original.",
+        "The Finance page shows money in, out and net per day, week, month or April-to-March financial year, by category, method, machine, technician and supplier.",
+        "Technicians see only what they asked and whether it was paid, and other staff roles see blank amounts."
+      ],
+      "how": [
+        "Jobs, usage, stock changes and upkeep records feed the reports as work happens.",
+        "Payments, refunds, payouts and purchases post to the ledger in the same step that causes them.",
+        "The machine manager picks a period and filters on the Finance page.",
+        "Reports and ledger views export to CSV or Excel for accounts or funders."
+      ],
+      "roles": [
+        {
+          "name": "Machine manager",
+          "can": "See all money, post manual entries and export the finance ledger."
+        },
+        {
+          "name": "Viewer",
+          "can": "Read reports without any money figures."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can Space Works Machines export reports to Excel?",
+          "a": "Yes. Space Works Machines exports jobs, utilisation, consumables, revenue, maintenance, warranty and spend reports, and the finance ledger, to CSV and Excel."
+        },
+        {
+          "q": "Who can see money in Space Works Machines?",
+          "a": "Only the machine manager sees finance totals in Space Works Machines. Other roles see blank amounts, and technicians see only their own requests and whether they were paid."
+        }
+      ],
+      "keywords": [
+        "makerspace utilisation report",
+        "3d printer usage analytics",
+        "fab lab finance ledger",
+        "machine downtime mtbf mttr report",
+        "makerspace revenue tracking"
+      ],
+      "related": [
+        "pricing-and-payments",
+        "maintenance-and-repairs",
+        "api-and-webhooks"
+      ]
+    },
+    {
+      "slug": "api-and-webhooks",
+      "name": "API and webhooks",
+      "title": "REST API and webhooks for machine data | Space Works",
+      "description": "Space Works Machines has a per-space REST API with scoped keys and an OpenAPI document, plus signed webhooks for machines, jobs, payments, stock and upkeep.",
+      "h1": "REST API and signed webhooks for makerspace machines",
+      "definition": "The Space Works Machines API is a per-space REST interface at /api/v1 with scoped keys, paired with signed outbound webhooks that report machine, job, payment, stock and upkeep changes.",
+      "summary": "Connect your own dashboards, door systems or the other Space Works apps without touching the database. API keys belong to one space, carry explicit scopes and act with the creator's current permissions. Webhooks send minimal, signed events as things happen, with retries and a delivery log, and never carry emails, notes, files or secrets.",
+      "items": [
+        "Scopes cover machines, jobs, consumables and maintenance (read and write), plus payments and reports (read).",
+        "Keys look like swm_<prefix>_<secret>, are shown once, stored as a SHA-256 hash, and can expire or be revoked.",
+        "Each key gets 600 reads and 60 writes a minute, with cursor pagination and an OpenAPI 3.1 document at /api/v1/openapi.json.",
+        "Writes include setting machine status, creating jobs for a requester, moving jobs through the same rules as the staff console, and adjusting stock.",
+        "Machine webhook events are machine.created, machine.updated, machine.status_changed and machine.retired, queued with the change itself.",
+        "Job webhook events: job.submitted, approved, rejected, started, paused, resumed, completed, failed, collected, cancelled, reprinted, priority_changed, reassigned and noted.",
+        "Other events: payment.paid, payment.refunded, consumable.low_stock, maintenance.due, maintenance.logged, fault.reported, fault.resolved, downtime.started, downtime.ended, repair.paid and finance.entry_posted.",
+        "Deliveries are HMAC-SHA256 signed, retried after 1 minute, 5 minutes, 30 minutes, 2 hours and 12 hours, and an endpoint switches off after 10 failures in a row."
+      ],
+      "how": [
+        "A machine manager creates an API key under Integrations with only the scopes needed.",
+        "Your service calls /api/v1 with the key as a bearer token.",
+        "For webhooks, add an https endpoint, pick its events and store the signing secret shown once.",
+        "Verify the X-SpaceWorks-Signature header on each delivery and answer with a 2xx within 10 seconds."
+      ],
+      "roles": [
+        {
+          "name": "Machine manager",
+          "can": "Create and revoke API keys and manage webhook endpoints."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works Machines have an API?",
+          "a": "Yes. Space Works Machines has a REST API at /api/v1 with per-space keys, scopes, rate limits and an OpenAPI 3.1 document."
+        },
+        {
+          "q": "Which webhook events does Space Works Machines send?",
+          "a": "Space Works Machines sends machine, job, payment, consumable, maintenance, fault, downtime, repair and finance events, each signed with HMAC-SHA256. A test event, webhook.test, can be sent from the delivery log."
+        }
+      ],
+      "keywords": [
+        "makerspace api integration",
+        "3d printer queue webhooks",
+        "machine management rest api",
+        "openapi makerspace software",
+        "fab lab automation webhooks"
+      ],
+      "related": [
+        "printer-connections",
+        "job-queue",
+        "reports-and-finance"
+      ]
+    },
+    {
+      "slug": "public-catalogue",
+      "name": "Public catalogue",
+      "title": "Public machine catalogue for makerspaces | Space Works",
+      "description": "Space Works Machines gives every space a public machine catalogue with photos, specs, live status words and a request button, without exposing notes or costs.",
+      "h1": "A public machine catalogue for your makerspace",
+      "definition": "The public catalogue in Space Works Machines is a per-space set of pages that lists the machines you mark public, with photos, public specs, documents and a status word, and lets makers request a job.",
+      "summary": "Makers want to know what a space has and whether it is free before they walk in. The catalogue shows each public machine grouped by type with its status, and a machine page with photos, specifications and public documents such as safety sheets. Private details stay private: notes, costs, serial numbers and meters never appear.",
+      "items": [
+        "The catalogue at /s/<space>/machines groups public machines by type, each with a photo, public specs and a status pill that always carries a word.",
+        "Machine pages show up to eight photos, the public spec fields, and public documents such as manuals, SOPs, safety sheets and datasheets.",
+        "Signed-in makers can request a job from the machine page when the machine accepts jobs and they are eligible.",
+        "Members can report a problem from the same page, which opens a fault for staff.",
+        "Retired machines, private machines and spaces that are not active or visible never appear.",
+        "Photos are validated, re-encoded and stripped of metadata, and every file is served through the app rather than a public bucket.",
+        "A directory at /spaces lets people search makerspaces by name, kind or city and see how to join each one.",
+        "Spaces choose how makers join: openly, by approval, or by invitation only."
+      ],
+      "how": [
+        "Staff mark machines and documents public and pick which spec fields show.",
+        "Share the space page or catalogue link with your community.",
+        "Makers browse, check status and press Request a job on the machine they need."
+      ],
+      "roles": [
+        {
+          "name": "Maker",
+          "can": "Browse public machines, request jobs and report faults once they belong to the space."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "What does the Space Works Machines public catalogue show?",
+          "a": "The Space Works Machines public catalogue shows machines you mark public, with photos, public specs, public documents and a status word. It never shows notes, costs, serial numbers or meters."
+        },
+        {
+          "q": "Can visitors request a job from the catalogue?",
+          "a": "Yes, when the space allows it. Space Works Machines shows a Request a job button to signed-in people who are eligible under the space's job settings."
+        }
+      ],
+      "keywords": [
+        "makerspace equipment catalogue",
+        "fab lab machine list website",
+        "public 3d printer availability page",
+        "makerspace machine status page",
+        "find a makerspace near me"
+      ],
+      "related": [
+        "machine-types",
+        "job-queue",
+        "maintenance-and-repairs"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is Space Works Machines free?",
+      "a": "Yes. Space Works Machines is free, open-source software under the GNU AGPL v3.0 or later, and it is self-hosted, so your makers' data stays in your own database."
+    },
+    {
+      "q": "Can Space Works Machines take payments for 3D print and laser jobs?",
+      "a": "Yes. Space Works Machines prices jobs as free, flat, time, material or time and material, and takes payment through each space's own Razorpay or Stripe account or records it at the desk."
+    },
+    {
+      "q": "Does Space Works Machines connect to my 3D printers?",
+      "a": "Today Space Works Machines offers a manual connection and a built-in simulated printer. OctoPrint, Moonraker/Klipper, Bambu Lab and PrusaLink connections are listed as coming soon and cannot be enabled yet."
+    },
+    {
+      "q": "How do I install Space Works Machines?",
+      "a": "Run the one-line installer on a 64-bit Linux server with at least 4 GiB RAM and swap; it checks the server, asks its questions and shows a summary before changing anything. You can also deploy to Render with the included Blueprint."
+    },
+    {
+      "q": "Can one Space Works Machines install run several makerspaces?",
+      "a": "Yes. One Space Works Machines install runs many spaces, each with its own staff, makers, machines, prices, payment account and email settings, kept apart by the app."
+    },
+    {
+      "q": "Does Space Works Machines work with the Space Works hub?",
+      "a": "Space Works Machines is a separate app with its own installer, accounts and database. It connects to the hub and other systems only through its REST API and signed webhooks."
+    }
+  ],
+  "keywords": [
+    "open source 3d print queue software",
+    "makerspace machine management",
+    "laser cutter job queue",
+    "fab lab machine maintenance tracking",
+    "self-hosted 3d printing service software",
+    "makerspace management software"
+  ]
+}

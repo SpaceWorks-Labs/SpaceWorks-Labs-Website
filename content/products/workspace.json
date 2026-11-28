@@ -1,0 +1,671 @@
+{
+  "slug": "workspace",
+  "short": "Workspace",
+  "name": "Space Works Workspace",
+  "repo": "SpaceWorks-Workspace",
+  "category": "Self-hosted operations workspace for makerspace and maker organisation teams",
+  "card": "The self-hosted operations workspace for the team running a makerspace: tasks, chat, docs, finance, people and secrets.",
+  "title": "Operations workspace for makerspaces | Space Works",
+  "description": "Space Works Workspace is a free, self-hosted operations workspace for makerspace teams: projects, chat, docs, finance, people, monitoring and secrets.",
+  "h1": "Space Works Workspace: the operations workspace for makerspace teams",
+  "definition": "Space Works Workspace is a free, open-source, self-hosted and invite-only operations workspace for the team that runs a makerspace or maker organisation, combining projects, chat, docs, finance, people, governance, monitoring and secrets in one tenant-isolated app.",
+  "summary": "Small organisations stitch together a task tracker, a chat app, a document store, a money spreadsheet and a password manager, then lose track of who owns what. Space Works Workspace puts them in one application with roles, an audit trail and an AI assistant that works with the same permissions as the person using it. It started inside TinkerSpace Kochi with the Space Works maker community, and every record, file and secret stays on your own server. It is an internal tool for staff, volunteers and contractors; member-facing work lives in the other Space Works apps. Social analytics, app store reviews and an SEO analyst that syncs Search Console data and runs on-page audits are included too.",
+  "audience": [
+    "makerspace teams",
+    "fab labs",
+    "maker organisations",
+    "NGOs and non-profits",
+    "community offices",
+    "volunteer-run organisations"
+  ],
+  "status": "Released",
+  "version": "0.11.0",
+  "released": "2026-11-13",
+  "stack": "Next.js 16, React 19 and TypeScript on PostgreSQL 16 through Prisma 6, with Auth.js v5, Redis for rate limits, realtime and BullMQ, and private S3-compatible storage.",
+  "license": "AGPL-3.0-or-later",
+  "install": "curl -fsSL https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks-Workspace/main/install.sh | bash",
+  "render": "https://render.com/deploy?repo=https://github.com/SpaceWorks-Labs/SpaceWorks-Workspace",
+  "requirements": "A 64-bit Linux VPS with 2 vCPU, 4 GB RAM and about 30 GB SSD, DNS records for its host names, ports 80 and 443, and an SMTP relay.",
+  "relationship": "Space Works Workspace is a standalone app with its own installation and PostgreSQL database, where one instance can host several organisations approved by the super admin. It connects outward through a scoped REST API at /api/v1, an MCP server and signed webhooks, and it is the internal counterpart to the member-facing Space Works hub, Events and Organization apps rather than a module of them.",
+  "roles": [
+    {
+      "name": "Super admin",
+      "can": "Approves organisation requests, sets per-organisation limits and modules, and opens any organisation with audited access."
+    },
+    {
+      "name": "Owner",
+      "can": "Does everything an admin can, and can also delete the workspace and transfer ownership."
+    },
+    {
+      "name": "Admin",
+      "can": "Manages members, invitations, channels, finance, governance, API tokens and integrations."
+    },
+    {
+      "name": "Member",
+      "can": "Creates tasks, docs, messages and files, and sees the finance summary only when the workspace allows it."
+    },
+    {
+      "name": "Guest",
+      "can": "Reads and comments, and chats only in channels they were added to, never seeing finance or settings."
+    }
+  ],
+  "public_urls": [
+    {
+      "path": "/",
+      "what": "The public landing page for signed-out visitors, with a product tour and install guide."
+    },
+    {
+      "path": "/invite/<token>",
+      "what": "An invitation link to join a workspace."
+    },
+    {
+      "path": "/status/<workspace>",
+      "what": "An opted-in public status page with chosen components."
+    },
+    {
+      "path": "/m/<workspace>/subscribe/<list>",
+      "what": "The hosted sign-up page for a public mailing list."
+    },
+    {
+      "path": "/api/hb/<token>",
+      "what": "The heartbeat address a scheduled job or device calls."
+    }
+  ],
+  "integrations": [
+    {
+      "group": "Google",
+      "items": [
+        "Calendar",
+        "Gmail",
+        "Drive",
+        "Search Console"
+      ]
+    },
+    {
+      "group": "Developer",
+      "items": [
+        "GitHub App",
+        "MCP clients such as Claude Code"
+      ]
+    },
+    {
+      "group": "Payments",
+      "items": [
+        "Stripe",
+        "Razorpay"
+      ]
+    },
+    {
+      "group": "Notifications and chat",
+      "items": [
+        "Email",
+        "WhatsApp",
+        "Telegram",
+        "Slack",
+        "Discord",
+        "Mattermost",
+        "Signed webhooks"
+      ]
+    },
+    {
+      "group": "Accounting exports",
+      "items": [
+        "Tally",
+        "Xero",
+        "QuickBooks"
+      ]
+    },
+    {
+      "group": "Email campaigns",
+      "items": [
+        "SMTP",
+        "Postmark",
+        "Amazon SES"
+      ]
+    },
+    {
+      "group": "Cloud monitoring",
+      "items": [
+        "DigitalOcean",
+        "AWS",
+        "Render",
+        "Cloudflare",
+        "Hetzner",
+        "Vercel",
+        "Netlify",
+        "Fly.io",
+        "Railway",
+        "GitHub Actions",
+        "Prometheus"
+      ]
+    },
+    {
+      "group": "Sign-in",
+      "items": [
+        "Username or email and password",
+        "GitHub",
+        "Google",
+        "Apple",
+        "OpenID Connect",
+        "Authenticator app (TOTP)"
+      ]
+    },
+    {
+      "group": "Observability",
+      "items": [
+        "Sentry",
+        "PostHog",
+        "Clarity",
+        "Firebase Analytics",
+        "Prometheus and Grafana",
+        "Metabase"
+      ]
+    },
+    {
+      "group": "Storage",
+      "items": [
+        "Silo",
+        "Cloudflare R2",
+        "S3-compatible buckets"
+      ]
+    }
+  ],
+  "api": {
+    "summary": "A small REST API at /api/v1 and an MCP server at /api/mcp run the same sw_* tools as the in-app assistant, so permissions, validation, audit and notifications are identical.",
+    "auth": "Bearer API tokens (sww_<prefix>_<secret>) created by workspace admins with explicit scopes; a token acts for the admin who made it and is rate limited to 600 reads and 60 writes per minute.",
+    "resources": [
+      "tasks",
+      "projects",
+      "channels and messages",
+      "docs",
+      "members",
+      "finance summary (MCP)"
+    ],
+    "webhooks": [
+      "task.assigned",
+      "task.status_changed",
+      "task.overdue",
+      "invoice.overdue",
+      "incident.opened",
+      "incident.resolved",
+      "monitor.down",
+      "stock.reorder",
+      "asset.maintenance_due",
+      "member.joined"
+    ]
+  },
+  "hardware": [],
+  "features": [
+    {
+      "slug": "projects-and-tasks",
+      "name": "Projects and tasks",
+      "title": "Projects and kanban tasks for teams | Space Works",
+      "description": "Plan work on kanban boards, timelines and lists with subtasks, dependencies, cycles and multiple assignees in Space Works Workspace, self-hosted.",
+      "h1": "Projects and kanban tasks for the team running your space",
+      "definition": "Projects and tasks in Space Works Workspace is the work area where a team plans projects on kanban boards, timelines and lists, with tasks that carry subtasks, dependencies, assignees, types and due dates.",
+      "summary": "Small teams that run a makerspace or a maker organisation keep every build, repair and event job in one place instead of a separate tracker. Projects get milestones, cycles and weekly status updates, and tasks can be claimed with one click. The same task rules apply whether a change comes from the app, the assistant, the MCP server or the REST API.",
+      "items": [
+        "Projects offer kanban board, timeline, list and report views, with milestones, numbered cycles and weekly status updates.",
+        "Tasks hold subtasks, dependencies, labels, recurrence, attachments, mentions, images in descriptions and per-project task types.",
+        "Assign to me and Unassign me work from cards, the task drawer with the i shortcut and list rows, and an assignment history shows who assigned whom.",
+        "My Tasks has tabs for Assigned to me, Assigned by me, My team and Created by me, with a quick add that assigns to you.",
+        "The list view edits status, priority, assignees and due date inline, and bulk edits up to 50 tasks with per-task results.",
+        "A per-project Restrict task edits switch limits edits to the creator, assignees, project owner and admins, while comments stay open.",
+        "The board supports keyboard and touch drag and drop, column colours, WIP limits, swimlanes and saved views.",
+        "A task and its subtasks can move to another project at any time, and old links redirect to the new key."
+      ],
+      "how": [
+        "Create a project and choose its view; each project remembers its view and filters.",
+        "Add tasks with the c shortcut or quick add, and set types, assignees and due dates.",
+        "Plan a cycle, start it, and complete it with optional carry-over of unfinished tasks.",
+        "Post a weekly status update so everyone sees where the project stands."
+      ],
+      "faqs": [
+        {
+          "q": "Can guests see tasks in Space Works Workspace?",
+          "a": "Guests in Space Works Workspace can read and comment, but only members and above create tasks, and private teams hide their projects from everyone outside the team."
+        },
+        {
+          "q": "Can an AI agent update tasks in Space Works Workspace?",
+          "a": "Yes. Space Works Workspace exposes task tools over its MCP server and REST API, and task history records whether each change came from the web, the assistant, MCP or the API."
+        }
+      ],
+      "keywords": [
+        "self hosted kanban board",
+        "project management for makerspaces",
+        "open source task tracker for nonprofits",
+        "team task management with cycles",
+        "internal project tracker"
+      ],
+      "related": [
+        "chat-and-docs",
+        "ai-assistant-and-mcp",
+        "people-and-governance"
+      ]
+    },
+    {
+      "slug": "chat-and-docs",
+      "name": "Chat and docs",
+      "title": "Team chat, docs and files, self-hosted | Space Works",
+      "description": "Talk in channels and direct messages, keep shared docs with revisions and store private files with versions in Space Works Workspace, on your own server.",
+      "h1": "Team chat, shared docs and files in one workspace",
+      "definition": "Chat and docs in Space Works Workspace is the collaboration area for channels, direct messages and threads, a nested tree of shared docs with revisions, and a private files library with versions.",
+      "summary": "A maker team that would otherwise juggle a chat app, a wiki and a shared drive keeps conversations, manuals and files together on its own server. Messages update in real time, docs autosave with presence and history, and files stay private behind workspace permissions. Meetings, a team calendar, goals and polls sit alongside.",
+      "items": [
+        "Channels and direct messages support threads, reactions, mentions, pins, attachments and search across everything you can read.",
+        "Guests chat only in the channels they were added to, and direct messages are for members and above.",
+        "Docs form a nested tree with a rich-text editor, autosave, presence, saved versions and restore.",
+        "Review reminders surface pages to check, and a page made admin-only applies to its whole branch.",
+        "Any doc can be downloaded as Markdown or as a standalone HTML page for sharing outside the workspace.",
+        "The files library has folders, previews for images, PDFs and text, versions, and a recently deleted area kept for 30 days.",
+        "Meetings carry agendas, decisions and action items that become numbered tasks, and the team calendar shows work dates in day, week, month and agenda views."
+      ],
+      "how": [
+        "New members join the workspace's default channels when they accept an invitation.",
+        "Discuss work in a channel and open a thread to keep a topic together.",
+        "Write the agreed process as a doc, set a review date and link it from the meeting notes.",
+        "Upload drawings or photos to the files library, where each replacement becomes a new version."
+      ],
+      "faqs": [
+        {
+          "q": "Are messages in Space Works Workspace stored on my server?",
+          "a": "Yes. Space Works Workspace is self-hosted, so channels, direct messages, docs and files stay in your own PostgreSQL database and private S3-compatible storage."
+        },
+        {
+          "q": "Can Space Works Workspace connect to Slack or Telegram?",
+          "a": "Space Works Workspace can send notifications to Slack, Discord, Mattermost, Telegram and WhatsApp, and members can link those accounts to ask the assistant from there."
+        }
+      ],
+      "keywords": [
+        "self hosted team chat",
+        "open source slack alternative for nonprofits",
+        "internal wiki software",
+        "team docs with version history",
+        "private file sharing for teams"
+      ],
+      "related": [
+        "projects-and-tasks",
+        "people-and-governance",
+        "ai-assistant-and-mcp"
+      ]
+    },
+    {
+      "slug": "finance-and-accounting",
+      "name": "Finance and accounting",
+      "title": "Finance and accounting for NGOs | Space Works",
+      "description": "Track income, expenses and funds, import bank statements, export to Tally, Xero or QuickBooks and check FCRA funds in Space Works Workspace.",
+      "h1": "Finance and accounting for makerspaces and NGOs",
+      "definition": "Finance and accounting in Space Works Workspace is the money area for a small organisation's ledger, funds, budgets, bills and reimbursements, with bank statement import, accounting exports and cash-basis statements by financial year.",
+      "summary": "The team that runs a space tracks its kitty, grants and spending without a separate spreadsheet. Bank statements match against the ledger, and entries export to the accountant's tool with their own ledger codes. Statements are management figures only: every screen, CSV and PDF says your auditor's accounts are authoritative.",
+      "items": [
+        "Record income and expenses against funds and budgets, with supplier bills, purchase requests with approvals, reimbursements, rent, recurring costs and payroll records.",
+        "Import bank statements as CSV with column mapping or as OFX, up to 1 MB and 5,000 lines, and the same file is never imported twice.",
+        "Matching suggests ledger entries with the exact amount posted within three days, strictly one to one.",
+        "Export Tally voucher XML, Xero and QuickBooks CSV files or a balanced journal, using your own accounting codes; unmapped entries are listed, never guessed.",
+        "Receipts and Payments, Income and Expenditure and fund statements are produced per financial year and currency, as CSV or PDF.",
+        "Donations post to the ledger once, with a duplicate warning, and in-kind gifts become asset records instead.",
+        "Funds can be marked FCRA, a foreign-source gift can only post to an FCRA fund, and a quarterly receipts CSV is available.",
+        "Invoices can be paid online through the workspace's own Stripe or Razorpay account, with signed webhooks and refunds."
+      ],
+      "how": [
+        "Set up accounts, categories and funds, and the financial year start month (April by default).",
+        "Record entries or import a bank statement and match its lines.",
+        "Add ledger codes on the export page, then download the format your accountant uses.",
+        "Print the year's statements for the committee and the auditor."
+      ],
+      "roles": [
+        {
+          "name": "Owner or admin",
+          "can": "Manages every finance record, import, export and FCRA setting."
+        },
+        {
+          "name": "Member",
+          "can": "Sees the finance summary only when the workspace allows it; guests never see finance."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works Workspace replace an accountant's books?",
+          "a": "No. Space Works Workspace produces cash-basis management statements with no accrual, depreciation or balance sheet, and says on every statement that your auditor's accounts are authoritative."
+        },
+        {
+          "q": "Which accounting tools can Space Works Workspace export to?",
+          "a": "Space Works Workspace exports Tally voucher XML, Xero and QuickBooks bank CSV files and a balanced journal CSV."
+        }
+      ],
+      "keywords": [
+        "ngo accounting software india",
+        "fcra fund tracking software",
+        "tally export for nonprofits",
+        "bank statement reconciliation for small organisations",
+        "makerspace finance tracking"
+      ],
+      "related": [
+        "people-and-governance",
+        "makerspace-operations",
+        "secrets-vault"
+      ]
+    },
+    {
+      "slug": "people-and-governance",
+      "name": "People and governance",
+      "title": "People and governance tools for NGOs | Space Works",
+      "description": "Manage profiles, teams, leave, rotas, onboarding and hiring, and keep compliance, boards, minutes and risks in order with Space Works Workspace.",
+      "h1": "People and governance tools for a small operating team",
+      "definition": "People and governance in Space Works Workspace is the set of internal tools for looking after staff, volunteers and contractors and for keeping an organisation's compliance, board records and risks in order.",
+      "summary": "A makerspace or NGO team keeps its directory, rota and onboarding next to its statutory calendar and board minutes. These are manual tools: nothing is filed or decided automatically, and compliance screens say Verify with your CA. Governance records are private to admins and owners.",
+      "items": [
+        "A people directory with profiles, skills and private teams, plus an org chart of departments and reporting lines.",
+        "Leave requests with approval, a monthly attendance register, and weekly rota shifts with keyholder and training requirements, scheduled up to twelve weeks ahead.",
+        "Onboarding checklists, a hiring pipeline with interview notes, a confidential help desk and a Who do I call escalation list.",
+        "Emergency contacts are encrypted, write-only while editing and revealed only on request with an audit entry.",
+        "A compliance calendar holds one legal entity profile and obligations with owners, proof files and fourteen optional Indian NGO prompts such as 12A, 80G, FCRA and CSR-1.",
+        "Boards and committees keep minutes that lock on approval, numbered resolutions and conflict declarations.",
+        "Insurance and registers, a risk register scored 1 to 5 for likelihood and impact, SOP reviews, board packs and safeguarding cases."
+      ],
+      "how": [
+        "Invite staff and volunteers, then set their department, manager and teams.",
+        "Build rota templates and let people sign up for shifts they are trained for.",
+        "Fill in the legal entity profile and add the obligations that apply to you.",
+        "Record board meetings, approve minutes and assemble a board pack for the period."
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works Workspace file compliance returns for me?",
+          "a": "No. Space Works Workspace keeps a calendar of obligations with owners and proof files, but it never files anything or decides applicability; check with your CA."
+        },
+        {
+          "q": "Who can see governance records in Space Works Workspace?",
+          "a": "Only active admins and owners can open governance records in Space Works Workspace; safeguarding has its own entry because committee handlers may be ordinary members."
+        }
+      ],
+      "keywords": [
+        "ngo governance software",
+        "volunteer rota software",
+        "hr tools for small nonprofits",
+        "board minutes and resolutions register",
+        "compliance calendar for section 8 companies"
+      ],
+      "related": [
+        "finance-and-accounting",
+        "makerspace-operations",
+        "chat-and-docs"
+      ]
+    },
+    {
+      "slug": "makerspace-operations",
+      "name": "Makerspace operations",
+      "title": "Makerspace operations: downtime and stock | Space Works",
+      "description": "Track machine downtime and maintenance, require inductions with a sign-off matrix, and manage consumables stock with reorder alerts in Space Works Workspace.",
+      "h1": "Makerspace operations: machine downtime, inductions and stock",
+      "definition": "Makerspace operations in Space Works Workspace is the internal toolkit for recording machine downtime and maintenance, requiring inductions before people use equipment, and keeping consumables stock with reorder alerts.",
+      "summary": "The team behind a makerspace needs to know which machines are down, what maintenance is due, who is signed off on what and when to reorder filament. These tools sit on the workspace's asset register for the staff and volunteers who run the space; they are not a member-facing booking system. Costs are visible to admins only.",
+      "items": [
+        "Record downtime periods per asset, with overlapping periods refused and admins notified when downtime starts.",
+        "A downtime cost report sums hours lost in a period plus the cost recorded on maintenance logs.",
+        "An hourly job sends a maintenance reminder once when a due date is overdue or within seven days.",
+        "Link assets to required inductions and see each person as valid, expiring within 30 days, expired or missing in a sign-off matrix.",
+        "Stock items change only through receive, issue, sale and adjust movements, and stock can never go negative.",
+        "A reorder alert fires once when an item drops to its reorder level and re-arms after restocking.",
+        "A stock purchase can optionally be posted to the finance ledger, and stock exports as CSV."
+      ],
+      "how": [
+        "Add machines and tools to the asset register.",
+        "Set the inductions each asset requires and grant sign-offs as people are trained.",
+        "Log downtime and maintenance as it happens, with a next due date.",
+        "Add consumables with reorder levels and record each movement."
+      ],
+      "roles": [
+        {
+          "name": "Admin",
+          "can": "Manages downtime, inductions, stock items and movements, and sees costs."
+        },
+        {
+          "name": "Member",
+          "can": "Views assets and stock, and sees their own induction status."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is Space Works Workspace a booking system for makerspace members?",
+          "a": "No. Space Works Workspace is for the team running the space; member-facing bookings, machines and events live in sibling Space Works apps."
+        },
+        {
+          "q": "Does Space Works Workspace warn me before stock runs out?",
+          "a": "Yes. Space Works Workspace sends a reorder alert once when an item falls to its reorder level, and re-arms it after you restock."
+        }
+      ],
+      "keywords": [
+        "makerspace maintenance tracking",
+        "machine downtime log",
+        "makerspace induction sign off",
+        "consumables stock reorder alerts",
+        "fab lab operations software"
+      ],
+      "related": [
+        "finance-and-accounting",
+        "people-and-governance",
+        "services-monitoring-and-status-pages"
+      ]
+    },
+    {
+      "slug": "email-campaigns",
+      "name": "Email campaigns",
+      "title": "Self-hosted email campaigns | Space Works",
+      "description": "Send newsletters to your own mailing lists with double opt-in, templates, throttled sending, bounce handling and one-click unsubscribe in Space Works Workspace.",
+      "h1": "Self-hosted email campaigns with double opt-in",
+      "definition": "Email campaigns in Space Works Workspace is the built-in bulk email module for sending newsletters and announcements to the workspace's own mailing lists, with consent records, bounce handling and one-click unsubscribe.",
+      "summary": "A maker organisation can run its newsletter without a paid email marketing service. Lists, subscribers and consent stay in the workspace, mail goes out through the workspace's own SMTP server if it has one, and open and click tracking is off unless you turn it on.",
+      "items": [
+        "Mailing lists are public, with their own hosted sign-up page, or private, and single or double opt-in.",
+        "The public sign-up form and preference page always use double opt-in, with a confirmation link valid for 72 hours.",
+        "Consent is recorded per subscription with its source, and IP and user agent are kept only if you switch that on.",
+        "Import up to 10,000 subscribers from CSV or from contacts, after confirming you have permission to email them.",
+        "Campaigns use templates and throttled sending within the workspace's monthly email cap.",
+        "Hard bounces, repeated soft bounces and complaints from Postmark or Amazon SES blocklist the subscriber automatically.",
+        "Every email supports one-click unsubscribe, and subscribers can unsubscribe from everything or manage preferences."
+      ],
+      "how": [
+        "Create a list and share its hosted sign-up page, or import existing subscribers.",
+        "Set the footer address, tracking choice and bounce webhook secret in campaign settings.",
+        "Write a campaign from a template and choose its lists.",
+        "Send; bounces and unsubscribes update the lists without manual clean-up."
+      ],
+      "faqs": [
+        {
+          "q": "Does Space Works Workspace track email opens?",
+          "a": "Not by default. Open and click tracking in Space Works Workspace campaigns is off until an admin turns it on, and IP addresses and user agents are never read for tracking."
+        },
+        {
+          "q": "Can Space Works Workspace send campaigns from our own mail server?",
+          "a": "Yes. Each workspace can set its own SMTP server with encrypted credentials; otherwise Space Works Workspace uses the instance's SMTP settings."
+        }
+      ],
+      "keywords": [
+        "self hosted newsletter software",
+        "open source mailchimp alternative",
+        "double opt in mailing list",
+        "nonprofit email campaigns",
+        "one click unsubscribe email tool"
+      ],
+      "related": [
+        "chat-and-docs",
+        "people-and-governance",
+        "services-monitoring-and-status-pages"
+      ]
+    },
+    {
+      "slug": "services-monitoring-and-status-pages",
+      "name": "Services monitoring and status pages",
+      "title": "Uptime monitoring and status pages | Space Works",
+      "description": "Monitor websites and servers with HTTP, TCP, DNS, TLS and heartbeat checks, run incidents and on-call, and publish status pages in Space Works Workspace.",
+      "h1": "Uptime monitoring, incidents and public status pages",
+      "definition": "Services monitoring in Space Works Workspace is the area that checks the health of your websites, servers and cloud resources, opens and resolves incidents, pages whoever is on call and can publish a public status page.",
+      "summary": "The volunteers who keep a space's website, booking system and servers running get uptime checks, incident handling and a cloud inventory without another subscription. Public status pages are off by default and show only the components you choose.",
+      "items": [
+        "Checks cover HTTP and HTTPS, TCP and TLS, ping, DNS answers, certificate expiry, domain expiry, scheduled heartbeats, PostgreSQL, Redis and PromQL.",
+        "Incidents open and resolve after a set number of consecutive failures or successes, with a flapping guard.",
+        "Maintenance windows suppress alerts, and acknowledging an incident stops reminders and escalations.",
+        "On-call rotations, incident timelines, postmortem notes, linked docs and follow-up tasks keep the response in one place.",
+        "Cloud inventory reads DigitalOcean, AWS, Render, Cloudflare, Hetzner, Vercel, Netlify, Fly.io, Railway, GitHub Actions and Prometheus with write-only credentials.",
+        "Public status pages offer summary JSON, RSS and SVG badges, and never expose targets, check messages or credentials.",
+        "A service catalogue and subscriptions register track owners, runbooks, renewal dates and costs."
+      ],
+      "how": [
+        "Add a monitor for each website, server or heartbeat you care about.",
+        "Route alerts to email, chat or webhooks and set an on-call rotation.",
+        "When an incident opens, acknowledge it, post updates and link follow-up tasks.",
+        "Choose the components to show and switch on the status page at /status/<workspace>."
+      ],
+      "faqs": [
+        {
+          "q": "Is the status page in Space Works Workspace public by default?",
+          "a": "No. Public status in Space Works Workspace is disabled by default and shows only components an admin chooses, with automatic incident names replaced by generic descriptions."
+        },
+        {
+          "q": "How do heartbeat checks work in Space Works Workspace?",
+          "a": "A job or device calls its heartbeat address on schedule, and Space Works Workspace raises a missed heartbeat alert when a call does not arrive in time."
+        }
+      ],
+      "keywords": [
+        "self hosted uptime monitoring",
+        "open source status page",
+        "heartbeat monitoring for cron jobs",
+        "incident management for small teams",
+        "on call rotation tool"
+      ],
+      "related": [
+        "makerspace-operations",
+        "secrets-vault",
+        "ai-assistant-and-mcp"
+      ]
+    },
+    {
+      "slug": "ai-assistant-and-mcp",
+      "name": "AI assistant and MCP server",
+      "title": "AI assistant and MCP server for teams | Space Works",
+      "description": "Ask the Space Works Assistant about your work, or connect Claude and other MCP clients to the workspace's MCP server with scoped API tokens.",
+      "h1": "An AI assistant and MCP server that respect workspace permissions",
+      "definition": "The AI assistant and MCP server in Space Works Workspace let people and AI clients search and act in a workspace through one set of sw_* tools that run with the same permissions, validation and audit as the app.",
+      "summary": "Team members ask the in-app assistant about tasks, docs and finance, and it pauses to ask for confirmation before any change. Developers connect Claude Code or another MCP client to the workspace's MCP server with a scoped token. Vault secrets, emergency contacts and direct messages are never exposed to either.",
+      "items": [
+        "The in-app assistant streams answers, shows each tool it uses and asks you to confirm before it writes anything.",
+        "Admins keep workspace memory and Markdown skills, including built-in weekly review, meeting prep and onboarding buddy skills.",
+        "Scheduled jobs post results such as a morning digest or weekly review to a channel or notification destination.",
+        "The Boardroom runs a discussion between two to five persona seats over one to three rounds and keeps the transcript.",
+        "The MCP server at /api/mcp speaks stateless Streamable HTTP and lists only the tools a token's scopes allow.",
+        "Scopes include read:tasks, write:tasks, read:chat, write:chat, read:docs, write:docs, read:members and read:finance, plus the mcp scope.",
+        "A REST API at /api/v1 runs the same tools for scripts, with 600 reads and 60 writes per minute per token."
+      ],
+      "how": [
+        "The super admin adds an Anthropic API key so the assistant can run.",
+        "An admin creates a token under Settings, API tokens with the mcp scope and the scopes needed.",
+        "Add the server to Claude Code or another MCP client with the token as a bearer header.",
+        "Every write is recorded in the audit log with the token, and task history shows the source."
+      ],
+      "faqs": [
+        {
+          "q": "Can the Space Works Workspace assistant read direct messages?",
+          "a": "No. The Space Works Workspace assistant and MCP server never expose direct messages, vault secrets or emergency contacts, and chat tools read public channels only."
+        },
+        {
+          "q": "What can an MCP token do in Space Works Workspace?",
+          "a": "A Space Works Workspace token acts for the admin who created it, limited to its scopes, and stops working when revoked, expired or when that admin is no longer an admin."
+        }
+      ],
+      "keywords": [
+        "mcp server for project management",
+        "self hosted ai assistant for teams",
+        "claude code mcp integration",
+        "ai agent task management api",
+        "workspace assistant with permissions"
+      ],
+      "related": [
+        "projects-and-tasks",
+        "chat-and-docs",
+        "secrets-vault"
+      ]
+    },
+    {
+      "slug": "secrets-vault",
+      "name": "Secrets and vault",
+      "title": "Team password vault and app secrets | Space Works",
+      "description": "Share team credentials in an encrypted vault and manage application secrets per environment with versions, grants and the sww CLI in Space Works Workspace.",
+      "h1": "A team password vault and application secrets manager",
+      "definition": "Secrets and vault in Space Works Workspace are two encrypted stores: a vault for shared team credentials such as logins and Wi-Fi passwords, and an application secrets manager for environment variables per project and environment.",
+      "summary": "A small team stops pasting passwords and API keys into chat. Both stores use envelope encryption on your own server, with access grants and audited reveals. The encryption is server-managed, not end-to-end, so keep the master key safe with your backups: there is no recovery without it.",
+      "items": [
+        "Vault items cover logins, API keys, secret notes, SSH keys, Wi-Fi, TOTP notes and card references limited to the last four digits.",
+        "Vault access uses grants and access requests, and every reveal is logged.",
+        "Application secrets live in projects with dev, staging and production environments and folder paths.",
+        "Grants of None, Keys, Read, Write or Admin apply per project or environment, and production needs an explicit environment grant.",
+        "Production reveals, version reveals, sharing and exports need a fresh authenticator check within five minutes.",
+        "Every change records an encrypted version and an automatic snapshot, and values can reference other keys such as ${staging.KEY}.",
+        "The sww command line runs a command with secrets injected and supports machine identities for CI.",
+        "Secret values never reach search, activity, notifications, logs or assistant and MCP tools."
+      ],
+      "how": [
+        "Set a VAULT_MASTER_KEY on the server and back it up securely.",
+        "Create a secrets project, add keys per environment and grant access to the people who need it.",
+        "Install the sww CLI, sign in to your instance and run your app with sww run.",
+        "Rotate keys on their interval and restore from a snapshot if a change goes wrong."
+      ],
+      "faqs": [
+        {
+          "q": "Is the Space Works Workspace vault end-to-end encrypted?",
+          "a": "No. Space Works Workspace uses server-managed envelope encryption under VAULT_MASTER_KEY, and the server decrypts only for an authorised read."
+        },
+        {
+          "q": "Can the AI assistant see secrets in Space Works Workspace?",
+          "a": "No. Space Works Workspace never adds vault or application secret values to assistant or MCP tools, and generic assistant API tokens are refused by the secrets endpoints."
+        }
+      ],
+      "keywords": [
+        "self hosted password manager for teams",
+        "open source secrets manager",
+        "environment variable manager cli",
+        "team credential vault",
+        "doppler alternative self hosted"
+      ],
+      "related": [
+        "services-monitoring-and-status-pages",
+        "ai-assistant-and-mcp",
+        "finance-and-accounting"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is Space Works Workspace free?",
+      "a": "Yes. Space Works Workspace is free and open source under the AGPL-3.0-or-later licence and runs on infrastructure you control."
+    },
+    {
+      "q": "Who is Space Works Workspace for?",
+      "a": "Space Works Workspace is for the team that runs a makerspace, maker organisation, NGO or community office: staff, volunteers and contractors, not the members they serve."
+    },
+    {
+      "q": "Can anyone sign up to a Space Works Workspace instance?",
+      "a": "Space Works Workspace is invite-only: people join through invitations, and self sign-up is an optional flag the operator can switch on."
+    },
+    {
+      "q": "Does Space Works Workspace write SEO metadata for my site?",
+      "a": "No. The SEO module in Space Works Workspace is an analyst: it syncs Search Console data such as queries, pages, clicks and position, and runs on-page audits, but it does not generate metadata."
+    },
+    {
+      "q": "How do I install Space Works Workspace?",
+      "a": "Run the one-line installer on a 64-bit Linux VPS, which asks every question first and changes nothing until you confirm. Space Works Workspace also deploys to Render, Docker hosts, AWS, Kubernetes with Helm and DigitalOcean App Platform."
+    },
+    {
+      "q": "Can I switch off parts of Space Works Workspace I don't need?",
+      "a": "Yes. Feature modules in Space Works Workspace can be switched on or off per organisation, and the switch is enforced on pages, Server Actions and API routes."
+    }
+  ],
+  "keywords": [
+    "makerspace management software",
+    "self hosted operations workspace",
+    "open source ngo operations software",
+    "internal tools for makerspace teams",
+    "all in one workspace for nonprofits",
+    "self hosted team workspace"
+  ]
+}

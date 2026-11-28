@@ -1,0 +1,402 @@
+{
+  "slug": "mobile",
+  "short": "Mobile apps",
+  "name": "Space Works mobile apps",
+  "title": "Space Works apps for Android and iOS",
+  "description": "Native Space Works apps for Android and iOS let members borrow, book and pay and let staff hand over tools with evidence. Version 0.1.0, in development.",
+  "h1": "Space Works mobile apps for Android and iOS",
+  "definition": "The Space Works mobile apps are native Android and iOS apps for makerspace members and staff that connect to a Space Works hub; they are version 0.1.0, in development and not yet in any store.",
+  "summary": "Space Works for Android is built with Kotlin, Jetpack Compose and Material 3, and Space Works for iOS with SwiftUI for iPhone and iPad. Members browse and borrow equipment, book spaces, register for events, pay and open their card; authorised staff review requests and issue and return tools with QR scans and photo evidence. Both apps are version 0.1.0 and in development, with no releases and no store listings yet, and they connect only to a Space Works hub. Live sign-in providers, push, payments and attestation still need deployment configuration and real-device checks.",
+  "status": "In development",
+  "version": "0.1.0",
+  "apps": [
+    {
+      "name": "Space Works for Android",
+      "repo": "SpaceWorks-Android",
+      "os": "Android 8 or later",
+      "stack": "Kotlin, Jetpack Compose and Material 3, targeting API 36, with CameraX, ML Kit, Play Integrity, Firebase Cloud Messaging, Stripe and Razorpay"
+    },
+    {
+      "name": "Space Works for iOS",
+      "repo": "SpaceWorks-iOS",
+      "os": "iOS 17 or later (iPhone and iPad)",
+      "stack": "Swift and SwiftUI with Swift concurrency, App Attest, Keychain, APNs, VisionKit, Stripe and Razorpay"
+    }
+  ],
+  "features": [
+    {
+      "slug": "member-app",
+      "name": "Member app",
+      "title": "Makerspace member app for Android and iOS | Space Works",
+      "description": "Browse tools, request and renew loans, book spaces, register for events and carry your member card in the Space Works apps for Android and iOS, in development.",
+      "h1": "A member app for your makerspace",
+      "definition": "The Space Works member app is the native Android and iOS app where makerspace members browse equipment, request and renew loans, book spaces, register for events and open their membership card.",
+      "summary": "Members should not need a laptop to borrow a soldering iron. The Space Works apps bring the member side of the hub to phones and tablets: inventory, requests, loans, bookings, events, the membership card and the inbox. Both apps are version 0.1.0, in development, not yet in any store, and connect only to a Space Works hub.",
+      "items": [
+        "Browse and search the space's inventory, then review items and quantities before sending an equipment request.",
+        "Follow active loans and due dates, and request a renewal when a loan is eligible.",
+        "Explore the space's bookable rooms and benches, review available slots and follow each booking's current status.",
+        "Register for events, see whether a place is confirmed, awaiting approval or waitlisted, and open the ticket QR.",
+        "Open the membership card, read makerspace updates in the inbox and set notification preferences.",
+        "Switch between makerspaces where you hold a membership, with staff tools shown only when your role allows them.",
+        "Layouts adapt from small phones to tablets, with light and dark appearance, large text support and a replayable app guide."
+      ],
+      "how": [
+        "Install a development build and choose your space's Space Works hub, or use a build locked to one hub.",
+        "Sign in with an account that space already knows.",
+        "Pick a makerspace, then browse, request, book or register from the home screen.",
+        "Follow updates in the inbox and from notifications."
+      ],
+      "roles": [
+        {
+          "name": "Member",
+          "can": "Browse, request and renew equipment, book spaces, register for events and open their card."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is the Space Works app on Google Play or the App Store?",
+          "a": "Not yet. The Space Works Android and iOS apps are version 0.1.0, in development, with no releases and no store listings."
+        },
+        {
+          "q": "Does the Space Works app work with any makerspace software?",
+          "a": "No. The Space Works apps connect only to a Space Works hub, using the hub's mobile API."
+        },
+        {
+          "q": "Can I try the Space Works app without a server?",
+          "a": "Developers can build the app and choose Explore demo in a Debug build, a clearly labelled sample that never creates a live session or charge."
+        }
+      ],
+      "keywords": [
+        "makerspace member app",
+        "tool library app android",
+        "makerspace app ios",
+        "borrow tools app",
+        "makerspace booking app"
+      ],
+      "related": [
+        "staff-handover-on-mobile",
+        "payments-in-app",
+        "push-notifications-and-deep-links"
+      ]
+    },
+    {
+      "slug": "staff-handover-on-mobile",
+      "name": "Staff handover on mobile",
+      "title": "Staff tool handover on Android and iOS | Space Works",
+      "description": "Staff can review requests, scan tools, issue with a photo and take returns with a photo and remark from a phone, in the Space Works apps now in development.",
+      "h1": "Issue and return tools from a phone",
+      "definition": "Staff handover on mobile is the part of the Space Works apps where authorised staff review requests, scan tools and record issues and returns with photo evidence from a phone or tablet.",
+      "summary": "Staff often move around the workshop rather than sit at a desk. The Space Works apps give authorised staff the same handover rules as the hub: an issue needs a tool or box QR scan and a photo, and a return needs a photo and a remark. The server enforces the evidence rules, and the app makes it impossible to submit without them.",
+      "items": [
+        "Review pending equipment requests and accept or reject them, with a native confirmation before accepting quantities.",
+        "Issue hardware with a box or tool QR scan plus a photo, and return it with a photo and a remark.",
+        "Make direct handouts, approve bookings and check people in to events where the role allows it.",
+        "Photos upload as JPEG, resized to at most 2048 pixels on the long edge with location data stripped, then attach to the handover.",
+        "Staff tools appear only for a staff device session and a membership whose actions allow them; phone-code sign-in never gets staff tools.",
+        "Staff take an extra sign-in step, a second factor, before they can act for a space.",
+        "Scanning only finds a record; staff still review and confirm every issue, return and check-in themselves."
+      ],
+      "how": [
+        "Sign in with a password, Google, Apple or your identity server and complete the second step.",
+        "Open the staff tools for the selected makerspace.",
+        "Scan the tool or box QR code and take the evidence photo.",
+        "Add a remark on returns, confirm, and the hub records the handover."
+      ],
+      "roles": [
+        {
+          "name": "Staff",
+          "can": "Review requests and issue and return equipment with QR scans and photo evidence."
+        },
+        {
+          "name": "Space manager",
+          "can": "Decide which staff roles may hand over equipment in the hub."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can staff issue tools from the Space Works app?",
+          "a": "Yes, in the development builds. Authorised staff can issue tools with a QR scan and photo and take returns with a photo and remark, under the same rules as the Space Works hub."
+        },
+        {
+          "q": "Does the Space Works app let staff skip the photo?",
+          "a": "No. The Space Works hub enforces the evidence rules and the app will not submit an issue or return without them."
+        },
+        {
+          "q": "Can a member signed in by phone code use staff tools?",
+          "a": "No. A Space Works phone-code sign-in only ever gives a member session, so staff tools stay hidden."
+        }
+      ],
+      "keywords": [
+        "staff tool checkout app",
+        "equipment handover app",
+        "issue and return tools mobile",
+        "makerspace staff app",
+        "photo evidence app inventory"
+      ],
+      "related": [
+        "qr-scanner-and-camera",
+        "security-and-sign-in",
+        "member-app"
+      ]
+    },
+    {
+      "slug": "qr-scanner-and-camera",
+      "name": "QR scanner and camera",
+      "title": "Native QR scanner and camera | Space Works mobile",
+      "description": "The Space Works apps scan tool, box and ticket QR codes with CameraX and ML Kit on Android and VisionKit on iOS, and capture evidence photos with the camera.",
+      "h1": "A native QR scanner and evidence camera",
+      "definition": "The QR scanner in the Space Works apps is a native camera scanner that reads tool, box and ticket QR codes and captures evidence photos for handovers.",
+      "summary": "A native scanner is faster and steadier than a browser one on a phone. The Android app scans with CameraX and Google's ML Kit barcode scanning, and the iOS app uses VisionKit's live data scanner with an AVFoundation camera fallback. The same camera captures the evidence photos that every handover needs.",
+      "items": [
+        "The Android app scans with the CameraX camera library and Google's ML Kit barcode-scanning library.",
+        "iOS scans with VisionKit's DataScannerViewController and falls back to an AVFoundation camera reader.",
+        "Scans identify tools, boxes and event tickets; the hub decides what the signed-in person may see or do.",
+        "Evidence photos are converted to JPEG (HEIC is converted on iOS), resized and stripped of location data before upload.",
+        "Uploads follow whatever the hub's storage asks for, multipart POST or PUT, so the app works with different S3-compatible storage.",
+        "Scanning finds a record and never completes an action on its own; staff confirm each step."
+      ],
+      "how": [
+        "Open a staff flow such as issue, return or event check-in.",
+        "Allow camera access when the system asks.",
+        "Point the camera at the QR code; the app looks it up on the hub.",
+        "Take the evidence photo when the flow asks for one, then confirm."
+      ],
+      "roles": [
+        {
+          "name": "Staff",
+          "can": "Scan tools, boxes and tickets and take evidence photos during handover and check-in."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Which scanner does the Space Works Android app use?",
+          "a": "The Space Works Android app scans QR codes with CameraX and Google ML Kit barcode scanning."
+        },
+        {
+          "q": "Which scanner does the Space Works iOS app use?",
+          "a": "The Space Works iOS app uses VisionKit's live data scanner, with an AVFoundation camera fallback."
+        },
+        {
+          "q": "Do Space Works evidence photos keep location data?",
+          "a": "No. The Space Works apps strip location data from evidence photos before they are uploaded."
+        }
+      ],
+      "keywords": [
+        "qr scanner app for inventory",
+        "ml kit qr scanner makerspace",
+        "visionkit qr scanner app",
+        "scan tools with phone",
+        "event ticket scanner app"
+      ],
+      "related": [
+        "staff-handover-on-mobile",
+        "member-app"
+      ]
+    },
+    {
+      "slug": "payments-in-app",
+      "name": "Payments in the app",
+      "title": "Pay makerspace dues in the app | Space Works mobile",
+      "description": "Members pay dues and charges in the Space Works apps through Stripe PaymentSheet or Razorpay Checkout, whichever their space chose, with no in-app purchase.",
+      "h1": "Pay makerspace dues and charges in the app",
+      "definition": "Payments in the Space Works apps let members pay their makerspace's dues and charges through the provider the space chose, Stripe or Razorpay, while the hub stays the only record of what is paid.",
+      "summary": "Each space picks its own payment provider on the hub, and the app follows that choice rather than deciding itself. The app opens Stripe PaymentSheet or Razorpay Checkout, then asks the hub whether the charge is paid. Because these are payments for real-world services, the apps use no Apple or Google in-app purchase.",
+      "items": [
+        "The payments list shows the member's charges and their status, with receipts and credit notes where the space provides them.",
+        "The hub tells the app which provider to use: Stripe opens PaymentSheet, Razorpay opens Razorpay Checkout.",
+        "The app never marks anything paid; after the sheet closes it checks the payment until it leaves pending.",
+        "A charge started on the website is finished there, and the app says so instead of starting a second payment.",
+        "When online payment is switched off or unavailable, the app offers to try again later or pay at the desk.",
+        "Provider accounts and keys live on the hub, per space; the app holds no payment secrets."
+      ],
+      "how": [
+        "Open Payments to see what you owe.",
+        "Choose a charge and pay; the app opens the space's provider.",
+        "Complete the payment in Stripe PaymentSheet or Razorpay Checkout.",
+        "The app checks the hub and shows the charge as paid once the hub confirms it."
+      ],
+      "roles": [
+        {
+          "name": "Member",
+          "can": "See and pay their own charges and open receipts."
+        },
+        {
+          "name": "Space manager",
+          "can": "Choose Stripe or Razorpay and connect the space's own account on the hub."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Which payment providers does the Space Works app support?",
+          "a": "The Space Works apps support Stripe PaymentSheet and Razorpay Checkout; the space's manager chooses the provider on the hub."
+        },
+        {
+          "q": "Does the Space Works app use Apple or Google in-app purchase?",
+          "a": "No. Space Works charges are for real-world makerspace services, so the apps use Stripe or Razorpay, not in-app purchase."
+        },
+        {
+          "q": "Who confirms that a payment went through in Space Works?",
+          "a": "The Space Works hub confirms payment; the app only shows a charge as paid after the hub reports it paid."
+        }
+      ],
+      "keywords": [
+        "pay makerspace membership app",
+        "razorpay app makerspace",
+        "stripe paymentsheet membership dues",
+        "member payments app",
+        "pay dues on phone"
+      ],
+      "related": [
+        "member-app",
+        "security-and-sign-in"
+      ]
+    },
+    {
+      "slug": "push-notifications-and-deep-links",
+      "name": "Push notifications and deep links",
+      "title": "Push notifications and deep links | Space Works mobile",
+      "description": "The Space Works apps register for push per makerspace, using FCM on Android and APNs on iOS, and open notifications and links straight to the right screen.",
+      "h1": "Push notifications and links that open the right screen",
+      "definition": "Push notifications and deep links in the Space Works apps tell members about their own loans, bookings and events and open the matching in-app screen when tapped.",
+      "summary": "A due-date reminder is only useful if it arrives and opens the right loan. The Space Works apps register each device for push once per makerspace, using Firebase Cloud Messaging on Android and Apple's push service directly on iOS. A push is treated as a hint: the app always refetches from the hub, and links only ever open in-app paths.",
+      "items": [
+        "The app registers for push separately for each makerspace you belong to, and again when the system token changes or you join another space.",
+        "Android uses Firebase Cloud Messaging; iOS uses APNs directly, with no Firebase on iOS.",
+        "Signing out or leaving a makerspace removes that device's push registration for the space on the hub.",
+        "Tapping a notification opens its in-app link, or the makerspace inbox when there is none.",
+        "Universal links on iOS, app links on Android and a spaceworks:// fallback all resolve to in-app paths only.",
+        "The app never opens arbitrary external addresses from a push or a link.",
+        "On iOS, notifications are grouped per makerspace, so updates from different spaces stay apart."
+      ],
+      "how": [
+        "Sign in and allow notifications when the app asks.",
+        "The app registers this device with each of your makerspaces.",
+        "When something changes, such as a loan approved or a booking confirmed, the hub sends a push.",
+        "Tap it to open the right screen; the app fetches the latest data from the hub."
+      ],
+      "roles": [
+        {
+          "name": "Member",
+          "can": "Receive push notifications about their own loans, bookings and events and choose preferences."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How does the Space Works app send push notifications?",
+          "a": "The Space Works apps use Firebase Cloud Messaging on Android and Apple Push Notification service directly on iOS, registered per makerspace."
+        },
+        {
+          "q": "Can a Space Works notification open a website?",
+          "a": "No. Space Works notifications and links open in-app paths only; the apps never open arbitrary external addresses from them."
+        },
+        {
+          "q": "What do I need to run Space Works push on my own server?",
+          "a": "A space publishing the Space Works apps needs its own Firebase project for Android and an APNs key for iOS, configured on the hub."
+        }
+      ],
+      "keywords": [
+        "makerspace push notifications",
+        "loan due reminder app",
+        "fcm apns makerspace app",
+        "deep links makerspace app",
+        "booking confirmation notification"
+      ],
+      "related": [
+        "member-app",
+        "security-and-sign-in"
+      ]
+    },
+    {
+      "slug": "security-and-sign-in",
+      "name": "Security and sign-in",
+      "title": "App Attest, Play Integrity and sign-in | Space Works",
+      "description": "The Space Works apps prove they are genuine with Play Integrity and App Attest, then sign in with a password, phone code, Google, Apple or your identity server.",
+      "h1": "Secure sign-in for the Space Works mobile apps",
+      "definition": "Security and sign-in in the Space Works apps ties every sign-in to a genuine installed app, using Play Integrity on Android and App Attest on iOS, before the hub issues device tokens.",
+      "summary": "A stolen password should not be enough to act as staff from any app. Each Space Works sign-in starts with an attestation challenge from the hub, which the app answers with Google Play Integrity or Apple App Attest. Members sign in with a password, a phone code, Google, Apple or the space's own identity server; passkeys and GitHub are website-only for now.",
+      "items": [
+        "Android answers the hub's challenge with a Play Integrity Standard request; iOS uses App Attest with a fresh key per sign-in.",
+        "Sign-in methods are password, phone code, Google, Apple and the space's own OIDC identity server, shown only when the hub lists them.",
+        "Passkeys and GitHub work on the website only, not inside the apps yet.",
+        "Accounts with MFA complete it in the app, and staff take a second step before they can act for a space.",
+        "Refresh tokens rotate, and reusing an old refresh token revokes the whole device session.",
+        "Tokens are kept in the Android Keystore-backed store and the iOS Keychain, with no cookies and no web views for anything signed in.",
+        "You can list signed-in devices, revoke one or sign out everywhere, and super admin accounts are refused with a pointer to the web console.",
+        "An update-required screen blocks app versions below the minimum version that the hub sets for each platform."
+      ],
+      "how": [
+        "The app asks the hub for an attestation challenge.",
+        "Android or iOS produces an attestation over that challenge.",
+        "You sign in with your chosen method, plus MFA where your account has it.",
+        "The hub issues device tokens tied to this installed app, which rotate on refresh."
+      ],
+      "roles": [
+        {
+          "name": "Member",
+          "can": "Sign in, manage their signed-in devices and sign out everywhere."
+        },
+        {
+          "name": "Staff",
+          "can": "Complete the extra second step before using staff tools."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does the Space Works app support passkeys?",
+          "a": "Not yet. Space Works passkeys work on the website only; the apps sign in with password, phone code, Google, Apple or an identity server."
+        },
+        {
+          "q": "What is App Attest in the Space Works iOS app?",
+          "a": "App Attest lets the Space Works hub check that a sign-in comes from the genuine Space Works iOS app on a real device, using a fresh key for each sign-in."
+        },
+        {
+          "q": "What happens if a Space Works refresh token is stolen?",
+          "a": "Reusing an old Space Works refresh token revokes the whole device session, so a copied token stops working for everyone."
+        }
+      ],
+      "keywords": [
+        "app attest play integrity sign in",
+        "secure makerspace app login",
+        "sign in with apple makerspace",
+        "google sign in member app",
+        "mobile device session security"
+      ],
+      "related": [
+        "staff-handover-on-mobile",
+        "payments-in-app",
+        "push-notifications-and-deep-links"
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Are the Space Works apps available to download?",
+      "a": "Not yet. The Space Works Android and iOS apps are version 0.1.0 and in development, with no releases and no Google Play or App Store listings."
+    },
+    {
+      "q": "Which devices do the Space Works apps support?",
+      "a": "Space Works for Android runs on Android 8 (API 26) or later on phones and tablets, and Space Works for iOS runs on iOS 17 or later on iPhone and iPad."
+    },
+    {
+      "q": "Do the Space Works apps work with the standalone Space Works apps?",
+      "a": "No. The Space Works mobile apps connect only to a Space Works hub, not to the standalone Inventory, Machines, Events, Bookings or Organization apps."
+    },
+    {
+      "q": "Are the Space Works mobile apps open source?",
+      "a": "Yes. Like the rest of Space Works, the Android and iOS apps are licensed AGPL-3.0-or-later."
+    },
+    {
+      "q": "Can a space publish the Space Works apps under its own name?",
+      "a": "The Space Works apps include a white-label configuration for display name, icon and an optional locked server, but publishing needs the space's own Apple and Google developer accounts."
+    }
+  ],
+  "keywords": [
+    "makerspace app android",
+    "makerspace app iphone",
+    "tool library mobile app",
+    "makerspace member app ios",
+    "open source makerspace app",
+    "space works app"
+  ]
+}
