@@ -40,8 +40,8 @@
     "a": "Space Works scans QR codes with any phone or laptop camera, prints QR label sheets, member cards and badges, runs kiosk stations with an offline queue, and offers a vendor-neutral Device Adapter API for printers, label printers, shelf pointers and kiosks. Space Works Machines connects manually or to a simulated printer today, with OctoPrint, Moonraker, Bambu Lab and PrusaLink connections coming soon."
   },
   {
-    "q": "Does Space Works take payments?",
-    "a": "Space Works records every charge even with no payment provider, so staff can settle at the desk with a receipt. When a space turns on online payments, members pay through the space's own Stripe or Razorpay account; Space Works never holds the money."
+    "q": "Does Space Works take payments and issue receipts?",
+    "a": "Yes, and every payment gets a numbered receipt. Space Works keeps a permanent ledger of every charge even with no payment provider: staff settle cash, UPI, bank or cheque payments at the desk with a receipt, and the payer gets it by email. With online payments on, members pay through the space's own Stripe or Razorpay account and get the same receipt; Space Works never holds the money. Corrections are credit notes, a space that charges tax issues tax invoices, and a registered non-profit can issue tax-exempt donation receipts such as India 80G."
   },
   {
     "q": "Is there a Space Works mobile app?",

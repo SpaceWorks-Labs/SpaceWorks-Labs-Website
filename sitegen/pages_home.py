@@ -192,7 +192,7 @@ def home():
     found = '<div class="tiles">' + "".join(f'<div class="tile"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in foundations) + "</div>"
     facts_rows = [("What it is", "Free, open-source, self-hosted makerspace management software"),
                   ("Made for", "Makerspaces, fab labs, hackerspaces, tool libraries, school and university labs, hardware startups and personal workshops"),
-                  ("Covers", "Inventory and QR tool lending, machines and 3D printing, events, bookings, memberships, a shop and payments"),
+                  ("Covers", "Inventory and QR tool lending, machines and 3D printing, events, bookings, memberships, a shop, and payments with a numbered receipt for every one"),
                   ("Runs on", "Your own 64-bit Linux server with Docker Compose, for one makerspace or many"),
                   ("Licence", "AGPL-3.0-or-later, no licence fee and no payment fee"),
                   ("Made by", f'A maker, <a href="{e(SITE["founder"]["url"])}" rel="author">{e(SITE["founder"]["name"])}</a>'),

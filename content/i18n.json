@@ -61,7 +61,7 @@
     ],
     [
      "Tienda y pagos",
-     "Vende kits, consumibles y merchandising en el mostrador o en línea, con Stripe o Razorpay y un registro permanente de cada cobro."
+     "Vende kits, consumibles y merchandising en el mostrador o en línea, con Stripe o Razorpay, un registro permanente de cada cobro y un recibo numerado para cada pago."
     ]
    ],
    "who_title": "Para quién es",
@@ -104,6 +104,10 @@
     [
      "¿Puede un makerspace vender kits y consumibles con Space Works?",
      "Sí. La tienda de Space Works vende consumibles, kits y merchandising del catálogo y el stock propios de cada espacio, en el mostrador y en línea para recoger, y registra cada venta como un cobro en el libro contable. Viene desactivada: una vez que el espacio funciona, quien gestiona el espacio la activa en Áreas y complementos."
+    ],
+    [
+     "¿Space Works emite recibos?",
+     "Sí. Cada pago, en el mostrador o en línea, recibe un recibo numerado que se envía por correo a quien paga, incluso sin pasarela de pago. Las correcciones son notas de crédito, los espacios que cobran impuestos emiten facturas y las organizaciones sin ánimo de lucro pueden emitir recibos de donación deducibles."
     ],
     [
      "¿Space Works es gratis?",
@@ -195,7 +199,7 @@
     ],
     [
      "Loja e pagamentos",
-     "Venda kits, consumíveis e produtos no balcão ou on-line, com Stripe ou Razorpay e um registro permanente de cada cobrança."
+     "Venda kits, consumíveis e produtos no balcão ou on-line, com Stripe ou Razorpay, um registro permanente de cada cobrança e um recibo numerado para cada pagamento."
     ]
    ],
    "who_title": "Para quem é",
@@ -238,6 +242,10 @@
     [
      "Um makerspace pode vender kits e consumíveis com o Space Works?",
      "Sim. A loja do Space Works vende consumíveis, kits e produtos da marca a partir do catálogo e do estoque de cada espaço, no balcão e on-line para retirada, e registra cada venda como uma cobrança no livro financeiro. Ela vem desativada: com o espaço em funcionamento, quem gerencia o espaço a ativa em Áreas e complementos."
+    ],
+    [
+     "O Space Works emite recibos?",
+     "Sim. Cada pagamento, no balcão ou on-line, recebe um recibo numerado enviado por e-mail a quem pagou, mesmo sem provedor de pagamento. Correções viram notas de crédito, espaços que cobram impostos emitem faturas e organizações sem fins lucrativos podem emitir recibos de doação dedutíveis."
     ],
     [
      "O Space Works é gratuito?",
@@ -329,7 +337,7 @@
     ],
     [
      "Boutique et paiements",
-     "Vendez kits, consommables et goodies à l’accueil ou en ligne, avec Stripe ou Razorpay et un registre permanent de chaque paiement."
+     "Vendez kits, consommables et goodies à l’accueil ou en ligne, avec Stripe ou Razorpay, un registre permanent de chaque paiement et un reçu numéroté pour chacun."
     ]
    ],
    "who_title": "Pour qui",
@@ -372,6 +380,10 @@
     [
      "Un makerspace peut-il vendre des kits et des consommables avec Space Works ?",
      "Oui. La boutique Space Works vend consommables, kits et produits dérivés depuis le catalogue et le stock propres à chaque lieu, au comptoir et en ligne avec retrait sur place, et enregistre chaque vente comme un paiement dans le registre financier. Elle est désactivée par défaut : une fois le lieu en service, le responsable du lieu l’active dans Domaines et modules."
+    ],
+    [
+     "Space Works émet-il des reçus ?",
+     "Oui. Chaque paiement, à l’accueil ou en ligne, reçoit un reçu numéroté envoyé par e-mail au payeur, même sans prestataire de paiement. Les corrections sont des avoirs, un lieu qui facture des taxes émet des factures et une association peut émettre des reçus fiscaux pour les dons."
     ],
     [
      "Space Works est-il gratuit ?",
@@ -463,7 +475,7 @@
     ],
     [
      "Shop und Zahlungen",
-     "Bausätze, Verbrauchsmaterial und Merch am Tresen oder online verkaufen, mit Stripe oder Razorpay und einem dauerhaften Journal jeder Zahlung."
+     "Bausätze, Verbrauchsmaterial und Merch am Tresen oder online verkaufen, mit Stripe oder Razorpay, einem dauerhaften Journal jeder Zahlung und einer nummerierten Quittung für jede."
     ]
    ],
    "who_title": "Für wen",
@@ -506,6 +518,10 @@
     [
      "Kann ein Makerspace mit Space Works Bausätze und Verbrauchsmaterial verkaufen?",
      "Ja. Der Space-Works-Shop verkauft Verbrauchsmaterial, Bausätze und Merch aus dem eigenen Katalog und Bestand jedes Spaces, am Tresen und online zur Abholung, und verbucht jeden Verkauf als eine Zahlung im Finanzbuch. Er ist standardmäßig aus: Sobald der Space läuft, schaltet die Space-Leitung ihn unter Bereiche und Add-ons ein."
+    ],
+    [
+     "Stellt Space Works Quittungen aus?",
+     "Ja. Jede Zahlung, am Tresen oder online, bekommt eine nummerierte Quittung, die per E-Mail an die zahlende Person geht, auch ohne Zahlungsanbieter. Korrekturen sind Gutschriften, ein Space mit Steuern stellt Rechnungen aus, und gemeinnützige Vereine können Spendenquittungen ausstellen."
     ],
     [
      "Ist Space Works kostenlos?",
@@ -597,7 +613,7 @@
     ],
     [
      "Negozio e pagamenti",
-     "Vendi kit, materiali e gadget al banco oppure online, con Stripe o Razorpay e un registro permanente di ogni addebito."
+     "Vendi kit, materiali e gadget al banco oppure online, con Stripe o Razorpay, un registro permanente di ogni addebito e una ricevuta numerata per ogni pagamento."
     ]
    ],
    "who_title": "Per chi è",
@@ -640,6 +656,10 @@
     [
      "Un makerspace può vendere kit e materiali di consumo con Space Works?",
      "Sì. Il negozio di Space Works vende materiali di consumo, kit e merchandising dal catalogo e dal magazzino di ogni spazio, al banco e online con ritiro, e registra ogni vendita come un addebito nel registro contabile. È disattivato di default: quando lo spazio è operativo, chi gestisce lo spazio lo attiva in Aree e componenti aggiuntivi."
+    ],
+    [
+     "Space Works emette ricevute?",
+     "Sì. Ogni pagamento, al banco o online, riceve una ricevuta numerata inviata via email a chi paga, anche senza un fornitore di pagamenti. Le correzioni sono note di credito, gli spazi che applicano imposte emettono fatture e gli enti non profit possono emettere ricevute di donazione deducibili."
     ],
     [
      "Space Works è gratuito?",
@@ -731,7 +751,7 @@
     ],
     [
      "ショップと決済",
-     "キット、消耗品、グッズを受付やオンラインで販売。Stripe または Razorpay に対応し、すべての請求を記録に残します。"
+     "キット、消耗品、グッズを受付やオンラインで販売。Stripe または Razorpay に対応し、すべての請求を記録に残し、支払いごとに番号付きの領収書を発行します。"
     ]
    ],
    "who_title": "こんな方に",
@@ -774,6 +794,10 @@
     [
      "Space Works でキットや消耗品を販売できますか？",
      "はい。Space Works のショップは、各スペース独自のカタログと在庫から消耗品、キット、グッズを受付カウンターとオンライン（店頭受け取り）で販売し、すべての売上を会計台帳に1件の請求として記録します。初期状態ではオフで、スペースの運用開始後にスペース管理者が「エリアとアドオン」でオンにします。"
+    ],
+    [
+     "Space Works は領収書を発行できますか？",
+     "はい。受付でもオンラインでも、すべての支払いに番号付きの領収書が発行され、決済サービスがなくても支払った人にメールで届きます。訂正はクレジットノートとして記録され、課税するスペースは請求書を、非営利団体は寄付の控除用領収書を発行できます。"
     ],
     [
      "Space Works は無料ですか？",
@@ -864,7 +888,7 @@
     ],
     [
      "商店与支付",
-     "在前台或线上销售套件、耗材和周边，支持 Stripe 或 Razorpay，每笔收费都有永久记录。"
+     "在前台或线上销售套件、耗材和周边，支持 Stripe 或 Razorpay，每笔收费都有永久记录，每笔付款都有编号收据。"
     ]
    ],
    "who_title": "适合谁",
@@ -907,6 +931,10 @@
     [
      "创客空间能用 Space Works 销售套件和耗材吗？",
      "可以。Space Works 商店从每个空间自己的目录和库存中销售耗材、套件和周边，支持前台销售和线上下单到店自取，每笔销售都会作为一笔收费记入财务账本。商店默认关闭：空间运行后，由空间管理员在“区域与附加功能”中开启。"
+    ],
+    [
+     "Space Works 会开收据吗？",
+     "会。无论在前台还是线上，每笔付款都会生成编号收据，并通过电子邮件发给付款人，即使没有接入支付服务也是如此。更正以贷项通知单记录，收税的空间可以开具发票，非营利组织可以开具可抵税的捐赠收据。"
     ],
     [
      "Space Works 免费吗？",
@@ -998,7 +1026,7 @@
     ],
     [
      "दुकान और भुगतान",
-     "काउंटर पर या ऑनलाइन किट, कंज़्यूमेबल और मर्चेंडाइज़ बेचें, Stripe या Razorpay के साथ, और हर शुल्क का स्थायी रिकॉर्ड रखें।"
+     "काउंटर पर या ऑनलाइन किट, कंज़्यूमेबल और मर्चेंडाइज़ बेचें, Stripe या Razorpay के साथ, हर शुल्क का स्थायी रिकॉर्ड और हर भुगतान की नंबर वाली रसीद।"
     ]
    ],
    "who_title": "किसके लिए",
@@ -1041,6 +1069,10 @@
     [
      "क्या कोई मेकरस्पेस Space Works से किट और कंज़्यूमेबल बेच सकता है?",
      "हाँ। Space Works की दुकान हर स्पेस के अपने कैटलॉग और स्टॉक से कंज़्यूमेबल, किट और मर्चेंडाइज़ फ़्रंट डेस्क पर और ऑनलाइन पिकअप ऑर्डर से बेचती है, और हर बिक्री को फ़ाइनेंस लेजर में एक चार्ज के रूप में दर्ज करती है। यह शुरू में बंद रहती है: स्पेस चालू होने के बाद स्पेस मैनेजर इसे एरिया और ऐड-ऑन में चालू करते हैं।"
+    ],
+    [
+     "क्या Space Works रसीद देता है?",
+     "हाँ। काउंटर पर हो या ऑनलाइन, हर भुगतान की नंबर वाली रसीद बनती है और भुगतान करने वाले को ईमेल से मिलती है, पेमेंट प्रोवाइडर न हो तब भी। सुधार क्रेडिट नोट से होते हैं, टैक्स लेने वाले स्पेस टैक्स इनवॉइस देते हैं और पंजीकृत गैर-लाभकारी संस्थाएँ 80G जैसी कर-छूट वाली दान रसीदें दे सकती हैं।"
     ],
     [
      "क्या Space Works मुफ़्त है?",
@@ -1132,7 +1164,7 @@
     ],
     [
      "Toko dan pembayaran",
-     "Jual kit, bahan, dan merchandise di meja depan atau daring, dengan Stripe atau Razorpay dan catatan permanen untuk setiap tagihan."
+     "Jual kit, bahan, dan merchandise di meja depan atau daring, dengan Stripe atau Razorpay, catatan permanen untuk setiap tagihan, dan kuitansi bernomor untuk setiap pembayaran."
     ]
    ],
    "who_title": "Untuk siapa",
@@ -1175,6 +1207,10 @@
     [
      "Bisakah makerspace menjual kit dan bahan habis pakai dengan Space Works?",
      "Bisa. Toko Space Works menjual bahan habis pakai, kit, dan merchandise dari katalog dan stok milik setiap ruang, di meja depan dan secara online untuk diambil, serta mencatat setiap penjualan sebagai satu tagihan di buku keuangan. Toko mati secara bawaan: setelah ruang berjalan, Space Manager menyalakannya di Area dan add-on."
+    ],
+    [
+     "Apakah Space Works menerbitkan kuitansi?",
+     "Ya. Setiap pembayaran, di meja depan maupun daring, mendapat kuitansi bernomor yang dikirim lewat email ke pembayar, bahkan tanpa penyedia pembayaran. Koreksi dicatat sebagai nota kredit, ruang yang memungut pajak menerbitkan faktur, dan organisasi nirlaba dapat menerbitkan kuitansi donasi yang bisa dikurangkan dari pajak."
     ],
     [
      "Apakah Space Works gratis?",
@@ -1266,7 +1302,7 @@
     ],
     [
      "ഷോപ്പും പേയ്മെന്റും",
-     "കിറ്റുകളും ഉപഭോഗവസ്തുക്കളും മെർച്ചും കൗണ്ടറിലോ ഓൺലൈനായോ വിൽക്കാം, Stripe അല്ലെങ്കിൽ Razorpay വഴി, ഓരോ ചാർജിനും സ്ഥിരമായ രേഖയോടെ."
+     "കിറ്റുകളും ഉപഭോഗവസ്തുക്കളും മെർച്ചും കൗണ്ടറിലോ ഓൺലൈനായോ വിൽക്കാം, Stripe അല്ലെങ്കിൽ Razorpay വഴി, ഓരോ ചാർജിനും സ്ഥിരമായ രേഖയും ഓരോ പേയ്മെന്റിനും നമ്പറിട്ട രസീതും സഹിതം."
     ]
    ],
    "who_title": "ആർക്കുവേണ്ടി",
@@ -1309,6 +1345,10 @@
     [
      "Space Works ഉപയോഗിച്ച് ഒരു മേക്കർസ്പേസിന് കിറ്റുകളും ഉപഭോഗവസ്തുക്കളും വിൽക്കാമോ?",
      "ഉവ്വ്. Space Works ഷോപ്പ് ഓരോ സ്പേസിന്റെയും സ്വന്തം കാറ്റലോഗിൽ നിന്നും സ്റ്റോക്കിൽ നിന്നും ഉപഭോഗവസ്തുക്കളും കിറ്റുകളും മെർച്ചും ഫ്രണ്ട് ഡെസ്കിലും ഓൺലൈനായി പിക്കപ്പിനും വിൽക്കുന്നു, ഓരോ വിൽപ്പനയും ഫിനാൻസ് ലെഡ്ജറിൽ ഒരു ചാർജായി രേഖപ്പെടുത്തുന്നു. തുടക്കത്തിൽ ഇത് ഓഫാണ്: സ്പേസ് പ്രവർത്തിച്ചു തുടങ്ങിയ ശേഷം സ്പേസ് മാനേജർ ഏരിയകളും ആഡ്-ഓണുകളും എന്ന ഭാഗത്ത് ഇത് ഓണാക്കുന്നു."
+    ],
+    [
+     "Space Works രസീത് നൽകുമോ?",
+     "ഉവ്വ്. കൗണ്ടറിലായാലും ഓൺലൈനായാലും ഓരോ പേയ്മെന്റിനും നമ്പറിട്ട രസീത് ഉണ്ടാകും, പേയ്മെന്റ് പ്രൊവൈഡർ ഇല്ലെങ്കിലും പണം നൽകിയ ആൾക്ക് ഇമെയിലായി ലഭിക്കും. തിരുത്തലുകൾ ക്രെഡിറ്റ് നോട്ടായി രേഖപ്പെടുത്തും, നികുതി ഈടാക്കുന്ന സ്പേസുകൾക്ക് ടാക്സ് ഇൻവോയ്സും രജിസ്റ്റർ ചെയ്ത ലാഭേച്ഛയില്ലാത്ത സംഘടനകൾക്ക് 80G പോലുള്ള നികുതി ഇളവുള്ള സംഭാവന രസീതും നൽകാം."
     ],
     [
      "Space Works സൗജന്യമാണോ?",
