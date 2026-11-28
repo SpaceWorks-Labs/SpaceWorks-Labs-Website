@@ -5,6 +5,7 @@ from .brand import box_markup
 from .content import AREAS, PRODUCTS, HARDWARE, MOBILE, FAQ, DEPLOYMENTS
 from .core import ROOT, SITE, e, gh, pill, Page
 from .icons import icon
+from .pages_i18n import alternates
 from .pages_platform import hub_node
 
 HUB = SITE["hub"]
@@ -221,7 +222,7 @@ def home():
             b.section("faq", "Questions, answered", b.faq(FAQ), eyebrow="FAQ", alt=True)]
     page = Page(path="", title="Space Works: open-source makerspace management software",
                 description="Free, open-source, self-hosted makerspace software: QR tool lending, machines and 3D printing, events, bookings, memberships, a shop and hardware.",
-                body="\n".join(body), body_class="home", styles=["/assets/box-open.css"])
+                body="\n".join(body), body_class="home", styles=["/assets/box-open.css"], alternates=alternates())
     page.graph = [hub_node(), schema.item_list(page.url + "#apps", "Space Works apps", [(p["name"], f"{p['slug']}/") for p in PRODUCTS]),
                   schema.faq(FAQ, page.url)]
     return page

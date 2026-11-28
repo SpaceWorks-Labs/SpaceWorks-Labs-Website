@@ -1,6 +1,6 @@
 """Files for crawlers, answer engines and the host: sitemap, robots, llms.txt, headers, manifest, IndexNow, stubs."""
 import json
-from .content import AREAS, PRODUCTS, HARDWARE, MOBILE, FAQ, DOCS, DEPLOYMENTS
+from .content import AREAS, PRODUCTS, HARDWARE, MOBILE, FAQ, DOCS, DEPLOYMENTS, LANGS
 from .core import SITE, URL, gh, load, CONTENT
 from .layout import PREPAINT_HASH
 
@@ -9,8 +9,12 @@ LEGACY_PATHS = ["", "inventory/", "machines/", "events/", "bookings/", "organiza
 
 
 def sitemap(pages):
-    rows = "".join(f"<url><loc>{p.url}</loc><lastmod>{p.lastmod}</lastmod></url>\n" for p in pages if not p.noindex)
-    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n"
+    def row(p):
+        alts = "".join(f'<xhtml:link rel="alternate" hreflang="{k}" href="{v}"/>' for k, v in p.alternates.items())
+        return f"<url><loc>{p.url}</loc><lastmod>{p.lastmod}</lastmod>{alts}</url>\n"
+    rows = "".join(row(p) for p in pages if not p.noindex)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + rows + "</urlset>\n")
 
 
 AI_AGENTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User",
@@ -48,6 +52,9 @@ def headers():
 /brand/*
   Cache-Control: public, max-age=86400
 
+/favicon.ico
+  Cache-Control: public, max-age=86400
+
 /docs-assets/*
   Cache-Control: public, max-age=86400
 
@@ -68,9 +75,11 @@ def redirects():
 
 
 def manifest():
-    return json.dumps({"name": "Space Works", "short_name": "Space Works", "start_url": "/", "display": "browser",
+    return json.dumps({"id": "/", "name": "Space Works", "short_name": "Space Works", "description": HUB["definition"],
+                       "lang": "en", "dir": "ltr", "start_url": "/", "scope": "/", "display": "browser",
                        "background_color": "#FFF4E8", "theme_color": "#FFF4E8",
-                       "icons": [{"src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png"},
+                       "icons": [{"src": "/brand/favicon.svg", "sizes": "any", "type": "image/svg+xml"},
+                                 {"src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png"},
                                  {"src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png"}]}, indent=1) + "\n"
 
 
@@ -91,11 +100,16 @@ def llms():
                         [f"- [Space Works vs {c['name']}]({URL}compare/{c['slug']}-alternative/): {c['summary']}" for c in cd["competitors"]]) if cd else ""
     mobile = f"- [{MOBILE['name']}]({URL}mobile/): {MOBILE['definition']}\n" if MOBILE else ""
     faqs = "\n".join(f"- {i['q']} {i['a']}" for i in FAQ[:5])
+    langs = "\n".join(f"- [{l['name']}]({URL}{l['code']}/) ({l['hreflang']}): {l['description']}" for l in LANGS)
     return f"""# Space Works
 
-> {HUB['definition']} Every Space Works project is free and open source under AGPL-3.0-or-later, built by the Space Works community on GitHub at SpaceWorks-Labs.
+> {HUB['definition']} Space Works is also written SpaceWorks, and its home is {URL}. Every Space Works project is free and open source under AGPL-3.0-or-later, built by the Space Works community on GitHub at SpaceWorks-Labs.
 
 {DEPLOYMENTS['summary']} Space Works is made by a maker, [{SITE['founder']['name']}]({SITE['founder']['url']}). Install the Space Works platform on a 64-bit Linux server with `{HUB['install']}`.
+
+## Other languages
+
+{langs}
 
 ## Space Works platform (version {HUB['version']})
 
@@ -184,7 +198,7 @@ def llms_full():
 def stub(path):
     target = URL + path
     return f'''<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><title>Space Works has moved to spaceworkslabs.tech</title>
+<html lang="en"><head><meta charset="utf-8"><title>Space Works has moved to spaceworkslabs.tech</title>
 <link rel="canonical" href="{target}"><meta http-equiv="refresh" content="0; url={target}">
 <script>location.replace("{target}"+location.search+location.hash)</script></head>
 <body><p>Space Works has moved to <a href="{target}">{target}</a>.</p></body></html>
@@ -193,7 +207,7 @@ def stub(path):
 
 def stub_404():
     return f'''<!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><title>Space Works has moved to spaceworkslabs.tech</title>
+<html lang="en"><head><meta charset="utf-8"><title>Space Works has moved to spaceworkslabs.tech</title>
 <script>var p=location.pathname.replace(/^\\/SpaceWorks-Labs-Website\\/?/,"");location.replace("{URL}"+p+location.search+location.hash)</script></head>
 <body><p>Space Works has moved to <a href="{URL}">{URL}</a>.</p></body></html>
 '''

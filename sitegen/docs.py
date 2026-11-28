@@ -7,7 +7,7 @@ import shutil
 import markdown
 from . import blocks as b, schema
 from .content import DOCS, DOCS_LOCK
-from .core import VENDOR, ORG, e, Page
+from .core import VENDOR, ORG, e, Page, title_case
 from .icons import icon
 from .sanitise import clean
 
@@ -273,17 +273,17 @@ def all_pages():
             s = page.search
             for candidate in (f"{s['t']}: {s['s']} | {s['p']}", f"{s['t']} · {s['s']}", f"{s['t']} ({s['s']})"):
                 if len(candidate) <= 60:
-                    page.title = candidate
+                    page.title = title_case(candidate)
                     break
             else:
-                page.title = clip(f"{s['t']} · {s['s']}", 58)
+                page.title = title_case(clip(f"{s['t']} · {s['s']}", 58))
     for field in ("title", "description"):
         seen = {}
         for page in pages:
             value = getattr(page, field)
             if value in seen and hasattr(page, "search"):
                 tail = page.path.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
-                setattr(page, field, (value[:44].rstrip() + f" ({tail})") if field == "title" else f"{clip(value.rstrip('…'), 110)} ({page.search['p']}: {tail})")
+                setattr(page, field, title_case(value[:44].rstrip() + f" ({tail})") if field == "title" else f"{clip(value.rstrip('…'), 110)} ({page.search['p']}: {tail})")
             seen[getattr(page, field)] = page
     return pages
 

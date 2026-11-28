@@ -20,6 +20,7 @@ AREAS = sorted(_areas, key=lambda a: AREA_ORDER.index(a["slug"]) if a["slug"] in
 HARDWARE = _optional("hardware.json", {"items": []})
 MOBILE = _optional("mobile.json", None)
 FAQ = load("faq.json")
+LANGS = load("i18n.json")["languages"]
 DOCS = load("docs.json")
 DOCS_LOCK = load("docs.lock.json")
 DEPLOYMENTS = load("deployments.json")

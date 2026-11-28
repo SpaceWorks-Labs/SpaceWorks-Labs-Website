@@ -1,0 +1,1303 @@
+{
+ "languages": [
+  {
+   "code": "es",
+   "hreflang": "es",
+   "locale": "es_ES",
+   "name": "Español",
+   "title": "Space Works: software libre para gestionar makerspaces",
+   "description": "Software gratuito, de código abierto y autoalojado para makerspaces: préstamo de herramientas con QR, máquinas e impresión 3D, eventos, reservas y socios.",
+   "ui": {
+    "nav": [
+     "Plataforma",
+     "Apps",
+     "Hardware",
+     "Comparar",
+     "Guías",
+     "Documentación"
+    ],
+    "start": "Empezar",
+    "menu": "Menú",
+    "skip": "Ir al contenido",
+    "home": "Inicio de Space Works",
+    "lang": "Idioma",
+    "copy": "Copiar comando",
+    "terminal": "En un servidor Linux",
+    "loading": "Cargando",
+    "docs_note": "La documentación y las guías están en inglés."
+   },
+   "eyebrow": "Software libre y gratuito para makerspaces",
+   "h1": "Gestiona el espacio.",
+   "h1b": "No las hojas de cálculo.",
+   "lead": "Presta herramientas con un escaneo y una foto, gestiona máquinas y colas de impresión, organiza eventos, acepta reservas, administra socios y vende kits, todo en un servidor que tú controlas.",
+   "cta": "Configura tu espacio",
+   "cta2": "Leer la documentación (en inglés)",
+   "note": "Gratis. Autoalojado. Creado en un makerspace y usado por más de 1000 personas.",
+   "what_eyebrow": "¿Qué es Space Works?",
+   "what_title": "Space Works en un párrafo",
+   "definition": "Space Works (también escrito SpaceWorks) es un software de gestión gratuito, de código abierto y autoalojado para makerspaces, fab labs, hackerspaces y bibliotecas de herramientas. Reúne inventario y préstamo de herramientas con QR, máquinas e impresión 3D, eventos, reservas, membresías y una tienda en una sola instalación, para un espacio o para muchos.",
+   "areas_eyebrow": "La plataforma",
+   "areas_title": "Cada área de un espacio compartido",
+   "areas": [
+    [
+     "Inventario y préstamos con QR",
+     "Un catálogo público, solicitudes de préstamo y entrega con QR y foto en cada traspaso, para saber siempre quién tiene qué."
+    ],
+    [
+     "Máquinas e impresión 3D",
+     "Registro de máquinas, permisos de uso, una cola de trabajos justa para impresoras 3D y cortadoras láser, consumibles y mantenimiento."
+    ],
+    [
+     "Eventos y hackatones",
+     "Entradas, inscripciones, registro de llegada con QR sin conexión, credenciales y certificados."
+    ],
+    [
+     "Reservas",
+     "Salas, estudios, puestos y equipos con franjas recurrentes, bonos y calendarios sincronizados."
+    ],
+    [
+     "Socios y cuentas",
+     "Una cuenta por persona, planes de membresía, renovaciones, pases de invitado y tarjetas de socio."
+    ],
+    [
+     "Tienda y pagos",
+     "Vende kits, consumibles y merchandising en el mostrador o en línea, con Stripe o Razorpay y un registro permanente de cada cobro."
+    ]
+   ],
+   "who_title": "Para quién es",
+   "who": [
+    "Makerspaces",
+    "Fab labs",
+    "Hackerspaces",
+    "Bibliotecas de herramientas",
+    "Laboratorios de escuelas y universidades",
+    "Startups de hardware",
+    "Talleres personales"
+   ],
+   "why_title": "Hecho para funcionar. Pensado para seguir siendo tuyo.",
+   "why": [
+    [
+     "Libre y gratuito",
+     "AGPL-3.0 o posterior, sin coste de licencia ni comisión sobre los pagos. Solo pagas tu servidor."
+    ],
+    [
+     "Tus datos, tu servidor",
+     "Autoalojado con Docker Compose en tu propio servidor Linux, para un makerspace o para muchos."
+    ],
+    [
+     "Copias cifradas y actualizaciones seguras",
+     "Copias de seguridad cifradas y firmadas, y actualizaciones desde GitHub con reversión automática si algo falla."
+    ],
+    [
+     "Probado en un makerspace real",
+     "Creado en TinkerSpace, en Kochi (India), y en uso en TinkerHub Kochi y Calicut."
+    ]
+   ],
+   "install_title": "Instálalo con un solo comando",
+   "install_intro": "En un servidor Linux de 64 bits, con un usuario con sudo. El instalador hace todas las preguntas primero y no cambia nada hasta que confirmas.",
+   "faq_title": "Preguntas frecuentes",
+   "faq": [
+    [
+     "¿Qué es Space Works?",
+     "Un software gratuito, de código abierto y autoalojado que gestiona el día a día de un makerspace: herramientas, máquinas, eventos, reservas, socios y una tienda."
+    ],
+    [
+     "¿Space Works es gratis?",
+     "Sí. Es de código abierto bajo la licencia GNU AGPL v3 o posterior. No hay coste de licencia ni comisión sobre los pagos; solo pagas el servidor."
+    ],
+    [
+     "¿Puede gestionar varios espacios?",
+     "Sí. Una sola instalación puede alojar muchos makerspaces, cada uno con sus propios socios, inventario, roles y ajustes."
+    ],
+    [
+     "¿Quién hace Space Works?",
+     "Space Works lo creó Shaan Shoukath, un maker de Kochi (India), y se desarrolla en abierto en GitHub, en SpaceWorks-Labs."
+    ]
+   ],
+   "closing_phrase": "Manos a la obra.",
+   "closing_title": "Tu espacio, en orden.",
+   "foot_tagline": "Gestiona el espacio. No las hojas de cálculo.",
+   "foot_about": "Software libre y gratuito para makerspaces, fab labs, bibliotecas de herramientas y sus comunidades.",
+   "made_by": "Creado por un maker,",
+   "keywords": [
+    "software para makerspace",
+    "gestión de makerspace",
+    "software para fab lab",
+    "préstamo de herramientas",
+    "biblioteca de herramientas",
+    "inventario con QR",
+    "cola de impresión 3D",
+    "software de código abierto"
+   ]
+  },
+  {
+   "code": "pt",
+   "hreflang": "pt",
+   "locale": "pt_BR",
+   "name": "Português",
+   "title": "Space Works: software livre para gestão de makerspaces",
+   "description": "Software gratuito, de código aberto e auto-hospedado para makerspaces: empréstimo de ferramentas com QR, máquinas e impressão 3D, eventos, reservas e membros.",
+   "ui": {
+    "nav": [
+     "Plataforma",
+     "Apps",
+     "Hardware",
+     "Comparar",
+     "Guias",
+     "Documentação"
+    ],
+    "start": "Começar",
+    "menu": "Menu",
+    "skip": "Pular para o conteúdo",
+    "home": "Página inicial do Space Works",
+    "lang": "Idioma",
+    "copy": "Copiar comando",
+    "terminal": "Em um servidor Linux",
+    "loading": "Carregando",
+    "docs_note": "A documentação e os guias estão em inglês."
+   },
+   "eyebrow": "Software livre e gratuito para makerspaces",
+   "h1": "Gerencie o espaço.",
+   "h1b": "Não as planilhas.",
+   "lead": "Empreste ferramentas com um scan e uma foto, gerencie máquinas e filas de impressão, organize eventos, receba reservas, cuide dos membros e venda kits, tudo em um servidor que você controla.",
+   "cta": "Configure seu espaço",
+   "cta2": "Ler a documentação (em inglês)",
+   "note": "Gratuito. Auto-hospedado. Criado em um makerspace e usado por mais de 1.000 membros.",
+   "what_eyebrow": "O que é o Space Works?",
+   "what_title": "O Space Works em um parágrafo",
+   "definition": "O Space Works (também escrito SpaceWorks) é um software de gestão gratuito, de código aberto e auto-hospedado para makerspaces, fab labs, hackerspaces e bibliotecas de ferramentas. Ele reúne inventário e empréstimo de ferramentas com QR, máquinas e impressão 3D, eventos, reservas, associações e uma loja em uma única instalação, para um espaço ou para vários.",
+   "areas_eyebrow": "A plataforma",
+   "areas_title": "Todas as áreas de um espaço compartilhado",
+   "areas": [
+    [
+     "Inventário e empréstimos com QR",
+     "Um catálogo público, pedidos de empréstimo e retirada com QR e foto em cada entrega, para você sempre saber quem está com o quê."
+    ],
+    [
+     "Máquinas e impressão 3D",
+     "Cadastro de máquinas, liberação de uso, uma fila justa de trabalhos para impressoras 3D e cortadoras a laser, consumíveis e manutenção."
+    ],
+    [
+     "Eventos e hackathons",
+     "Ingressos, inscrições, check-in por QR mesmo sem internet, crachás e certificados."
+    ],
+    [
+     "Reservas",
+     "Salas, estúdios, mesas e equipamentos com horários recorrentes, passes e calendários sincronizados."
+    ],
+    [
+     "Membros e contas",
+     "Uma conta por pessoa, planos de associação, renovações, passes de convidado e carteirinhas de membro."
+    ],
+    [
+     "Loja e pagamentos",
+     "Venda kits, consumíveis e produtos no balcão ou on-line, com Stripe ou Razorpay e um registro permanente de cada cobrança."
+    ]
+   ],
+   "who_title": "Para quem é",
+   "who": [
+    "Makerspaces",
+    "Fab labs",
+    "Hackerspaces",
+    "Bibliotecas de ferramentas",
+    "Laboratórios de escolas e universidades",
+    "Startups de hardware",
+    "Oficinas pessoais"
+   ],
+   "why_title": "Feito para funcionar. Pensado para continuar seu.",
+   "why": [
+    [
+     "Livre e gratuito",
+     "AGPL-3.0 ou posterior, sem taxa de licença e sem taxa sobre pagamentos. Você paga só pelo servidor."
+    ],
+    [
+     "Seus dados, seu servidor",
+     "Auto-hospedado com Docker Compose no seu próprio servidor Linux, para um makerspace ou vários."
+    ],
+    [
+     "Backups criptografados e atualizações seguras",
+     "Backups criptografados e assinados, e atualizações pelo GitHub com reversão automática se algo falhar."
+    ],
+    [
+     "Testado em um makerspace de verdade",
+     "Criado no TinkerSpace, em Kochi (Índia), e em uso no TinkerHub Kochi e Calicut."
+    ]
+   ],
+   "install_title": "Instale com um único comando",
+   "install_intro": "Em um servidor Linux de 64 bits, com um usuário com sudo. O instalador faz todas as perguntas primeiro e não muda nada até você confirmar.",
+   "faq_title": "Perguntas frequentes",
+   "faq": [
+    [
+     "O que é o Space Works?",
+     "Um software gratuito, de código aberto e auto-hospedado que cuida do dia a dia de um makerspace: ferramentas, máquinas, eventos, reservas, membros e uma loja."
+    ],
+    [
+     "O Space Works é gratuito?",
+     "Sim. Ele é de código aberto sob a licença GNU AGPL v3 ou posterior. Não há taxa de licença nem taxa sobre pagamentos; você paga só pelo servidor."
+    ],
+    [
+     "Ele pode gerenciar vários espaços?",
+     "Sim. Uma instalação pode hospedar vários makerspaces, cada um com seus próprios membros, inventário, funções e configurações."
+    ],
+    [
+     "Quem faz o Space Works?",
+     "O Space Works foi criado por Shaan Shoukath, um maker de Kochi, na Índia, e é desenvolvido de forma aberta no GitHub, em SpaceWorks-Labs."
+    ]
+   ],
+   "closing_phrase": "Mãos à obra.",
+   "closing_title": "Seu espaço, em ordem.",
+   "foot_tagline": "Gerencie o espaço. Não as planilhas.",
+   "foot_about": "Software livre e gratuito para makerspaces, fab labs, bibliotecas de ferramentas e suas comunidades.",
+   "made_by": "Feito por um maker,",
+   "keywords": [
+    "software para makerspace",
+    "gestão de makerspace",
+    "software para fab lab",
+    "empréstimo de ferramentas",
+    "biblioteca de ferramentas",
+    "inventário com QR",
+    "fila de impressão 3D",
+    "software de código aberto"
+   ]
+  },
+  {
+   "code": "fr",
+   "hreflang": "fr",
+   "locale": "fr_FR",
+   "name": "Français",
+   "title": "Space Works : logiciel libre de gestion de makerspace",
+   "description": "Logiciel gratuit, open source et auto-hébergé pour makerspaces : prêt d’outils par QR, machines et impression 3D, événements, réservations et adhérents.",
+   "ui": {
+    "nav": [
+     "Plateforme",
+     "Applications",
+     "Matériel",
+     "Comparer",
+     "Guides",
+     "Documentation"
+    ],
+    "start": "Commencer",
+    "menu": "Menu",
+    "skip": "Aller au contenu",
+    "home": "Accueil Space Works",
+    "lang": "Langue",
+    "copy": "Copier la commande",
+    "terminal": "Sur un serveur Linux",
+    "loading": "Chargement",
+    "docs_note": "La documentation et les guides sont en anglais."
+   },
+   "eyebrow": "Logiciel libre et gratuit pour makerspaces",
+   "h1": "Gérez le lieu.",
+   "h1b": "Pas les tableurs.",
+   "lead": "Prêtez des outils d’un scan et d’une photo, gérez les machines et les files d’impression, organisez des événements, prenez des réservations, suivez les adhérents et vendez des kits, le tout sur un serveur que vous contrôlez.",
+   "cta": "Installer votre espace",
+   "cta2": "Lire la documentation (en anglais)",
+   "note": "Gratuit. Auto-hébergé. Conçu dans un makerspace et utilisé par plus de 1 000 membres.",
+   "what_eyebrow": "Qu’est-ce que Space Works ?",
+   "what_title": "Space Works en un paragraphe",
+   "definition": "Space Works (aussi écrit SpaceWorks) est un logiciel de gestion gratuit, open source et auto-hébergé pour les makerspaces, fab labs, hackerspaces et outilthèques. Il réunit l’inventaire et le prêt d’outils par QR, les machines et l’impression 3D, les événements, les réservations, les adhésions et une boutique dans une seule installation, pour un lieu ou plusieurs.",
+   "areas_eyebrow": "La plateforme",
+   "areas_title": "Chaque activité d’un lieu partagé",
+   "areas": [
+    [
+     "Inventaire et prêt par QR",
+     "Un catalogue public, des demandes d’emprunt et un prêt par QR avec photo à chaque remise, pour savoir toujours qui a quoi."
+    ],
+    [
+     "Machines et impression 3D",
+     "Registre des machines, habilitations, file d’attente équitable pour imprimantes 3D et découpeuses laser, consommables et maintenance."
+    ],
+    [
+     "Événements et hackathons",
+     "Billetterie, inscriptions, enregistrement par QR même hors ligne, badges et certificats."
+    ],
+    [
+     "Réservations",
+     "Salles, ateliers, postes et équipements avec créneaux récurrents, forfaits et calendriers synchronisés."
+    ],
+    [
+     "Adhérents et comptes",
+     "Un compte par personne, formules d’adhésion, renouvellements, pass invités et cartes de membre."
+    ],
+    [
+     "Boutique et paiements",
+     "Vendez kits, consommables et goodies à l’accueil ou en ligne, avec Stripe ou Razorpay et un registre permanent de chaque paiement."
+    ]
+   ],
+   "who_title": "Pour qui",
+   "who": [
+    "Makerspaces",
+    "Fab labs",
+    "Hackerspaces",
+    "Outilthèques",
+    "Laboratoires scolaires et universitaires",
+    "Startups hardware",
+    "Ateliers personnels"
+   ],
+   "why_title": "Fait pour durer. Et pour rester à vous.",
+   "why": [
+    [
+     "Libre et gratuit",
+     "AGPL-3.0 ou ultérieure, sans frais de licence ni commission sur les paiements. Vous ne payez que votre serveur."
+    ],
+    [
+     "Vos données, votre serveur",
+     "Auto-hébergé avec Docker Compose sur votre propre serveur Linux, pour un makerspace ou plusieurs."
+    ],
+    [
+     "Sauvegardes chiffrées et mises à jour sûres",
+     "Sauvegardes chiffrées et signées, mises à jour depuis GitHub avec retour arrière automatique en cas d’échec."
+    ],
+    [
+     "Éprouvé dans un vrai makerspace",
+     "Conçu à TinkerSpace, à Kochi (Inde), et utilisé à TinkerHub Kochi et Calicut."
+    ]
+   ],
+   "install_title": "Installez-le en une commande",
+   "install_intro": "Sur un serveur Linux 64 bits, avec un utilisateur disposant de sudo. L’installateur pose toutes ses questions d’abord et ne modifie rien avant votre confirmation.",
+   "faq_title": "Questions fréquentes",
+   "faq": [
+    [
+     "Qu’est-ce que Space Works ?",
+     "Un logiciel gratuit, open source et auto-hébergé qui gère le quotidien d’un makerspace : outils, machines, événements, réservations, adhérents et boutique."
+    ],
+    [
+     "Space Works est-il gratuit ?",
+     "Oui. Il est open source sous licence GNU AGPL v3 ou ultérieure. Il n’y a ni frais de licence ni commission sur les paiements ; vous ne payez que le serveur."
+    ],
+    [
+     "Peut-il gérer plusieurs lieux ?",
+     "Oui. Une seule installation peut accueillir plusieurs makerspaces, chacun avec ses adhérents, son inventaire, ses rôles et ses réglages."
+    ],
+    [
+     "Qui développe Space Works ?",
+     "Space Works a été créé par Shaan Shoukath, un maker de Kochi, en Inde, et il est développé ouvertement sur GitHub, sous SpaceWorks-Labs."
+    ]
+   ],
+   "closing_phrase": "À vos outils.",
+   "closing_title": "Votre lieu, bien en ordre.",
+   "foot_tagline": "Gérez le lieu. Pas les tableurs.",
+   "foot_about": "Logiciel libre et gratuit pour les makerspaces, fab labs, outilthèques et leurs communautés.",
+   "made_by": "Créé par un maker,",
+   "keywords": [
+    "logiciel makerspace",
+    "gestion de fablab",
+    "logiciel fablab",
+    "prêt d’outils",
+    "outilthèque",
+    "inventaire QR",
+    "file d’impression 3D",
+    "logiciel open source"
+   ]
+  },
+  {
+   "code": "de",
+   "hreflang": "de",
+   "locale": "de_DE",
+   "name": "Deutsch",
+   "title": "Space Works: Open-Source-Software für Makerspaces",
+   "description": "Kostenlose, quelloffene und selbst gehostete Makerspace-Software: Werkzeugverleih per QR, Maschinen und 3D-Druck, Events, Buchungen und Mitglieder.",
+   "ui": {
+    "nav": [
+     "Plattform",
+     "Apps",
+     "Hardware",
+     "Vergleich",
+     "Ratgeber",
+     "Doku"
+    ],
+    "start": "Loslegen",
+    "menu": "Menü",
+    "skip": "Zum Inhalt springen",
+    "home": "Space Works Startseite",
+    "lang": "Sprache",
+    "copy": "Befehl kopieren",
+    "terminal": "Auf einem Linux-Server",
+    "loading": "Wird geladen",
+    "docs_note": "Dokumentation und Ratgeber sind auf Englisch."
+   },
+   "eyebrow": "Kostenlose Open-Source-Software für Makerspaces",
+   "h1": "Den Space führen.",
+   "h1b": "Nicht die Tabellen.",
+   "lead": "Werkzeuge per Scan und Foto verleihen, Maschinen und Druckwarteschlangen steuern, Events ausrichten, Buchungen annehmen, Mitglieder verwalten und Bausätze verkaufen, alles auf einem Server, den Sie selbst kontrollieren.",
+   "cta": "Ihren Space einrichten",
+   "cta2": "Dokumentation lesen (Englisch)",
+   "note": "Kostenlos. Selbst gehostet. In einem Makerspace entstanden und von über 1.000 Mitgliedern genutzt.",
+   "what_eyebrow": "Was ist Space Works?",
+   "what_title": "Space Works in einem Absatz",
+   "definition": "Space Works (auch SpaceWorks geschrieben) ist kostenlose, quelloffene und selbst gehostete Verwaltungssoftware für Makerspaces, FabLabs, Hackerspaces und Werkzeugbibliotheken. Sie vereint Inventar und Werkzeugverleih per QR, Maschinen und 3D-Druck, Events, Buchungen, Mitgliedschaften und einen Shop in einer Installation, für einen Space oder viele.",
+   "areas_eyebrow": "Die Plattform",
+   "areas_title": "Jeder Bereich eines gemeinsamen Raums",
+   "areas": [
+    [
+     "Inventar und Verleih per QR",
+     "Ein öffentlicher Katalog, Ausleihanfragen und Ausgabe per QR mit Foto bei jeder Übergabe, damit Sie immer wissen, wer was hat."
+    ],
+    [
+     "Maschinen und 3D-Druck",
+     "Maschinenverzeichnis, Freigaben, eine faire Auftragswarteschlange für 3D-Drucker und Laserschneider, Verbrauchsmaterial und Wartung."
+    ],
+    [
+     "Events und Hackathons",
+     "Tickets, Anmeldungen, QR-Check-in auch offline, Namensschilder und Zertifikate."
+    ],
+    [
+     "Buchungen",
+     "Räume, Studios, Arbeitsplätze und Geräte mit wiederkehrenden Terminen, Pässen und Kalender-Feeds."
+    ],
+    [
+     "Mitglieder und Konten",
+     "Ein Konto pro Person, Mitgliedschaftstarife, Verlängerungen, Gästepässe und Mitgliedsausweise."
+    ],
+    [
+     "Shop und Zahlungen",
+     "Bausätze, Verbrauchsmaterial und Merch am Tresen oder online verkaufen, mit Stripe oder Razorpay und einem dauerhaften Journal jeder Zahlung."
+    ]
+   ],
+   "who_title": "Für wen",
+   "who": [
+    "Makerspaces",
+    "FabLabs",
+    "Hackerspaces",
+    "Werkzeugbibliotheken",
+    "Schul- und Hochschullabore",
+    "Hardware-Start-ups",
+    "Private Werkstätten"
+   ],
+   "why_title": "Gemacht für den Alltag. Und es bleibt Ihres.",
+   "why": [
+    [
+     "Frei und kostenlos",
+     "AGPL-3.0 oder neuer, ohne Lizenzgebühr und ohne Gebühr auf Zahlungen. Sie zahlen nur Ihren Server."
+    ],
+    [
+     "Ihre Daten, Ihr Server",
+     "Selbst gehostet mit Docker Compose auf Ihrem eigenen Linux-Server, für einen Makerspace oder viele."
+    ],
+    [
+     "Verschlüsselte Backups, sichere Updates",
+     "Verschlüsselte, signierte Backups und Updates aus GitHub-Releases mit automatischem Rollback."
+    ],
+    [
+     "Erprobt in einem echten Makerspace",
+     "Entstanden im TinkerSpace in Kochi (Indien) und im Einsatz bei TinkerHub Kochi und Calicut."
+    ]
+   ],
+   "install_title": "Mit einem Befehl installieren",
+   "install_intro": "Auf einem 64-Bit-Linux-Server, als Benutzer mit sudo. Das Installationsprogramm stellt alle Fragen zuerst und ändert nichts, bevor Sie bestätigen.",
+   "faq_title": "Häufige Fragen",
+   "faq": [
+    [
+     "Was ist Space Works?",
+     "Kostenlose, quelloffene und selbst gehostete Software für den Alltag eines Makerspaces: Werkzeuge, Maschinen, Events, Buchungen, Mitglieder und ein Shop."
+    ],
+    [
+     "Ist Space Works kostenlos?",
+     "Ja. Es ist Open Source unter der GNU AGPL v3 oder neuer. Es gibt keine Lizenzgebühr und keine Gebühr auf Zahlungen; Sie zahlen nur den Server."
+    ],
+    [
+     "Kann es mehrere Spaces verwalten?",
+     "Ja. Eine Installation kann viele Makerspaces betreiben, jeder mit eigenen Mitgliedern, eigenem Inventar, eigenen Rollen und Einstellungen."
+    ],
+    [
+     "Wer entwickelt Space Works?",
+     "Space Works wurde von Shaan Shoukath gestartet, einem Maker aus Kochi in Indien, und wird offen auf GitHub unter SpaceWorks-Labs entwickelt."
+    ]
+   ],
+   "closing_phrase": "Los geht’s.",
+   "closing_title": "Ihr Space, gut organisiert.",
+   "foot_tagline": "Den Space führen. Nicht die Tabellen.",
+   "foot_about": "Kostenlose Open-Source-Software für Makerspaces, FabLabs, Werkzeugbibliotheken und ihre Communitys.",
+   "made_by": "Gemacht von einem Maker:",
+   "keywords": [
+    "Makerspace-Software",
+    "Makerspace-Verwaltung",
+    "FabLab-Verwaltung",
+    "Werkzeugverleih",
+    "Werkzeugbibliothek",
+    "Inventar mit QR-Code",
+    "3D-Druck-Warteschlange",
+    "Open-Source-Software"
+   ]
+  },
+  {
+   "code": "it",
+   "hreflang": "it",
+   "locale": "it_IT",
+   "name": "Italiano",
+   "title": "Space Works: software open source per makerspace",
+   "description": "Software gratuito, open source e self-hosted per makerspace: prestito di attrezzi con QR, macchine e stampa 3D, eventi, prenotazioni e gestione dei soci.",
+   "ui": {
+    "nav": [
+     "Piattaforma",
+     "App",
+     "Hardware",
+     "Confronti",
+     "Guide",
+     "Documentazione"
+    ],
+    "start": "Inizia",
+    "menu": "Menu",
+    "skip": "Vai al contenuto",
+    "home": "Home di Space Works",
+    "lang": "Lingua",
+    "copy": "Copia il comando",
+    "terminal": "Su un server Linux",
+    "loading": "Caricamento",
+    "docs_note": "La documentazione e le guide sono in inglese."
+   },
+   "eyebrow": "Software gratuito e open source per makerspace",
+   "h1": "Gestisci lo spazio.",
+   "h1b": "Non i fogli di calcolo.",
+   "lead": "Presta attrezzi con una scansione e una foto, gestisci macchine e code di stampa, organizza eventi, ricevi prenotazioni, segui i soci e vendi kit, tutto su un server che controlli tu.",
+   "cta": "Configura il tuo spazio",
+   "cta2": "Leggi la documentazione (in inglese)",
+   "note": "Gratuito. Self-hosted. Nato in un makerspace e usato da oltre 1.000 soci.",
+   "what_eyebrow": "Che cos’è Space Works?",
+   "what_title": "Space Works in un paragrafo",
+   "definition": "Space Works (scritto anche SpaceWorks) è un software di gestione gratuito, open source e self-hosted per makerspace, fab lab, hackerspace e biblioteche degli attrezzi. Riunisce inventario e prestito di attrezzi con QR, macchine e stampa 3D, eventi, prenotazioni, tesseramento e un negozio in un’unica installazione, per uno spazio o per molti.",
+   "areas_eyebrow": "La piattaforma",
+   "areas_title": "Ogni area di uno spazio condiviso",
+   "areas": [
+    [
+     "Inventario e prestiti con QR",
+     "Un catalogo pubblico, richieste di prestito e consegna con QR e foto a ogni passaggio, per sapere sempre chi ha cosa."
+    ],
+    [
+     "Macchine e stampa 3D",
+     "Registro delle macchine, abilitazioni, una coda equa per stampanti 3D e laser, materiali di consumo e manutenzione."
+    ],
+    [
+     "Eventi e hackathon",
+     "Biglietti, iscrizioni, check-in con QR anche offline, badge e attestati."
+    ],
+    [
+     "Prenotazioni",
+     "Sale, studi, postazioni e attrezzature con fasce ricorrenti, carnet e calendari sincronizzati."
+    ],
+    [
+     "Soci e account",
+     "Un account per persona, piani di tesseramento, rinnovi, pass ospite e tessere."
+    ],
+    [
+     "Negozio e pagamenti",
+     "Vendi kit, materiali e gadget al banco oppure online, con Stripe o Razorpay e un registro permanente di ogni addebito."
+    ]
+   ],
+   "who_title": "Per chi è",
+   "who": [
+    "Makerspace",
+    "Fab lab",
+    "Hackerspace",
+    "Biblioteche degli attrezzi",
+    "Laboratori di scuole e università",
+    "Startup hardware",
+    "Laboratori personali"
+   ],
+   "why_title": "Fatto per funzionare. Pensato per restare tuo.",
+   "why": [
+    [
+     "Libero e gratuito",
+     "AGPL-3.0 o successiva, senza costi di licenza né commissioni sui pagamenti. Paghi solo il server."
+    ],
+    [
+     "I tuoi dati, il tuo server",
+     "Self-hosted con Docker Compose sul tuo server Linux, per un makerspace o per molti."
+    ],
+    [
+     "Backup cifrati e aggiornamenti sicuri",
+     "Backup cifrati e firmati, aggiornamenti dalle release GitHub con ripristino automatico se qualcosa va storto."
+    ],
+    [
+     "Collaudato in un vero makerspace",
+     "Nato a TinkerSpace, a Kochi (India), e in uso a TinkerHub Kochi e Calicut."
+    ]
+   ],
+   "install_title": "Installalo con un solo comando",
+   "install_intro": "Su un server Linux a 64 bit, con un utente che ha sudo. L’installer fa tutte le domande prima e non modifica nulla finché non confermi.",
+   "faq_title": "Domande frequenti",
+   "faq": [
+    [
+     "Che cos’è Space Works?",
+     "Un software gratuito, open source e self-hosted che gestisce la vita quotidiana di un makerspace: attrezzi, macchine, eventi, prenotazioni, soci e negozio."
+    ],
+    [
+     "Space Works è gratuito?",
+     "Sì. È open source con licenza GNU AGPL v3 o successiva. Non ci sono costi di licenza né commissioni sui pagamenti; paghi solo il server."
+    ],
+    [
+     "Può gestire più spazi?",
+     "Sì. Un’unica installazione può ospitare molti makerspace, ognuno con i propri soci, inventario, ruoli e impostazioni."
+    ],
+    [
+     "Chi sviluppa Space Works?",
+     "Space Works è stato creato da Shaan Shoukath, un maker di Kochi, in India, ed è sviluppato in modo aperto su GitHub, in SpaceWorks-Labs."
+    ]
+   ],
+   "closing_phrase": "Mettiamoci all’opera.",
+   "closing_title": "Il tuo spazio, in ordine.",
+   "foot_tagline": "Gestisci lo spazio. Non i fogli di calcolo.",
+   "foot_about": "Software gratuito e open source per makerspace, fab lab, biblioteche degli attrezzi e le loro comunità.",
+   "made_by": "Creato da un maker,",
+   "keywords": [
+    "software per makerspace",
+    "gestionale fablab",
+    "gestione makerspace",
+    "prestito attrezzi",
+    "biblioteca degli attrezzi",
+    "inventario con QR",
+    "coda di stampa 3D",
+    "software open source"
+   ]
+  },
+  {
+   "code": "ja",
+   "hreflang": "ja",
+   "locale": "ja_JP",
+   "name": "日本語",
+   "title": "Space Works：オープンソースのメイカースペース管理ソフト",
+   "description": "メイカースペース向けの無料・オープンソース・セルフホスト型ソフトウェア。QRによる工具の貸し出し、機械と3Dプリント、イベント、予約、会員管理をひとつに。",
+   "ui": {
+    "nav": [
+     "プラットフォーム",
+     "アプリ",
+     "ハードウェア",
+     "比較",
+     "ガイド",
+     "ドキュメント"
+    ],
+    "start": "はじめる",
+    "menu": "メニュー",
+    "skip": "本文へ移動",
+    "home": "Space Works ホーム",
+    "lang": "言語",
+    "copy": "コマンドをコピー",
+    "terminal": "Linux サーバーで",
+    "loading": "読み込み中",
+    "docs_note": "ドキュメントとガイドは英語です。"
+   },
+   "eyebrow": "無料のオープンソース・メイカースペースソフト",
+   "h1": "スペースを動かそう。",
+   "h1b": "表計算ではなく。",
+   "lead": "スキャンと写真で工具を貸し出し、機械とプリントの順番待ちを管理し、イベントを開き、予約を受け付け、会員を管理し、キットを販売。すべて自分で管理するサーバー上で。",
+   "cta": "スペースをセットアップ",
+   "cta2": "ドキュメントを読む（英語）",
+   "note": "無料。セルフホスト。メイカースペースで生まれ、1,000人以上の会員が利用中。",
+   "what_eyebrow": "Space Works とは？",
+   "what_title": "Space Works をひとことで",
+   "definition": "Space Works（SpaceWorks とも表記）は、メイカースペース、ファブラボ、ハッカースペース、工具ライブラリのための、無料・オープンソース・セルフホスト型の管理ソフトウェアです。在庫とQRによる工具の貸し出し、機械と3Dプリント、イベント、予約、会員、ショップをひとつのインストールにまとめ、ひとつのスペースにも複数のスペースにも対応します。",
+   "areas_eyebrow": "プラットフォーム",
+   "areas_title": "共有スペースのあらゆる業務を",
+   "areas": [
+    [
+     "在庫とQR貸し出し",
+     "公開カタログ、貸し出しリクエスト、受け渡しごとの写真付きQRチェックアウトで、誰が何を持っているか常にわかります。"
+    ],
+    [
+     "機械と3Dプリント",
+     "機械台帳、利用資格、3Dプリンターやレーザーカッターの公平なジョブキュー、消耗品、メンテナンス。"
+    ],
+    [
+     "イベントとハッカソン",
+     "チケット、参加登録、オフラインでも使えるQRチェックイン、名札、修了証。"
+    ],
+    [
+     "予約",
+     "部屋、スタジオ、席、機材を、繰り返し枠、回数券、カレンダー連携で予約。"
+    ],
+    [
+     "会員とアカウント",
+     "1人1アカウント、会員プラン、更新、ゲストパス、会員証。"
+    ],
+    [
+     "ショップと決済",
+     "キット、消耗品、グッズを受付やオンラインで販売。Stripe または Razorpay に対応し、すべての請求を記録に残します。"
+    ]
+   ],
+   "who_title": "こんな方に",
+   "who": [
+    "メイカースペース",
+    "ファブラボ",
+    "ハッカースペース",
+    "工具ライブラリ",
+    "学校・大学のラボ",
+    "ハードウェアスタートアップ",
+    "個人の工房"
+   ],
+   "why_title": "現場で動き、ずっとあなたのもの。",
+   "why": [
+    [
+     "無料でオープンソース",
+     "AGPL-3.0 以降。ライセンス料も決済手数料もなく、費用はサーバー代だけです。"
+    ],
+    [
+     "データもサーバーも自分のもの",
+     "自分の Linux サーバーに Docker Compose でセルフホスト。ひとつのスペースにも複数にも。"
+    ],
+    [
+     "暗号化バックアップと安全な更新",
+     "暗号化・署名付きのバックアップと、GitHub リリースからの更新。失敗すれば自動でロールバックします。"
+    ],
+    [
+     "本物のメイカースペースで実証",
+     "インド・コーチの TinkerSpace で生まれ、TinkerHub Kochi と Calicut で稼働中。"
+    ]
+   ],
+   "install_title": "コマンドひとつでインストール",
+   "install_intro": "64ビットの Linux サーバーで、sudo 権限のあるユーザーで実行します。インストーラーは最初にすべての質問をし、確認するまで何も変更しません。",
+   "faq_title": "よくある質問",
+   "faq": [
+    [
+     "Space Works とは？",
+     "メイカースペースの日々の運営を担う、無料・オープンソース・セルフホスト型のソフトウェアです。工具、機械、イベント、予約、会員、ショップを扱います。"
+    ],
+    [
+     "Space Works は無料ですか？",
+     "はい。GNU AGPL v3 以降のオープンソースです。ライセンス料も決済手数料もなく、かかるのはサーバー代だけです。"
+    ],
+    [
+     "複数のスペースを運営できますか？",
+     "はい。ひとつのインストールで複数のメイカースペースを運営でき、それぞれが独自の会員、在庫、役割、設定を持ちます。"
+    ],
+    [
+     "Space Works を作っているのは？",
+     "インド・コーチのメイカー、Shaan Shoukath が始めたプロジェクトで、GitHub の SpaceWorks-Labs でオープンに開発されています。"
+    ]
+   ],
+   "closing_phrase": "さあ、ものづくりを。",
+   "closing_title": "あなたのスペースを、整った状態に。",
+   "foot_tagline": "スペースを動かそう。表計算ではなく。",
+   "foot_about": "メイカースペース、ファブラボ、工具ライブラリとそのコミュニティのための、無料のオープンソースソフトウェア。",
+   "made_by": "つくったのはメイカー：",
+   "keywords": [
+    "メイカースペース 管理",
+    "ファブラボ 管理",
+    "工具 貸し出し 管理",
+    "工具ライブラリ",
+    "QR 在庫管理",
+    "3Dプリント 受付",
+    "オープンソース"
+   ]
+  },
+  {
+   "code": "zh",
+   "hreflang": "zh-Hans",
+   "locale": "zh_CN",
+   "name": "简体中文",
+   "title": "Space Works：开源创客空间管理系统",
+   "description": "面向创客空间的免费、开源、可自托管软件：扫码借还工具、设备与 3D 打印、活动、预约和会员管理，一次安装全部搞定。",
+   "ui": {
+    "nav": [
+     "平台",
+     "应用",
+     "硬件",
+     "对比",
+     "指南",
+     "文档"
+    ],
+    "start": "开始使用",
+    "menu": "菜单",
+    "skip": "跳到正文",
+    "home": "Space Works 首页",
+    "lang": "语言",
+    "copy": "复制命令",
+    "terminal": "在 Linux 服务器上",
+    "loading": "加载中",
+    "docs_note": "文档和指南为英文。"
+   },
+   "eyebrow": "免费开源的创客空间软件",
+   "h1": "管好空间，",
+   "h1b": "告别表格。",
+   "lead": "扫码拍照即可借出工具，管理设备和打印队列，举办活动，接受预约，管理会员，销售套件，一切都运行在你自己掌控的服务器上。",
+   "cta": "搭建你的空间",
+   "cta2": "阅读文档（英文）",
+   "note": "免费，自托管。诞生于创客空间，已有 1,000 多名会员在使用。",
+   "what_eyebrow": "Space Works 是什么？",
+   "what_title": "一段话了解 Space Works",
+   "definition": "Space Works（也写作 SpaceWorks）是面向创客空间、Fab Lab、黑客空间和工具图书馆的免费、开源、可自托管的管理软件。它在一次安装中涵盖库存与扫码借还、设备与 3D 打印、活动、预约、会员和商店，既可管理一个空间，也可管理多个空间。",
+   "areas_eyebrow": "平台",
+   "areas_title": "覆盖共享空间的每个环节",
+   "areas": [
+    [
+     "库存与扫码借还",
+     "公开目录、借用申请，每次交接都扫码并拍照，随时知道谁拿了什么。"
+    ],
+    [
+     "设备与 3D 打印",
+     "设备台账、使用授权、3D 打印机和激光切割机的公平任务队列、耗材与维护。"
+    ],
+    [
+     "活动与黑客松",
+     "票务、报名、离线扫码签到、胸牌和证书。"
+    ],
+    [
+     "预约",
+     "会议室、工作室、工位和设备，支持周期时段、次卡和日历订阅。"
+    ],
+    [
+     "会员与账户",
+     "每人一个账户，会员方案、续费、访客通行证和会员卡。"
+    ],
+    [
+     "商店与支付",
+     "在前台或线上销售套件、耗材和周边，支持 Stripe 或 Razorpay，每笔收费都有永久记录。"
+    ]
+   ],
+   "who_title": "适合谁",
+   "who": [
+    "创客空间",
+    "Fab Lab",
+    "黑客空间",
+    "工具图书馆",
+    "中小学和高校实验室",
+    "硬件初创公司",
+    "个人工作室"
+   ],
+   "why_title": "为日常运行而生，始终归你所有。",
+   "why": [
+    [
+     "免费开源",
+     "AGPL-3.0 或更高版本，没有授权费，也不抽取支付手续费。你只需支付服务器费用。"
+    ],
+    [
+     "数据和服务器都属于你",
+     "用 Docker Compose 自托管在你自己的 Linux 服务器上，可管理一个或多个创客空间。"
+    ],
+    [
+     "加密备份与安全更新",
+     "加密并签名的备份，从 GitHub 发布版本更新，失败时自动回滚。"
+    ],
+    [
+     "在真实创客空间中验证",
+     "诞生于印度科钦的 TinkerSpace，并在 TinkerHub Kochi 和 Calicut 投入使用。"
+    ]
+   ],
+   "install_title": "一条命令完成安装",
+   "install_intro": "在 64 位 Linux 服务器上，以具有 sudo 权限的用户运行。安装程序会先问完所有问题，在你确认之前不会做任何更改。",
+   "faq_title": "常见问题",
+   "faq": [
+    [
+     "Space Works 是什么？",
+     "一款免费、开源、可自托管的软件，负责创客空间的日常运营：工具、设备、活动、预约、会员和商店。"
+    ],
+    [
+     "Space Works 免费吗？",
+     "是的。它以 GNU AGPL v3 或更高版本开源，没有授权费，也不收取支付手续费；你只需支付服务器费用。"
+    ],
+    [
+     "可以管理多个空间吗？",
+     "可以。一次安装即可承载多个创客空间，每个空间都有自己的会员、库存、角色和设置。"
+    ],
+    [
+     "Space Works 由谁开发？",
+     "Space Works 由印度科钦的创客 Shaan Shoukath 发起，并在 GitHub 上的 SpaceWorks-Labs 公开开发。"
+    ]
+   ],
+   "closing_phrase": "动手做起来。",
+   "closing_title": "让你的空间井井有条。",
+   "foot_tagline": "管好空间，告别表格。",
+   "foot_about": "面向创客空间、Fab Lab、工具图书馆及其社区的免费开源软件。",
+   "made_by": "由一位创客打造：",
+   "keywords": [
+    "创客空间管理系统",
+    "创客空间管理软件",
+    "Fab Lab 管理",
+    "工具借还",
+    "工具图书馆",
+    "扫码库存管理",
+    "3D 打印排队",
+    "开源软件"
+   ]
+  },
+  {
+   "code": "hi",
+   "hreflang": "hi",
+   "locale": "hi_IN",
+   "name": "हिन्दी",
+   "title": "Space Works: मेकरस्पेस के लिए ओपन-सोर्स सॉफ़्टवेयर",
+   "description": "मेकरस्पेस के लिए मुफ़्त, ओपन-सोर्स और सेल्फ़-होस्टेड सॉफ़्टवेयर: QR से औज़ार उधार देना, मशीनें और 3D प्रिंटिंग, इवेंट, बुकिंग और सदस्यता।",
+   "ui": {
+    "nav": [
+     "प्लैटफ़ॉर्म",
+     "ऐप",
+     "हार्डवेयर",
+     "तुलना",
+     "गाइड",
+     "डॉक्स"
+    ],
+    "start": "शुरू करें",
+    "menu": "मेन्यू",
+    "skip": "सामग्री पर जाएँ",
+    "home": "Space Works होम",
+    "lang": "भाषा",
+    "copy": "कमांड कॉपी करें",
+    "terminal": "Linux सर्वर पर",
+    "loading": "लोड हो रहा है",
+    "docs_note": "डॉक्यूमेंटेशन और गाइड अंग्रेज़ी में हैं।"
+   },
+   "eyebrow": "मेकरस्पेस के लिए मुफ़्त, ओपन-सोर्स सॉफ़्टवेयर",
+   "h1": "स्पेस चलाइए।",
+   "h1b": "स्प्रेडशीट नहीं।",
+   "lead": "एक स्कैन और एक फ़ोटो से औज़ार उधार दें, मशीनें और प्रिंट की कतारें चलाएँ, इवेंट करें, बुकिंग लें, सदस्यों को संभालें और किट बेचें, सब कुछ आपके अपने सर्वर पर।",
+   "cta": "अपना स्पेस सेट अप करें",
+   "cta2": "डॉक्स पढ़ें (अंग्रेज़ी में)",
+   "note": "मुफ़्त। सेल्फ़-होस्टेड। एक मेकरस्पेस में बना और 1,000 से ज़्यादा सदस्य इसका इस्तेमाल करते हैं।",
+   "what_eyebrow": "Space Works क्या है?",
+   "what_title": "एक पैराग्राफ़ में Space Works",
+   "definition": "Space Works (जिसे SpaceWorks भी लिखा जाता है) मेकरस्पेस, फ़ैब लैब, हैकरस्पेस और टूल लाइब्रेरी के लिए मुफ़्त, ओपन-सोर्स और सेल्फ़-होस्टेड मैनेजमेंट सॉफ़्टवेयर है। यह एक ही इंस्टॉल में इन्वेंटरी और QR से औज़ार उधार देना, मशीनें और 3D प्रिंटिंग, इवेंट, बुकिंग, सदस्यता और एक दुकान को जोड़ता है, चाहे एक स्पेस हो या कई।",
+   "areas_eyebrow": "प्लैटफ़ॉर्म",
+   "areas_title": "साझा स्पेस का हर काम",
+   "areas": [
+    [
+     "इन्वेंटरी और QR से उधार",
+     "सार्वजनिक कैटलॉग, उधार के अनुरोध और हर लेन-देन पर फ़ोटो के साथ QR चेक-आउट, ताकि हमेशा पता रहे कि किसके पास क्या है।"
+    ],
+    [
+     "मशीनें और 3D प्रिंटिंग",
+     "मशीनों का रजिस्टर, इस्तेमाल की अनुमति, 3D प्रिंटर और लेज़र कटर के लिए निष्पक्ष जॉब कतार, कंज़्यूमेबल और रखरखाव।"
+    ],
+    [
+     "इवेंट और हैकाथॉन",
+     "टिकट, रजिस्ट्रेशन, ऑफ़लाइन QR चेक-इन, बैज और सर्टिफ़िकेट।"
+    ],
+    [
+     "बुकिंग",
+     "कमरे, स्टूडियो, डेस्क और उपकरण, दोहराए जाने वाले स्लॉट, पास और कैलेंडर फ़ीड के साथ।"
+    ],
+    [
+     "सदस्य और अकाउंट",
+     "हर व्यक्ति का एक अकाउंट, सदस्यता प्लान, रिन्यूअल, गेस्ट पास और मेंबर कार्ड।"
+    ],
+    [
+     "दुकान और भुगतान",
+     "काउंटर पर या ऑनलाइन किट, कंज़्यूमेबल और मर्चेंडाइज़ बेचें, Stripe या Razorpay के साथ, और हर शुल्क का स्थायी रिकॉर्ड रखें।"
+    ]
+   ],
+   "who_title": "किसके लिए",
+   "who": [
+    "मेकरस्पेस",
+    "फ़ैब लैब",
+    "हैकरस्पेस",
+    "टूल लाइब्रेरी",
+    "स्कूल और यूनिवर्सिटी लैब",
+    "हार्डवेयर स्टार्टअप",
+    "निजी वर्कशॉप"
+   ],
+   "why_title": "चलने के लिए बना। हमेशा आपका रहने के लिए।",
+   "why": [
+    [
+     "मुफ़्त और ओपन-सोर्स",
+     "AGPL-3.0 या उसके बाद का संस्करण, न लाइसेंस फ़ीस, न भुगतान पर कोई शुल्क। आप सिर्फ़ अपने सर्वर का ख़र्च देते हैं।"
+    ],
+    [
+     "आपका डेटा, आपका सर्वर",
+     "आपके अपने Linux सर्वर पर Docker Compose के साथ सेल्फ़-होस्टेड, एक मेकरस्पेस के लिए या कई के लिए।"
+    ],
+    [
+     "एन्क्रिप्टेड बैकअप और सुरक्षित अपडेट",
+     "एन्क्रिप्टेड और साइन किए गए बैकअप, और GitHub रिलीज़ से अपडेट, गड़बड़ होने पर अपने-आप रोलबैक।"
+    ],
+    [
+     "असली मेकरस्पेस में परखा हुआ",
+     "कोच्चि के TinkerSpace में बना और TinkerHub Kochi और Calicut में चल रहा है।"
+    ]
+   ],
+   "install_title": "एक कमांड से इंस्टॉल करें",
+   "install_intro": "64-बिट Linux सर्वर पर, sudo वाले यूज़र के रूप में। इंस्टॉलर पहले सारे सवाल पूछता है और आपकी पुष्टि से पहले कुछ नहीं बदलता।",
+   "faq_title": "अक्सर पूछे जाने वाले सवाल",
+   "faq": [
+    [
+     "Space Works क्या है?",
+     "मुफ़्त, ओपन-सोर्स और सेल्फ़-होस्टेड सॉफ़्टवेयर जो मेकरस्पेस का रोज़ का काम चलाता है: औज़ार, मशीनें, इवेंट, बुकिंग, सदस्य और दुकान।"
+    ],
+    [
+     "क्या Space Works मुफ़्त है?",
+     "हाँ। यह GNU AGPL v3 या उसके बाद के संस्करण के तहत ओपन-सोर्स है। न लाइसेंस फ़ीस है, न भुगतान पर शुल्क; आप सिर्फ़ सर्वर का ख़र्च देते हैं।"
+    ],
+    [
+     "क्या यह कई स्पेस चला सकता है?",
+     "हाँ। एक इंस्टॉल में कई मेकरस्पेस चल सकते हैं, हर एक के अपने सदस्य, इन्वेंटरी, भूमिकाएँ और सेटिंग्स होती हैं।"
+    ],
+    [
+     "Space Works कौन बनाता है?",
+     "Space Works को कोच्चि, भारत के मेकर Shaan Shoukath ने शुरू किया, और यह GitHub पर SpaceWorks-Labs में खुले तौर पर विकसित होता है।"
+    ]
+   ],
+   "closing_phrase": "चलिए, बनाना शुरू करें।",
+   "closing_title": "आपका स्पेस, पूरी तरह व्यवस्थित।",
+   "foot_tagline": "स्पेस चलाइए। स्प्रेडशीट नहीं।",
+   "foot_about": "मेकरस्पेस, फ़ैब लैब, टूल लाइब्रेरी और उनके समुदायों के लिए मुफ़्त, ओपन-सोर्स सॉफ़्टवेयर।",
+   "made_by": "एक मेकर ने बनाया:",
+   "keywords": [
+    "मेकरस्पेस सॉफ़्टवेयर",
+    "मेकरस्पेस मैनेजमेंट",
+    "फ़ैब लैब सॉफ़्टवेयर",
+    "औज़ार उधार",
+    "टूल लाइब्रेरी",
+    "QR इन्वेंटरी",
+    "3D प्रिंटिंग कतार",
+    "ओपन-सोर्स सॉफ़्टवेयर"
+   ]
+  },
+  {
+   "code": "id",
+   "hreflang": "id",
+   "locale": "id_ID",
+   "name": "Bahasa Indonesia",
+   "title": "Space Works: software open source untuk makerspace",
+   "description": "Software gratis, open source, dan self-hosted untuk makerspace: peminjaman alat dengan QR, mesin dan cetak 3D, acara, pemesanan ruang, dan anggota.",
+   "ui": {
+    "nav": [
+     "Platform",
+     "Aplikasi",
+     "Perangkat keras",
+     "Bandingkan",
+     "Panduan",
+     "Dokumentasi"
+    ],
+    "start": "Mulai",
+    "menu": "Menu",
+    "skip": "Langsung ke konten",
+    "home": "Beranda Space Works",
+    "lang": "Bahasa",
+    "copy": "Salin perintah",
+    "terminal": "Di server Linux",
+    "loading": "Memuat",
+    "docs_note": "Dokumentasi dan panduan tersedia dalam bahasa Inggris."
+   },
+   "eyebrow": "Software makerspace gratis dan open source",
+   "h1": "Kelola ruangnya.",
+   "h1b": "Bukan spreadsheet-nya.",
+   "lead": "Pinjamkan alat dengan sekali pindai dan foto, kelola mesin dan antrean cetak, adakan acara, terima pemesanan, urus anggota, dan jual kit, semuanya di server yang Anda kendalikan.",
+   "cta": "Siapkan ruang Anda",
+   "cta2": "Baca dokumentasi (bahasa Inggris)",
+   "note": "Gratis. Self-hosted. Dibuat di sebuah makerspace dan dipakai oleh lebih dari 1.000 anggota.",
+   "what_eyebrow": "Apa itu Space Works?",
+   "what_title": "Space Works dalam satu paragraf",
+   "definition": "Space Works (juga ditulis SpaceWorks) adalah software manajemen gratis, open source, dan self-hosted untuk makerspace, fab lab, hackerspace, dan perpustakaan alat. Dalam satu instalasi, Space Works mencakup inventaris dan peminjaman alat dengan QR, mesin dan cetak 3D, acara, pemesanan, keanggotaan, dan toko, untuk satu ruang atau banyak.",
+   "areas_eyebrow": "Platform",
+   "areas_title": "Setiap bagian dari ruang bersama",
+   "areas": [
+    [
+     "Inventaris dan peminjaman QR",
+     "Katalog publik, permintaan pinjam, dan serah terima dengan QR serta foto di setiap peminjaman, jadi Anda selalu tahu siapa membawa apa."
+    ],
+    [
+     "Mesin dan cetak 3D",
+     "Daftar mesin, izin penggunaan, antrean pekerjaan yang adil untuk printer 3D dan pemotong laser, bahan habis pakai, dan perawatan."
+    ],
+    [
+     "Acara dan hackathon",
+     "Tiket, pendaftaran, check-in QR yang bisa luring, tanda pengenal, dan sertifikat."
+    ],
+    [
+     "Pemesanan",
+     "Ruangan, studio, meja, dan peralatan dengan slot berulang, paket, dan umpan kalender."
+    ],
+    [
+     "Anggota dan akun",
+     "Satu akun per orang, paket keanggotaan, perpanjangan, kartu tamu, dan kartu anggota."
+    ],
+    [
+     "Toko dan pembayaran",
+     "Jual kit, bahan, dan merchandise di meja depan atau daring, dengan Stripe atau Razorpay dan catatan permanen untuk setiap tagihan."
+    ]
+   ],
+   "who_title": "Untuk siapa",
+   "who": [
+    "Makerspace",
+    "Fab lab",
+    "Hackerspace",
+    "Perpustakaan alat",
+    "Lab sekolah dan kampus",
+    "Startup perangkat keras",
+    "Bengkel pribadi"
+   ],
+   "why_title": "Dibuat untuk berjalan. Tetap milik Anda.",
+   "why": [
+    [
+     "Gratis dan open source",
+     "AGPL-3.0 atau yang lebih baru, tanpa biaya lisensi dan tanpa potongan pembayaran. Anda hanya membayar server."
+    ],
+    [
+     "Data Anda, server Anda",
+     "Self-hosted dengan Docker Compose di server Linux Anda sendiri, untuk satu makerspace atau banyak."
+    ],
+    [
+     "Cadangan terenkripsi dan pembaruan aman",
+     "Cadangan terenkripsi dan bertanda tangan, pembaruan dari rilis GitHub dengan rollback otomatis bila gagal."
+    ],
+    [
+     "Teruji di makerspace sungguhan",
+     "Dibuat di TinkerSpace, Kochi, India, dan berjalan di TinkerHub Kochi dan Calicut."
+    ]
+   ],
+   "install_title": "Pasang dengan satu perintah",
+   "install_intro": "Di server Linux 64-bit, sebagai pengguna dengan sudo. Penginstal menanyakan semua hal di awal dan tidak mengubah apa pun sebelum Anda konfirmasi.",
+   "faq_title": "Pertanyaan umum",
+   "faq": [
+    [
+     "Apa itu Space Works?",
+     "Software gratis, open source, dan self-hosted untuk menjalankan keseharian makerspace: alat, mesin, acara, pemesanan, anggota, dan toko."
+    ],
+    [
+     "Apakah Space Works gratis?",
+     "Ya. Space Works open source dengan lisensi GNU AGPL v3 atau yang lebih baru. Tidak ada biaya lisensi dan tidak ada potongan pembayaran; Anda hanya membayar server."
+    ],
+    [
+     "Bisakah menjalankan beberapa ruang?",
+     "Bisa. Satu instalasi dapat menampung banyak makerspace, masing-masing dengan anggota, inventaris, peran, dan pengaturan sendiri."
+    ],
+    [
+     "Siapa yang membuat Space Works?",
+     "Space Works dimulai oleh Shaan Shoukath, seorang maker dari Kochi, India, dan dikembangkan secara terbuka di GitHub, di SpaceWorks-Labs."
+    ]
+   ],
+   "closing_phrase": "Ayo mulai berkarya.",
+   "closing_title": "Ruang Anda, tertata rapi.",
+   "foot_tagline": "Kelola ruangnya. Bukan spreadsheet-nya.",
+   "foot_about": "Software gratis dan open source untuk makerspace, fab lab, perpustakaan alat, dan komunitasnya.",
+   "made_by": "Dibuat oleh seorang maker,",
+   "keywords": [
+    "software makerspace",
+    "manajemen makerspace",
+    "software fab lab",
+    "peminjaman alat",
+    "perpustakaan alat",
+    "inventaris QR",
+    "antrean cetak 3D",
+    "software open source"
+   ]
+  },
+  {
+   "code": "ml",
+   "hreflang": "ml",
+   "locale": "ml_IN",
+   "name": "മലയാളം",
+   "title": "Space Works: മേക്കർസ്പേസുകൾക്കുള്ള ഓപ്പൺ സോഴ്സ് സോഫ്റ്റ്‌വെയർ",
+   "description": "മേക്കർസ്പേസുകൾക്കുള്ള സൗജന്യ ഓപ്പൺ സോഴ്സ് സോഫ്റ്റ്‌വെയർ: QR വഴി ടൂൾ വായ്പ, മെഷീനുകൾ, 3D പ്രിന്റിങ്, ഇവന്റുകൾ, ബുക്കിങ്, അംഗത്വം.",
+   "ui": {
+    "nav": [
+     "പ്ലാറ്റ്ഫോം",
+     "ആപ്പുകൾ",
+     "ഹാർഡ്‌വെയർ",
+     "താരതമ്യം",
+     "ഗൈഡുകൾ",
+     "ഡോക്സ്"
+    ],
+    "start": "തുടങ്ങാം",
+    "menu": "മെനു",
+    "skip": "ഉള്ളടക്കത്തിലേക്ക് പോകുക",
+    "home": "Space Works ഹോം",
+    "lang": "ഭാഷ",
+    "copy": "കമാൻഡ് കോപ്പി ചെയ്യുക",
+    "terminal": "Linux സെർവറിൽ",
+    "loading": "ലോഡ് ചെയ്യുന്നു",
+    "docs_note": "ഡോക്യുമെന്റേഷനും ഗൈഡുകളും ഇംഗ്ലീഷിലാണ്."
+   },
+   "eyebrow": "മേക്കർസ്പേസുകൾക്കുള്ള സൗജന്യ ഓപ്പൺ സോഴ്സ് സോഫ്റ്റ്‌വെയർ",
+   "h1": "സ്പേസ് നടത്തൂ.",
+   "h1b": "സ്പ്രെഡ്ഷീറ്റുകളല്ല.",
+   "lead": "ഒരു സ്കാനും ഒരു ഫോട്ടോയും കൊണ്ട് ടൂളുകൾ വായ്പ നൽകാം, മെഷീനുകളും പ്രിന്റ് ക്യൂകളും നിയന്ത്രിക്കാം, ഇവന്റുകൾ നടത്താം, ബുക്കിങ്ങുകൾ സ്വീകരിക്കാം, അംഗങ്ങളെ നോക്കാം, കിറ്റുകൾ വിൽക്കാം, എല്ലാം നിങ്ങളുടെ സ്വന്തം സെർവറിൽ.",
+   "cta": "നിങ്ങളുടെ സ്പേസ് സജ്ജമാക്കൂ",
+   "cta2": "ഡോക്സ് വായിക്കൂ (ഇംഗ്ലീഷിൽ)",
+   "note": "സൗജന്യം. സ്വന്തം സെർവറിൽ. ഒരു മേക്കർസ്പേസിൽ പിറന്നത്, 1,000-ലധികം അംഗങ്ങൾ ഉപയോഗിക്കുന്നു.",
+   "what_eyebrow": "എന്താണ് Space Works?",
+   "what_title": "ഒറ്റ ഖണ്ഡികയിൽ Space Works",
+   "definition": "മേക്കർസ്പേസുകൾ, ഫാബ് ലാബുകൾ, ഹാക്കർസ്പേസുകൾ, ടൂൾ ലൈബ്രറികൾ എന്നിവയ്ക്കായുള്ള സൗജന്യവും ഓപ്പൺ സോഴ്സും സ്വന്തം സെർവറിൽ പ്രവർത്തിപ്പിക്കാവുന്നതുമായ മാനേജ്മെന്റ് സോഫ്റ്റ്‌വെയറാണ് Space Works (SpaceWorks എന്നും എഴുതാറുണ്ട്). ഇൻവെന്ററിയും QR വഴിയുള്ള ടൂൾ വായ്പയും, മെഷീനുകളും 3D പ്രിന്റിങ്ങും, ഇവന്റുകൾ, ബുക്കിങ്, അംഗത്വം, ഒരു ഷോപ്പ് എന്നിവയെല്ലാം ഒറ്റ ഇൻസ്റ്റാളിൽ, ഒരു സ്പേസിനോ പലതിനോ.",
+   "areas_eyebrow": "പ്ലാറ്റ്ഫോം",
+   "areas_title": "ഒരു പൊതു സ്പേസിന്റെ എല്ലാ ജോലികളും",
+   "areas": [
+    [
+     "ഇൻവെന്ററിയും QR വായ്പയും",
+     "പൊതു കാറ്റലോഗ്, വായ്പാ അഭ്യർത്ഥനകൾ, ഓരോ കൈമാറ്റത്തിലും ഫോട്ടോയോടെ QR ചെക്ക്-ഔട്ട്, ആരുടെ കയ്യിൽ എന്തുണ്ടെന്ന് എപ്പോഴും അറിയാം."
+    ],
+    [
+     "മെഷീനുകളും 3D പ്രിന്റിങ്ങും",
+     "മെഷീൻ രജിസ്റ്റർ, ഉപയോഗ അനുമതി, 3D പ്രിന്ററുകൾക്കും ലേസർ കട്ടറുകൾക്കും നീതിയുള്ള ജോബ് ക്യൂ, ഉപഭോഗവസ്തുക്കൾ, അറ്റകുറ്റപ്പണി."
+    ],
+    [
+     "ഇവന്റുകളും ഹാക്കത്തോണുകളും",
+     "ടിക്കറ്റുകൾ, രജിസ്ട്രേഷൻ, ഓഫ്‌ലൈനായും QR ചെക്ക്-ഇൻ, ബാഡ്ജുകൾ, സർട്ടിഫിക്കറ്റുകൾ."
+    ],
+    [
+     "ബുക്കിങ്",
+     "മുറികൾ, സ്റ്റുഡിയോകൾ, ഡെസ്കുകൾ, ഉപകരണങ്ങൾ, ആവർത്തിക്കുന്ന സ്ലോട്ടുകളും പാസുകളും കലണ്ടർ ഫീഡുകളും സഹിതം."
+    ],
+    [
+     "അംഗങ്ങളും അക്കൗണ്ടുകളും",
+     "ഓരോരുത്തർക്കും ഒരു അക്കൗണ്ട്, അംഗത്വ പ്ലാനുകൾ, പുതുക്കൽ, ഗസ്റ്റ് പാസുകൾ, മെമ്പർ കാർഡുകൾ."
+    ],
+    [
+     "ഷോപ്പും പേയ്മെന്റും",
+     "കിറ്റുകളും ഉപഭോഗവസ്തുക്കളും മെർച്ചും കൗണ്ടറിലോ ഓൺലൈനായോ വിൽക്കാം, Stripe അല്ലെങ്കിൽ Razorpay വഴി, ഓരോ ചാർജിനും സ്ഥിരമായ രേഖയോടെ."
+    ]
+   ],
+   "who_title": "ആർക്കുവേണ്ടി",
+   "who": [
+    "മേക്കർസ്പേസുകൾ",
+    "ഫാബ് ലാബുകൾ",
+    "ഹാക്കർസ്പേസുകൾ",
+    "ടൂൾ ലൈബ്രറികൾ",
+    "സ്കൂൾ, യൂണിവേഴ്സിറ്റി ലാബുകൾ",
+    "ഹാർഡ്‌വെയർ സ്റ്റാർട്ടപ്പുകൾ",
+    "സ്വന്തം വർക്ക്ഷോപ്പുകൾ"
+   ],
+   "why_title": "പ്രവർത്തിക്കാൻ നിർമ്മിച്ചത്. എന്നും നിങ്ങളുടേത്.",
+   "why": [
+    [
+     "സൗജന്യം, ഓപ്പൺ സോഴ്സ്",
+     "AGPL-3.0 അല്ലെങ്കിൽ പുതിയ പതിപ്പ്, ലൈസൻസ് ഫീസോ പേയ്മെന്റ് കമ്മീഷനോ ഇല്ല. സെർവറിന്റെ ചെലവ് മാത്രം."
+    ],
+    [
+     "നിങ്ങളുടെ ഡാറ്റ, നിങ്ങളുടെ സെർവർ",
+     "നിങ്ങളുടെ സ്വന്തം Linux സെർവറിൽ Docker Compose വഴി, ഒരു മേക്കർസ്പേസിനോ പലതിനോ."
+    ],
+    [
+     "എൻക്രിപ്റ്റ് ചെയ്ത ബാക്കപ്പും സുരക്ഷിത അപ്ഡേറ്റും",
+     "എൻക്രിപ്റ്റ് ചെയ്ത്, ഒപ്പിട്ട ബാക്കപ്പുകൾ, GitHub റിലീസുകളിൽ നിന്നുള്ള അപ്ഡേറ്റുകൾ, പരാജയപ്പെട്ടാൽ സ്വയം റോൾബാക്ക്."
+    ],
+    [
+     "യഥാർത്ഥ മേക്കർസ്പേസിൽ തെളിയിച്ചത്",
+     "കൊച്ചിയിലെ TinkerSpace-ൽ പിറന്നത്, TinkerHub Kochi-യിലും Calicut-ലും പ്രവർത്തിക്കുന്നു."
+    ]
+   ],
+   "install_title": "ഒറ്റ കമാൻഡിൽ ഇൻസ്റ്റാൾ ചെയ്യാം",
+   "install_intro": "64-ബിറ്റ് Linux സെർവറിൽ, sudo ഉള്ള യൂസറായി. ഇൻസ്റ്റാളർ എല്ലാ ചോദ്യങ്ങളും ആദ്യം ചോദിക്കും, നിങ്ങൾ ഉറപ്പിക്കുന്നതുവരെ ഒന്നും മാറ്റില്ല.",
+   "faq_title": "പതിവ് ചോദ്യങ്ങൾ",
+   "faq": [
+    [
+     "എന്താണ് Space Works?",
+     "ഒരു മേക്കർസ്പേസിന്റെ ദൈനംദിന കാര്യങ്ങൾ നടത്തുന്ന സൗജന്യ, ഓപ്പൺ സോഴ്സ് സോഫ്റ്റ്‌വെയർ: ടൂളുകൾ, മെഷീനുകൾ, ഇവന്റുകൾ, ബുക്കിങ്, അംഗങ്ങൾ, ഷോപ്പ്."
+    ],
+    [
+     "Space Works സൗജന്യമാണോ?",
+     "അതെ. GNU AGPL v3 അല്ലെങ്കിൽ പുതിയ പതിപ്പിന് കീഴിൽ ഓപ്പൺ സോഴ്സാണ്. ലൈസൻസ് ഫീസോ പേയ്മെന്റ് കമ്മീഷനോ ഇല്ല; സെർവറിന്റെ ചെലവ് മാത്രം."
+    ],
+    [
+     "പല സ്പേസുകൾ ഒരുമിച്ച് നടത്താമോ?",
+     "അതെ. ഒരു ഇൻസ്റ്റാളിൽ പല മേക്കർസ്പേസുകൾ പ്രവർത്തിപ്പിക്കാം, ഓരോന്നിനും സ്വന്തം അംഗങ്ങളും ഇൻവെന്ററിയും റോളുകളും സെറ്റിങ്ങുകളും."
+    ],
+    [
+     "Space Works ആരാണ് നിർമ്മിക്കുന്നത്?",
+     "കൊച്ചിയിലെ മേക്കറായ Shaan Shoukath തുടങ്ങിയ Space Works, GitHub-ലെ SpaceWorks-Labs-ൽ തുറന്ന രീതിയിൽ വികസിപ്പിക്കുന്നു."
+    ]
+   ],
+   "closing_phrase": "നമുക്ക് നിർമ്മിച്ചു തുടങ്ങാം.",
+   "closing_title": "നിങ്ങളുടെ സ്പേസ്, ചിട്ടയോടെ.",
+   "foot_tagline": "സ്പേസ് നടത്തൂ. സ്പ്രെഡ്ഷീറ്റുകളല്ല.",
+   "foot_about": "മേക്കർസ്പേസുകൾ, ഫാബ് ലാബുകൾ, ടൂൾ ലൈബ്രറികൾ, അവയുടെ കൂട്ടായ്മകൾ എന്നിവയ്ക്കുള്ള സൗജന്യ ഓപ്പൺ സോഴ്സ് സോഫ്റ്റ്‌വെയർ.",
+   "made_by": "ഒരു മേക്കർ നിർമ്മിച്ചത്:",
+   "keywords": [
+    "മേക്കർസ്പേസ് സോഫ്റ്റ്‌വെയർ",
+    "മേക്കർസ്പേസ് മാനേജ്മെന്റ്",
+    "ഫാബ് ലാബ്",
+    "ടൂൾ വായ്പ",
+    "ടൂൾ ലൈബ്രറി",
+    "QR ഇൻവെന്ററി",
+    "3D പ്രിന്റിങ്",
+    "ഓപ്പൺ സോഴ്സ്"
+   ]
+  }
+ ]
+}

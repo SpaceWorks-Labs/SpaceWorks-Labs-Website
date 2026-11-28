@@ -20,4 +20,12 @@ deployed to Cloudflare Workers Static Assets (`wrangler.jsonc`). `CLAUDE.md` is 
 - CSP allows exactly one inline script (the theme pre-paint, hashed in `sitegen/layout.py`). Do not add inline
   scripts or event handlers.
 - Titles 30–60 characters, descriptions 120–160 characters, one H1 per page.
+- Write titles in sentence case: `Page` headline-cases them (`title_case` in `sitegen/core.py`, "Open Source"), keeping
+  acronyms and mixed-case names (3D, API, iOS). Pages are `lang="en"` with hreflang `en` and `x-default` for every
+  region; the brand also answers to "SpaceWorks" through schema `alternateName` and the first FAQ.
+- Localisation: `content/i18n.json` holds one landing page per language (`/es/ /pt/ /fr/ /de/ /it/ /ja/ /zh/ /hi/
+  /id/ /ml/`, built by `sitegen/pages_i18n.py`), each fully in its language, with reciprocal hreflang in the head
+  and the sitemap, `x-default` = English, a footer language switcher and no auto-redirects. Docs stay English and
+  say so. Change a fact in English and update every language in the same commit; `keywords` are the local search terms.
+- Favicons: `/favicon.ico` (16, 32, 192 px, packed from `design/icons` at build), the SVG and the 192 px PNG.
 - Pin new dependencies to releases at least 7 days old.

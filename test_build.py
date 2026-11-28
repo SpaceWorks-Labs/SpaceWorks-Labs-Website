@@ -64,7 +64,13 @@ class SiteTest(unittest.TestCase):
         for page in self.pages:
             html, parsed = self.html[page.path], parse(self.html[page.path])
             name = "/" + page.path
-            self.assertEqual(parsed.lang, "en-GB", name)
+            self.assertEqual(parsed.lang, page.lang, name)
+            self.assertIn('<link rel="icon" href="/favicon.ico"', html, name)
+            self.assertIn('<link rel="icon" href="/brand/icon-192.png" sizes="192x192"', html, name)
+            if not page.noindex:
+                self.assertIn(f'<link rel="alternate" hreflang="x-default" href="{page.alternates.get("x-default", URL + page.path)}">', html, name)
+                self.assertIn(f'<link rel="alternate" hreflang="{page.lang}" href="{URL + page.path}">', html, name)
+            self.assertIn('class="foot-langs', html, name)
             self.assertEqual(parsed.h1, 1, name)
             self.assertEqual(parsed.links.get("canonical"), URL + page.path, name)
             self.assertEqual(parsed.meta.get("og:url"), URL + page.path, name)
@@ -80,6 +86,37 @@ class SiteTest(unittest.TestCase):
                 self.assertNotRegex(html, r"(?i)\boops\b|something went wrong", name)
             stale = re.findall(r"(?i)github\.com/spaceworks-hq|SpaceWorks-Docs|github\.io/SpaceWorks-(?:Website|Design)", html)
             self.assertEqual(stale, [], name)
+
+    def test_titles_use_headline_capitals_and_the_site_answers_to_spaceworks(self):
+        from sitegen.core import title_case
+        self.assertEqual(title_case("Space Works: open-source makerspace management software"),
+                         "Space Works: Open Source Makerspace Management Software")
+        self.assertEqual(title_case("Front-desk point-of-sale and cash-up for 3D printers via the API | Space Works docs"),
+                         "Front-Desk Point-of-Sale and Cash-Up for 3D Printers via the API | Space Works Docs")
+        self.assertEqual(title_case("Space Works has moved to spaceworkslabs.tech"), "Space Works Has Moved to spaceworkslabs.tech")
+        ico = (DIST / "favicon.ico").read_bytes()
+        self.assertEqual(ico[:6], b"\x00\x00\x01\x00\x03\x00")
+        graph = json.loads(parse(self.html[""]).ld[0])["@graph"]
+        website = next(n for n in graph if n["@type"] == "WebSite")
+        self.assertEqual(website["name"], "Space Works")
+        self.assertIn("SpaceWorks", website["alternateName"])
+
+    def test_every_language_has_a_reciprocally_linked_landing_page(self):
+        from sitegen.content import LANGS
+        versions = {"en": ""} | {l["hreflang"]: f'{l["code"]}/' for l in LANGS}
+        for code, path in versions.items():
+            html = self.html[path]
+            self.assertIn(f'<html lang="{code}"', html, code)
+            for other, other_path in versions.items():
+                self.assertIn(f'<link rel="alternate" hreflang="{other}" href="{URL + other_path}">', html, code)
+            self.assertIn(f'<link rel="alternate" hreflang="x-default" href="{URL}">', html, code)
+        for l in LANGS:
+            page = next(p for p in self.pages if p.path == f'{l["code"]}/')
+            html = self.html[page.path]
+            self.assertIn(f'<title>{l["title"]}</title>', html)
+            self.assertIn(f'<meta property="og:locale" content="{l["locale"]}">', html)
+            for english in ("Skip to content", "Get started", "Run the space", "Questions, answered", "Copy command"):
+                self.assertNotIn(english, html, f'{l["code"]}: {english}')
 
     def test_every_product_area_module_hardware_and_doc_has_a_page(self):
         paths = {p.path for p in self.pages}

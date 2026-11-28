@@ -2,7 +2,7 @@
 import base64
 import hashlib
 from .brand import lockup
-from .content import AREAS, PRODUCTS, MOBILE, HARDWARE, DOCS
+from .content import AREAS, PRODUCTS, MOBILE, HARDWARE, DOCS, LANGS
 from .core import SITE, URL, e, gh, ld, Page, ORG_ID
 from .icons import icon
 
@@ -34,17 +34,18 @@ def head(page: Page):
 <meta name="color-scheme" content="light dark">
 <meta name="view-transition" content="same-origin">
 <script>{PREPAINT}</script>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 192x192">
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/brand/icon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/brand/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/brand/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/Outfit-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/Gilroy-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{asset("/assets/site.css")}">{"".join(f'<link rel="stylesheet" href="{asset(x)}">' for x in page.styles)}
 <link rel="alternate" type="text/plain" title="Space Works for AI answer engines" href="{URL}llms.txt">
-{"" if page.noindex else f'<link rel="alternate" type="text/markdown" title="This page as Markdown" href="/{page.path}index.md">'}
+{"" if page.noindex else hreflang(page) + f'<link rel="alternate" type="text/markdown" title="This page as Markdown" href="/{page.path}index.md">'}
 <meta property="og:site_name" content="Space Works">
-<meta property="og:locale" content="en_GB">
+<meta property="og:locale" content="{page.locale}">
 <meta property="og:type" content="{page.og_type}">
 <meta property="og:title" content="{e(page.title)}">
 <meta property="og:description" content="{e(page.description)}">
@@ -59,9 +60,24 @@ def head(page: Page):
 <meta name="twitter:image" content="{URL}brand/og-1200x630.png">{verify}'''
 
 
-def nav_links():
-    return [("Platform", "/platform/"), ("Apps", "/apps/"), ("Hardware", "/hardware/"),
-            ("Compare", "/compare/"), ("Guides", "/guides/"), ("Docs", "/docs/")]
+def hreflang(page: Page):
+    """Reciprocal language alternates (developers.google.com/search/docs/specialty/international/localized-versions):
+    every version lists every version and itself, and x-default is the English page."""
+    alts = page.alternates or {"en": page.url, "x-default": page.url}
+    return "".join(f'<link rel="alternate" hreflang="{k}" href="{v}">' for k, v in alts.items())
+
+
+def nav_links(ui=None):
+    labels = (ui or {}).get("nav") or ["Platform", "Apps", "Hardware", "Compare", "Guides", "Docs"]
+    return list(zip(labels, ["/platform/", "/apps/", "/hardware/", "/compare/", "/guides/", "/docs/"]))
+
+
+def lang_nav(page: Page):
+    """Every language's landing page, each named in its own language; never an automatic redirect."""
+    rows = [("en", "English", "/")] + [(l["hreflang"], l["name"], f'/{l["code"]}/') for l in LANGS]
+    links = "".join(f'<a href="{h}" hreflang="{c}" lang="{c}"{" aria-current=true" if c == page.lang else ""}>{e(n)}</a>' for c, n, h in rows)
+    label = page.ui.get("lang", "Language")
+    return f'<nav class="foot-langs wrap" aria-label="{e(label)}"><span class="foot-title">{e(label)}</span>{links}</nav>'
 
 
 def theme_toggle():
@@ -70,23 +86,47 @@ def theme_toggle():
             f'{icon("moon", 20, "icon only-lt")}{icon("sun", 20, "icon only-dk")}</button>')
 
 
-def header(current):
-    links = "".join(f'<a href="{h}"{" aria-current=page" if current.startswith(h.strip("/")) and h != "/" and current else ""}>{t}</a>'
-                    for t, h in nav_links())
+def header(current, ui=None):
+    ui = ui or {}
+    links = "".join(f'<a href="{h}"{" aria-current=page" if current.startswith(h.strip("/")) and h != "/" and current else ""}>{e(t)}</a>'
+                    for t, h in nav_links(ui))
     links += f'<a href="{gh(SITE["hub"]["repo"])}" class="ext">GitHub{icon("arrow-up-right", 16)}</a>'
+    home, start, menu = ui.get("root", "/"), ui.get("start", "Get started"), ui.get("menu", "Menu")
     return f'''<header class="top" data-header>
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="Space Works home">{lockup()}</a>
+    <a class="brand" href="{home}" aria-label="{e(ui.get("home", "Space Works home"))}">{lockup()}</a>
     <nav class="nav" aria-label="Main">{links}</nav>
-    <div class="bar-actions">{theme_toggle()}<a class="btn btn-primary btn-sm" href="/#install">Get started</a>
-      <details class="mobile-menu"><summary aria-label="Menu">{icon("menu")}<span class="sr-only">Menu</span></summary>
-        <nav class="mobile-nav" aria-label="Mobile">{links}<a href="/#install">Get started</a></nav></details>
+    <div class="bar-actions">{theme_toggle()}<a class="btn btn-primary btn-sm" href="{home}#install">{e(start)}</a>
+      <details class="mobile-menu"><summary aria-label="{e(menu)}">{icon("menu")}<span class="sr-only">{e(menu)}</span></summary>
+        <nav class="mobile-nav" aria-label="Mobile">{links}<a href="{home}#install">{e(start)}</a></nav></details>
     </div>
   </div>
 </header>'''
 
 
-def footer():
+def local_footer(page: Page):
+    """The footer of a localised page: the same closing band and brand block, all in the page's language."""
+    t = page.ui
+    return f'''<footer class="foot">
+  <div class="wrap closing" data-reveal>
+    <div><p class="accent-phrase">{e(t["closing_phrase"])}</p><h2 class="closing-title">{e(t["closing_title"])}</h2></div>
+    <div class="actions"><a class="btn btn-primary" href="#install">{e(t["cta"])}{icon("arrow-right")}</a>
+      <a class="btn btn-neutral" href="/docs/" hreflang="en">{e(t["cta2"])}</a></div>
+  </div>
+  <div class="wrap foot-grid">
+    <div class="foot-brand"><a class="brand" href="{t["root"]}" aria-label="{e(t["home"])}">{lockup()}</a>
+      <p class="foot-tagline">{e(t["foot_tagline"])}</p>
+      <p>{e(t["foot_about"])} {e(t["made_by"])} <a href="{SITE["founder"]["url"]}" rel="author">{SITE["founder"]["name"]}</a>.</p>
+      <p class="foot-meta">Space Works {e(VERSION)} · AGPL-3.0-or-later · <a href="{gh(SITE["hub"]["repo"])}">GitHub</a></p></div>
+  </div>
+  {lang_nav(page)}
+</footer>'''
+
+
+def footer(page: Page):
+    if page.ui:
+        return local_footer(page)
+
     def column(title, rows):
         return (f'<nav class="foot-col" aria-label="{e(title)}"><p class="foot-title">{e(title)}</p>'
                 + "".join(f'<a href="{h}">{e(t)}</a>' for t, h in rows) + "</nav>")
@@ -116,6 +156,7 @@ def footer():
       <p class="foot-meta">Space Works {e(VERSION)} · AGPL-3.0-or-later</p></div>
     {column("Platform", platform)}{column("Apps", apps)}{column("Explore", more)}{column("Docs", docs)}{column("Project", project)}
   </div>
+  {lang_nav(page)}
 </footer>'''
 
 
@@ -141,20 +182,20 @@ def render(page: Page):
     scripts = "".join(f'<script src="{asset(s)}" defer></script>' for s in
                       ["/assets/scroll-reveal.js", "/assets/theme-reveal.js", *page.scripts, "/assets/site.js"])
     return f'''<!doctype html>
-<html lang="en-GB" data-sw-vt="route" data-sw-nav="forward">
+<html lang="{page.lang}" data-sw-vt="route" data-sw-nav="forward">
 <head>
 {head(page)}
 {ld({"@context": "https://schema.org", "@graph": graph})}
 </head>
 <body class="{e(page.body_class)}">
-<a class="skip-link" href="#main">Skip to content</a>
-{header(page.path)}
+<a class="skip-link" href="#main">{e(page.ui.get("skip", "Skip to content"))}</a>
+{header(page.path, page.ui)}
 <main id="main" tabindex="-1" data-sw-main>
 {breadcrumbs(page)}
 {page.body}
 </main>
-{footer()}
-<div class="page-loader" data-page-loader role="status" aria-live="polite" hidden><div class="sw-box loop" aria-hidden="true"></div><span>Loading</span></div>
+{footer(page)}
+<div class="page-loader" data-page-loader role="status" aria-live="polite" hidden><div class="sw-box loop" aria-hidden="true"></div><span>{e(page.ui.get("loading", "Loading"))}</span></div>
 {scripts}
 </body>
 </html>

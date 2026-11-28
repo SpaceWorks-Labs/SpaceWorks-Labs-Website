@@ -670,3 +670,12 @@ h3, .card h3, .tile h3, .panel h3, .area-panel h3, .mobile-one h3 { font-size: 1
 .eyebrow { margin-bottom: 0; }
 .page-hero .eyebrow, .home-hero .eyebrow { margin-bottom: 16px; }
 .lead { margin-top: 24px; }
+
+/* Language switcher: every page links every language's landing page, each named in its own language. */
+.foot-langs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding-block: 0 32px; }
+.foot-langs .foot-title { margin: 0 8px 0 0; }
+.foot-langs a { display: inline-flex; align-items: center; min-height: 44px; color: rgb(var(--color-ink)); text-decoration: none; font-size: 0.9375rem; }
+.foot-langs a:hover { color: rgb(var(--color-accent-ink)); text-decoration: underline; }
+.foot-langs a[aria-current] { font-weight: 700; color: rgb(var(--color-accent-ink)); }
+:lang(ja) h1, :lang(ja) h2, :lang(zh-Hans) h1, :lang(zh-Hans) h2, :lang(hi) h1, :lang(hi) h2, :lang(ml) h1, :lang(ml) h2 { letter-spacing: 0; line-height: 1.25; }
+:lang(ja), :lang(zh-Hans) { line-break: strict; word-break: normal; overflow-wrap: anywhere; }

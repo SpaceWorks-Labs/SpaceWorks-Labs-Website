@@ -21,6 +21,34 @@ ORG_ID = URL + "#organization"
 LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html"
 
 
+SMALL_WORDS = {"a", "an", "and", "as", "at", "but", "by", "for", "if", "in", "nor", "of", "on", "or", "per", "so", "the",
+               "to", "via", "vs", "with", "yet"}
+
+HYPHEN_SMALL = {"a", "an", "and", "of", "or", "the", "to"}
+
+
+def _cap(word):
+    i = next((n for n, c in enumerate(word) if c.isalpha()), None)
+    return word if i is None else word[:i] + word[i].upper() + word[i + 1:]
+
+
+def title_case(text):
+    """Headline-style capitals for titles in search results ("Open Source Makerspace Software"), leaving acronyms,
+    product names and mixed-case words such as 3D, API, iOS and TinkerSpace exactly as written."""
+    text = text.replace("open-source", "open source")
+    words = text.split(" ")
+    out = []
+    for n, word in enumerate(words):
+        starts = n == 0 or n == len(words) - 1 or out[-1][-1:] in (":", "|", "·", "—", "–")
+        if any(c.isupper() for c in word[1:]) or any(c in word for c in "./_`@"):
+            out.append(word)
+            continue
+        parts = word.split("-")
+        out.append("-".join(part if (part.lower() in SMALL_WORDS and k == 0 and not starts)
+                            or (k and part.lower() in HYPHEN_SMALL) else _cap(part) for k, part in enumerate(parts)))
+    return " ".join(out)
+
+
 def e(value):
     return escape(str(value), quote=True)
 
@@ -54,6 +82,14 @@ class Page:
     scripts: list = field(default_factory=list)
     styles: list = field(default_factory=list)
     og_type: str = "website"
+    lang: str = "en"           # hreflang code; only English titles are headline-cased
+    locale: str = "en_GB"
+    alternates: dict = field(default_factory=dict)  # {hreflang: url}; empty means this URL is English only
+    ui: dict = field(default_factory=dict)          # chrome strings for a localised page (content/i18n.json "ui")
+
+    def __post_init__(self):
+        if self.lang == "en":
+            self.title = title_case(self.title)
 
     @property
     def url(self):
