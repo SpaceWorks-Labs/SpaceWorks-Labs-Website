@@ -36,6 +36,7 @@ def head(page: Page):
 <link rel="preload" href="/fonts/Gilroy-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">{"".join(f'<link rel="stylesheet" href="{x}">' for x in page.styles)}
 <link rel="alternate" type="text/plain" title="Space Works for AI answer engines" href="{URL}llms.txt">
+{"" if page.noindex else f'<link rel="alternate" type="text/markdown" title="This page as Markdown" href="/{page.path}index.md">'}
 <meta property="og:site_name" content="Space Works">
 <meta property="og:locale" content="en_GB">
 <meta property="og:type" content="{page.og_type}">

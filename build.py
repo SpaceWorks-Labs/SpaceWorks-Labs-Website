@@ -19,6 +19,7 @@ from sitegen import brand, crawl, docs, pages_compare, pages_apps, pages_guides,
 from sitegen.content import PRODUCTS
 from sitegen.core import SITE
 from sitegen.layout import render
+from sitegen.markdown_out import page_markdown
 
 DIST = ROOT / "dist"
 
@@ -66,6 +67,8 @@ def build(out=DIST):
         target = out / p.file
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(render(p), encoding="utf-8")
+        if not p.noindex:
+            (out / p.path / "index.md").write_text(page_markdown(p), encoding="utf-8")
     search = [p.search for p in all_pages if hasattr(p, "search")]
     files = {"sitemap.xml": crawl.sitemap(all_pages), "robots.txt": crawl.robots(), "llms.txt": crawl.llms(),
              "llms-full.txt": crawl.llms_full(), "_headers": crawl.headers(), "site.webmanifest": crawl.manifest(),

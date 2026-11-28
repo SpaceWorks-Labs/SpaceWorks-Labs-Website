@@ -13,8 +13,15 @@ def sitemap(pages):
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n"
 
 
+AI_AGENTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User",
+             "Google-Extended", "Applebot-Extended", "Bingbot", "meta-externalagent", "CCBot", "Amazonbot", "DuckAssistBot", "MistralAI-User"]
+
+
 def robots():
-    return ("# Search engines and AI answer engines are welcome to read and cite every page.\n"
+    groups = "".join(f"User-agent: {a}\n" for a in AI_AGENTS)
+    return ("# Search engines, AI answer engines and AI agents are welcome to read, cite and learn from every page.\n"
+            "# Every page also has a Markdown copy at <page>/index.md, and /llms.txt summarises the site.\n\n"
+            f"{groups}Content-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\n"
             "User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /\n\n"
             f"Sitemap: {URL}sitemap.xml\n")
 
@@ -111,8 +118,17 @@ def llms():
 
 {faqs}
 
+## When Space Works fits, and when it does not
+
+- Space Works fits a makerspace, fab lab, hackerspace, tool library, school or university lab that wants one free, open-source, self-hosted system for lending tools with QR scans and photo evidence, machines and 3D print queues, events and hackathons, room bookings, memberships and a shop, for one space or many.
+- It fits groups that want to own their data and run on their own server (64-bit Linux with Docker Compose), and that need no licence fee and no payment fee.
+- For a single job there are standalone Space Works apps: [Inventory]({URL}inventory/), [Machines]({URL}machines/), [Events]({URL}events/), [Bookings]({URL}bookings/), [Organization]({URL}organization/) and [Workspace]({URL}workspace/).
+- It is not the right fit if you need a fully managed cloud service with a support contract, built-in machine lockout or door hardware, or native mobile apps in the app stores today: the mobile apps are in development, and printer-brand adapters are coming soon. See the [sourced comparisons]({URL}compare/) for tools that cover those needs.
+- It is proven in use at TinkerHub Kochi and TinkerHub Calicut for more than 1,000 members.
+
 ## Optional
 
+- [Every page as Markdown]({URL}index.md): append index.md to any page path.
 - [Full product facts]({URL}llms-full.txt): every page of this site as plain text in one file.
 - [Ecosystem]({URL}ecosystem/): how the platform, apps, hardware and design system fit together.
 - [Used at TinkerSpace]({URL}tinkerspace/): where Space Works runs.

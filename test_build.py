@@ -112,8 +112,20 @@ class SiteTest(unittest.TestCase):
         for page in self.pages:
             if page.path.startswith("docs/") and hasattr(page, "search"):
                 for href in re.findall(r'href="([^"]+)"', self.html[page.path]):
-                    self.assertFalse(href.endswith(".md") and not href.startswith("https://"), f"/{page.path}: {href}")
+                    own_markdown_copy = href == f"/{page.path}index.md"
+                    self.assertFalse(href.endswith(".md") and not href.startswith("https://") and not own_markdown_copy, f"/{page.path}: {href}")
                     self.assertFalse(href.startswith("in-app:"), f"/{page.path}: {href}")
+
+    def test_every_indexable_page_has_a_markdown_copy(self):
+        for page in self.pages:
+            if page.noindex:
+                continue
+            md = (DIST / page.path / "index.md").read_text()
+            self.assertTrue(md.startswith(f"---\ntitle: {page.title}\n"), page.path)
+            self.assertIn(f'href="/{page.path}index.md"', self.html[page.path], page.path)
+        robots = (DIST / "robots.txt").read_text()
+        for agent in ("GPTBot", "ClaudeBot", "PerplexityBot", "OAI-SearchBot"):
+            self.assertIn(f"User-agent: {agent}", robots)
 
     def test_crawler_files(self):
         sitemap = (DIST / "sitemap.xml").read_text()
