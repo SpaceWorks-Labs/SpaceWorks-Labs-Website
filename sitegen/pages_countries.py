@@ -6,6 +6,7 @@ from . import blocks as b, schema
 from .content import LANGS
 from .core import SITE, e, title_case, Page
 from .icons import icon
+from . import home_strings, pages_home as home, pages_i18n
 from .pages_i18n import COUNTRIES, alternates, country_path
 
 HUB = SITE["hub"]
@@ -26,18 +27,11 @@ def ui(p):
     """English pages keep the English chrome; localised pages reuse their language's landing-page chrome."""
     if p["lang"] == "en":
         return {}
-    t = BY_LANG[p["lang"]]
-    return {**t["ui"], **{k: t[k] for k in ("closing_phrase", "closing_title", "cta", "cta2", "foot_tagline", "foot_about", "made_by")},
-            "root": f'/{t["code"]}/', "crumb": "Space Works", "crumbs": strings(p["lang"])["crumbs"]}
+    return pages_i18n.ui(BY_LANG[p["lang"]]) | {"crumb": "Space Works", "crumbs": strings(p["lang"])["crumbs"]}
 
 
 def ext(name, url):
     return f'<a href="{e(url)}" rel="noopener">{e(name)}{icon("arrow-up-right", 16)}</a>'
-
-
-def more_link(s, lang):
-    return (f'<p class="more"><a class="text-link" href="/platform/"{"" if lang == "en" else " hreflang=en"}>'
-            f'{e(s["platform_link"])}{icon("arrow-right", 18)}</a></p>')
 
 
 def others(p):
@@ -50,33 +44,28 @@ def others(p):
 
 
 def country_page(p):
+    """The home page in the page's language, section for section, with the country's own hero, local facts, maker scene,
+    questions and sibling links slotted in (pages_home.ORDER)."""
     s, c, lang = strings(p["lang"]), country(p["country"]), p["lang"]
-    t = None if lang == "en" else BY_LANG[lang]
     labels = s["labels"]
-    facts = (b.facts([(labels[k], e(p["facts"][k])) for k in ("currency", "tax", "online", "desk", "time", "data", "language")])
+    local = ('<ul class="chips">' + "".join(f"<li>{e(w)}</li>" for w in p["who"]) + "</ul>"
+             + b.facts([(labels[k], e(p["facts"][k])) for k in ("currency", "tax", "online", "desk", "time", "data", "language")])
              + f'<p class="note"><time datetime="{COUNTRIES["updated"]}">{e(s["updated"])}</time></p>')
-    eco = (f'<p class="para wide answer">{e(p["context"])}</p><ul class="checklist">' + "".join(f'<li>{icon("check", 20, "icon tick")}<span><strong>{ext(x["name"], x["url"])}</strong> {e(x["what"])}</span></li>'
-                                              for x in p["ecosystem"]) + "</ul>" + f'<p class="note">{e(s["eco_note"])}</p>')
-    who = '<ul class="chips">' + "".join(f"<li>{e(w)}</li>" for w in p["who"]) + "</ul>"
-    install = (b.terminal(HUB["install"]) if lang == "en" else
-               b.terminal(HUB["install"], t["ui"]["terminal"], t["ui"]["copy"]) + f'<p class="note">{e(t["ui"]["docs_note"])}</p>')
-    faqs = [{"q": q, "a": a} for q, a in p["faq"]]
-    cta, cta2 = (s["cta"], s["cta2"]) if lang == "en" else (t["cta"], t["cta2"])
-    actions = b.btn(cta, "#install", "emphasis") + b.btn(cta2, "/docs/", "neutral")
-    body = [b.hero(p["h1"], p["lead"], eyebrow=p["eyebrow"], para=p["note"], actions=actions),
-            b.section("local", s["facts_title"], facts, eyebrow=p["name"], intro=p["facts_intro"]),
-            b.section("features", s["features_title"], b.tiles_list(s["features"]) + more_link(s, lang), eyebrow=s["features_eyebrow"], alt=True),
-            b.section("scene", p["eco_title"], eco, eyebrow=s["eco_eyebrow"]),
-            b.section("who", s["who_title"], who, alt=True),
-            b.section("install", s["install_title"] if lang == "en" else t["install_title"], install,
-                      intro=s["install_intro"] if lang == "en" else t["install_intro"]),
-            b.section("faq", s["faq_title"], b.faq(faqs), alt=True),
-            b.section("countries", s["others_title"], others(p))]
+    eco = (f'<p class="para wide answer">{e(p["context"])}</p><ul class="checklist">'
+           + "".join(f'<li>{icon("check", 20, "icon tick")}<span><strong>{ext(x["name"], x["url"])}</strong> {e(x["what"])}</span></li>' for x in p["ecosystem"])
+           + "</ul>" + f'<p class="note">{e(s["eco_note"])}</p>')
+    T = home_strings.strings(lang)
+    faqs = [{"q": q, "a": a} for q, a in p["faq"]] + home.faq_items(T)
+    sec = home.sections(T, lang, hero_over={"eyebrow": p["eyebrow"], "h1": p["h1"], "h1b": "", "lead": p["lead"], "note": p["note"]}, faq_items=faqs)
+    sec["local"] = b.section("local", s["facts_title"], local, eyebrow=p["name"], intro=p["facts_intro"], alt=True)
+    sec["scene"] = b.section("scene", p["eco_title"], eco, eyebrow=s["eco_eyebrow"], alt=True)
+    sec["countries"] = b.section("countries", s["others_title"], others(p))
+    order = home.ORDER[:2] + ["local"] + home.ORDER[2:12] + ["scene"] + home.ORDER[12:] + ["countries"]
     path = country_path(p)
     crumbs = ([(s["world_crumb"], WORLD)] if lang == "en" else []) + [(p["name"], path)]
     page = Page(path=path, title=title_case(p["title"]) if lang == "en" else p["title"], description=p["description"],
-                body="\n".join(body), crumbs=crumbs, lang=p["hreflang"], locale=p["locale"], alternates=alternates(), ui=ui(p),
-                lastmod=COUNTRIES["updated"])
+                body="\n".join(sec[k] for k in order), crumbs=crumbs, lang=p["hreflang"], locale=p["locale"], alternates=alternates(), ui=ui(p),
+                lastmod=COUNTRIES["updated"], body_class="home" + ("" if lang == "en" else " intl"), styles=["/assets/box-open.css"])
     app = schema.software(page.url + "#software", "Space Works", p["lead"], page.url, category=p["keywords"][0], version=HUB["version"],
                           repo=HUB["repo"], features=s["features"], keywords=p["keywords"])
     app |= {"alternateName": "SpaceWorks", "inLanguage": p["hreflang"],

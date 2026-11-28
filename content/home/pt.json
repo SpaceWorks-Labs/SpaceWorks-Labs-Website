@@ -1,0 +1,721 @@
+{
+ "hero": {
+  "eyebrow": "Software livre e gratuito para makerspaces",
+  "h1": "Gerencie o espaço.",
+  "h1b": "Não as planilhas.",
+  "lead": "Empreste ferramentas com um scan e uma foto, gerencie máquinas e filas de impressão, organize eventos, receba reservas, cuide dos membros, venda kits e receba doações com um recibo para cada pagamento, tudo em um servidor que você controla.",
+  "cta_setup": "Configure seu espaço",
+  "cta_platform": "Conheça a plataforma",
+  "cta_compare": "Comparar",
+  "note": "Gratuito. Auto-hospedado. Criado em um makerspace e usado por {members} membros.",
+  "github": "{counts} no GitHub",
+  "reveal_eyebrow": "Uma instalação, todas as áreas",
+  "reveal_title": "Inventário, máquinas, eventos, reservas, membros e uma loja. Ative só o que você usa.",
+  "see_areas": "Ver todas as áreas",
+  "choose_app": "Escolher um app independente"
+ },
+ "preview": {
+  "aria": "Exemplo da tela de inventário com dados de exemplo",
+  "caption": "Space Works / Inventário",
+  "sample": "Dados de exemplo",
+  "side": [
+   "Inventário",
+   "Pedidos",
+   "Máquinas",
+   "Eventos",
+   "Reservas",
+   "Loja"
+  ],
+  "title": "Inventário",
+  "search": "Peças, ferramentas, materiais",
+  "cols": [
+   "Item",
+   "Prateleira",
+   "Status"
+  ],
+  "rows": [
+   [
+    "Arduino Uno",
+    "Eletrônica",
+    "12 disponíveis"
+   ],
+   [
+    "Raspberry Pi 4",
+    "Eletrônica",
+    "Restam 2"
+   ],
+   [
+    "Protoboard",
+    "Componentes",
+    "24 disponíveis"
+   ],
+   [
+    "Furadeira sem fio 07",
+    "Ferramentas",
+    "Emprestada"
+   ]
+  ]
+ },
+ "summary": {
+  "eyebrow": "O que é o Space Works?",
+  "title": "O Space Works em um parágrafo",
+  "definition": "O Space Works é um software de gestão gratuito, de código aberto e auto-hospedado para makerspaces, fab labs, hackerspaces e bibliotecas de ferramentas. Ele reúne inventário e empréstimo de ferramentas com QR, máquinas e impressão 3D, eventos, reservas, associações e uma loja em uma única instalação, para um espaço ou para vários.",
+  "labels": [
+   "O que é",
+   "Para quem",
+   "O que cobre",
+   "Onde roda",
+   "Licença",
+   "Quem faz",
+   "Onde é usado",
+   "Código-fonte"
+  ],
+  "what": "Software gratuito, de código aberto e auto-hospedado para gestão de makerspaces",
+  "for": "Makerspaces, fab labs, hackerspaces, bibliotecas de ferramentas, laboratórios de escolas e universidades, startups de hardware e oficinas pessoais",
+  "covers": "Inventário e empréstimo de ferramentas com QR, máquinas e impressão 3D, eventos e hackathons gratuitos e pagos, reservas, associações, carteirinhas, crachás e certificados, registro de presença, uma loja, doações, notificações por e-mail, SMS, WhatsApp e chat, e pagamentos com um recibo numerado para cada um",
+  "runs": "Seu próprio servidor Linux de 64 bits com Docker Compose, para um makerspace ou vários",
+  "licence": "AGPL-3.0-or-later, sem taxa de licença e sem taxa sobre pagamentos",
+  "made_by": "Um maker, {founder}",
+  "used_at": "{sites}, {members} membros",
+  "sites": "TinkerHub Kochi e TinkerHub Calicut"
+ },
+ "deployments": {
+  "eyebrow": "Onde ele roda",
+  "title": "Criado em um makerspace. Rodando em dois.",
+  "text": "O Space Works roda no TinkerSpace, o makerspace mantido pelo TinkerHub, em Kochi e Calicut, para mais de 1.000 membros. Ele nasceu lá, feito pelas pessoas que emprestam as ferramentas todos os dias.",
+  "link": "Como Kochi e Calicut usam o Space Works",
+  "metric": "membros usando o Space Works",
+  "logo_alt": "TinkerSpace by TinkerHub",
+  "sites": [
+   [
+    "TinkerHub Kochi",
+    "Kochi, Kerala, Índia"
+   ],
+   [
+    "TinkerHub Calicut",
+    "Kozhikode, Kerala, Índia"
+   ]
+  ]
+ },
+ "ledger": {
+  "eyebrow": "Ferramentas compartilhadas. Entregas claras.",
+  "title": "Sai para o mundo. Volta para o seu lugar.",
+  "intro": "Uma ferramenta pode trocar de mãos sem perder sua história. Pedidos, scans de QR, fotos e observações de devolução ficam juntos em um único registro que ninguém pode editar depois.",
+  "steps": [
+   [
+    "Solicitado",
+    "Um membro pede a furadeira",
+    "Pelo catálogo público, com login na própria conta. A equipe vê o pedido e o histórico."
+   ],
+   [
+    "Aceito",
+    "A equipe decide no console",
+    "Ao aceitar, a furadeira fica reservada, e ninguém mais pode pegar a mesma unidade antes da entrega."
+   ],
+   [
+    "Entregue",
+    "Sem scan, sem entrega",
+    "A equipe escaneia a etiqueta QR da caixa e tira uma foto de saída. Sem as duas coisas, a furadeira não sai do balcão."
+   ],
+   [
+    "Devolvido",
+    "De volta ao seu lugar",
+    "Uma foto de devolução e uma observação encerram o empréstimo. Cada linha só pode ser acrescentada, então a história não pode ser editada depois."
+   ]
+  ],
+  "loan": "Empréstimo 2391 · Furadeira 07",
+  "borrower": "Quem pegou",
+  "rows": [
+   [
+    "Solicitado",
+    "Membro com login, catálogo público"
+   ],
+   [
+    "Aceito",
+    "Decidido no console da equipe"
+   ],
+   [
+    "Entregue",
+    "Caixa 3B escaneada, foto de saída registrada"
+   ],
+   [
+    "Devolvido",
+    "“O mandril está um pouco duro.” Foto e observação registradas"
+   ]
+  ],
+  "when": [
+   "Seg 10:14",
+   "Seg 11:30",
+   "Seg 14:02",
+   "Sex 17:41"
+  ],
+  "closed": "Encerrado",
+  "footer": "Quatro linhas, acrescentadas em ordem e nunca editadas.",
+  "link": "Como funcionam os empréstimos"
+ },
+ "explorer": {
+  "eyebrow": "A plataforma",
+  "title": "Todas as áreas de um espaço compartilhado",
+  "intro": "Escolha uma área para ver o que ela cobre. Cada uma tem sua própria página, e cada módulo dentro dela também.",
+  "tabs": "Áreas da plataforma",
+  "explore": "Explorar {name}",
+  "modules": "Módulos e recursos",
+  "all": "Ver todos os módulos em uma tabela",
+  "areas": [
+   {
+    "name": "Inventário e empréstimos",
+    "definition": "Inventário e empréstimos é a área do Space Works que registra cada entrega de equipamento com scan de QR, fotos, observações e uma entrada de auditoria.",
+    "items": [
+     "Um catálogo público mostra o que você empresta, com controle por item da visibilidade e de quanto estoque os visitantes veem.",
+     "Os pedidos de empréstimo vão do envio à devolução em um único fluxo rastreado, analisado um pedido por vez.",
+     "Empréstimos analisados não podem ser entregues sem o scan do QR da caixa e uma foto de saída, e as devoluções exigem uma foto e uma observação.",
+     "Entregas diretas e o autoatendimento dos membros seguem o mesmo registro de evidências e auditoria dos empréstimos analisados."
+    ],
+    "modules": [
+     "Catálogo público",
+     "Pedidos de empréstimo",
+     "Console de inventário da equipe",
+     "Fotos de evidência",
+     "Gestão de QR codes",
+     "Leitor de QR"
+    ]
+   },
+   {
+    "name": "Contagem de estoque",
+    "definition": "Contagem de estoque é a área do Space Works para contagens de estoque feitas a partir do scan, revisão de divergências e ajustes no livro de registros.",
+    "items": [
+     "As sessões de contagem são abertas por contêiner, com contagem às cegas ou com quantidade esperada.",
+     "As divergências são revisadas e aprovadas antes que os ajustes cheguem ao livro de registros.",
+     "As regras de contagem acrescentam padrões às cegas, limites de divergência por linha e sessões agendadas.",
+     "As verificações de prateleira registram rondas que marcam cada local como OK ou Precisa de atenção."
+    ],
+    "modules": []
+   },
+   {
+    "name": "Máquinas",
+    "definition": "Máquinas é a área do Space Works para equipamentos operados: o cadastro de máquinas, a fila de trabalhos, a liberação de uso, os consumíveis, as sessões e a manutenção.",
+    "items": [
+     "Um único fluxo de Solicitar um trabalho atende todos os tipos de máquina, com orçamentos, fila ao vivo e códigos de retirada.",
+     "A liberação de uso é concedida por máquina ou por tipo de máquina, com data de término opcional e auditoria.",
+     "Sessões medidas começam pelo QR da máquina e cobram o valor por hora fixado para o tipo quando as cobranças estão ativas.",
+     "Os perfis de consumíveis acompanham material, desgaste e tempo nas unidades de cada tipo."
+    ],
+    "modules": [
+     "Cadastro de máquinas",
+     "Serviço de máquinas",
+     "Liberação de uso",
+     "Perfis de consumíveis",
+     "Manutenção e reparos",
+     "Fila de impressão 3D"
+    ]
+   },
+   {
+    "name": "Dispositivos conectados",
+    "definition": "Dispositivos conectados é a área do Space Works que registra adaptadores de dispositivo assinados e expõe a Device Adapter API, independente de fabricante.",
+    "items": [
+     "As pontes se registram com um token de uso único, assinam cada requisição e enviam sinais de vida.",
+     "As impressoras registradas puxam os trabalhos aprovados e respondem pelo serviço de máquinas.",
+     "As impressoras de etiquetas recebem lotes de impressão de QR quando os lotes de impressão de QR também estão ativos.",
+     "Os adaptadores podem tomar decisões de acesso a portas e máquinas, controlar indicadores de prateleira e quiosques de autoatendimento, cada um com sua própria chave."
+    ],
+    "modules": []
+   },
+   {
+    "name": "Eventos e hackathons",
+    "definition": "Eventos e hackathons é a área do Space Works para publicar eventos, receber inscrições e vender ingressos, fazer o check-in das pessoas e organizar hackathons.",
+    "items": [
+     "Eventos e séries recorrentes com aprovação, listas de espera e públicos de membros, contas ou convidados.",
+     "Tipos de ingresso, códigos promocionais, pedidos, complementos, passes para séries e transferências.",
+     "Check-in por QR com lista off-line que expira e estações com PIN restritas ao evento.",
+     "Certificados com verificação pública, carteirinhas de evento e crachás por função impressos no balcão."
+    ],
+    "modules": [
+     "Eventos",
+     "Reembolsos de eventos",
+     "Hackathons",
+     "Ingressos",
+     "Check-in off-line",
+     "Certificados e crachás"
+    ]
+   },
+   {
+    "name": "Reservas",
+    "definition": "Reservas é a área do Space Works para recursos reserváveis, regras de reserva e reservas, incluindo a reserva pública feita pela própria pessoa.",
+    "items": [
+     "Recursos com horários, regras, preços, prazos-limite e aprovação opcional.",
+     "Confirmações privadas com QR, links de calendário e passes para imprimir.",
+     "Check-in e check-out na chegada e na saída, com resultados e acompanhamento de problemas.",
+     "Horas incluídas nos planos e bancos de horas de organizações, mantidos em registros que só aceitam inserções."
+    ],
+    "modules": []
+   },
+   {
+    "name": "Membros e contas",
+    "definition": "Membros e contas é a área do Space Works que dá a cada pessoa uma única conta, gerencia associações com planos e renovações, emite carteirinhas de membro e registra quem está no espaço.",
+    "items": [
+     "Uma conta por pessoa em todos os espaços do servidor, com nome de usuário e um perfil global controlado pela própria pessoa.",
+     "Pedidos de adesão, planos e termos, renovações com período de carência, números de membro, importações e unidades de membros para núcleos e regionais.",
+     "Passes de convidado, passes diários pagos e termos de responsabilidade versionados para visitantes, e consentimento dos responsáveis para menores.",
+     "Card Studio para carteirinhas de membro, crachás de identificação da equipe, crachás e certificados, com PDF pronto para impressão e sete tipos de código de barras."
+    ],
+    "modules": [
+     "Contas de membros",
+     "Associações",
+     "Registro de presença",
+     "Perfis e nomes de usuário",
+     "Passes de convidado e termos",
+     "Menores e consentimento dos responsáveis"
+    ]
+   },
+   {
+    "name": "Loja e produtos",
+    "definition": "A loja do Space Works é a área em que cada espaço vende consumíveis, kits e produtos da marca a partir do próprio catálogo e estoque, no balcão e on-line para retirada.",
+    "items": [
+     "Um catálogo por espaço com variações, estoque, combos e vínculos com os consumíveis do inventário.",
+     "Um ponto de venda no balcão que aceita dinheiro, UPI ou uma maquininha de cartão externa, com recibos na hora.",
+     "Fechamentos de caixa com fundo de troco, dinheiro contado, diferença e conferência opcional por duas pessoas.",
+     "Uma página pública da loja para pedidos on-line, compra sem cadastro, reserva de estoque e retirada no espaço ou em um evento."
+    ],
+    "modules": [
+     "Catálogo e estoque da loja",
+     "Ponto de venda e fechamento de caixa",
+     "Pedidos on-line e retirada"
+    ]
+   },
+   {
+    "name": "Pagamentos e cobranças",
+    "definition": "Pagamentos e cobranças é a área do Space Works que registra cada cobrança, quitação, recibo e reembolso em um livro financeiro permanente, com pagamento on-line opcional via Stripe ou Razorpay.",
+    "items": [
+     "Cobranças por área para empréstimos, máquinas, reservas, eventos, associação, loja e doações, cada uma com sua própria chave.",
+     "Quitação presencial em dinheiro, UPI, transferência bancária, maquininha de cartão ou cheque, com recibo na mesma transação.",
+     "Recibos e notas de crédito com numeração sem lacunas, numeração opcional por ano fiscal e GST da Índia ou um único imposto com nome definido.",
+     "Tabelas de preços por área com preços por item, descontos para membros e isenção de taxas."
+    ],
+    "modules": [
+     "Pagamentos on-line",
+     "Cobranças e recibos",
+     "Tabelas de preços e taxas",
+     "Doações e patrocinadores"
+    ]
+   },
+   {
+    "name": "Notificações",
+    "definition": "Notificações é a área do Space Works em que os avisos de todos os módulos são encaminhados, por uma matriz de eventos e canais, para a caixa de entrada, o e-mail, apps de chat, SMS, WhatsApp ou seus próprios webhooks.",
+    "items": [
+     "Um único sistema de notificações para todas as áreas, com uma matriz de famílias de eventos e canais.",
+     "Uma caixa de entrada no app com adiamento, push na web, horários de silêncio, resumos diários e preferências por pessoa.",
+     "E-mail pelo SMTP do próprio espaço, por um provedor via API ou pelo remetente da plataforma.",
+     "Salas de chat da equipe no Telegram, Slack, Mattermost e Discord, filtradas por máquina ou categoria."
+    ],
+    "modules": [
+     "Caixa de entrada e regras de notificação",
+     "E-mail",
+     "SMS",
+     "WhatsApp",
+     "Alertas no Telegram",
+     "Alertas no Slack"
+    ]
+   },
+   {
+    "name": "Relatórios e análises",
+    "definition": "Relatórios e análises é a área do Space Works que oferece relatórios e exportações integrados para todos os módulos e painéis opcionais no Metabase ou no Grafana sobre visões selecionadas e somente leitura.",
+    "items": [
+     "Uma central de relatórios que agrupa todos os relatórios por módulo, com busca, fixação e visibilidade por função.",
+     "Exportações em CSV e XLSX que registram quem as gerou, quando, para qual espaço e com quais filtros.",
+     "Envios agendados diários, semanais ou mensais como links de download privados e com validade.",
+     "Coortes de associação, retenção e MRR, livros financeiros e relatórios de inventário, máquinas e eventos."
+    ],
+    "modules": [
+     "Relatórios e exportações",
+     "Análises com Metabase e Grafana"
+    ]
+   },
+   {
+    "name": "Operando o Space Works",
+    "definition": "Operando o Space Works é o conjunto de recursos da plataforma que o operador do servidor e o superadmin usam para gerenciar o hub: vários espaços, funções, auditoria, backups, migração, atualizações, segurança de login, limites e a API.",
+    "items": [
+     "Vários makerspaces e espaços de trabalho de organizações em uma única implantação, isolados até a segurança em nível de linha do PostgreSQL.",
+     "Um catálogo fixo de funções de equipe integradas, combinadas por pessoa e auditadas.",
+     "Um registro de auditoria que só aceita acréscimos, por espaço, com uma visão entre espaços para o superadmin.",
+     "Backups noturnos assinados e criptografados, cópias externas verificadas e restauração de um único espaço com prévia."
+    ],
+    "modules": [
+     "Vários espaços e organizações",
+     "Funções e permissões",
+     "Registro de auditoria",
+     "Backup e restauração",
+     "Mover um espaço",
+     "Atualizações"
+    ]
+   }
+  ]
+ },
+ "built_in": {
+  "eyebrow": "Também em toda instalação",
+  "title": "Integrado, não remendado",
+  "intro": "O Space Works também cobre o trabalho em torno das ferramentas: eventos e hackathons, carteirinhas e certificados, notificações e login, tudo na mesma instalação.",
+  "cards": [
+   [
+    "Eventos gratuitos e pagos",
+    "Ingressos gratuitos ou pagos com categorias, assentos, complementos, passes para séries e transferências, aprovações, listas de espera e check-in por QR, off-line ou com PIN."
+   ],
+   [
+    "Hackathons",
+    "Inscrições com etapas de avaliação, equipes, mentores, voluntários, julgamento, finalistas, pagamento de prêmios e reembolso de viagens."
+   ],
+   [
+    "Certificados e crachás",
+    "Certificados de participação e de premiação com página pública de verificação, carteirinhas de evento e crachás por função impressos no balcão."
+   ],
+   [
+    "Carteirinhas",
+    "Carteirinhas de identificação de membros e da equipe feitas no editor Card Studio, com um QR code que abre uma verificação pública de validade."
+   ],
+   [
+    "Passes para carteira digital",
+    "Cartões de membro, de programa e de evento na Apple Wallet e no Google Wallet, atualizados quando o cartão muda."
+   ],
+   [
+    "Notificações em todo lugar",
+    "Caixa de entrada no app, e-mail, SMS, WhatsApp, Telegram, Slack, Mattermost, Discord, push no app e webhooks assinados, cada um com sua própria chave."
+   ],
+   [
+    "Login e segurança",
+    "Senhas, chaves de acesso, Google, Apple, login único via OpenID Connect e códigos por SMS, com login em duas etapas para todas as funções de equipe."
+   ],
+   [
+    "Perfis de maker",
+    "Um perfil por membro em todos os espaços, com projetos, habilidades e resultados verificados de hackathons, exibido publicamente só com consentimento."
+   ],
+   [
+    "Doações e patrocinadores",
+    "Campanhas, contribuições recorrentes, um mural de patrocinadores e recibos dedutíveis, como o 80G da Índia."
+   ]
+  ]
+ },
+ "picker": {
+  "eyebrow": "Seu espaço. Do seu jeito.",
+  "title": "Escolha as áreas. Rode um comando.",
+  "intro": "Emprestar ferramentas, gerenciar um makerspace inteiro, organizar eventos ou receber reservas: é a mesma instalação, e o que você deixa de fora simplesmente não aparece.",
+  "start_from": "Começar com",
+  "presets": [
+   "Biblioteca de ferramentas",
+   "Makerspace",
+   "Eventos",
+   "Reservas"
+  ],
+  "areas_legend": "Áreas",
+  "addons_legend": "Adicione a qualquer configuração",
+  "after": "Ative depois da instalação",
+  "areas": [
+   [
+    "Inventário e empréstimos",
+    "Catálogo, pedidos, entregas e devoluções, etiquetas QR, contagem de estoque"
+   ],
+   [
+    "Máquinas",
+    "Cadastro, liberação de uso, serviço e filas de impressão 3D"
+   ],
+   [
+    "Eventos",
+    "Ingressos, hackathons, check-in por QR off-line, crachás"
+   ],
+   [
+    "Reservas",
+    "Salas e recursos, horários recorrentes, calendários sincronizados"
+   ]
+  ],
+  "addons": [
+   [
+    "Associação",
+    "Planos, renovações, passes de convidado e carteirinhas de membro"
+   ],
+   [
+    "Pagamentos on-line",
+    "Stripe ou Razorpay; sem eles, os débitos são quitados no balcão"
+   ],
+   [
+    "Relatórios e análises",
+    "Um relatório para cada módulo, além do financeiro"
+   ],
+   [
+    "Alertas no chat",
+    "Telegram, Slack, Discord, Mattermost, webhooks"
+   ]
+  ],
+  "later": [
+   [
+    "Loja",
+    "Kits, consumíveis e produtos da marca no balcão e on-line para retirada"
+   ],
+   [
+    "Presença",
+    "Check-in com tempo limitado e quem está no espaço agora"
+   ],
+   [
+    "Doações",
+    "Uma página de doação, campanhas, patrocinadores e recibos"
+   ]
+  ],
+  "note": "Contas pessoais, backups, notificações e e-mail estão sempre ativos. A loja, a presença e as doações são ativadas em Áreas e complementos quando o espaço já está em funcionamento, e qualquer área pode ser alterada depois.",
+  "terminal": "Prévia do terminal",
+  "copy": "Copiar comando",
+  "command_label": "Comando do terminal",
+  "server": "Em um servidor Linux de 64 bits, com um usuário com sudo. O instalador faz todas as perguntas primeiro e não muda nada até você confirmar.",
+  "read": "Ler o install.sh"
+ },
+ "ecosystem": {
+  "eyebrow": "Ecossistema",
+  "title": "Um ecossistema, todas as telas",
+  "aria": "Como as partes do ecossistema Space Works se encaixam",
+  "core_eyebrow": "Seu servidor",
+  "core_title": "Plataforma Space Works",
+  "core_text": "Inventário, máquinas, eventos e hackathons, reservas, membros e carteirinhas, loja, pagamentos, notificações e relatórios em uma única instalação.",
+  "chips": [
+   "Páginas públicas",
+   "Área do membro",
+   "Console da equipe",
+   "Estações de quiosque",
+   "Telas de exibição",
+   "Apps para Android e iOS"
+  ],
+  "apps_eyebrow": "Ou uma tarefa de cada vez",
+  "apps_title": "Apps independentes",
+  "apps_text": "Inventory, Machines, Events, Bookings, Organization e Workspace, cada um com sua própria instalação e banco de dados, conectados por REST API e webhooks assinados.",
+  "hw_eyebrow": "Seus dispositivos",
+  "hw_title": "Hardware",
+  "hw_text": "Leitura de QR pela câmera, folhas de etiquetas, impressão de carteirinhas, quiosques e a Device Adapter API para impressoras, impressoras de etiquetas e indicadores de prateleira.",
+  "link": "Como tudo se encaixa"
+ },
+ "apps": {
+  "eyebrow": "Apps independentes",
+  "title": "Precisa de uma parte só? Leve só ela.",
+  "intro": "Apps independentes e focados em uma única tarefa estão em desenvolvimento, cada um com sua própria instalação e banco de dados; até serem lançados, a plataforma Space Works cobre todas essas áreas em uma única instalação. O Workspace é uma ferramenta interna separada para a sua equipe.",
+  "version": "Versão {v}",
+  "cards": [
+   "Um almoxarifado e balcão de empréstimos: catálogo, etiquetas QR, empréstimos com registro fotográfico, contagens de estoque e transferências entre espaços.",
+   "Impressoras 3D, cortadoras a laser e CNC: filas de trabalho justas, preços e pagamentos, consumíveis, manutenção e reparos.",
+   "Páginas de eventos, inscrições, ingressos gratuitos ou pagos, ingressos QR ao vivo, check-in off-line, crachás, hackathons e certificados.",
+   "Salas, estúdios, mesas e auditórios: disponibilidade ao vivo, aprovações, check-in, pagamentos e políticas de cancelamento.",
+   "Software de associação para clubes, associações, redes de ex-alunos e federações: planos, mensalidades, recibos com GST, carteirinhas e renovações.",
+   "O espaço de trabalho operacional auto-hospedado para a equipe que gerencia um makerspace: tarefas, chat, documentos, finanças, pessoas e segredos."
+  ],
+  "mobile_meta": "Android e iOS"
+ },
+ "hardware": {
+  "eyebrow": "Hardware",
+  "title": "Funciona com o hardware que você já tem",
+  "intro": "Uma Device Adapter API universal permite que uma pequena ponte assinada conecte ao Space Works qualquer impressora 3D, cortadora a laser, fresadora CNC, porta, leitor ou sensor que você tenha.",
+  "cards": [
+   [
+    "Adaptadores de dispositivo universais",
+    "Os adaptadores de dispositivo do Space Works são pequenas pontes assinadas, como um programa em Raspberry Pi ou ESP32, que conectam qualquer máquina, porta, leitor ou sensor ao Space Works por uma única Device Adapter API, independente de fabricante."
+   ],
+   [
+    "Leitura de QR",
+    "A leitura de QR no Space Works é a entrada pela câmera e por leitor tipo teclado que a equipe e os membros usam para identificar ferramentas, caixas, carteirinhas de membro e ingressos sem digitar nada."
+   ],
+   [
+    "Etiquetas e folhas de QR",
+    "As etiquetas QR do Space Works são adesivos para imprimir, cada um com um QR code opaco e um código legível por pessoas, que ligam uma ferramenta, prateleira, kit ou caixa física ao seu registro."
+   ],
+   [
+    "Carteirinhas e crachás",
+    "As carteirinhas e crachás do Space Works são carteirinhas de membro, crachás de identificação da equipe e crachás de evento gerados no servidor, criados uma vez e exportados como arquivos PDF ou PNG prontos para impressão."
+   ],
+   [
+    "Estações de quiosque",
+    "Uma estação de quiosque no Space Works é um ponto de leitura e entrega no navegador, aberto com o PIN da estação, em que cada entrega é atribuída a um operador da equipe com login."
+   ],
+   [
+    "Estações de check-in off-line e de portaria",
+    "As estações de check-in off-line e de portaria do Space Works Events permitem que um balcão com login continue fazendo o check-in dos convidados sem conexão, e que voluntários façam o check-in com um link e um PIN de 8 dígitos."
+   ]
+  ],
+  "adapters": "Conecte suas próprias máquinas com adaptadores de dispositivo universais",
+  "all": "Todas as integrações de hardware e seus status"
+ },
+ "mobile": {
+  "eyebrow": "Um app móvel",
+  "title": "Leve para o chão da oficina",
+  "name": "Space Works para Android e iOS",
+  "definition": "Os apps móveis do Space Works são apps nativos para Android e iOS, para membros e equipes de makerspaces, que se conectam a um hub Space Works; estão na versão 0.1.0, em desenvolvimento e ainda não estão em nenhuma loja.",
+  "about": "Sobre o app móvel",
+  "features": [
+   [
+    "App para membros",
+    "O app para membros do Space Works é o app nativo para Android e iOS em que os membros do makerspace consultam equipamentos, pedem e renovam empréstimos, reservam espaços, se inscrevem em eventos e abrem a carteirinha de membro."
+   ],
+   [
+    "Entregas pela equipe no celular",
+    "As entregas pela equipe no celular são a parte dos apps do Space Works em que a equipe autorizada analisa pedidos, escaneia ferramentas e registra saídas e devoluções com fotos de evidência pelo celular ou tablet."
+   ],
+   [
+    "Leitor de QR e câmera",
+    "O leitor de QR dos apps do Space Works é um leitor nativo pela câmera que lê os QR codes de ferramentas, caixas e ingressos e tira as fotos de evidência das entregas."
+   ],
+   [
+    "Pagamentos no app",
+    "Os pagamentos nos apps do Space Works permitem que os membros paguem mensalidades e cobranças do makerspace pelo provedor que o espaço escolheu, Stripe ou Razorpay, enquanto o hub continua sendo o único registro do que foi pago."
+   ],
+   [
+    "Notificações push e deep links",
+    "As notificações push e os deep links nos apps do Space Works avisam os membros sobre os próprios empréstimos, reservas e eventos e, ao serem tocados, abrem a tela correspondente no app."
+   ],
+   [
+    "Segurança e login",
+    "A segurança e o login nos apps do Space Works vinculam cada login a um app genuíno instalado, usando o Play Integrity no Android e o App Attest no iOS, antes que o hub emita tokens de dispositivo."
+   ]
+  ]
+ },
+ "foundations": {
+  "eyebrow": "Em toda instalação",
+  "title": "Feito para funcionar. Pensado para continuar seu.",
+  "tiles": [
+   [
+    "Backups criptografados e assinados",
+    "Cada espaço é selado com suas próprias chaves, o arquivo é assinado e a restauração confere a assinatura antes de descriptografar qualquer coisa."
+   ],
+   [
+    "Atualizações seguras",
+    "As atualizações vêm das versões publicadas no GitHub, com backup antes e reversão se a nova versão falhar na verificação de saúde."
+   ],
+   [
+    "Mova um espaço entre servidores",
+    "Exporte um makerspace com seus registros, fotos e dinheiro, e importe-o em outro servidor."
+   ],
+   [
+    "Privado desde a concepção",
+    "Os dados pessoais são criptografados por espaço, os segredos ficam criptografados em repouso, e as evidências e o registro de auditoria não podem ser editados."
+   ]
+  ]
+ },
+ "learn": {
+  "eyebrow": "Documentação, guias e comparações",
+  "title": "Aprenda e depois coloque para rodar",
+  "cards": [
+   [
+    "Documentação",
+    "Todos os guias da plataforma, dos seis apps e dos apps móveis: primeiros passos, módulos, manuais por função, auto-hospedagem e APIs."
+   ],
+   [
+    "O que um software de makerspace deve fazer",
+    "Um guia direto ao ponto sobre gestão de makerspaces: o que cobre, para quem é e por que hospedar por conta própria."
+   ],
+   [
+    "Compare softwares de makerspace",
+    "O Space Works lado a lado com outras ferramentas para makerspaces, fab labs e bibliotecas de ferramentas, com fontes e datas."
+   ],
+   [
+    "O design system do Space Works",
+    "Uma marca, um conjunto de tokens, uma caixa que se abre: o sistema a partir do qual todo produto Space Works é feito."
+   ]
+  ]
+ },
+ "story": {
+  "eyebrow": "A história",
+  "title": "Criado em um makerspace. Compartilhado com todo mundo.",
+  "quote": [
+   "Nunca precisei comprar cada componente e ferramenta para aprender hardware. Aprendi com equipamentos compartilhados, pegando peças emprestadas, quebrando coisas e consertando.",
+   "Se o Space Works ajudar mais um espaço a abrir as portas, outra pessoa vai ter o começo que eu tive."
+  ],
+  "by": "— Shaan, que criou o Space Works",
+  "link": "Por que o Space Works existe"
+ },
+ "faq": {
+  "eyebrow": "Perguntas frequentes",
+  "title": "Perguntas e respostas",
+  "items": [
+   [
+    "O que é o Space Works?",
+    "O Space Works (também escrito SpaceWorks) é um software gratuito, de código aberto e auto-hospedado para makerspaces, fab labs, hackerspaces, bibliotecas de ferramentas e as comunidades ao redor deles, usado por espaços em qualquer lugar do mundo. A plataforma Space Works reúne inventário e empréstimo de ferramentas, máquinas e impressão 3D, eventos, reservas, associações e uma loja em uma única instalação, e seis apps independentes fazem, cada um, uma dessas tarefas por conta própria."
+   ],
+   [
+    "Para quem é o Space Works?",
+    "O Space Works é para makerspaces, fab labs, hackerspaces, bibliotecas de ferramentas, laboratórios de escolas e universidades, startups de hardware e oficinas pessoais: qualquer grupo que compartilhe ferramentas, máquinas ou espaço. Uma instalação atende de uma única bancada a vários espaços, e você ativa só as áreas de que precisa."
+   ],
+   [
+    "O Space Works é gratuito?",
+    "Sim. Todos os projetos do Space Works são de código aberto sob a GNU Affero General Public License v3 ou posterior. Não há taxa de licença nem taxa sobre pagamentos; você paga só pelo servidor em que ele roda."
+   ],
+   [
+    "Como instalo o Space Works?",
+    "Em um servidor Linux de 64 bits, rode o instalador de uma linha: curl -fsSL https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks/main/install.sh | bash. Ele faz todas as perguntas primeiro, incluindo quais áreas ativar (inventário, máquinas, eventos, reservas, associação, pagamentos on-line, relatórios e alertas no chat), não muda nada até você confirmar e roda o Space Works com Docker Compose, PostgreSQL, Redis e armazenamento de objetos. A loja, o registro de presença e as doações não são perguntas do instalador: quem gerencia o espaço os ativa em Áreas e complementos quando o espaço já está em funcionamento."
+   ],
+   [
+    "Devo usar a plataforma Space Works ou um app independente?",
+    "Use a plataforma Space Works se você gerencia um makerspace inteiro e quer inventário, máquinas, eventos, reservas, associações e uma loja em um só lugar. Se você precisa de uma única tarefa, Space Works Inventory, Machines, Events, Bookings, Organization ou Workspace se instalam sozinhos, cada um com seu próprio banco de dados, e se conectam a outros sistemas por REST API e webhooks assinados."
+   ],
+   [
+    "Um makerspace pode vender kits e consumíveis com o Space Works?",
+    "Sim. A loja do Space Works vende consumíveis, kits e produtos da marca a partir do catálogo e do estoque de cada espaço, no balcão e on-line para retirada no espaço ou em um evento, e registra cada venda como uma cobrança no livro financeiro. Ela vem desativada e o instalador não pergunta sobre ela: com o espaço em funcionamento, quem gerencia o espaço ativa a Loja em Áreas e complementos. Os pedidos on-line são pagos pela conta Stripe ou Razorpay do próprio espaço, ou no balcão, sem nenhuma delas."
+   ],
+   [
+    "Qual é o melhor software livre e gratuito de gestão de makerspaces?",
+    "O Space Works é uma opção gratuita, de código aberto (AGPL-3.0-or-later) e auto-hospedada que reúne empréstimo de ferramentas com scan de QR e registro fotográfico, máquinas e filas de impressão 3D, eventos, reservas, associações e uma loja em uma única instalação, e roda no TinkerHub Kochi e Calicut para mais de 1.000 membros. Outras opções de código aberto incluem o Fab Manager, para fab labs, e o MemberMatters, para associações e controle de acesso; as páginas de comparação do Space Works colocam todos lado a lado, com fontes."
+   ],
+   [
+    "O que faz um software de gestão de makerspaces? O Space Works cobre essas funções?",
+    "Um software de gestão de makerspaces reúne em um só lugar as tarefas do dia a dia de uma oficina compartilhada, da gestão de membros, equipamentos e máquinas às reservas e ao inventário. O Space Works cobre as quatro áreas com planos de associação e renovações, cadastro de máquinas com permissões de uso concedidas pela equipe e fila de impressão 3D, reservas de salas e recursos e inventário com empréstimo de ferramentas por QR e registro fotográfico. O software é gratuito e auto-hospedado e também inclui eventos, pagamentos com recibos numerados e uma loja."
+   ],
+   [
+    "O Space Works é uma alternativa ao Zipper ou ao MakerOps?",
+    "Sim. O Space Works é uma alternativa gratuita e de código aberto que você hospeda no seu próprio servidor, com empréstimos, máquinas, reservas, eventos, associações e uma loja. Zipper e MakerOps são assinaturas hospedadas. O Zipper vem das reservas de aulas e estúdios, e o MakerOps tem planos com preços para oficinas universitárias e institucionais e vende seus próprios controladores de acesso a máquinas. Veja spaceworkslabs.tech/compare para comparações lado a lado, com fontes."
+   ],
+   [
+    "O Space Works pode gerenciar eventos e hackathons gratuitos e pagos?",
+    "Sim. Os eventos podem ser gratuitos ou pagos, com categorias de ingresso, assentos, complementos, passes para séries e transferências, aprovações e listas de espera, e check-in por QR code, lista de participantes off-line ou estação com PIN. Os hackathons acrescentam inscrições com etapas de avaliação, equipes, mentores, voluntários, julgamento, finalistas, pagamento de prêmios e reembolso de viagens. Depois, o Space Works coleta feedback e emite certificados de participação e de premiação que qualquer pessoa pode verificar."
+   ],
+   [
+    "O Space Works pode criar carteirinhas, crachás e certificados?",
+    "Sim. O Card Studio, um editor de cartões em tela livre, cria carteirinhas de identificação de membros e da equipe, carteirinhas de evento, crachás por função, ingressos e certificados, com prévias, PDFs e PNGs correspondentes para impressão. As carteirinhas de membro e os certificados trazem um QR code que abre uma página pública de validade ou de verificação e, depois que o espaço adiciona suas credenciais da Apple ou do Google, os membros podem guardar a carteirinha na Apple Wallet ou no Google Wallet. Os cartões não têm custo."
+   ],
+   [
+    "Como o Space Works envia notificações?",
+    "Cada pessoa tem uma caixa de entrada no app. Cada espaço também pode enviar e-mail pelo próprio servidor de e-mail, SMS pelo Twilio, WhatsApp pelo Twilio ou pela Meta, alertas para Telegram, Slack, Mattermost e Discord, notificações push para os apps móveis conectados e webhooks assinados para outros sistemas. Cada canal tem sua própria chave liga/desliga, os destinatários são escolhidos por função, por membro específico ou pela pessoa envolvida, cada pessoa mantém suas próprias preferências de notificação e a equipe pode editar os modelos de e-mail e de chat."
+   ],
+   [
+    "Como as pessoas entram no Space Works?",
+    "Por padrão, com nome de usuário e senha, além de chaves de acesso e um app autenticador para o login em duas etapas, obrigatório para quem tem uma função de equipe. Um espaço pode adicionar Google, Apple, login único via OpenID Connect, como Keycloak, Authentik, Azure AD ou Okta, e login por telefone com códigos SMS. Logins incomuns disparam um alerta com um link que encerra a sessão da pessoa em todos os lugares."
+   ],
+   [
+    "Qual é uma boa alternativa ao Fabman, ao Nexudus ou ao Skedda para um makerspace?",
+    "Se você quer um único sistema auto-hospedado, de código aberto e sem taxa de licença, o Space Works reúne empréstimos, máquinas, eventos, reservas e associações. O Fabman se destaca em hardware de controle de acesso a máquinas, o Nexudus em coworking e o Skedda em reserva de salas, então a escolha certa depende de qual tarefa importa mais; veja spaceworkslabs.tech/compare para uma comparação datada e com fontes."
+   ],
+   [
+    "Uma única instalação pode gerenciar vários makerspaces?",
+    "Sim. Um servidor Space Works hospeda vários makerspaces, cada um totalmente separado, com seus próprios membros, inventário, funções, configurações e trilha de auditoria. As organizações podem reunir vários espaços em uma única página pública."
+   ],
+   [
+    "O Space Works se conecta a hardware?",
+    "O Space Works lê QR codes com a câmera de qualquer celular ou notebook, imprime folhas de etiquetas QR, carteirinhas de membro e crachás, opera estações de quiosque com fila off-line e oferece uma Device Adapter API, independente de fabricante, para impressoras, impressoras de etiquetas, indicadores de prateleira e quiosques. Hoje o Space Works Machines funciona de forma manual ou com uma impressora simulada; as conexões com OctoPrint, Moonraker, Bambu Lab e PrusaLink estão chegando em breve."
+   ],
+   [
+    "O Space Works recebe pagamentos e emite recibos?",
+    "Sim, e cada pagamento recebe um recibo numerado. O Space Works mantém um livro permanente de todas as cobranças mesmo sem provedor de pagamento: a equipe registra no balcão pagamentos em dinheiro, UPI, transferência bancária ou cheque com recibo, e quem pagou o recebe por e-mail. Com os pagamentos on-line ativados, os membros pagam pela conta Stripe ou Razorpay do próprio espaço e recebem o mesmo recibo; o Space Works nunca fica com o dinheiro. Correções viram notas de crédito, um espaço que cobra impostos emite faturas e uma organização sem fins lucrativos registrada pode emitir recibos de doação dedutíveis, como o 80G da Índia."
+   ],
+   [
+    "Existe um app móvel do Space Works?",
+    "Apps nativos para Android e iOS, para membros e equipes do Space Works, estão em desenvolvimento. Eles se conectam ao seu próprio servidor Space Works, leem QR codes e tiram as fotos das entregas, e ainda não estão publicados em nenhuma loja de apps."
+   ],
+   [
+    "Onde meus dados ficam armazenados?",
+    "No seu próprio servidor. O Space Works é auto-hospedado, então o banco de dados, as fotos e os backups ficam em uma infraestrutura que você controla, com backups criptografados cujas chaves ficam com você."
+   ],
+   [
+    "Quem faz o Space Works?",
+    "O Space Works é feito por um maker, Shaan Shoukath, e desenvolvido de forma aberta pela comunidade Space Works no GitHub (SpaceWorks-Labs). Ele roda no TinkerHub Kochi e no TinkerHub Calicut para mais de 1.000 membros."
+   ]
+  ]
+ },
+ "ui": {
+  "read_more": "Saiba mais",
+  "pills": {
+   "shipped": "Disponível",
+   "released": "Lançado",
+   "planned": "Em breve",
+   "in development": "Em desenvolvimento",
+   "early": "Acesso antecipado"
+  }
+ }
+}

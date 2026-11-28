@@ -23,14 +23,19 @@ deployed to Cloudflare Workers Static Assets (`wrangler.jsonc`). `CLAUDE.md` is 
 - Write titles in sentence case: `Page` headline-cases them (`title_case` in `sitegen/core.py`, "Open Source"), keeping
   acronyms and mixed-case names (3D, API, iOS). Pages are `lang="en"` with hreflang `en` and `x-default` for every
   region; the brand also answers to "SpaceWorks" through schema `alternateName` and the first FAQ.
-- Localisation: `content/i18n.json` holds one landing page per language (`/es/ /pt/ /fr/ /de/ /it/ /ja/ /zh/ /hi/
-  /id/ /ml/`, built by `sitegen/pages_i18n.py`), each fully in its language, with reciprocal hreflang in the head
-  and the sitemap, `x-default` = English, a footer language switcher and no auto-redirects. Docs stay English and
-  say so. Change a fact in English and update every language in the same commit; `keywords` are the local search terms.
+- Localisation: every language home page (`/es/ /pt/ /fr/ /de/ /it/ /ja/ /zh/ /hi/ /id/ /ml/`) is the English home
+  page, section for section and in the same order (`pages_home.ORDER`, rendered by `pages_home.sections`). English
+  strings come from the content files via `sitegen/home_strings.py`; each language is `content/home/<code>.json` with
+  the identical shape (a test checks keys, list lengths, placeholders and section order). `content/i18n.json` keeps
+  only each language's title, description, keywords (local search terms, head term first), chrome and audience.
+  Reciprocal hreflang in the head and the sitemap, `x-default` = English, a footer language switcher and no
+  auto-redirects. Docs stay English and say so. Change a home string in English and update every
+  `content/home/<code>.json` in the same commit.
 - Country pages: `content/countries.json` holds the worldwide page (`/makerspace-software/`, every country and territory
   in the Make: Makerspace Directory, names only, no listings copied) and one page per market in its language
   (`/makerspace-software/<country>/` for English, `/<lang>/<country>/` otherwise, built by `sitegen/pages_countries.py`).
-  Every country page, the home page and every language landing share one reciprocal hreflang cluster with regional codes
+  Country pages are the home page in their language with the country's hero, local facts, maker scene, questions
+  and sibling links slotted in. Every country page, the home page and every language landing share one reciprocal hreflang cluster with regional codes
   (`de-AT`, `es-MX`, `en-IN` …; `pages_i18n.alternates`). Each page carries the full hub feature list, local currency, tax,
   payments (Stripe availability from stripe.com/global, Razorpay only in India) and time zone, verified local networks
   (`rel="noopener"`, never implying they use Space Works) and an honest language line: the app and docs are English.

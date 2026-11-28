@@ -119,6 +119,7 @@ STATUS = {
 }
 
 
-def pill(status):
+def pill(status, labels=None):
     label, cls = STATUS.get(str(status).lower(), (str(status), "pill-neutral"))
+    label = (labels or {}).get(str(status).lower(), label)
     return f'<span class="pill {cls}">{e(label)}</span>'

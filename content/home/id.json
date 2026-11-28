@@ -1,0 +1,721 @@
+{
+ "hero": {
+  "eyebrow": "Software makerspace gratis dan open source",
+  "h1": "Kelola ruangnya.",
+  "h1b": "Bukan spreadsheet-nya.",
+  "lead": "Pinjamkan alat dengan sekali pindai dan foto, kelola mesin dan antrean cetak, adakan acara, terima pemesanan, urus anggota, jual kit, dan terima donasi dengan kuitansi untuk setiap pembayaran, semuanya di server yang Anda kendalikan.",
+  "cta_setup": "Siapkan ruang Anda",
+  "cta_platform": "Jelajahi platform",
+  "cta_compare": "Bandingkan",
+  "note": "Gratis. Self-hosted. Dibuat di sebuah makerspace dan dipakai oleh {members} anggota.",
+  "github": "{counts} di GitHub",
+  "reveal_eyebrow": "Satu instalasi, semua area",
+  "reveal_title": "Inventaris, mesin, acara, pemesanan, anggota, dan toko. Nyalakan yang Anda pakai.",
+  "see_areas": "Lihat semua area",
+  "choose_app": "Pilih aplikasi mandiri"
+ },
+ "preview": {
+  "aria": "Contoh layar inventaris dengan data sampel",
+  "caption": "Space Works / Inventaris",
+  "sample": "Data sampel",
+  "side": [
+   "Inventaris",
+   "Permintaan",
+   "Mesin",
+   "Acara",
+   "Pemesanan",
+   "Toko"
+  ],
+  "title": "Inventaris",
+  "search": "Komponen, alat, bahan",
+  "cols": [
+   "Barang",
+   "Rak",
+   "Status"
+  ],
+  "rows": [
+   [
+    "Arduino Uno",
+    "Elektronik",
+    "12 tersedia"
+   ],
+   [
+    "Raspberry Pi 4",
+    "Elektronik",
+    "Sisa 2"
+   ],
+   [
+    "Breadboard",
+    "Komponen",
+    "24 tersedia"
+   ],
+   [
+    "Bor tanpa kabel 07",
+    "Alat",
+    "Sedang dipinjam"
+   ]
+  ]
+ },
+ "summary": {
+  "eyebrow": "Apa itu Space Works?",
+  "title": "Space Works dalam satu paragraf",
+  "definition": "Space Works adalah software manajemen gratis, open source, dan self-hosted untuk makerspace, fab lab, hackerspace, dan perpustakaan alat yang mencakup inventaris dan peminjaman alat dengan QR, mesin dan cetak 3D, acara, pemesanan, keanggotaan, dan toko dalam satu instalasi, untuk satu ruang atau banyak.",
+  "labels": [
+   "Apa itu",
+   "Untuk",
+   "Mencakup",
+   "Berjalan di",
+   "Lisensi",
+   "Dibuat oleh",
+   "Dipakai di",
+   "Kode sumber"
+  ],
+  "what": "Software manajemen makerspace gratis, open source, dan self-hosted",
+  "for": "Makerspace, fab lab, hackerspace, perpustakaan alat, lab sekolah dan kampus, startup perangkat keras, dan bengkel pribadi",
+  "covers": "Inventaris dan peminjaman alat dengan QR, mesin dan cetak 3D, acara dan hackathon gratis maupun berbayar, pemesanan, keanggotaan, kartu identitas, tanda pengenal, dan sertifikat, check-in kehadiran, toko, donasi, notifikasi lewat email, SMS, WhatsApp, dan chat, serta pembayaran dengan kuitansi bernomor untuk setiap transaksi",
+  "runs": "Server Linux 64-bit Anda sendiri dengan Docker Compose, untuk satu makerspace atau banyak",
+  "licence": "AGPL-3.0-or-later, tanpa biaya lisensi dan tanpa potongan pembayaran",
+  "made_by": "Seorang maker, {founder}",
+  "used_at": "{sites}, {members} anggota",
+  "sites": "TinkerHub Kochi dan TinkerHub Calicut"
+ },
+ "deployments": {
+  "eyebrow": "Tempat berjalannya",
+  "title": "Dibuat di sebuah makerspace. Berjalan di dua.",
+  "text": "Space Works berjalan di TinkerSpace, makerspace yang dikelola TinkerHub, di Kochi dan Calicut untuk lebih dari 1.000 anggota. Software ini pertama kali dibuat di sana, oleh orang-orang yang setiap hari meminjamkan alatnya.",
+  "link": "Bagaimana Kochi dan Calicut berjalan dengan Space Works",
+  "metric": "anggota memakai Space Works",
+  "logo_alt": "TinkerSpace oleh TinkerHub",
+  "sites": [
+   [
+    "TinkerHub Kochi",
+    "Kochi, Kerala, India"
+   ],
+   [
+    "TinkerHub Calicut",
+    "Kozhikode, Kerala, India"
+   ]
+  ]
+ },
+ "ledger": {
+  "eyebrow": "Alat bersama. Serah terima yang jelas.",
+  "title": "Keluar ke dunia. Kembali ke tempatnya.",
+  "intro": "Alat bisa berpindah tangan tanpa kehilangan riwayatnya. Permintaan, pindaian QR, foto, dan catatan pengembalian tersimpan bersama dalam satu catatan yang tidak bisa diubah siapa pun setelahnya.",
+  "steps": [
+   [
+    "Diminta",
+    "Seorang anggota meminta bor",
+    "Dari katalog publik, masuk dengan akunnya sendiri. Staf melihat permintaan beserta riwayatnya."
+   ],
+   [
+    "Diterima",
+    "Staf memutuskan di konsol",
+    "Menerima permintaan berarti memesan bor itu, jadi tidak ada orang lain yang bisa meminjam unit yang sama sebelum serah terima."
+   ],
+   [
+    "Diserahkan",
+    "Tanpa pindai, tanpa serah terima",
+    "Staf memindai label QR kotak dan mengambil foto penyerahan. Tanpa keduanya, bor tidak bisa keluar dari meja."
+   ],
+   [
+    "Dikembalikan",
+    "Kembali ke tempatnya",
+    "Foto pengembalian dan sebuah catatan menutup peminjaman. Setiap baris hanya bisa ditambah, jadi riwayatnya tidak bisa diubah nanti."
+   ]
+  ],
+  "loan": "Pinjaman 2391 · Bor 07",
+  "borrower": "Peminjam",
+  "rows": [
+   [
+    "Diminta",
+    "Anggota yang masuk, katalog publik"
+   ],
+   [
+    "Diterima",
+    "Diputuskan di konsol staf"
+   ],
+   [
+    "Diserahkan",
+    "Kotak 3B dipindai, foto penyerahan tersimpan"
+   ],
+   [
+    "Dikembalikan",
+    "“Chuck-nya agak seret.” Foto dan catatan tersimpan"
+   ]
+  ],
+  "when": [
+   "Sen 10.14",
+   "Sen 11.30",
+   "Sen 14.02",
+   "Jum 17.41"
+  ],
+  "closed": "Selesai",
+  "footer": "Empat baris, ditambahkan berurutan dan tidak pernah diubah.",
+  "link": "Cara kerja peminjaman"
+ },
+ "explorer": {
+  "eyebrow": "Platform",
+  "title": "Setiap bagian dari ruang bersama",
+  "intro": "Pilih sebuah area untuk melihat cakupannya. Setiap area punya halamannya sendiri, begitu juga setiap modul di dalamnya.",
+  "tabs": "Area platform",
+  "explore": "Jelajahi {name}",
+  "modules": "Modul dan fitur",
+  "all": "Lihat semua modul dalam satu tabel",
+  "areas": [
+   {
+    "name": "Inventaris dan peminjaman",
+    "definition": "Inventaris dan peminjaman adalah area Space Works yang mencatat setiap serah terima perangkat dengan pindaian QR, foto, catatan, dan entri audit.",
+    "items": [
+     "Katalog publik menampilkan apa yang Anda pinjamkan, dengan kendali per barang atas visibilitas dan seberapa banyak stok yang terlihat oleh pengunjung.",
+     "Permintaan pinjam bergerak dari pengajuan hingga pengembalian dalam satu alur kerja yang terlacak, ditinjau satu per satu.",
+     "Pinjaman yang sudah ditinjau tidak bisa diserahkan tanpa pindaian QR kotak dan foto penyerahan, dan pengembalian memerlukan foto serta catatan.",
+     "Penyerahan langsung dan peminjaman mandiri oleh anggota mengikuti jejak bukti dan audit yang sama dengan pinjaman yang ditinjau."
+    ],
+    "modules": [
+     "Katalog publik",
+     "Permintaan pinjam",
+     "Konsol inventaris staf",
+     "Foto bukti",
+     "Pengelolaan kode QR",
+     "Pemindai QR"
+    ]
+   },
+   {
+    "name": "Stock opname",
+    "definition": "Stock opname adalah area Space Works untuk penghitungan stok yang dimulai dari pindaian, peninjauan selisih, dan penyesuaian buku stok.",
+    "items": [
+     "Sesi penghitungan dibuka per wadah, dengan hitung buta atau hitung berdasarkan jumlah yang diharapkan.",
+     "Selisih ditinjau dan disetujui sebelum penyesuaian masuk ke buku stok.",
+     "Disiplin stock opname menambahkan hitung buta sebagai bawaan, ambang selisih per baris, dan sesi terjadwal.",
+     "Pemeriksaan rak mencatat penelusuran yang menandai setiap lokasi OK atau Perlu perhatian."
+    ],
+    "modules": []
+   },
+   {
+    "name": "Mesin",
+    "definition": "Mesin adalah area Space Works untuk peralatan yang dioperasikan: daftar mesin, antrean pekerjaan, akses mesin, bahan habis pakai, sesi, dan perawatan.",
+    "items": [
+     "Satu alur Ajukan pekerjaan melayani semua jenis mesin, dengan penawaran harga, antrean langsung, dan kode pengambilan.",
+     "Akses mesin diberikan per mesin atau per jenis mesin, dengan tanggal berakhir opsional dan audit.",
+     "Sesi terukur dimulai dari QR mesin dan menagih tarif per jam jenis mesin yang sudah dikunci saat biaya diaktifkan.",
+     "Profil bahan habis pakai melacak bahan, keausan, dan waktu dalam satuan masing-masing jenis mesin."
+    ],
+    "modules": [
+     "Daftar mesin",
+     "Layanan mesin",
+     "Akses mesin",
+     "Profil bahan habis pakai",
+     "Perawatan dan perbaikan",
+     "Antrean cetak 3D"
+    ]
+   },
+   {
+    "name": "Perangkat terhubung",
+    "definition": "Perangkat terhubung adalah area Space Works yang mendaftarkan adaptor perangkat bertanda tangan dan menyediakan Device Adapter API yang netral vendor.",
+    "items": [
+     "Jembatan didaftarkan dengan token sekali pakai, menandatangani setiap permintaan, dan mengirim heartbeat.",
+     "Printer yang terdaftar mengambil pekerjaan yang disetujui dan melapor balik lewat layanan mesin.",
+     "Printer label mengambil batch cetak QR bila fitur batch cetak QR juga aktif.",
+     "Adaptor dapat menjalankan keputusan akses pintu dan mesin, penunjuk rak, dan kios peminjaman mandiri, masing-masing dengan sakelarnya sendiri."
+    ],
+    "modules": []
+   },
+   {
+    "name": "Acara dan hackathon",
+    "definition": "Acara dan hackathon adalah area Space Works untuk menerbitkan acara, menerima pendaftaran dan tiket, melakukan check-in peserta, dan menjalankan hackathon.",
+    "items": [
+     "Acara dan rangkaian berulang dengan persetujuan, daftar tunggu, dan audiens anggota, akun, atau undangan.",
+     "Jenis tiket, kode promo, pesanan, tambahan, tiket seri, dan pemindahan tiket.",
+     "Check-in QR dengan daftar hadir luring yang kedaluwarsa dan stasiun PIN khusus acara.",
+     "Sertifikat dengan verifikasi publik, kartu identitas acara, dan tanda pengenal peran yang dicetak di meja."
+    ],
+    "modules": [
+     "Acara",
+     "Penggantian biaya acara",
+     "Hackathon",
+     "Tiket",
+     "Check-in luring",
+     "Sertifikat dan tanda pengenal"
+    ]
+   },
+   {
+    "name": "Pemesanan",
+    "definition": "Pemesanan adalah area Space Works untuk sumber daya yang bisa dipesan, aturan pemesanan, dan reservasi, termasuk pemesanan mandiri secara publik.",
+    "items": [
+     "Sumber daya dengan jam buka, aturan, harga, batas waktu, dan persetujuan opsional.",
+     "Konfirmasi pribadi dengan QR, tautan kalender, dan pass yang bisa dicetak.",
+     "Check-in kedatangan dan check-out dengan hasil serta tindak lanjut masalah.",
+     "Jam yang termasuk dalam paket dan bank jam organisasi, disimpan sebagai buku catatan yang hanya bisa ditambah."
+    ],
+    "modules": []
+   },
+   {
+    "name": "Anggota dan akun",
+    "definition": "Anggota dan akun adalah area Space Works yang memberi setiap orang satu akun, menjalankan keanggotaan dengan paket dan perpanjangan, menerbitkan kartu anggota, dan mencatat siapa yang ada di lokasi.",
+    "items": [
+     "Satu akun per orang di semua ruang pada server, dengan nama pengguna dan profil global yang dikendalikan orang itu sendiri.",
+     "Permintaan bergabung, paket dan syarat, perpanjangan dengan masa tenggang, nomor anggota, impor data, dan unit anggota untuk cabang dan wilayah.",
+     "Pass tamu, pass harian berbayar, dan surat pernyataan berversi untuk pengunjung, serta persetujuan wali untuk anak di bawah umur.",
+     "Card Studio untuk kartu anggota, kartu identitas staf, tanda pengenal, dan sertifikat, dengan PDF siap cetak dan tujuh jenis barcode."
+    ],
+    "modules": [
+     "Akun anggota",
+     "Keanggotaan",
+     "Check-in kehadiran",
+     "Profil anggota dan nama pengguna",
+     "Pass tamu dan surat pernyataan",
+     "Anak di bawah umur dan persetujuan wali"
+    ]
+   },
+   {
+    "name": "Toko dan merchandise",
+    "definition": "Toko Space Works adalah area tempat setiap ruang menjual bahan habis pakai, kit, dan merchandise dari katalog dan stoknya sendiri, di meja depan dan secara daring untuk diambil.",
+    "items": [
+     "Katalog per ruang dengan varian, stok, paket bundel, dan tautan ke bahan habis pakai di inventaris.",
+     "Kasir meja depan yang menerima tunai, UPI, atau terminal kartu eksternal, dengan kuitansi instan.",
+     "Sesi tutup kas dengan modal awal, uang terhitung, selisih, dan pemeriksaan dua orang opsional.",
+     "Halaman toko publik untuk pesanan daring, checkout tamu, penahanan stok, dan pengambilan di ruang atau di acara."
+    ],
+    "modules": [
+     "Katalog dan stok toko",
+     "Kasir dan tutup kas",
+     "Pesanan daring dan pengambilan"
+    ]
+   },
+   {
+    "name": "Pembayaran dan tagihan",
+    "definition": "Pembayaran dan tagihan adalah area Space Works yang mencatat setiap tagihan, pelunasan, kuitansi, dan pengembalian dana di buku keuangan permanen, dengan pembayaran daring opsional lewat Stripe atau Razorpay.",
+    "items": [
+     "Tagihan per area untuk peminjaman, mesin, pemesanan, acara, keanggotaan, toko, dan donasi, masing-masing bisa dinyalakan atau dimatikan.",
+     "Pelunasan luring dengan tunai, UPI, transfer bank, mesin kartu, atau cek, dengan kuitansi dalam transaksi yang sama.",
+     "Kuitansi dan nota kredit bernomor tanpa celah, penomoran per tahun buku opsional, dan GST India atau satu pajak bernama.",
+     "Daftar tarif per area dengan harga per barang, diskon anggota, dan pembebasan biaya."
+    ],
+    "modules": [
+     "Pembayaran daring",
+     "Tagihan dan kuitansi",
+     "Daftar tarif dan biaya",
+     "Donasi dan sponsor"
+    ]
+   },
+   {
+    "name": "Notifikasi",
+    "definition": "Notifikasi adalah area Space Works tempat pemberitahuan dari setiap modul diarahkan, lewat matriks peristiwa dan kanal, ke kotak masuk, email, aplikasi chat, SMS, WhatsApp, atau webhook Anda sendiri.",
+    "items": [
+     "Satu sistem notifikasi untuk semua area, dengan matriks kelompok peristiwa dan kanal.",
+     "Kotak masuk di aplikasi dengan tunda, web push, jam tenang, ringkasan harian, dan preferensi per orang.",
+     "Email lewat SMTP milik ruang sendiri atau penyedia API, atau pengirim platform.",
+     "Ruang chat staf di Telegram, Slack, Mattermost, dan Discord, yang bisa dipersempit per mesin atau kategori."
+    ],
+    "modules": [
+     "Kotak masuk dan aturan notifikasi",
+     "Email",
+     "SMS",
+     "WhatsApp",
+     "Peringatan Telegram",
+     "Peringatan Slack"
+    ]
+   },
+   {
+    "name": "Laporan dan analitik",
+    "definition": "Laporan dan analitik adalah area Space Works yang menyediakan laporan dan ekspor bawaan untuk setiap modul, serta dasbor Metabase atau Grafana opsional di atas tampilan baca-saja yang terkurasi.",
+    "items": [
+     "Pusat Laporan yang mengelompokkan setiap laporan per modul, dengan pencarian, sematan, dan visibilitas berdasarkan peran.",
+     "Ekspor CSV dan XLSX yang mencatat siapa yang membuatnya, kapan, untuk ruang mana, dan dengan filter apa.",
+     "Pengiriman terjadwal harian, mingguan, atau bulanan sebagai tautan unduhan pribadi yang kedaluwarsa.",
+     "Kohort keanggotaan, retensi dan MRR, buku keuangan, serta laporan inventaris, mesin, dan acara."
+    ],
+    "modules": [
+     "Laporan dan ekspor",
+     "Analitik Metabase dan Grafana"
+    ]
+   },
+   {
+    "name": "Menjalankan Space Works",
+    "definition": "Menjalankan Space Works adalah kumpulan kemampuan platform yang dipakai operator host dan superadmin untuk menjalankan hub: banyak ruang, peran, audit, cadangan, migrasi, pembaruan, keamanan masuk, batasan, dan API.",
+    "items": [
+     "Banyak makerspace dan ruang kerja organisasi dalam satu deployment, terisolasi hingga ke row-level security PostgreSQL.",
+     "Katalog tetap berisi peran staf bawaan, yang dikombinasikan per orang dan diaudit.",
+     "Log audit per ruang yang hanya bisa ditambah, dengan tampilan lintas ruang untuk superadmin.",
+     "Cadangan malam yang bertanda tangan dan terenkripsi, salinan di luar lokasi yang terverifikasi, dan pemulihan satu ruang dengan pratinjau."
+    ],
+    "modules": [
+     "Banyak ruang dan organisasi",
+     "Peran dan izin",
+     "Log audit",
+     "Cadangan dan pemulihan",
+     "Pindahkan ruang",
+     "Pembaruan"
+    ]
+   }
+  ]
+ },
+ "built_in": {
+  "eyebrow": "Juga ada di setiap instalasi",
+  "title": "Sudah terpasang, bukan tempelan",
+  "intro": "Space Works juga mencakup pekerjaan di sekitar alat: acara dan hackathon, kartu dan sertifikat, notifikasi dan proses masuk, semuanya dalam instalasi yang sama.",
+  "cards": [
+   [
+    "Acara gratis dan berbayar",
+    "Tiket gratis atau berbayar dengan tingkatan, kursi, tambahan, tiket seri, dan pemindahan tiket, persetujuan, daftar tunggu, serta check-in dengan QR, luring, atau PIN."
+   ],
+   [
+    "Hackathon",
+    "Pendaftaran dengan tahap seleksi, tim, mentor, relawan, penjurian, finalis, pembayaran hadiah, dan penggantian biaya perjalanan."
+   ],
+   [
+    "Sertifikat dan tanda pengenal",
+    "Sertifikat kehadiran dan penghargaan dengan halaman verifikasi publik, kartu identitas acara, dan tanda pengenal peran yang dicetak di meja."
+   ],
+   [
+    "Kartu identitas",
+    "Kartu identitas anggota dan staf dari desainer Card Studio, dengan kode QR yang membuka halaman cek keabsahan publik."
+   ],
+   [
+    "Pass dompet digital",
+    "Kartu anggota, program, dan acara di Apple Wallet dan Google Wallet, yang ikut diperbarui saat kartunya berubah."
+   ],
+   [
+    "Notifikasi di mana saja",
+    "Kotak masuk di aplikasi, email, SMS, WhatsApp, Telegram, Slack, Mattermost, Discord, push aplikasi, dan webhook bertanda tangan, masing-masing dengan sakelarnya sendiri."
+   ],
+   [
+    "Masuk dan keamanan",
+    "Kata sandi, passkey, Google, Apple, single sign-on OpenID Connect, dan kode SMS, dengan masuk dua langkah untuk setiap peran staf."
+   ],
+   [
+    "Profil maker",
+    "Satu profil per anggota di semua ruang, dengan proyek, keahlian, dan hasil hackathon yang terverifikasi, ditampilkan secara publik hanya dengan persetujuan."
+   ],
+   [
+    "Donasi dan sponsor",
+    "Kampanye, janji donasi rutin, dinding sponsor, dan kuitansi bebas pajak seperti 80G India."
+   ]
+  ]
+ },
+ "picker": {
+  "eyebrow": "Ruang Anda. Pengaturan Anda.",
+  "title": "Pilih area Anda. Jalankan satu perintah.",
+  "intro": "Meminjamkan alat, mengelola seluruh makerspace, mengadakan acara, atau menerima pemesanan: semuanya instalasi yang sama, dan yang tidak Anda pilih memang tidak ada.",
+  "start_from": "Mulai dari",
+  "presets": [
+   "Perpustakaan alat",
+   "Makerspace",
+   "Acara",
+   "Pemesanan"
+  ],
+  "areas_legend": "Area",
+  "addons_legend": "Tambahkan ke pengaturan mana pun",
+  "after": "Nyalakan setelah instalasi",
+  "areas": [
+   [
+    "Inventaris dan peminjaman",
+    "Katalog, permintaan, penyerahan dan pengembalian, label QR, stock opname"
+   ],
+   [
+    "Mesin",
+    "Daftar mesin, akses mesin, layanan, dan antrean cetak 3D"
+   ],
+   [
+    "Acara",
+    "Tiket, hackathon, check-in QR luring, tanda pengenal"
+   ],
+   [
+    "Pemesanan",
+    "Ruangan dan sumber daya, slot berulang, umpan kalender"
+   ]
+  ],
+  "addons": [
+   [
+    "Keanggotaan",
+    "Paket, perpanjangan, pass tamu, dan kartu anggota"
+   ],
+   [
+    "Pembayaran daring",
+    "Stripe atau Razorpay; tanpanya, tagihan dilunasi di meja"
+   ],
+   [
+    "Laporan dan analitik",
+    "Laporan untuk setiap modul, plus keuangan"
+   ],
+   [
+    "Peringatan chat",
+    "Telegram, Slack, Discord, Mattermost, webhook"
+   ]
+  ],
+  "later": [
+   [
+    "Toko",
+    "Kit, bahan habis pakai, dan merchandise di meja dan daring untuk diambil"
+   ],
+   [
+    "Kehadiran",
+    "Check-in berbatas waktu dan siapa yang sedang ada di sini"
+   ],
+   [
+    "Donasi",
+    "Halaman donasi, kampanye, sponsor, dan kuitansi"
+   ]
+  ],
+  "note": "Akun pribadi, cadangan, notifikasi, dan email selalu aktif. Toko, kehadiran, dan donasi dinyalakan di Area dan add-on setelah ruang Anda berjalan, dan area mana pun bisa diubah nanti.",
+  "terminal": "Pratinjau terminal",
+  "copy": "Salin perintah",
+  "command_label": "Perintah terminal",
+  "server": "Di server Linux 64-bit, sebagai pengguna dengan sudo. Penginstal menanyakan semua hal di awal dan tidak mengubah apa pun sebelum Anda konfirmasi.",
+  "read": "Baca install.sh"
+ },
+ "ecosystem": {
+  "eyebrow": "Ekosistem",
+  "title": "Satu ekosistem, di setiap layar",
+  "aria": "Bagaimana ekosistem Space Works saling terhubung",
+  "core_eyebrow": "Server Anda",
+  "core_title": "Platform Space Works",
+  "core_text": "Inventaris, mesin, acara dan hackathon, pemesanan, anggota dan kartu identitas, toko, pembayaran, notifikasi, dan laporan dalam satu instalasi.",
+  "chips": [
+   "Halaman publik",
+   "Area anggota",
+   "Konsol staf",
+   "Stasiun kios",
+   "Layar tampilan",
+   "Aplikasi Android dan iOS"
+  ],
+  "apps_eyebrow": "Atau satu tugas saja",
+  "apps_title": "Aplikasi mandiri",
+  "apps_text": "Inventory, Machines, Events, Bookings, Organization, dan Workspace, masing-masing dengan instalasi dan database sendiri, terhubung lewat REST API dan webhook bertanda tangan.",
+  "hw_eyebrow": "Perangkat Anda",
+  "hw_title": "Perangkat keras",
+  "hw_text": "Pemindaian QR dengan kamera, lembar label, pencetakan kartu, kios, dan Device Adapter API untuk printer, printer label, dan penunjuk rak.",
+  "link": "Bagaimana semuanya saling terhubung"
+ },
+ "apps": {
+  "eyebrow": "Aplikasi mandiri",
+  "title": "Butuh satu bagian? Ambil itu saja.",
+  "intro": "Aplikasi mandiri yang fokus pada satu tugas sedang dalam pengembangan, masing-masing dengan instalasi dan database sendiri; sampai aplikasi itu dirilis, platform Space Works mencakup semua area ini dalam satu instalasi. Workspace adalah alat internal terpisah untuk tim Anda.",
+  "version": "Versi {v}",
+  "cards": [
+   "Gudang stok dan meja peminjaman: katalog, label QR, peminjaman dengan bukti foto, penghitungan stok, dan transfer antarruang.",
+   "Printer 3D, pemotong laser, dan CNC: antrean pekerjaan yang adil, harga dan pembayaran, bahan habis pakai, perawatan, dan perbaikan.",
+   "Halaman acara, pendaftaran, tiket gratis atau berbayar, tiket QR langsung, check-in luring, tanda pengenal, hackathon, dan sertifikat.",
+   "Ruangan, studio, meja, dan aula: ketersediaan langsung, persetujuan, check-in, pembayaran, dan kebijakan pembatalan.",
+   "Software keanggotaan untuk klub, perkumpulan, ikatan alumni, dan federasi: paket, iuran, kuitansi GST, kartu, dan perpanjangan.",
+   "Ruang kerja operasional self-hosted untuk tim yang mengelola makerspace: tugas, chat, dokumen, keuangan, orang, dan rahasia."
+  ],
+  "mobile_meta": "Android dan iOS"
+ },
+ "hardware": {
+  "eyebrow": "Perangkat keras",
+  "title": "Bekerja dengan perangkat keras yang Anda punya",
+  "intro": "Satu Device Adapter API universal memungkinkan jembatan kecil bertanda tangan menghubungkan printer 3D, pemotong laser, router CNC, pintu, pemindai, atau sensor apa pun yang Anda punya ke Space Works.",
+  "cards": [
+   [
+    "Adaptor perangkat universal",
+    "Adaptor perangkat Space Works adalah jembatan kecil bertanda tangan, seperti program di Raspberry Pi atau ESP32, yang menghubungkan mesin, pintu, pemindai, atau sensor apa pun ke Space Works lewat satu Device Adapter API yang netral vendor."
+   ],
+   [
+    "Pemindaian QR",
+    "Pemindaian QR di Space Works adalah input kamera dan pemindai keyboard yang dipakai staf dan anggota untuk mengenali alat, kotak, kartu anggota, dan tiket tanpa mengetik apa pun."
+   ],
+   [
+    "Label dan lembar QR",
+    "Label QR di Space Works adalah stiker yang bisa dicetak, masing-masing berisi kode QR acak dan kode yang bisa dibaca manusia, yang menautkan alat, rak, kit, atau kotak fisik ke catatannya."
+   ],
+   [
+    "Kartu identitas dan tanda pengenal",
+    "Kartu identitas dan tanda pengenal di Space Works adalah kartu anggota, kartu identitas staf, dan tanda pengenal nama acara yang digambar oleh server, didesain sekali dan diekspor sebagai file PDF atau PNG siap cetak."
+   ],
+   [
+    "Stasiun kios",
+    "Stasiun kios di Space Works adalah titik pindai dan serah terima berbasis browser, dibuka dengan PIN stasiun, di mana setiap serah terima tercatat atas nama operator staf yang sedang masuk."
+   ],
+   [
+    "Stasiun check-in luring dan pintu",
+    "Stasiun check-in luring dan pintu di Space Works Events memungkinkan meja yang sudah masuk tetap melakukan check-in tamu tanpa koneksi, dan memungkinkan relawan melakukan check-in tamu dengan tautan dan PIN 8 digit."
+   ]
+  ],
+  "adapters": "Hubungkan mesin Anda sendiri dengan adaptor perangkat universal",
+  "all": "Setiap integrasi perangkat keras dan statusnya"
+ },
+ "mobile": {
+  "eyebrow": "Satu aplikasi seluler",
+  "title": "Bawa ke lantai bengkel",
+  "name": "Space Works untuk Android dan iOS",
+  "definition": "Aplikasi seluler Space Works adalah aplikasi native Android dan iOS untuk anggota dan staf makerspace yang terhubung ke hub Space Works; versinya 0.1.0, masih dalam pengembangan, dan belum ada di toko aplikasi mana pun.",
+  "about": "Tentang aplikasi seluler",
+  "features": [
+   [
+    "Aplikasi anggota",
+    "Aplikasi anggota Space Works adalah aplikasi native Android dan iOS tempat anggota makerspace menelusuri peralatan, mengajukan dan memperpanjang pinjaman, memesan ruang, mendaftar acara, dan membuka kartu anggotanya."
+   ],
+   [
+    "Serah terima staf di ponsel",
+    "Serah terima staf di ponsel adalah bagian dari aplikasi Space Works tempat staf yang berwenang meninjau permintaan, memindai alat, serta mencatat penyerahan dan pengembalian dengan bukti foto dari ponsel atau tablet."
+   ],
+   [
+    "Pemindai QR dan kamera",
+    "Pemindai QR di aplikasi Space Works adalah pemindai kamera native yang membaca kode QR alat, kotak, dan tiket serta mengambil foto bukti untuk serah terima."
+   ],
+   [
+    "Pembayaran di aplikasi",
+    "Pembayaran di aplikasi Space Works memungkinkan anggota membayar iuran dan tagihan makerspace-nya lewat penyedia yang dipilih ruang tersebut, Stripe atau Razorpay, sementara hub tetap menjadi satu-satunya catatan tentang apa yang sudah dibayar."
+   ],
+   [
+    "Notifikasi push dan deep link",
+    "Notifikasi push dan deep link di aplikasi Space Works memberi tahu anggota tentang pinjaman, pemesanan, dan acaranya sendiri, lalu membuka layar yang sesuai di aplikasi saat diketuk."
+   ],
+   [
+    "Keamanan dan proses masuk",
+    "Keamanan dan proses masuk di aplikasi Space Works mengaitkan setiap proses masuk dengan aplikasi asli yang terpasang, menggunakan Play Integrity di Android dan App Attest di iOS, sebelum hub menerbitkan token perangkat."
+   ]
+  ]
+ },
+ "foundations": {
+  "eyebrow": "Di setiap instalasi",
+  "title": "Dibuat untuk berjalan. Tetap milik Anda.",
+  "tiles": [
+   [
+    "Cadangan terenkripsi dan bertanda tangan",
+    "Setiap ruang dikunci dengan kuncinya sendiri, arsipnya ditandatangani, dan pemulihan memeriksa tanda tangan sebelum mendekripsi apa pun."
+   ],
+   [
+    "Pembaruan aman",
+    "Pembaruan datang dari rilis GitHub, dengan cadangan lebih dulu dan rollback bila versi baru gagal dalam pemeriksaan kesehatan."
+   ],
+   [
+    "Pindahkan ruang antarserver",
+    "Ekspor satu makerspace beserta catatan, foto, dan keuangannya, lalu impor di server lain."
+   ],
+   [
+    "Privat sejak awal",
+    "Data pribadi dienkripsi per ruang, rahasia dienkripsi saat disimpan, dan bukti serta log audit tidak bisa diubah."
+   ]
+  ]
+ },
+ "learn": {
+  "eyebrow": "Dokumentasi, panduan, dan perbandingan",
+  "title": "Pelajari, lalu jalankan",
+  "cards": [
+   [
+    "Dokumentasi",
+    "Semua panduan untuk platform, enam aplikasi, dan aplikasi seluler: memulai, modul, manual per peran, self-hosting, dan API (dalam bahasa Inggris)."
+   ],
+   [
+    "Apa yang seharusnya dilakukan software makerspace",
+    "Panduan manajemen makerspace yang langsung ke inti: apa cakupannya, untuk siapa, dan mengapa perlu self-hosted."
+   ],
+   [
+    "Bandingkan software makerspace",
+    "Space Works berdampingan dengan alat lain untuk makerspace, fab lab, dan perpustakaan alat, lengkap dengan sumber dan tanggal."
+   ],
+   [
+    "Sistem desain Space Works",
+    "Satu merek, satu set token, satu kotak yang terbuka: sistem yang menjadi dasar setiap produk Space Works."
+   ]
+  ]
+ },
+ "story": {
+  "eyebrow": "Kisahnya",
+  "title": "Dibuat di sebuah makerspace. Dibagikan untuk semua.",
+  "quote": [
+   "Saya tidak pernah harus membeli setiap komponen dan alat untuk belajar perangkat keras. Saya belajar dengan peralatan bersama, dengan meminjam komponen, merusak barang, lalu memperbaikinya.",
+   "Kalau Space Works membantu satu ruang lagi membuka pintunya, orang lain akan mendapat awal yang sama seperti saya."
+  ],
+  "by": "— Shaan, pencetus Space Works",
+  "link": "Mengapa Space Works ada"
+ },
+ "faq": {
+  "eyebrow": "FAQ",
+  "title": "Pertanyaan, terjawab",
+  "items": [
+   [
+    "Apa itu Space Works?",
+    "Space Works (juga ditulis SpaceWorks) adalah software gratis, open source, dan self-hosted untuk makerspace, fab lab, hackerspace, perpustakaan alat, dan komunitas di sekitarnya, yang dipakai oleh ruang di mana pun di dunia. Platform Space Works mencakup inventaris dan peminjaman alat, mesin dan cetak 3D, acara, pemesanan, keanggotaan, dan toko dalam satu instalasi, dan enam aplikasi mandiri masing-masing menangani salah satu tugas itu secara terpisah."
+   ],
+   [
+    "Untuk siapa Space Works?",
+    "Space Works ditujukan untuk makerspace, fab lab, hackerspace, perpustakaan alat, lab sekolah dan kampus, startup perangkat keras, dan bengkel pribadi: kelompok mana pun yang berbagi alat, mesin, atau ruang. Satu instalasi bisa menjalankan satu meja kerja atau banyak ruang, dan Anda hanya menyalakan area yang Anda butuhkan."
+   ],
+   [
+    "Apakah Space Works gratis?",
+    "Ya. Setiap proyek Space Works open source dengan lisensi GNU Affero General Public License v3 atau yang lebih baru. Tidak ada biaya lisensi dan tidak ada potongan pembayaran; Anda hanya membayar server tempat software ini berjalan."
+   ],
+   [
+    "Bagaimana cara memasang Space Works?",
+    "Di server Linux 64-bit, jalankan penginstal satu baris: curl -fsSL https://raw.githubusercontent.com/SpaceWorks-Labs/SpaceWorks/main/install.sh | bash. Penginstal menanyakan semua hal di awal, termasuk area mana yang dinyalakan (inventaris, mesin, acara, pemesanan, keanggotaan, pembayaran daring, laporan, dan peringatan chat), tidak mengubah apa pun sebelum Anda konfirmasi, dan menjalankan Space Works dengan Docker Compose, PostgreSQL, Redis, dan object storage. Toko, check-in kehadiran, dan donasi tidak ditanyakan penginstal: Space Manager menyalakannya di Area dan add-on setelah ruang berjalan."
+   ],
+   [
+    "Sebaiknya saya memakai platform Space Works atau aplikasi mandiri?",
+    "Pakai platform Space Works jika Anda mengelola seluruh makerspace dan ingin inventaris, mesin, acara, pemesanan, keanggotaan, dan toko di satu tempat. Jika Anda hanya butuh satu tugas, Space Works Inventory, Machines, Events, Bookings, Organization, atau Workspace masing-masing bisa dipasang sendiri dengan database sendiri dan terhubung ke sistem lain lewat REST API dan webhook bertanda tangan."
+   ],
+   [
+    "Bisakah makerspace menjual kit dan bahan habis pakai dengan Space Works?",
+    "Bisa. Toko Space Works menjual bahan habis pakai, kit, dan merchandise dari katalog dan stok milik setiap ruang, di meja depan dan secara daring untuk diambil di ruang atau di acara, serta mencatat setiap penjualan sebagai satu tagihan di buku keuangan. Toko mati secara bawaan dan tidak ditanyakan penginstal: setelah ruang berjalan, Space Manager menyalakan Toko di Area dan add-on. Pesanan daring dibayar lewat akun Stripe atau Razorpay milik ruang itu sendiri, atau di meja tanpa akun tersebut."
+   ],
+   [
+    "Apa software manajemen makerspace gratis dan open source terbaik?",
+    "Space Works adalah pilihan gratis, open source (AGPL-3.0-or-later), dan self-hosted yang mencakup peminjaman alat dengan pindaian QR dan bukti foto, mesin dan antrean cetak 3D, acara, pemesanan, keanggotaan, dan toko dalam satu instalasi, dan berjalan di TinkerHub Kochi dan Calicut untuk lebih dari 1.000 anggota. Pilihan open source lainnya termasuk Fab Manager untuk fab lab dan MemberMatters untuk keanggotaan dan akses; halaman perbandingan Space Works menyandingkan semuanya lengkap dengan sumber."
+   ],
+   [
+    "Apa fungsi software manajemen makerspace, dan apakah Space Works mencakupnya?",
+    "Software manajemen makerspace menangani kegiatan sehari-hari bengkel bersama di satu tempat, mulai dari pengelolaan anggota, peralatan, dan mesin hingga pemesanan dan inventaris. Space Works mencakup keempatnya, dengan keanggotaan dan perpanjangan, daftar mesin dengan izin penggunaan dari staf dan antrean cetak 3D, pemesanan ruangan dan sumber daya, serta inventaris dengan peminjaman alat lewat QR dan bukti foto. Software ini gratis dan self-hosted, serta mencakup acara, pembayaran dengan kuitansi bernomor, dan toko."
+   ],
+   [
+    "Apakah Space Works alternatif untuk Zipper atau MakerOps?",
+    "Ya. Space Works adalah alternatif gratis dan open source yang Anda jalankan di server sendiri, dengan peminjaman alat, mesin, pemesanan, acara, keanggotaan, dan toko. Zipper dan MakerOps adalah langganan yang di-hosting. Zipper berasal dari pemesanan kelas dan studio, sedangkan MakerOps punya paket dengan harga untuk bengkel universitas dan institusi serta menjual pengendali akses mesinnya sendiri. Perbandingan berdampingan yang bersumber ada di spaceworkslabs.tech/compare."
+   ],
+   [
+    "Bisakah Space Works menjalankan acara dan hackathon gratis maupun berbayar?",
+    "Bisa. Acara bisa gratis atau berbayar, dengan tingkatan tiket, kursi, tambahan, tiket seri dan pemindahan tiket, persetujuan dan daftar tunggu, serta check-in dengan kode QR, daftar hadir luring, atau stasiun PIN. Hackathon menambahkan pendaftaran dengan tahap seleksi, tim, mentor, relawan, penjurian, finalis, pembayaran hadiah, dan penggantian biaya perjalanan. Setelahnya Space Works mengumpulkan masukan dan menerbitkan sertifikat kehadiran dan penghargaan yang bisa diverifikasi siapa saja."
+   ],
+   [
+    "Bisakah Space Works membuat kartu identitas, tanda pengenal, dan sertifikat?",
+    "Bisa. Card Studio, desainer kartu dengan kanvas bebas, membuat kartu identitas anggota dan staf, kartu identitas acara, tanda pengenal peran, tiket, dan sertifikat, lengkap dengan pratinjau, PDF, dan PNG yang sama persis untuk dicetak. Kartu anggota dan sertifikat memuat kode QR yang membuka halaman publik untuk cek keabsahan atau verifikasi, dan setelah ruang menambahkan kredensial Apple atau Google-nya, anggota bisa menyimpan kartunya di Apple Wallet atau Google Wallet. Kartu tidak dikenai biaya."
+   ],
+   [
+    "Bagaimana Space Works mengirim notifikasi?",
+    "Setiap orang punya kotak masuk di dalam aplikasi. Setiap ruang juga bisa mengirim email lewat server email sendiri, SMS lewat Twilio, WhatsApp lewat Twilio atau Meta, peringatan ke Telegram, Slack, Mattermost, dan Discord, notifikasi push ke aplikasi seluler yang terhubung, serta webhook bertanda tangan ke sistem lain. Setiap kanal punya sakelar sendiri, penerima dipilih berdasarkan peran, anggota tertentu, atau orang yang bersangkutan, setiap orang menyimpan preferensi notifikasinya sendiri, dan staf bisa menyunting templat email dan chat."
+   ],
+   [
+    "Bagaimana cara masuk ke Space Works?",
+    "Secara bawaan dengan nama pengguna dan kata sandi, ditambah passkey dan aplikasi autentikator untuk masuk dua langkah, yang wajib bagi siapa pun yang memiliki peran staf. Ruang dapat menambahkan Google, Apple, single sign-on OpenID Connect seperti Keycloak, Authentik, Azure AD, atau Okta, serta masuk lewat ponsel dengan kode SMS. Upaya masuk yang tidak biasa memicu peringatan berisi tautan yang mengeluarkan orang tersebut dari semua sesi di mana pun."
+   ],
+   [
+    "Apa alternatif yang bagus untuk Fabman, Nexudus, atau Skedda bagi makerspace?",
+    "Jika Anda menginginkan satu sistem self-hosted dan open source tanpa biaya lisensi, Space Works mencakup peminjaman, mesin, acara, pemesanan, dan keanggotaan sekaligus. Fabman unggul di perangkat keras akses mesin, Nexudus di coworking, dan Skedda di pemesanan ruangan, jadi pilihan yang tepat bergantung pada tugas mana yang paling penting; lihat spaceworkslabs.tech/compare untuk perbandingan bertanggal dan bersumber."
+   ],
+   [
+    "Bisakah satu instalasi menjalankan beberapa makerspace?",
+    "Bisa. Satu server Space Works menampung banyak makerspace, masing-masing benar-benar terpisah dengan anggota, inventaris, peran, pengaturan, dan jejak audit sendiri. Organisasi dapat menautkan beberapa ruang di bawah satu halaman publik."
+   ],
+   [
+    "Apakah Space Works terhubung ke perangkat keras?",
+    "Space Works memindai kode QR dengan kamera ponsel atau laptop apa pun, mencetak lembar label QR, kartu anggota, dan tanda pengenal, menjalankan stasiun kios dengan antrean luring, dan menyediakan Device Adapter API yang netral vendor untuk printer, printer label, penunjuk rak, dan kios. Saat ini Space Works Machines terhubung secara manual atau ke printer simulasi, sedangkan koneksi OctoPrint, Moonraker, Bambu Lab, dan PrusaLink segera hadir."
+   ],
+   [
+    "Apakah Space Works menerima pembayaran dan menerbitkan kuitansi?",
+    "Ya, dan setiap pembayaran mendapat kuitansi bernomor. Space Works menyimpan buku keuangan permanen untuk setiap tagihan bahkan tanpa penyedia pembayaran: staf melunasi pembayaran tunai, UPI, bank, atau cek di meja dengan kuitansi, dan pembayar menerimanya lewat email. Dengan pembayaran daring aktif, anggota membayar lewat akun Stripe atau Razorpay milik ruang itu sendiri dan mendapat kuitansi yang sama; Space Works tidak pernah memegang uangnya. Koreksi dicatat sebagai nota kredit, ruang yang memungut pajak menerbitkan faktur pajak, dan organisasi nirlaba terdaftar dapat menerbitkan kuitansi donasi bebas pajak seperti 80G India."
+   ],
+   [
+    "Apakah ada aplikasi seluler Space Works?",
+    "Aplikasi native Android dan iOS untuk anggota dan staf Space Works sedang dalam pengembangan. Aplikasi ini terhubung ke server Space Works Anda sendiri, memindai kode QR, dan mengambil foto serah terima, dan belum diterbitkan di toko aplikasi mana pun."
+   ],
+   [
+    "Di mana data saya disimpan?",
+    "Di server Anda sendiri. Space Works bersifat self-hosted, jadi database, foto, dan cadangan tetap berada di infrastruktur yang Anda kendalikan, dengan cadangan terenkripsi yang kuncinya Anda pegang."
+   ],
+   [
+    "Siapa yang membuat Space Works?",
+    "Space Works dibuat oleh seorang maker, Shaan Shoukath, dan dikembangkan secara terbuka oleh komunitas Space Works di GitHub (SpaceWorks-Labs). Space Works berjalan di TinkerHub Kochi dan TinkerHub Calicut untuk lebih dari 1.000 anggota."
+   ]
+  ]
+ },
+ "ui": {
+  "read_more": "Baca selengkapnya",
+  "pills": {
+   "shipped": "Sudah tersedia",
+   "released": "Dirilis",
+   "planned": "Segera hadir",
+   "in development": "Dalam pengembangan",
+   "early": "Akses awal"
+  }
+ }
+}

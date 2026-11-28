@@ -78,14 +78,14 @@ def faq(items):
 TONES = ["teal", "citron", "sky", "yellow", "orange"]
 
 
-def cards(rows, cls=""):
+def cards(rows, cls="", more="Read more"):
     """rows: dicts with href, title, text and optional tag (html), meta and tone (a brand colour accent)."""
     out = []
     for i, r in enumerate(rows):
         tone = r.get("tone") or TONES[i % len(TONES)]
         meta = f'<span class="card-meta">{e(r["meta"])}</span>' if r.get("meta") else ""
         out.append(f'<a class="card" data-tone="{tone}" href="{e(r["href"])}"><span class="card-top">{r.get("tag", "")}{meta}</span>'
-                   f'<h3>{e(r["title"])}</h3><p>{e(r["text"])}</p><span class="card-more">Read more{icon("arrow-right", 18)}</span></a>')
+                   f'<h3>{e(r["title"])}</h3><p>{e(r["text"])}</p><span class="card-more">{e(more)}{icon("arrow-right", 18)}</span></a>')
     return f'<div class="cards sw-stagger {cls}">' + "".join(out) + "</div>"
 
 

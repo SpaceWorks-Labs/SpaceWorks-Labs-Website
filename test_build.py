@@ -162,6 +162,32 @@ class SiteTest(unittest.TestCase):
         self.assertEqual(world.count("<tr>") - 1, len(COUNTRIES["countries"]))
         self.assertEqual(len({c["code"] for c in COUNTRIES["countries"]}), len(COUNTRIES["countries"]))
 
+    def test_every_language_page_is_the_home_page_in_order_and_fully_translated(self):
+        import re
+        from sitegen.content import LANGS
+        from sitegen.home_strings import english, shape, strings
+        from sitegen.pages_i18n import COUNTRIES, country_path
+        en = english()
+        def leaves(v):
+            if isinstance(v, dict):
+                for x in v.values(): yield from leaves(x)
+            elif isinstance(v, list):
+                for x in v: yield from leaves(x)
+            else:
+                yield v
+        def order(path):
+            main = self.html[path].split("<main", 1)[1].split("</main>", 1)[0]
+            return [s for s in re.findall(r'aria-labelledby="([a-z-]+)-title"', main) if s not in ("ledger", "local", "scene", "countries")]
+        home = order("")
+        for l in LANGS:
+            t = strings(l["code"])
+            self.assertEqual(shape(t), shape(en), l["code"])
+            for a, b in zip(leaves(en), leaves(t)):
+                self.assertEqual(set(re.findall(r"\{\w+\}", a)), set(re.findall(r"\{\w+\}", b)), f'{l["code"]}: {a}')
+            self.assertEqual(order(f'{l["code"]}/'), home, l["code"])
+        for p in COUNTRIES["pages"]:
+            self.assertEqual(order(country_path(p)), home, country_path(p))
+
     def test_every_product_area_module_hardware_and_doc_has_a_page(self):
         paths = {p.path for p in self.pages}
         expected = {"", "platform/", "apps/", "hardware/", "ecosystem/", "tinkerspace/", "docs/", "guides/", "design-system/", "about/", "platform/modules/"}
