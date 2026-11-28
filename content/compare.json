@@ -1,0 +1,725 @@
+{
+  "updated": "2026-11-28",
+  "hub": {
+    "title": "Makerspace software compared: Space Works and others",
+    "description": "Fair, source-linked comparisons of Space Works with Fabman, Nexudus, Skedda, myTurn, Lend Engine, Snipe-IT and Wild Apricot, from official sites.",
+    "h1": "Space Works compared with other makerspace software",
+    "definition": "The Space Works comparison hub is a set of source-linked pages that compare Space Works with Fabman, Nexudus, Skedda, myTurn, Lend Engine, Snipe-IT and Wild Apricot.",
+    "summary": "Space Works is free, open-source, self-hosted software that covers tool lending, machines, events, bookings, memberships and a shop in one install. Most of the products compared here are hosted subscriptions that go deeper on one job: Fabman on machine access hardware, Nexudus on coworking, Skedda on desk and room booking, myTurn and Lend Engine on lending libraries, Snipe-IT on IT assets and Wild Apricot on associations. Each page sets out what each product does, what it costs and who it suits, so you can pick the right fit for your space.",
+    "method": "Space Works wrote these comparisons, so read them with that in mind. On 28 November 2026 we read each product's official website, including its product, feature and pricing pages, and marked a feature unknown wherever the site did not make it clear. Prices and features change, so check each vendor's own pages before you decide.",
+    "matrix": {
+      "features": [
+        "Free and open source",
+        "Self-hosted",
+        "Tool lending with QR check-out",
+        "Photo evidence at handover",
+        "Machine and 3D print queue",
+        "Machine access hardware",
+        "Events and ticketing",
+        "Room and resource bookings",
+        "Memberships and renewals",
+        "Shop and point of sale",
+        "Multi-space on one install",
+        "Public REST API"
+      ],
+      "values": {
+        "Space Works": [
+          "yes | AGPL-3.0-or-later",
+          "yes",
+          "yes",
+          "yes | issue and return photos",
+          "yes | 3D printing included",
+          "partial | Device Adapter API, no hardware ships",
+          "yes",
+          "yes",
+          "yes",
+          "yes | desk sales and pickup orders",
+          "yes",
+          "yes | OpenAPI and signed webhooks"
+        ],
+        "Fabman": [
+          "no | paid plans, 30-day trial",
+          "no | no self-hosted option listed",
+          "unknown",
+          "unknown",
+          "partial | machine bookings and usage billing",
+          "yes | Fabman Bridge",
+          "unknown",
+          "yes",
+          "yes",
+          "unknown",
+          "yes | Plus plan",
+          "yes | JSON API, webhooks on Standard and Plus"
+        ],
+        "Nexudus": [
+          "no | paid subscription",
+          "no | no self-hosted option listed",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown | door access integrations",
+          "yes",
+          "yes",
+          "yes",
+          "partial | products, passes and add-ons",
+          "yes | multi-location",
+          "yes | API and webhooks"
+        ],
+        "Skedda": [
+          "no | paid plans",
+          "no | no self-hosted option listed",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "yes",
+          "partial | through AllBooked",
+          "unknown",
+          "unknown",
+          "partial | read-only beta API"
+        ],
+        "myTurn": [
+          "no | not described as open source",
+          "no | no self-hosted option listed",
+          "partial | barcode scanners",
+          "unknown",
+          "unknown",
+          "unknown | kiosk and locker integration",
+          "unknown",
+          "partial | item reservations",
+          "yes | memberships and subscriptions",
+          "unknown",
+          "yes | multiple locations",
+          "partial | API integrations mentioned"
+        ],
+        "Lend Engine": [
+          "partial | free plan, not described as open source",
+          "no | hosted service",
+          "partial | barcode labels and scanning",
+          "unknown",
+          "unknown",
+          "unknown | smart lockers and padlocks",
+          "yes | event bookings",
+          "partial | item reservations",
+          "yes",
+          "partial | consumables and services",
+          "partial | multiple sites per account",
+          "partial | REST API, limited writes"
+        ],
+        "Snipe-IT": [
+          "yes | AGPL",
+          "yes | hosted plans too",
+          "partial | IT asset check-out, QR labels",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "partial | multiple companies",
+          "yes | JSON REST API"
+        ],
+        "Wild Apricot": [
+          "no | paid plans, 60-day trial",
+          "no | cloud-based",
+          "unknown",
+          "unknown",
+          "unknown",
+          "unknown",
+          "yes",
+          "unknown",
+          "yes",
+          "partial | online store, on-site payments",
+          "partial | one account per chapter",
+          "yes | admin and member APIs"
+        ]
+      }
+    },
+    "faqs": [
+      {
+        "q": "What is the best makerspace management software?",
+        "a": "It depends on what your space runs. Space Works suits spaces that want lending, machines, events, bookings, memberships and a shop in one free, self-hosted install, while Fabman suits spaces that want hosted software with machine access hardware."
+      },
+      {
+        "q": "Is there free, open-source makerspace software?",
+        "a": "Yes. Space Works is free and open source under AGPL-3.0-or-later and you host it yourself. Snipe-IT is also open source under the AGPL, but it is built for IT asset management rather than running a makerspace."
+      },
+      {
+        "q": "Who wrote these comparisons?",
+        "a": "Space Works wrote them. We used only each competitor's official website as of 28 November 2026, linked every source and marked a feature unknown when the site did not make it clear."
+      },
+      {
+        "q": "Does Space Works sell machine access hardware like Fabman?",
+        "a": "No. Space Works offers a vendor-neutral Device Adapter API that adapters can use for door and machine access decisions, but it ships no hardware, firmware or vendor adapters. Fabman sells its own Fabman Bridge for machine access."
+      }
+    ]
+  },
+  "competitors": [
+    {
+      "slug": "fabman",
+      "name": "Fabman",
+      "url": "https://fabman.io/",
+      "category": "Hosted makerspace management with machine access hardware",
+      "summary": "Fabman is a hosted makerspace management service built by the team behind Happylab, that combines member management, bookings and billing with Fabman Bridge hardware to switch machines on and off. It is sold as a monthly subscription with a per-machine fee for connected equipment.",
+      "pricing": "Basic €49, Standard €99 and Plus €199 a month on annual billing (€59, €119 and €239 billed monthly; $54, $109 and $219 annual in USD). Basic includes 100 members; Standard and Plus are unlimited. Basic equipment is free; each integrated equipment costs €14, €12 or €10 a month by plan. A transaction fee of 2.0%, 1.0% or 0.5% applies on top of Stripe's fees. 30-day free trial. The Fabman Bridge FB-V2 costs €249 in the Fabman shop.",
+      "pricing_source": "https://fabman.io/pricing",
+      "open_source": false,
+      "self_hosted": false,
+      "strengths": [
+        "Fabman Bridges switch a machine's power so only permitted members can start it with a phone or NFC keycard, and Fabman says setup takes under five minutes.",
+        "Bridges can prompt users to swipe again while a machine is busy and switch it off if nobody responds, which helps stop dangerous equipment running unattended.",
+        "Usage can be billed automatically by the minute, with credits, prepaid top-ups and invoices sent as PDFs.",
+        "Door control through a wired Fabman Bridge or a Nuki smart lock, with lock state and battery level shown in Fabman.",
+        "An open JSON API on every plan, webhooks on Standard and Plus, and calendar sync with Google Calendar, Outlook and Apple Calendar."
+      ],
+      "differences": [
+        "Fabman is a hosted subscription; Space Works is free, open source under AGPL-3.0-or-later and runs on your own server.",
+        "Fabman sells and supports its own machine access hardware; Space Works ships a Device Adapter API but no access hardware.",
+        "Space Works includes QR tool lending with a required photo at issue and return; Fabman's site does not describe tool lending.",
+        "Space Works includes events with ticketing, hackathons and a shop with a point of sale; Fabman's site does not describe these.",
+        "Fabman takes online payments through Stripe with its own transaction fee; Space Works charges no fee and supports Stripe, Razorpay or settlement at the desk."
+      ],
+      "best_for": "Makerspaces, fab labs and university workshops that want hosted software and ready-made hardware to control who can switch machines and doors on, and are happy to pay a monthly fee per connected machine.",
+      "sources": [
+        "https://fabman.io/",
+        "https://fabman.io/product",
+        "https://fabman.io/pricing",
+        "https://shop.fabman.io/",
+        "https://help.fabman.io/article/21-bridge-hardware-settings"
+      ],
+      "page": {
+        "title": "Fabman alternative: Space Works vs Fabman",
+        "description": "Space Works vs Fabman: compare features, machine access hardware, pricing and hosting to choose the right makerspace management software for your space.",
+        "h1": "Space Works vs Fabman: which suits your makerspace?",
+        "definition": "Fabman is a hosted makerspace management service with its own machine access hardware, while Space Works is free, open-source, self-hosted software that covers lending, machines, events, bookings, memberships and a shop in one install.",
+        "sections": [
+          {
+            "heading": "What do Fabman and Space Works each do?",
+            "body": "Fabman describes itself as an operating system for makerspaces, fab labs, coworking spaces and university workshops, focused on machines, members, bookings and billing. It was started by the team behind the Happylab makerspace to run their own space. Space Works is open-source software for makerspaces, fab labs, hackerspaces and tool libraries that you install on your own server. It covers inventory and QR tool lending, machines and 3D print queues, events, bookings, memberships, a shop and payments, and you switch on only the areas you use."
+          },
+          {
+            "heading": "How do the features compare side by side?",
+            "body": "Both products handle members, plans, machine permissions, room and machine bookings, billing and a public API. Fabman adds training courses, credits, prepaid balances, usage charts and file attachments such as machine manuals and signed waivers. Space Works adds QR tool lending with an issue photo and a return photo at every handover, a machine service queue for 3D printing and other jobs, events with ticketing and offline check-in, and a shop with desk sales and pickup orders. Fabman's site does not describe tool lending, event ticketing or a shop, so check with Fabman if you need them."
+          },
+          {
+            "heading": "How do pricing and hosting differ?",
+            "body": "Fabman is a hosted service with plans from €49 a month on annual billing, plus €10 to €14 a month for each integrated machine and a transaction fee of 0.5% to 2.0% on Stripe payments. The Basic plan is limited to 100 members, and multiple locations need the Plus plan at €199 a month. Space Works has no licence fee and no fee on payments, because it is open source under AGPL-3.0-or-later. You pay for your own server instead, and you are responsible for running it, with a one-line installer and encrypted backups to help."
+          },
+          {
+            "heading": "Which one handles machine access hardware?",
+            "body": "This is where Fabman is strongest. A Fabman Bridge sits between a machine and the power socket, lets permitted members switch it on with a phone or NFC keycard, logs usage and can shut the machine off if the user stops responding. The Bridge FB-V2 costs €249, and Fabman says a qualified electrician must do any wiring inside the enclosure. Space Works ships no access hardware: it offers a signed, vendor-neutral Device Adapter API that your own adapters can use for door and machine access decisions, and its 3D printer connections for OctoPrint, Moonraker, Bambu Lab and PrusaLink are still coming soon."
+          },
+          {
+            "heading": "Who should choose Fabman and who should choose Space Works?",
+            "body": "Choose Fabman if switching machines and doors on for trained members is your main need and you want hardware and software from one supplier, with hosting handled for you. Choose Space Works if you lend tools and kits, run events or hackathons, sell consumables, or host several spaces, and want one free install that you control. Space Works also suits spaces that need to settle payments offline or use Razorpay. Some spaces may use both, with Fabman on the machines and Space Works for lending and events, connected through their APIs."
+          },
+          {
+            "heading": "How do you switch from Fabman to Space Works?",
+            "body": "Fabman lets you export any list as CSV and exposes its data through its JSON API, so you can take members and equipment records with you. Space Works supports member imports, and its bulk import wizard loads inventory from CSV, TSV or Excel, with column matching and a review step before anything is saved. There is no one-click importer from Fabman, so plan the field mapping first. If you rely on Fabman Bridges, keep them running until you have a replacement for machine access."
+          }
+        ],
+        "verdict": "Fabman is the stronger choice when ready-made machine access hardware is the priority and a monthly fee per machine is acceptable. Space Works is the stronger choice when you want lending with photo evidence, events, bookings, memberships and a shop in one free, self-hosted install. Both have public APIs, so they can work side by side.",
+        "faqs": [
+          {
+            "q": "Is Space Works a free alternative to Fabman?",
+            "a": "Yes. Space Works is free and open source under AGPL-3.0-or-later and you host it yourself, while Fabman plans start at €49 a month on annual billing. Space Works does not include machine access hardware like the Fabman Bridge."
+          },
+          {
+            "q": "Can Space Works control machine power like a Fabman Bridge?",
+            "a": "Not out of the box. Space Works provides a Device Adapter API that adapters can use for machine and door access decisions, but it ships no hardware or firmware, so you would need to build or source the adapter."
+          },
+          {
+            "q": "Does Fabman support multiple makerspaces?",
+            "a": "Yes. Fabman lists multiple locations on its Plus plan. Space Works runs many makerspaces on one server at no extra cost, each kept separate with its own members, inventory, roles and audit log."
+          },
+          {
+            "q": "Can I use Fabman and Space Works together?",
+            "a": "Yes, in principle. Fabman has an open JSON API and webhooks, and Space Works has a documented REST API with signed webhooks, so a space could keep Fabman for machine access and use Space Works for lending and events."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "nexudus",
+      "name": "Nexudus",
+      "url": "https://nexudus.com/",
+      "category": "Hosted coworking and flexible workspace management platform",
+      "summary": "Nexudus is a hosted platform for coworking spaces and flexible workspaces that runs members, desk and room bookings, billing, access control, events and a white-label members' app. It says it has powered more than 3,000 locations in over 90 countries since 2012.",
+      "pricing": "Coworking professional from $150, €150 or £125 a month per location, rising with the number of active users per location; contact sales above 500 active users. The members' app (Passport) is included; the white-label version costs an extra $/£/€150 a month for up to 5 locations. Paid training packages are optional.",
+      "pricing_source": "https://nexudus.com/coworking-pricing/",
+      "open_source": false,
+      "self_hosted": false,
+      "strengths": [
+        "A mature coworking platform with CRM, plans, credits, floor plans, invoicing, direct debit and accounting ledgers in every plan.",
+        "Over 60 native integrations, including Stripe, GoCardless and PayPal, and access control providers such as Salto KS, Brivo and Kisi.",
+        "Check-in by Wi-Fi, RFID cards, mobile access or QR codes, with access tied to bookings, plans and opening hours.",
+        "An API-first design with OAuth, role-based access and webhooks for custom front ends and integrations.",
+        "A members' app that can be white-labelled, plus visitor management, room panels and delivery management apps."
+      ],
+      "differences": [
+        "Nexudus is a hosted subscription priced per location; Space Works is free, open source under AGPL-3.0-or-later and self-hosted.",
+        "Nexudus is built for coworking and flexible offices; Space Works is built for makerspaces, with machines, 3D print queues and tool lending.",
+        "Space Works requires a QR scan and a photo at every equipment issue and return; Nexudus's site describes asset assignment but not a lending workflow with photo evidence.",
+        "Nexudus connects to commercial access control systems; Space Works offers a Device Adapter API and ships no access hardware.",
+        "Nexudus includes CRM, virtual office and AI agent features that Space Works does not offer."
+      ],
+      "best_for": "Coworking operators and flexible workspace networks that sell desks, offices and meeting rooms, need commercial access control integrations and a branded members' app, and prefer a hosted service.",
+      "sources": [
+        "https://nexudus.com/",
+        "https://nexudus.com/coworking-pricing/",
+        "https://nexudus.com/inventory-management/",
+        "https://nexudus.com/event-management/",
+        "https://nexudus.com/api-first-coworking-platform/",
+        "https://nexudus.com/automated-check-in-access-control/"
+      ],
+      "page": {
+        "title": "Nexudus alternative: Space Works vs Nexudus",
+        "description": "Space Works vs Nexudus: how a coworking platform and open-source makerspace software compare on bookings, members, events, pricing and hosting.",
+        "h1": "Space Works vs Nexudus for shared workspaces",
+        "definition": "Nexudus is a hosted coworking management platform for desks, rooms, members and billing, while Space Works is free, open-source, self-hosted software built for makerspaces, with tool lending, machines, events, bookings, memberships and a shop.",
+        "sections": [
+          {
+            "heading": "What do Nexudus and Space Works each do?",
+            "body": "Nexudus runs coworking spaces and flexible workspaces: members and plans, desk and meeting room bookings, automated billing, check-in and access control, events and a members' app. It was founded in 2012 and says it powers more than 3,000 locations in over 90 countries. Space Works is open-source software for makerspaces, fab labs, hackerspaces and tool libraries that you host yourself. It covers tool lending, machines and 3D printing, events, bookings, memberships, a shop and payments in one install."
+          },
+          {
+            "heading": "How do the features compare side by side?",
+            "body": "Both products handle memberships and renewals, room and resource bookings, events with tickets and QR check-in, payments and multiple locations. Nexudus goes further on coworking needs, with CRM and opportunities, floor plans, credits, dynamic pricing, visitor management, delivery management and AI agents. Space Works goes further on makerspace needs, with QR tool lending that needs a photo at issue and return, a machine registry with access grants, a service queue for 3D printing and other jobs, consumables and maintenance. Nexudus can track and assign assets and sell products, passes and add-ons, but its site does not describe a tool lending workflow."
+          },
+          {
+            "heading": "How do pricing and hosting differ?",
+            "body": "Nexudus starts at $150, €150 or £125 a month for each location and rises with the number of active users. A white-label members' app costs an extra 150 a month in your currency for up to five locations. Space Works has no licence fee and no per-location or per-user fee, because it is open source under AGPL-3.0-or-later. In return you run your own server, though a one-line installer, verified updates and encrypted backups help."
+          },
+          {
+            "heading": "Which one handles access and hardware?",
+            "body": "Nexudus integrates with commercial access control providers such as Salto KS, Brivo, Kisi and Avigilon, and supports check-in by Wi-Fi, RFID, mobile access or QR code, with self-service kiosks through its NexIO app. That is a real advantage if you already use one of those systems. Space Works ships no access hardware. It offers kiosk stations with an encrypted offline queue, paired display screens and a signed Device Adapter API that your own adapters can use for door and machine access decisions."
+          },
+          {
+            "heading": "Who should choose Nexudus and who should choose Space Works?",
+            "body": "Choose Nexudus if you run a coworking business that sells desks, private offices and meeting rooms, needs a branded app and wants a vendor to host and support it. Choose Space Works if your space is built around tools and machines: lending equipment, running print queues, training people on machines, hosting workshops and hackathons, and selling consumables. Space Works also suits community spaces with tight budgets, because there is no subscription."
+          },
+          {
+            "heading": "How do you switch from Nexudus to Space Works?",
+            "body": "Nexudus offers an API covering customers, bookings, billing and resources, and its reports can be exported, so you can pull your data out before you move. Space Works supports member imports, and its bulk import wizard loads inventory from CSV, TSV or Excel with column matching and a review step. There is no direct Nexudus importer, so map your plans, resources and members to Space Works before you start, and run both systems side by side during the move."
+          }
+        ],
+        "verdict": "Nexudus is the more complete choice for a commercial coworking business that needs CRM, access control integrations and a branded app. Space Works fits makerspaces better, because it is built around lending, machines and workshops and costs nothing to license. If you run both a coworking floor and a workshop, compare the two against the jobs you do most.",
+        "faqs": [
+          {
+            "q": "Is Space Works a free alternative to Nexudus?",
+            "a": "Yes, for makerspaces. Space Works is free and open source under AGPL-3.0-or-later and self-hosted, while Nexudus starts at $150 a month per location. Space Works is built for workshops rather than coworking, so it lacks Nexudus features such as CRM and virtual offices."
+          },
+          {
+            "q": "Can Nexudus run a makerspace?",
+            "a": "Nexudus can handle a makerspace's members, room bookings, billing and events, and it can track and assign assets. Its site does not describe machine job queues or tool lending with photo evidence, which Space Works includes."
+          },
+          {
+            "q": "Does Space Works support multiple locations like Nexudus?",
+            "a": "Yes. One Space Works server hosts many makerspaces, each fully separate with its own members, inventory, roles, settings and audit trail, at no extra cost per location."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "skedda",
+      "name": "Skedda",
+      "url": "https://www.skedda.com/",
+      "category": "Hosted desk, room and space booking software",
+      "summary": "Skedda is hosted space booking and workplace management software for desks, meeting rooms, labs, parking and other spaces, with interactive floor plans, booking rules and usage insights. Its sister product AllBooked covers sports, studios, coworking and community booking with payments and memberships.",
+      "pricing": "Billed annually and priced per space. United States and Canada: Plus from $249 a month (35 spaces included), Premier from $349 a month (45 spaces), Enterprise on request. EMEA and APAC: Starter from $99 a month (15 spaces), Plus from $149 (20 spaces), Premier from $199 (25 spaces). Extra administrators are a $99 a month add-on. AllBooked pricing is on request.",
+      "pricing_source": "https://www.skedda.com/pricing",
+      "open_source": false,
+      "self_hosted": false,
+      "strengths": [
+        "Interactive, bookable floor plans and maps for desks, rooms and other spaces.",
+        "A detailed rules engine with quotas, booking windows, buffers, approvals and check-in that releases unused bookings.",
+        "Two-way calendar sync with Microsoft 365 and Google Workspace, plus Microsoft Teams, Outlook and Slack apps.",
+        "SAML single sign-on, SCIM provisioning, SOC 2 Type 2 certification and GDPR data processing agreements.",
+        "Native iOS and Android apps, tablet displays and utilisation reports."
+      ],
+      "differences": [
+        "Skedda is a hosted subscription priced per space; Space Works is free, open source under AGPL-3.0-or-later and self-hosted.",
+        "Skedda focuses on booking spaces; Space Works also covers tool lending, machines and 3D print queues, events, memberships and a shop.",
+        "Skedda's API is a read-only beta with webhooks; Space Works has a documented REST API with an OpenAPI schema and signed webhooks.",
+        "Skedda has native apps in the app stores; the Space Works mobile apps are in development and not yet in any store.",
+        "Payments and memberships sit in AllBooked, a separate Skedda product; Space Works records charges itself and takes online payments through Stripe or Razorpay."
+      ],
+      "best_for": "Offices, universities and labs that mainly need to book desks, rooms and equipment slots fairly, with floor plans, calendar sync and single sign-on, and want a hosted service.",
+      "sources": [
+        "https://www.skedda.com/",
+        "https://www.skedda.com/pricing",
+        "https://www.skedda.com/solutions/lab-booking-system",
+        "https://api.skedda.com/api/v1/docs/"
+      ],
+      "page": {
+        "title": "Skedda alternative: Space Works vs Skedda",
+        "description": "Space Works vs Skedda: compare a dedicated space booking tool with open-source makerspace software on bookings, rules, pricing, hosting and more.",
+        "h1": "Space Works vs Skedda for room and resource booking",
+        "definition": "Skedda is hosted booking software for desks, rooms and other spaces with floor plans and booking rules, while Space Works is free, open-source, self-hosted makerspace software in which bookings are one area alongside lending, machines, events and memberships.",
+        "sections": [
+          {
+            "heading": "What do Skedda and Space Works each do?",
+            "body": "Skedda is space management software: people book desks, meeting rooms, labs, parking and other spaces, and rules keep that booking fair. Skedda says it serves 8,000 customers in 28 countries, and it offers a separate product, AllBooked, for sports, studios, coworking and community booking. Space Works is open-source software for running a makerspace that you host yourself. Bookings are one of its areas, next to tool lending, machines and 3D printing, events, memberships, a shop and payments."
+          },
+          {
+            "heading": "How do the features compare side by side?",
+            "body": "For booking alone, Skedda offers more depth: interactive floor plans, quotas, booking windows, buffers, approvals, check-in rules, occupancy tracking and two-way sync with Microsoft 365 and Google Workspace. Space Works bookings cover resources with hours, rules, prices, cut-offs and optional approval, recurring slots, passes, calendar feeds and check-in with a QR code. Beyond booking, Space Works adds QR tool lending with photo evidence, machine access grants and a service queue for 3D printing, events with ticketing, membership plans and renewals, and a shop. Skedda's site does not describe those."
+          },
+          {
+            "heading": "How do pricing and hosting differ?",
+            "body": "Skedda is billed annually and priced per space. In the United States and Canada, plans start at $249 a month for 35 spaces; in EMEA and APAC they start at $99 a month for 15 spaces, and extra administrators cost $99 a month. Space Works has no licence fee and no per-space fee, because it is open source under AGPL-3.0-or-later. You host it on your own server, which means you handle updates and backups, with tools in Space Works to help."
+          },
+          {
+            "heading": "Which one handles hardware and integrations?",
+            "body": "Skedda offers tablet displays with live booking status, native iOS and Android apps, SAML single sign-on, SCIM provisioning and a read-only beta API with webhooks. Space Works runs paired display screens, kiosk stations, a documented REST API with signed webhooks and a Device Adapter API for your own devices. The Space Works Android and iOS apps are still in development and not in any store, so Skedda is ahead on mobile today. Neither product ships machine access hardware."
+          },
+          {
+            "heading": "Who should choose Skedda and who should choose Space Works?",
+            "body": "Choose Skedda if booking is the job: an office, university or lab that needs fair, rule-based booking of many desks or rooms, with calendar sync and single sign-on, run as a hosted service. Choose Space Works if bookings are one part of running a workshop, and you also lend tools, run machines, host events and keep members. Space Works also suits spaces that want to avoid per-space fees as they grow."
+          },
+          {
+            "heading": "How do you switch from Skedda to Space Works?",
+            "body": "Skedda's API gives read-only access to a venue's assets, booking occurrences and users, so you can pull your current spaces and people out with an API key. In Space Works, you set up your bookable resources with their hours, rules and prices, and import members. There is no direct Skedda importer, so plan to recreate resources and rules by hand and run both tools side by side until future bookings have moved."
+          }
+        ],
+        "verdict": "Skedda is the stronger pure booking tool, with floor plans, a detailed rules engine and enterprise sign-in. Space Works is the better fit when booking is one of many jobs in a makerspace and you want it in the same free, self-hosted install as lending, machines, events and memberships.",
+        "faqs": [
+          {
+            "q": "Is Space Works a free alternative to Skedda?",
+            "a": "Yes, if your bookings are part of running a makerspace. Space Works is free, open source and self-hosted, while Skedda is priced per space from $99 a month in EMEA and APAC. Skedda offers deeper booking features such as interactive floor plans."
+          },
+          {
+            "q": "Can Skedda book machines in a makerspace?",
+            "a": "Skedda can book labs, rooms and equipment slots with rules for who may book them. Its site does not describe machine job queues or tool lending, which Space Works includes."
+          },
+          {
+            "q": "Does Space Works have a mobile app like Skedda?",
+            "a": "Not yet in the stores. The Space Works Android and iOS apps are in development, and the web interface works on phones today. Skedda offers native iOS and Android apps."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "myturn",
+      "name": "myTurn",
+      "url": "https://myturn.com/",
+      "category": "Hosted lending library, rental and asset tracking platform",
+      "summary": "myTurn is a hosted platform for libraries of things, tool libraries, education lending, rentals and product subscriptions, with item tracking, memberships, reservations, reminders and kiosk and locker integration. Its pricing is not published on its website.",
+      "pricing": "Pricing not published",
+      "pricing_source": "https://myturn.com/",
+      "open_source": false,
+      "self_hosted": false,
+      "strengths": [
+        "Built specifically for lending: libraries of things, tool libraries, education and assistive technology lending.",
+        "Fast check-in and check-out with USB or Bluetooth barcode scanners.",
+        "Self-service kiosk mode and integration with electronic locks and lockers for 24-hour access.",
+        "Memberships, subscriptions and rental fees, with card holds before checkout and online payments.",
+        "Inventory across one or hundreds of locations, with maintenance tracking, reminders, translations and data export."
+      ],
+      "differences": [
+        "myTurn is a hosted service with unpublished pricing; Space Works is free, open source under AGPL-3.0-or-later and self-hosted.",
+        "Space Works requires an issue photo and a return photo at every handover; myTurn's site does not describe photo evidence.",
+        "myTurn uses barcode scanners; Space Works uses QR labels scanned with any phone or laptop camera.",
+        "Space Works also runs machines and 3D print queues, events, room bookings and a shop; myTurn's site focuses on lending and rentals.",
+        "myTurn offers locker integration today; Space Works ships no locker hardware."
+      ],
+      "best_for": "Libraries of things, tool libraries, schools and businesses whose main job is lending or renting items across one or many locations, and who want a hosted service with kiosk and locker options.",
+      "sources": [
+        "https://myturn.com/",
+        "https://myturn.com/how-it-works/",
+        "https://myturn.com/library-of-things/",
+        "https://myturn.com/lending-libraries/"
+      ],
+      "page": {
+        "title": "myTurn alternative: Space Works vs myTurn",
+        "description": "Space Works vs myTurn: compare two lending platforms on check-out, photo evidence, memberships, hosting and pricing for tool libraries and makerspaces.",
+        "h1": "Space Works vs myTurn for tool lending",
+        "definition": "myTurn is a hosted lending, rental and asset tracking platform for libraries of things, while Space Works is free, open-source, self-hosted makerspace software that adds photo evidence to every loan and also runs machines, events, bookings and a shop.",
+        "sections": [
+          {
+            "heading": "What do myTurn and Space Works each do?",
+            "body": "myTurn is a platform for lending and renting physical items: libraries of things, tool libraries, education and assistive technology lending, and businesses offering products by subscription. It tracks who has each item, takes reservations, sends reminders and handles memberships and payments. Space Works is open-source software for makerspaces, fab labs, hackerspaces and tool libraries that you host yourself. Lending is its core, and it also covers machines and 3D printing, events, bookings, memberships and a shop."
+          },
+          {
+            "heading": "How do the features compare side by side?",
+            "body": "Both products offer an item catalogue, check-out and check-in, reservations, due and overdue reminders, memberships, fees, maintenance tracking and multiple locations. myTurn uses USB or Bluetooth barcode scanners, supports card holds before checkout and offers kiosk mode with electronic lockers. Space Works uses QR labels you print on any printer and scan with a phone or laptop camera, and it requires an issue photo and a return photo with a remark, kept as immutable evidence with an append-only audit log. Space Works adds a machine service queue, events with ticketing, room bookings and a shop, which myTurn's site does not describe."
+          },
+          {
+            "heading": "How do pricing and hosting differ?",
+            "body": "myTurn does not publish its prices on its website, so you need to contact the company for a quote. It is run as a hosted service that you sign in to on myTurn's own domain. Space Works has no licence fee and no fee on payments, because it is open source under AGPL-3.0-or-later. You host it on your own server, so your data stays on infrastructure you control, and you take on running it."
+          },
+          {
+            "heading": "Which one handles hardware?",
+            "body": "myTurn is ahead on self-service hardware, with kiosk mode and integration with electronic locks and lockers for out-of-hours pickup and return. Space Works runs PIN-opened kiosk stations with an encrypted offline queue on screens you supply, and prints QR label sheets and member cards on ordinary printers. It ships no locker or lock hardware; its Device Adapter API lets your own adapters connect devices such as shelf pointers and kiosks."
+          },
+          {
+            "heading": "Who should choose myTurn and who should choose Space Works?",
+            "body": "Choose myTurn if lending or renting is your whole operation, you want lockers for 24-hour access and you prefer a vendor to host the system. Choose Space Works if you lend tools as part of a wider makerspace, need photo evidence to settle damage questions, or also run machines, events and a shop. Space Works also suits groups that want no subscription and full control of their data."
+          },
+          {
+            "heading": "How do you switch from myTurn to Space Works?",
+            "body": "myTurn says you can export your data at any time, which gives you a starting point. The Space Works bulk import wizard loads inventory from CSV, TSV or Excel, matches columns, shows every change for review and imports only valid rows, and it can link existing QR labels through a qr_code column. Barcodes from myTurn will not carry over as Space Works QR codes, so plan to print new labels, and import members separately."
+          }
+        ],
+        "verdict": "myTurn is a focused, mature choice for pure lending and rental operations, especially with lockers. Space Works suits makerspaces and tool libraries that want photo evidence at every handover and lending in the same free, self-hosted install as machines, events and memberships.",
+        "faqs": [
+          {
+            "q": "Is Space Works a free alternative to myTurn?",
+            "a": "Yes. Space Works is free and open source under AGPL-3.0-or-later and you host it yourself. myTurn does not publish its pricing, so contact the company for a quote."
+          },
+          {
+            "q": "Does myTurn take photos at check-out?",
+            "a": "myTurn's website does not describe photo evidence at handover. Space Works requires an issue photo for reviewed loans and a return photo with a remark, and keeps them as immutable evidence."
+          },
+          {
+            "q": "Can Space Works use my existing barcode scanner?",
+            "a": "Space Works accepts typed input from USB scanners as well as camera scanning, but it works with its own QR labels. Plan to print new Space Works labels when you move from barcodes."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "lend-engine",
+      "name": "Lend Engine",
+      "url": "https://www.lend-engine.com/",
+      "category": "Hosted software for lending libraries",
+      "summary": "Lend Engine is a hosted platform for organisations that lend items to members, such as tool, toy and sports libraries, repair cafés and libraries of things. It covers items, members, loans, reservations, payments, events and maintenance, and offers smart lockers and off-grid padlocks.",
+      "pricing": "Free plan for up to 100 items and 100 contacts. Starter $12.50 (£10) a month for up to 500 items, Plus $25 (£20) a month for up to 2,000 items, Business $50 (£40) a month for up to 10,000 items. 30-day free trial of the Plus plan. API access is on Plus and Business.",
+      "pricing_source": "https://www.lend-engine.com/pricing",
+      "open_source": false,
+      "self_hosted": false,
+      "strengths": [
+        "Built for lending libraries, with self-serve or staff-only loans, reservations, waiting lists and automated reminders.",
+        "A free plan and low monthly prices, with Lend Engine saying all subscription profit goes to reducing climate change.",
+        "Smart self-serve lockers and battery-powered, off-grid smart padlocks with one-time codes for each loan.",
+        "Kits, consumables and services alongside loan items, with deposits and late fees.",
+        "Event and workshop bookings on the member site, with card payments for paid events."
+      ],
+      "differences": [
+        "Lend Engine is a hosted service; Space Works is free, open source under AGPL-3.0-or-later and runs on your own server.",
+        "Space Works requires a QR scan and photos at issue and return; Lend Engine uses barcode labels and scanning on Plus and Business.",
+        "Space Works also runs machines and 3D print queues, room bookings, memberships with member cards and a shop with a point of sale.",
+        "Lend Engine sells locker and padlock hardware; Space Works ships no lock hardware.",
+        "Lend Engine plans cap items and contacts; Space Works sets no limits by default."
+      ],
+      "best_for": "Tool, toy and sports libraries, repair cafés and libraries of things that want affordable hosted lending software, with lockers or padlocks for unstaffed pickup.",
+      "sources": [
+        "https://www.lend-engine.com/",
+        "https://www.lend-engine.com/pricing",
+        "https://www.lend-engine.com/software-for-tool-libraries",
+        "https://www.lend-engine.com/features/api",
+        "https://www.lend-engine.com/features/automatic-self-serve-lockers",
+        "https://www.lend-engine.com/features/smart-padlocks",
+        "https://www.lend-engine.com/features/event-management-software"
+      ],
+      "page": {
+        "title": "Lend Engine alternative: Space Works vs Lend Engine",
+        "description": "Space Works vs Lend Engine: compare lending, photo evidence, lockers, events, pricing and hosting for tool libraries, libraries of things and makerspaces.",
+        "h1": "Space Works vs Lend Engine for lending libraries",
+        "definition": "Lend Engine is hosted software for lending libraries with a free plan, lockers and smart padlocks, while Space Works is free, open-source, self-hosted makerspace software that records photo evidence at every loan and also runs machines, events, bookings and a shop.",
+        "sections": [
+          {
+            "heading": "What do Lend Engine and Space Works each do?",
+            "body": "Lend Engine is an online platform for any organisation that lends items to members, from tool and toy libraries to sports kit, camera gear and repair cafés. It manages items, members, memberships, loans, reservations, payments, events and maintenance. Space Works is open-source software for makerspaces, fab labs, hackerspaces and tool libraries that you install on your own server. Lending with QR check-out is its core, alongside machines and 3D printing, events, bookings, memberships and a shop."
+          },
+          {
+            "heading": "How do the features compare side by side?",
+            "body": "Both products offer an online catalogue, self-serve or staff loans, reservations, reminders, memberships, deposits, late fees, kits, consumables, events and multiple sites. Lend Engine adds waiting lists, carbon impact reporting, Mailchimp integration and child records for toy libraries, with some features only on higher plans. Space Works requires a QR scan and an issue photo for reviewed loans, and a return photo with a remark, kept as immutable evidence. It also adds a machine service queue for 3D printing, room and resource bookings, member cards and a shop with a point of sale."
+          },
+          {
+            "heading": "How do pricing and hosting differ?",
+            "body": "Lend Engine has a free plan for up to 100 items and 100 contacts, then Starter at $12.50, Plus at $25 and Business at $50 a month, with limits of 500, 2,000 and 10,000 items. API access and automated loan reminders need higher plans. Space Works has no licence fee and no item or member limits by default, because it is open source under AGPL-3.0-or-later. The trade-off is that you run your own server, while Lend Engine hosts everything for you, including on a subdomain or your own domain."
+          },
+          {
+            "heading": "Which one handles hardware?",
+            "body": "Lend Engine is ahead on unstaffed pickup. It integrates self-serve lockers that receive PIN codes from Lend Engine and offers battery-powered, weatherproof smart padlocks that give each borrower a one-time code valid only for their loan. Space Works ships no locker or padlock hardware. It prints QR label sheets on any printer, scans with phone or laptop cameras, runs PIN-opened kiosk stations with an encrypted offline queue, and offers a Device Adapter API for your own devices."
+          },
+          {
+            "heading": "Who should choose Lend Engine and who should choose Space Works?",
+            "body": "Choose Lend Engine if you run a lending library on a small budget, want hosting handled for you and value lockers or padlocks for out-of-hours lending. Choose Space Works if you need photo evidence to settle damage and loss questions, or if lending sits inside a wider makerspace with machines, events, bookings and a shop. Space Works also suits groups with many items or members who do not want plan limits."
+          },
+          {
+            "heading": "How do you switch from Lend Engine to Space Works?",
+            "body": "Lend Engine says all data can be exported, and its REST API on Plus and Business lets you retrieve your records. The Space Works bulk import wizard reads CSV, TSV and Excel, matches columns, previews every change and imports only valid rows, without deleting existing inventory. Lend Engine barcodes will not become Space Works QR codes, so plan to print new labels, and import members separately."
+          }
+        ],
+        "verdict": "Lend Engine is an affordable, well-focused choice for lending libraries, especially with lockers or padlocks. Space Works fits better when you want photo evidence at every handover and need lending in the same free, self-hosted install as machines, events, bookings and memberships.",
+        "faqs": [
+          {
+            "q": "Is Lend Engine free?",
+            "a": "Lend Engine has a free plan for up to 100 items and 100 contacts, and paid plans from $12.50 a month. Space Works is free with no item limits, because it is open source and you host it yourself."
+          },
+          {
+            "q": "Does Space Works support smart lockers like Lend Engine?",
+            "a": "No. Space Works ships no locker or padlock hardware. It offers kiosk stations and a Device Adapter API that your own adapters can use for devices."
+          },
+          {
+            "q": "Which is better for a tool library, Space Works or Lend Engine?",
+            "a": "Lend Engine suits a tool library that wants simple hosted lending with lockers. Space Works suits a tool library that wants photo evidence at issue and return, or that also runs machines, events or a shop."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "snipe-it",
+      "name": "Snipe-IT",
+      "url": "https://snipeitapp.com/",
+      "category": "Open-source IT asset management software",
+      "summary": "Snipe-IT is free, open-source IT asset management software from Grokability, licensed under the AGPL, that tracks hardware, licences, accessories, consumables and components with check-out, check-in and audits. You can host it yourself for free or pay for a hosted plan.",
+      "pricing": "Self-hosted: free. Hosted, in USD: Basic $39.99 a month or $399.99 a year; Small Business $99.99 a month or $999.99 a year; Dedicated (small) $249.99 a month or $2,499.99 a year. Medium and large dedicated servers cost $5,000 and $7,500 a year.",
+      "pricing_source": "https://snipeitapp.com/pricing",
+      "open_source": true,
+      "self_hosted": true,
+      "strengths": [
+        "Free and open source under the AGPL, with a public GitHub repository and new releases every few weeks.",
+        "Self-host on any Linux, Windows or Mac web server, or pay Grokability to host and maintain it.",
+        "A documented JSON REST API and 20 MDM and RMM sync adapters, and growing, including Jamf.",
+        "QR code labels, barcode scanner support, kits, audits and optional digital signatures when users accept items.",
+        "LDAP and Active Directory sync, SCIM provisioning, two-factor sign-in and more than 55 languages."
+      ],
+      "differences": [
+        "Snipe-IT is built for IT asset management; Space Works is built for makerspaces, with lending, machines, events, bookings, memberships and a shop.",
+        "Space Works requires an issue photo and a return photo at handover; Snipe-IT's site describes digital signatures but not handover photos.",
+        "Space Works includes a public catalogue and borrow requests for members; Snipe-IT lets users request assets marked as requestable.",
+        "Snipe-IT runs on Linux, Windows or Mac web servers; Space Works runs on a 64-bit Linux server with Docker Compose.",
+        "Snipe-IT offers paid hosting from Grokability; Space Works is self-hosted only."
+      ],
+      "best_for": "IT teams, schools and companies tracking laptops, devices, software licences and accessories, who want open-source software with strong directory and MDM integrations.",
+      "sources": [
+        "https://snipeitapp.com/",
+        "https://snipeitapp.com/product",
+        "https://snipeitapp.com/pricing",
+        "https://snipeitapp.com/product/open-source",
+        "https://snipeitapp.com/faq",
+        "https://github.com/grokability/snipe-it"
+      ],
+      "page": {
+        "title": "Snipe-IT alternative: Space Works vs Snipe-IT",
+        "description": "Space Works vs Snipe-IT: two open-source, self-hosted tools compared on check-out, QR labels, photo evidence and makerspace features beyond IT assets.",
+        "h1": "Space Works vs Snipe-IT for equipment check-out",
+        "definition": "Snipe-IT is free, open-source IT asset management software for tracking devices, licences and accessories, while Space Works is free, open-source, self-hosted makerspace software for lending tools with photo evidence and running machines, events, bookings and memberships.",
+        "sections": [
+          {
+            "heading": "What do Snipe-IT and Space Works each do?",
+            "body": "Snipe-IT tracks IT assets: hardware, software licences, accessories, consumables and components, with who has each item, where it is and its full history. It is made by Grokability and is used by schools and companies for things like one-to-one device programmes. Space Works is software for running a makerspace, fab lab, hackerspace or tool library. It covers lending with QR check-out, machines and 3D printing, events, bookings, memberships, a shop and payments."
+          },
+          {
+            "heading": "How do the features compare side by side?",
+            "body": "Both are open source, self-hostable and offer check-out and check-in, QR code labels, kits, audits, multiple organisations in one install and a REST API. Snipe-IT adds licence tracking, warranty and licence expiry alerts, digital signatures on acceptance, LDAP sync and MDM and RMM sync adapters. Space Works adds a public catalogue, borrow requests reviewed by staff and a required issue photo and return photo at every handover. It also covers machines and 3D print queues, events with ticketing, room bookings, memberships and a shop, which are outside Snipe-IT's scope."
+          },
+          {
+            "heading": "How do pricing and hosting differ?",
+            "body": "Both products are free to self-host. Snipe-IT is licensed under the AGPL and Space Works under AGPL-3.0-or-later. Snipe-IT also sells hosting, from $39.99 a month for Basic Hosting to $249.99 a month for a small dedicated server, with upgrades and maintenance handled for you. Space Works is self-hosted only, installed with a one-line installer on a 64-bit Linux server, with verified updates and encrypted backups built in."
+          },
+          {
+            "heading": "Which one handles hardware?",
+            "body": "Snipe-IT works with most handheld barcode scanners and QR reader apps, generates QR labels and syncs with device management systems such as Jamf. Space Works scans QR labels with any phone or laptop camera or a USB scanner, prints label sheets on ordinary printers, runs kiosk stations with an offline queue and offers a Device Adapter API for printers, label printers, shelf pointers and kiosks. Neither ships machine access hardware."
+          },
+          {
+            "heading": "Who should choose Snipe-IT and who should choose Space Works?",
+            "body": "Choose Snipe-IT if your job is IT asset management: laptops, phones, software licences and accessories assigned to staff or students, with directory and MDM sync. Choose Space Works if you lend tools and equipment to members and want photo evidence at each handover, or if you also run machines, events, bookings and memberships. A college could reasonably run Snipe-IT for IT devices and Space Works for its makerspace."
+          },
+          {
+            "heading": "How do you switch from Snipe-IT to Space Works?",
+            "body": "Snipe-IT lets you import and export assets as CSV, and its JSON REST API gives full access to your records. The Space Works bulk import wizard reads CSV, TSV and Excel, matches columns, previews every change and imports only valid rows, and a qr_code column can link labels you already use. There is no direct Snipe-IT importer, so map asset models and statuses to Space Works products and asset units first."
+          }
+        ],
+        "verdict": "Snipe-IT is the better tool for IT asset management, with mature licence tracking and device integrations. Space Works is the better fit for a makerspace, where lending to members with photo evidence sits alongside machines, events, bookings and memberships. Both are open source, so cost does not decide it.",
+        "faqs": [
+          {
+            "q": "Can Snipe-IT run a makerspace?",
+            "a": "Snipe-IT can track and check out a makerspace's tools as assets. It is built for IT asset management, so its site does not describe machine queues, events, bookings or memberships, which Space Works includes."
+          },
+          {
+            "q": "Are Snipe-IT and Space Works both open source?",
+            "a": "Yes. Snipe-IT is licensed under the AGPL and Space Works under AGPL-3.0-or-later, and both can be self-hosted for free. Snipe-IT also offers paid hosting."
+          },
+          {
+            "q": "Does Space Works take photos at check-out like an asset tracker?",
+            "a": "Yes. Space Works requires an issue photo for reviewed loans and a return photo with a remark, and keeps them as immutable evidence. Snipe-IT's site describes optional digital signatures on acceptance instead."
+          }
+        ]
+      }
+    },
+    {
+      "slug": "wild-apricot",
+      "name": "Wild Apricot",
+      "url": "https://www.wildapricot.com/",
+      "category": "Hosted membership management software for associations and nonprofits",
+      "summary": "Wild Apricot is cloud-based membership management software for associations, clubs and nonprofits, covering the member database, renewals, events, email, a website builder, donations, payments and an online store. It says more than 15,000 organisations use it.",
+      "pricing": "Priced by number of contacts, in USD. From $66 a month for 100 contacts on monthly billing, $59.40 a month prepaid for one year or $56.10 a month for two years, rising to $992 a month for 50,000 contacts on monthly billing. 60-day free trial. No per-transaction fees from Wild Apricot; payment provider fees apply.",
+      "pricing_source": "https://www.wildapricot.com/pricing",
+      "open_source": false,
+      "self_hosted": false,
+      "strengths": [
+        "A full membership system with applications, automated renewals, recurring payments, a member directory and a members-only portal.",
+        "A built-in website builder with templates, a drag-and-drop editor and WordPress integration.",
+        "Event registration with custom forms, waitlists, discounts and check-in from the admin app.",
+        "Email campaigns, newsletters, donations and an online store with sales tax and VAT.",
+        "Admin and member APIs, single sign-on and integrations with QuickBooks, Mailchimp, Make and Zapier."
+      ],
+      "differences": [
+        "Wild Apricot is cloud-based with pricing by contacts; Space Works is free, open source under AGPL-3.0-or-later and self-hosted.",
+        "Space Works includes tool lending with photo evidence, machines and 3D print queues and room bookings; Wild Apricot's site does not describe these.",
+        "Wild Apricot includes a website builder, email campaigns and donations; Space Works has public pages for each space but no website builder.",
+        "Wild Apricot runs multi-chapter groups as separate accounts; one Space Works server hosts many spaces.",
+        "Wild Apricot has admin and member mobile apps today; the Space Works mobile apps are in development and not in stores."
+      ],
+      "best_for": "Associations, clubs and nonprofits whose main needs are members, dues, events, email and a website, run as a hosted service.",
+      "sources": [
+        "https://www.wildapricot.com/",
+        "https://www.wildapricot.com/pricing",
+        "https://www.wildapricot.com/features/integrations"
+      ],
+      "page": {
+        "title": "Wild Apricot alternative: Space Works vs Wild Apricot",
+        "description": "Space Works vs Wild Apricot: compare membership, events, payments, pricing and hosting, and see which suits a makerspace or a member association.",
+        "h1": "Space Works vs Wild Apricot for member-run spaces",
+        "definition": "Wild Apricot is cloud-based membership management software for associations and nonprofits, while Space Works is free, open-source, self-hosted makerspace software that adds tool lending, machines and bookings to memberships, events and a shop.",
+        "sections": [
+          {
+            "heading": "What do Wild Apricot and Space Works each do?",
+            "body": "Wild Apricot manages member-based organisations: the contact database, applications and renewals, events, email, a website, donations, payments and an online store. It is aimed at associations, clubs and nonprofits, and says more than 15,000 organisations run on it. Space Works is open-source software for makerspaces, fab labs, hackerspaces and tool libraries that you host yourself. Memberships and events are two of its areas, next to tool lending, machines and 3D printing, bookings, a shop and payments."
+          },
+          {
+            "heading": "How do the features compare side by side?",
+            "body": "Both products run membership plans and renewals, events with registration and check-in, online payments and a shop. Wild Apricot goes further on association work, with a website builder, email campaigns, newsletters, donations, a member directory and integrations such as QuickBooks and Mailchimp. Space Works goes further on the physical space, with QR tool lending that needs a photo at issue and return, machine access grants, a 3D print queue, room and resource bookings, member cards and a front-desk point of sale. Wild Apricot's site does not describe lending, machines or room bookings."
+          },
+          {
+            "heading": "How do pricing and hosting differ?",
+            "body": "Wild Apricot is fully cloud-based and priced by the number of contacts, from $66 a month for 100 contacts on monthly billing up to $992 a month for 50,000, with discounts for prepaying. It charges no per-transaction fee of its own. Space Works has no licence fee and no fee on payments, because it is open source under AGPL-3.0-or-later. You host it on your own server, which keeps your data under your control but makes you responsible for running it."
+          },
+          {
+            "heading": "Which one handles hardware?",
+            "body": "Wild Apricot offers admin and member mobile apps, and admins can check in event attendees and take payments on the go. Space Works runs kiosk stations, paired display screens, QR scanning with any camera, printable member cards and badges, and Apple Wallet and Google Wallet passes when you add your own issuer credentials. Its native apps are still in development, so Wild Apricot is ahead on mobile today. Neither product describes machine access hardware."
+          },
+          {
+            "heading": "Who should choose Wild Apricot and who should choose Space Works?",
+            "body": "Choose Wild Apricot if your organisation is mainly about members, dues, events, email and a public website, and you want all of that hosted for you. Choose Space Works if your members come to use a physical space: borrowing tools, booking rooms, running machines and printing, attending workshops and buying consumables. Space Works also suits groups with large memberships who want to avoid pricing that rises with contacts."
+          },
+          {
+            "heading": "How do you switch from Wild Apricot to Space Works?",
+            "body": "Wild Apricot exports financial data to QuickBooks or CSV, exports store orders and donation records to spreadsheets, and offers admin and member APIs for retrieving your data. Space Works supports member imports, so export your contacts and membership levels first. There is no direct Wild Apricot importer, and Space Works has no website builder, so keep your existing site or link to the public pages Space Works gives each space."
+          }
+        ],
+        "verdict": "Wild Apricot is the more complete tool for associations that live on email, events and a website. Space Works is the better fit for makerspaces, where memberships connect to tool lending, machines, bookings and a shop in one free, self-hosted install.",
+        "faqs": [
+          {
+            "q": "Can Wild Apricot run a makerspace?",
+            "a": "Wild Apricot can run a makerspace's memberships, events, payments and store. Its site does not describe tool lending, machine queues or room bookings, which Space Works includes."
+          },
+          {
+            "q": "Is Space Works cheaper than Wild Apricot?",
+            "a": "Space Works has no licence fee because it is open source, while Wild Apricot starts at $66 a month for 100 contacts on monthly billing. With Space Works you pay for and run your own server instead."
+          },
+          {
+            "q": "Does Space Works have a website builder like Wild Apricot?",
+            "a": "No. Space Works gives each space public pages for its catalogue, events, bookings, shop and stats, but it does not include a general website builder or email campaigns."
+          }
+        ]
+      }
+    }
+  ]
+}

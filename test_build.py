@@ -89,6 +89,10 @@ class SiteTest(unittest.TestCase):
         for a in AREAS:
             expected |= {f"platform/{a['slug']}/"} | {f"platform/{a['slug']}/{m['slug']}/" for m in area_modules(a)}
         expected |= {f"hardware/{i['slug']}/" for i in HARDWARE["items"]}
+        from sitegen.pages_compare import data as compare_data
+        cd = compare_data()
+        if cd:
+            expected |= {"compare/"} | {f"compare/{c['slug']}-alternative/" for c in cd["competitors"]}
         if MOBILE:
             expected |= {"mobile/"} | {f"mobile/{f['slug']}/" for f in MOBILE["features"]}
         self.assertEqual(expected - paths, set())

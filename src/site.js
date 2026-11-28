@@ -119,6 +119,49 @@
     window.SwScroll.initReveal(doc.body);
   }
 
+  // Handover story: the step nearest the middle of the screen is current, and the record shows rows up to it.
+  var scrolly = doc.querySelector('[data-scrolly]');
+  if (scrolly && hasWindow && typeof IntersectionObserver === 'function' && !reduced() &&
+      window.matchMedia('(min-width: 1024px) and (min-height: 640px)').matches) {
+    var ledger = scrolly.querySelector('[data-ledger]');
+    var stepEls = Array.prototype.slice.call(scrolly.querySelectorAll('[data-step]'));
+    var setStep = function (n) {
+      stepEls.forEach(function (el) { if (+el.getAttribute('data-step') === n) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current'); });
+      if (ledger) ledger.setAttribute('data-at', String(n));
+    };
+    scrolly.setAttribute('data-live', '');
+    setStep(1);
+    var watch = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { if (entry.isIntersecting) setStep(+entry.target.getAttribute('data-step')); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    stepEls.forEach(function (el) { watch.observe(el); });
+  }
+
+  // Areas explorer: tabs with arrow keys, Home and End; the panel wipes in on change (page-enter sw-hub-area-panel).
+  var explorer = doc.querySelector('[data-explorer]');
+  if (explorer) {
+    var tabs = Array.prototype.slice.call(explorer.querySelectorAll('[role="tab"]'));
+    var select = function (tab, focus) {
+      tabs.forEach(function (t) {
+        var on = t === tab, panel = doc.getElementById(t.getAttribute('aria-controls'));
+        t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    explorer.setAttribute('data-live', '');
+    select(tabs[0], false);
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { select(tab, false); });
+      tab.addEventListener('keydown', function (event) {
+        var next = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        select(tabs[(next + tabs.length) % tabs.length], true);
+      });
+    });
+  }
+
   // Copy buttons.
   doc.querySelectorAll('[data-copy-text]').forEach(function (button) {
     var labelNode = (button.querySelector && button.querySelector('span')) || button;

@@ -69,6 +69,10 @@ def llms():
     hw = "\n".join(f"- [{i['name']}]({URL}hardware/{i['slug']}/) ({i['status']}): {i['definition']}" for i in HARDWARE["items"])
     docs = "\n".join(f"- [{d['name']} docs]({URL}docs/{d['key']}/): {d['intro']}" for d in DOCS["products"])
     g = "\n".join(f"- [{x['name']}]({URL}guides/{x['slug']}/): {x['definition']}" for x in guides()["guides"])
+    from .pages_compare import data as compare_data
+    cd = compare_data()
+    compare = "\n".join([f"- [Compare makerspace software]({URL}compare/): a sourced feature table, checked {cd['updated']}."] +
+                        [f"- [Space Works vs {c['name']}]({URL}compare/{c['slug']}-alternative/): {c['summary']}" for c in cd["competitors"]]) if cd else ""
     mobile = f"- [{MOBILE['name']}]({URL}mobile/): {MOBILE['definition']}\n" if MOBILE else ""
     faqs = "\n".join(f"- {i['q']} {i['a']}" for i in FAQ[:5])
     return f"""# Space Works
@@ -93,6 +97,10 @@ def llms():
 ## Guides
 
 {g}
+
+## Comparisons
+
+{compare}
 
 ## Documentation
 

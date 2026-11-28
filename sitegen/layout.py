@@ -88,7 +88,7 @@ def footer():
     if MOBILE:
         apps.append(("Mobile apps", "/mobile/"))
     more = [("Hardware", "/hardware/")] + [(i["name"], f'/hardware/{i["slug"]}/') for i in HARDWARE["items"][:6]]
-    more += [("Ecosystem", "/ecosystem/"), ("Guides", "/guides/"), ("Design system", "/design-system/"), ("Used at TinkerSpace", "/tinkerspace/"), ("About Space Works", "/about/")]
+    more += [("Ecosystem", "/ecosystem/"), ("Compare", "/compare/"), ("Guides", "/guides/"), ("Design system", "/design-system/"), ("Used at TinkerSpace", "/tinkerspace/"), ("About Space Works", "/about/")]
     docs = [("All docs", "/docs/")] + [(d["name"].replace("Space Works for ", "").replace("Space Works ", "") if d["key"] != "space-works" else "Platform", f'/docs/{d["key"]}/') for d in DOCS["products"]]
     project = [("GitHub", SITE["org"]), ("Releases", gh(SITE["hub"]["repo"], "releases")),
                ("Changelog", gh(SITE["hub"]["repo"], "blob/main/CHANGELOG.md")),

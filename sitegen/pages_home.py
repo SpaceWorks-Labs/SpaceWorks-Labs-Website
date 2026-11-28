@@ -73,21 +73,56 @@ def deployments():
 
 
 def ledger():
+    """The handover story beside a pinned record (design/motion/scroll-reveal `sw-hub-scrolly`): each step that reaches
+    the middle of the screen adds its row to the record. Phones, reduced motion and no-JS get the full record at once."""
     vb, d = qr_path()
-    return f'''<section class="section section-alt" aria-labelledby="lending-title"><div class="wrap two-col" data-reveal>
-  <div><p class="eyebrow">Shared tools. Clear handovers.</p><h2 id="lending-title">Out into the world. Back where it belongs.</h2>
-    <p class="para">A tool can change hands without losing its story. Requests, QR scans, photos and return notes stay together in one record that nobody can edit after the fact.</p>
-    <p><a class="text-link" href="/platform/inventory/">How lending works{icon("arrow-right", 18)}</a></p></div>
-  <article class="ledger" aria-labelledby="ledger-title">
+    steps = [("Requested", "A member asks for the drill", "From the public catalogue, signed in with their own account. Staff see the request and its history."),
+             ("Accepted", "Staff decide at the console", "Accepting reserves the drill, so nobody else can borrow the same unit before the handover."),
+             ("Issued", "No scan, no handover", "Staff scan the box QR label and take an issue photo. Without both, the drill cannot leave the desk."),
+             ("Returned", "Back where it belongs", "A return photo and a remark close the loan. Every row is append-only, so the story cannot be edited later.")]
+    step_html = "".join(f'<li class="sw-hub-scrolly-step" data-step="{i}"><span class="sw-hub-scrolly-index">{i:02d}</span>'
+                        f'<span class="sw-hub-scrolly-state">{e(st)}</span><h3 class="sw-hub-scrolly-title">{e(t)}</h3>'
+                        f'<p class="sw-hub-scrolly-body">{e(body)}</p></li>' for i, (st, t, body) in enumerate(steps, 1))
+    return f'''<section class="section section-alt" aria-labelledby="lending-title"><div class="wrap">
+  <div class="section-head" data-reveal><p class="eyebrow">Shared tools. Clear handovers.</p><h2 id="lending-title">Out into the world. Back where it belongs.</h2>
+    <p class="para">A tool can change hands without losing its story. Requests, QR scans, photos and return notes stay together in one record that nobody can edit after the fact.</p></div>
+  <div class="sw-hub-scrolly" data-scrolly>
+    <ol class="sw-hub-scrolly-steps">{step_html}</ol>
+    <div class="sw-hub-scrolly-pin">
+  <article class="ledger" aria-labelledby="ledger-title" data-ledger>
     <header><h3 id="ledger-title">Loan 2391 · Drill 07</h3><span>Borrower <b>A. Okafor</b></span></header>
     <ol>
-      <li><span class="rid">#18340</span><div><strong>Requested</strong><p>Signed-in member, public catalogue</p></div><span class="rwhen">Mon 10:14</span></li>
-      <li><span class="rid">#18352</span><div><strong>Accepted</strong><p>Decided at the staff console</p></div><span class="rwhen">Mon 11:30</span></li>
-      <li><span class="rid">#18371</span><div><strong>Issued</strong><p class="evidence"><svg viewBox="{vb}" shape-rendering="crispEdges" aria-hidden="true"><path d="{d}" stroke="currentColor" fill="none"/></svg>Box 3B scanned, issue photo on file</p></div><span class="rwhen">Mon 14:02</span></li>
-      <li><span class="rid">#18455</span><div><strong>Returned</strong><p>“Chuck sticks a little.” Photo and note on file</p></div><span class="rwhen">Fri 17:41</span></li>
+      <li data-row="1"><span class="rid">#18340</span><div><strong>Requested</strong><p>Signed-in member, public catalogue</p></div><span class="rwhen">Mon 10:14</span></li>
+      <li data-row="2"><span class="rid">#18352</span><div><strong>Accepted</strong><p>Decided at the staff console</p></div><span class="rwhen">Mon 11:30</span></li>
+      <li data-row="3"><span class="rid">#18371</span><div><strong>Issued</strong><p class="evidence"><svg viewBox="{vb}" shape-rendering="crispEdges" aria-hidden="true"><path d="{d}" stroke="currentColor" fill="none"/></svg>Box 3B scanned, issue photo on file</p></div><span class="rwhen">Mon 14:02</span></li>
+      <li data-row="4"><span class="rid">#18455</span><div><strong>Returned</strong><p>“Chuck sticks a little.” Photo and note on file</p></div><span class="rwhen">Fri 17:41</span></li>
     </ol>
     <footer><span class="pill pill-success">Closed</span> Four rows, added in order and never edited.</footer>
   </article>
+  <p class="more"><a class="text-link" href="/platform/inventory/">How lending works{icon("arrow-right", 18)}</a></p>
+    </div>
+  </div>
+</div></section>'''
+
+
+def explorer():
+    """Areas explorer: a tab per area, its panel wipes in (design/motion/page-enter `sw-hub-area-panel`)."""
+    tabs = "".join(f'<button type="button" role="tab" id="tab-{a["slug"]}" aria-controls="panel-{a["slug"]}" aria-selected="{str(i == 0).lower()}"'
+                   f' tabindex="{0 if i == 0 else -1}"><span class="dot {AREA_DOTS[i % len(AREA_DOTS)]}" aria-hidden="true"></span>{e(a["name"])}</button>'
+                   for i, a in enumerate(AREAS))
+    panels = []
+    for a in AREAS:
+        mods = [m for m in a.get("modules", [])][:6]
+        links = "".join(f'<li><a href="/platform/{a["slug"]}/{m["slug"]}/">{e(m["name"])}</a></li>' for m in mods if len(a.get("modules", [])) > 1)
+        panels.append(f'<div class="sw-hub-area-panel area-panel" role="tabpanel" id="panel-{a["slug"]}" aria-labelledby="tab-{a["slug"]}">'
+                      f'<div><h3>{e(a["name"])}</h3><p class="para">{e(a["definition"])}</p>{b.checklist(a.get("items", [])[:4])}'
+                      f'<p class="more"><a class="btn btn-primary" href="/platform/{a["slug"]}/">Explore {e(a["name"])}{icon("arrow-right", 18)}</a></p></div>'
+                      f'{f"<div><p class=small-title>Modules and features</p><ul class=panel-links>{links}</ul></div>" if links else ""}</div>')
+    return f'''<section id="areas" class="section" aria-labelledby="areas-title"><div class="wrap" data-reveal>
+  <div class="section-head"><p class="eyebrow">The platform</p><h2 id="areas-title">Every area of a shared space</h2>
+    <p class="para">Pick an area to see what it covers. Each one has its own page, and every module inside it has one too.</p></div>
+  <div class="explorer" data-explorer><div class="explorer-tabs" role="tablist" aria-label="Platform areas">{tabs}</div>{"".join(panels)}</div>
+  <p class="more"><a class="text-link" href="/platform/modules/">See every module in one table{icon("arrow-right", 18)}</a></p>
 </div></section>'''
 
 
@@ -134,7 +169,6 @@ def picker():
 
 
 def home():
-    area_cards = b.cards([{"href": f"/platform/{a['slug']}/", "title": a["name"], "text": a["definition"]} for a in AREAS], "cards-3")
     app_rows = [{"href": f"/{p['slug']}/", "title": p["name"], "text": p["card"], "tag": pill(p["status"]), "meta": f"Version {p['version']}"} for p in PRODUCTS]
     if MOBILE:
         app_rows.append({"href": "/mobile/", "title": MOBILE["name"], "text": MOBILE["definition"], "tag": pill("in development"), "meta": "Android and iOS"})
@@ -150,15 +184,34 @@ def home():
                    ("Move a space between servers", "Export one makerspace with its records, photos and money, and import it on another server."),
                    ("Private by design", "Personal data is encrypted per space, secrets are encrypted at rest, and evidence and the audit log cannot be edited.")]
     found = '<div class="tiles">' + "".join(f'<div class="tile"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in foundations) + "</div>"
-    body = [hero(), deployments(), ledger(),
-            b.section("areas", "Every area of a shared space", area_cards, eyebrow="The platform",
-                      intro="Each area has its own page, and every module inside it has one too."),
+    facts_rows = [("What it is", "Free, open-source, self-hosted makerspace management software"),
+                  ("Covers", "Inventory and QR tool lending, machines and 3D printing, events, bookings, memberships, a shop and payments"),
+                  ("Runs on", "Your own 64-bit Linux server with Docker Compose, for one makerspace or many"),
+                  ("Licence", "AGPL-3.0-or-later, no licence fee and no payment fee"),
+                  ("Used at", f'<a href="/tinkerspace/">TinkerHub Kochi and TinkerHub Calicut</a>, {e(DEPLOYMENTS["members"])} members'),
+                  ("Source", f'<a href="{gh(HUB["repo"])}">github.com/SpaceWorks-Labs</a>')]
+    summary = b.section("what", "Space Works in one paragraph", f'<p class="lead answer">{e(HUB["definition"])}</p>' + b.facts(facts_rows), eyebrow="What is Space Works?")
+    mobile = b.section("mobile", "Take it to the workshop floor", b.cards([{"href": "/mobile/", "title": "Space Works for Android and iOS", "text": MOBILE["definition"], "tag": pill("in development")}] +
+                       [{"href": f"/mobile/{f['slug']}/", "title": f["name"], "text": f["definition"]} for f in MOBILE["features"][:2]], "cards-3"), eyebrow="Mobile apps", alt=True) if MOBILE else ""
+    learn = b.section("learn", "Learn it, then run it", b.cards([
+        {"href": "/docs/", "title": "Documentation", "text": "Every guide for the platform, the six apps and the mobile apps: getting started, modules, role manuals, self-hosting and APIs.", "tone": "teal"},
+        {"href": "/guides/makerspace-management-software/", "title": "What makerspace software should do", "text": "An answer-first guide to makerspace management: what it covers, who it is for and why self-host it.", "tone": "sky"},
+        {"href": "/compare/", "title": "Compare makerspace software", "text": "Space Works side by side with other makerspace, fab lab and tool library tools, with sources and dates.", "tone": "orange"},
+        {"href": "/design-system/", "title": "The Space Works design system", "text": "One brand, one set of tokens, one box that opens: the system every Space Works product is built from.", "tone": "citron"}], "cards-3"), eyebrow="Docs, guides and comparisons")
+    story = b.section("story", "Built in a makerspace. Shared with everyone.",
+                      '<blockquote class="story story-short"><p>I never had to buy every component and tool to learn hardware. I learned on the shared equipment at TinkerSpace by borrowing parts, breaking things and fixing them.</p>'
+                      '<p>If Space Works helps one more space open its doors, someone else gets the start I got.</p><footer>— Shaan, who started Space Works at TinkerSpace Kochi</footer></blockquote>'
+                      f'<p class="more"><a class="text-link" href="/about/">Why Space Works exists{icon("arrow-right", 18)}</a></p>', eyebrow="The story", alt=True)
+    body = [hero(), summary, deployments(), ledger(),
+            explorer(),
             picker(),
             b.section("ecosystem", "One ecosystem, every screen", eco + f'<p class="more"><a class="text-link" href="/ecosystem/">How it all fits together{icon("arrow-right", 18)}</a></p>', eyebrow="Ecosystem", alt=True),
             b.section("apps", "Need one part? Take just that.", b.cards(app_rows, "cards-3"), eyebrow="Standalone apps",
                       intro="Focused standalone apps for single jobs are in development, each with its own install and database; until they are released, the Space Works platform covers all of these areas in one installation. Workspace is a separate internal tool for your team."),
             b.section("hardware", "Works with the hardware you have", hw + f'<p class="more"><a class="text-link" href="/hardware/">Every hardware integration and its status{icon("arrow-right", 18)}</a></p>', eyebrow="Hardware", alt=True),
+            mobile,
             b.section("foundations", "Made to run. Built to stay yours.", found, eyebrow="With every install"),
+            learn, story,
             b.section("faq", "Questions, answered", b.faq(FAQ), eyebrow="FAQ", alt=True)]
     page = Page(path="", title="Space Works: open-source makerspace management software",
                 description="Free, open-source, self-hosted makerspace software: QR tool lending, machines and 3D printing, events, bookings, memberships, a shop and hardware.",
