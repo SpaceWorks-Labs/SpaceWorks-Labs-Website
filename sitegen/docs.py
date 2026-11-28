@@ -17,6 +17,46 @@ SHORT = {"space-works": "Space Works"}
 IN_APP = "in-app:"
 
 
+def image_size(path):
+    """(width, height) of a vendored PNG, WebP or SVG from its header, so every docs image reserves its space (CLS)."""
+    data = path.read_bytes()[:4096]
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        kind = data[12:16]
+        if kind == b"VP8X":
+            return 1 + int.from_bytes(data[24:27], "little"), 1 + int.from_bytes(data[27:30], "little")
+        if kind == b"VP8L":
+            bits = int.from_bytes(data[21:25], "little")
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+        if kind == b"VP8 ":
+            return int.from_bytes(data[26:28], "little") & 0x3FFF, int.from_bytes(data[28:30], "little") & 0x3FFF
+    if path.suffix.lower() == ".svg":
+        text = data.decode("utf-8", "ignore")
+        w, h = re.search(r'\swidth="([\d.]+)', text), re.search(r'\sheight="([\d.]+)', text)
+        if w and h:
+            return round(float(w.group(1))), round(float(h.group(1)))
+        box = re.search(r'viewBox="[\d.\-]+[ ,]+[\d.\-]+[ ,]+([\d.]+)[ ,]+([\d.]+)"', text)
+        if box:
+            return round(float(box.group(1))), round(float(box.group(2)))
+    return None
+
+
+def sized_images(html):
+    """Drop images whose source the sanitiser refused (in-app screenshot placeholders), and give the rest their real
+    width and height plus lazy loading."""
+    def fix(m):
+        tag = m.group(0)
+        src = re.search(r'src="/docs-assets/([^"]+)"', tag)
+        if not src:
+            return "" if 'src="' not in tag else tag
+        size = image_size(VENDOR / src.group(1))
+        extra = (f' width="{size[0]}" height="{size[1]}"' if size and "width=" not in tag else "") + ("" if "loading=" in tag else ' loading="lazy"')
+        return tag[:-1] + extra + ">"
+    return re.sub(r"<img [^>]*>", fix, html)
+
+
+
 def matches(path, pattern):
     return len(PurePosixPath(path).parts) == len(PurePosixPath(pattern).parts) and PurePosixPath(path).match(pattern)
 
@@ -174,14 +214,16 @@ def doc_page(doc, docs, by_path):
     lock = DOCS_LOCK[doc.product["key"]]
     md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "attr_list", "sane_lists"],
                            extension_configs={"toc": {"toc_depth": "2-3"}})
-    html = rewrite_links(clean(md.convert(moved(doc.markdown))), doc, by_path, lock)
+    html = sized_images(rewrite_links(clean(md.convert(moved(doc.markdown))), doc, by_path, lock))
     html = html.replace("<table>", '<div class="table-wrap"><table class="table">').replace("</table>", "</table></div>")
     toc = "".join(f'<li><a href="#{t["id"]}">{e(plain(t["name"]))}</a></li>' for t in md.toc_tokens for t in [t] + t.get("children", []))
-    first = re.search(r"<p>(.*?)</p>", html, re.S)
-    desc = doc.meta.get("summary") or (plain(first.group(1)) if first else "")
-    desc = clip(desc or f"{doc.title}: {doc.product['name']} documentation.")
-    if len(desc) < 110:
-        desc = clip(f"{desc.rstrip('.…')}. {doc.title} in the {doc.product['name']} documentation: {doc.section.lower()}.")
+    paras = [plain(x) for x in re.findall(r"<p>(.*?)</p>", html, re.S)]
+    first = next((x for x in paras if len(x) >= 60 and not x.lower().startswith("documentation index")), "")
+    desc = clip(doc.meta.get("summary") or first or f"{doc.title} in the {doc.product['name']} documentation.")
+    if len(desc) < 120:
+        desc = clip(f"{desc.rstrip('.…')}. {doc.title} in the {doc.product['name']} docs ({doc.section.lower()}), for running a self-hosted makerspace.")
+    if len(desc) < 120:
+        desc = clip(f"{desc} Free and open source under AGPL-3.0-or-later.")
     source = f"{ORG}/{doc.product['repo']}/blob/{lock['sha']}/{doc.path}"
     idx = docs.index(doc)
     nav = "".join(f'<a class="pager-{k}" href="{d.href}"><span>{label}</span>{e(d.title)}</a>' for k, label, d in
@@ -283,7 +325,7 @@ def all_pages():
             value = getattr(page, field)
             if value in seen and hasattr(page, "search"):
                 tail = page.path.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
-                setattr(page, field, title_case(value[:44].rstrip() + f" ({tail})") if field == "title" else f"{clip(value.rstrip('…'), 110)} ({page.search['p']}: {tail})")
+                setattr(page, field, title_case(value[:44].rstrip() + f" ({tail})") if field == "title" else f"{clip(value.rstrip('…'), 157 - len(page.search['p'] + tail))} ({page.search['p']}: {tail})")
             seen[getattr(page, field)] = page
     return pages
 

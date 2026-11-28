@@ -188,6 +188,20 @@ class SiteTest(unittest.TestCase):
         for p in COUNTRIES["pages"]:
             self.assertEqual(order(country_path(p)), home, country_path(p))
 
+    def test_every_page_meets_the_search_snippet_and_image_rules(self):
+        import re
+        for page in self.pages:
+            if page.noindex:
+                continue
+            if page.lang.split("-")[0] not in ("zh", "ja"):
+                self.assertTrue(30 <= len(page.title) <= 60, f"/{page.path}: {page.title}")
+                self.assertTrue(120 <= len(page.description) <= 160, f"/{page.path}: {page.description}")
+            for img in re.findall(r"<img [^>]*>", self.html[page.path]):
+                self.assertIn(" alt=", img, page.path)
+                self.assertIn(' src="', img, f"/{page.path}: {img}")
+                if 'src="/docs-assets/' in img and ".svg" not in img:
+                    self.assertIn(" width=", img, f"/{page.path}: {img}")
+
     def test_every_product_area_module_hardware_and_doc_has_a_page(self):
         paths = {p.path for p in self.pages}
         expected = {"", "platform/", "apps/", "hardware/", "ecosystem/", "tinkerspace/", "docs/", "guides/", "design-system/", "about/", "platform/modules/"}
