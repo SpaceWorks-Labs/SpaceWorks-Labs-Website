@@ -55,7 +55,7 @@ def head(page: Page):
 
 def nav_links():
     return [("Platform", "/platform/"), ("Apps", "/apps/"), ("Hardware", "/hardware/"),
-            ("Ecosystem", "/ecosystem/"), ("Guides", "/guides/"), ("Docs", "/docs/")]
+            ("Compare", "/compare/"), ("Guides", "/guides/"), ("Docs", "/docs/")]
 
 
 def theme_toggle():

@@ -1,7 +1,7 @@
 """The landing page: the design-system scroll story, then one section per part of the ecosystem."""
 import xml.etree.ElementTree as ET
 from . import blocks as b, schema
-from .brand import box_markup, facets
+from .brand import box_markup
 from .content import AREAS, PRODUCTS, HARDWARE, MOBILE, FAQ, DEPLOYMENTS
 from .core import ROOT, SITE, e, gh, pill, Page
 from .icons import icon
@@ -39,13 +39,13 @@ def hero():
   <div class="sw-hub-seq-scene" data-seq="scene">
     <div class="sw-hub-seq-backdrop" data-seq="backdrop"></div>
     <div class="sw-hub-seq-copy" data-seq="copy">
-      {facets()}
+      <div class="sw-land-pattern" aria-hidden="true"></div>
       <div class="wrap home-hero">
         <div class="splash" data-splash aria-hidden="true"><div class="sw-box once">{box_markup()}</div></div>
-        <p class="eyebrow">Free, open-source makerspace software</p>
+        <p class="badge">Space Works {e(HUB["version"])} · free and open source</p>
         <h1 id="page-title">Run the space.<br><span>Not the spreadsheets.</span></h1>
         <p class="lead">Lend tools with a scan and a photo, run machines and print queues, host events, take bookings, keep members and sell kits, all on a server you control.</p>
-        <div class="actions">{b.btn("Get started", "#install")}{b.btn("Explore the platform", "/platform/", "neutral")}</div>
+        <div class="actions">{b.btn("Set up your space", "#install", "emphasis")}{b.btn("Explore the platform", "/platform/", "neutral")}{b.btn("Compare", "/compare/", "ghost")}</div>
         <p class="hero-note">Free. Self-hosted. Built in a makerspace and used across TinkerSpace by {e(DEPLOYMENTS["members"])} members.</p>
         <div class="tone-band" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
       </div>

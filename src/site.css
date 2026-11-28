@@ -41,7 +41,7 @@ main:focus { outline: none; }
 .sw-logo > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .logo-dk, .dark .logo-lt { display: none; }
 .dark .logo-dk { display: block; }
-.sw-logo-box { position: absolute; left: 0; top: 0; width: 31.08%; height: 99.3%; pointer-events: none; }
+.sw-logo-box { position: absolute; left: 0; top: 0; width: 17.27%; height: 99.31%; pointer-events: none; } /* 136 x 0.45714 of 360, 57.6 of 58 (AnimatedLogoMark SYMBOL_BOX) */
 .sw-logo-box > .sw-box { display: block; width: 100%; height: 100%; }
 [data-logo][data-logo-playing] .sw-logo-sym { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .sw-logo-box { display: none; } }
@@ -408,22 +408,6 @@ a.card[data-tone="teal"]:hover { border-top-color: var(--brand-maker-teal); }
 .tone-band span:nth-child(3) { background: var(--brand-sky-blue); } .tone-band span:nth-child(4) { background: var(--brand-warm-yellow); }
 .tone-band span:nth-child(5) { background: var(--brand-workshop-orange); }
 
-/* Hero flap shapes: the symbol's own facets, drawn in opaque soft tints, folded in once (motion/page-enter sw-facets). */
-.page-hero, .home .sw-hub-seq-copy { position: relative; overflow: clip; }
-.page-hero > .wrap, .home-hero { position: relative; z-index: 1; }
-.facets { position: absolute; z-index: 0; right: max(-80px, calc((100vw - var(--maxw)) / 2 - 120px)); top: 24px; width: min(560px, 62vw); height: auto; pointer-events: none; }
-.facets path { stroke: rgb(var(--color-line)); stroke-width: 0.4; }
-.facets path:nth-of-type(1) { fill: rgb(var(--color-accent-soft)); }
-.facets path:nth-of-type(2) { fill: rgb(var(--color-surface)); }
-.facets path:nth-of-type(3) { fill: rgb(var(--color-info-soft)); }
-.facets path:nth-of-type(4) { fill: rgb(var(--color-success-soft)); }
-.facets path:nth-of-type(5) { fill: rgb(var(--color-emphasis-soft)); }
-.facets path:nth-of-type(6) { fill: rgb(var(--color-warn-soft)); }
-.facets path:nth-of-type(7) { fill: rgb(var(--color-surface)); }
-@media (max-width: 767px) { .facets { width: 300px; right: -120px; top: 8px; } }
-@media (max-width: 599px) { .facets { display: none; } }
-.home .facets { top: 40px; }
-.docs .page-hero .facets { display: none; }
 
 /* Stagger starts when its section is revealed, so the cards arrive as you reach them. */
 [data-reveal-ready] [data-reveal]:not([data-revealed]) .sw-stagger > * { animation: none; }
@@ -492,3 +476,27 @@ a.card[data-tone="teal"]:hover { border-top-color: var(--brand-maker-teal); }
 .mini div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; font-size: 0.9375rem; }
 .mini dt { color: rgb(var(--color-muted)); font-weight: 600; }
 .mini dd { margin: 0; }
+
+/* The quiet symbol pattern from the design-system landing page (design/site/src/styles/landing.css .sw-land-pattern). */
+.page-hero, .home .sw-hub-seq-copy { isolation: isolate; }
+.sw-land-pattern { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-color: rgb(var(--color-ink)); opacity: 0.045;
+  -webkit-mask-image: url('/brand/symbol-one-colour-ink.svg'), linear-gradient(90deg, black, transparent 30%, transparent 70%, black);
+  mask-image: url('/brand/symbol-one-colour-ink.svg'), linear-gradient(90deg, black, transparent 30%, transparent 70%, black);
+  -webkit-mask-size: 172px 160px, 100% 100%; mask-size: 172px 160px, 100% 100%;
+  -webkit-mask-repeat: repeat, no-repeat; mask-repeat: repeat, no-repeat; -webkit-mask-composite: source-in; mask-composite: intersect; }
+:root.dark .sw-land-pattern { background-color: rgb(var(--color-muted)); opacity: 0.06; }
+@media (max-width: 767px) { .sw-land-pattern { -webkit-mask-size: 120px 112px, 100% 100%; mask-size: 120px 112px, 100% 100%; opacity: 0.035; } }
+
+/* Home hero, centred like the design-system landing: box, badge, title, lede, one orange action. */
+.home .sw-hub-seq-copy { text-align: center; }
+.home-hero { justify-items: center; }
+.home-hero .lead { margin-inline: auto; }
+.home-hero .actions { justify-content: center; }
+.home-hero .splash { width: 116px; height: 108px; margin-bottom: 24px; }
+.badge { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; margin-bottom: 18px; border-radius: 9999px; font-size: 0.8125rem; font-weight: 600;
+  background: rgb(var(--color-info)); color: rgb(var(--color-on-info)); }
+.home-hero h1 { font-size: clamp(2.75rem, 1.35rem + 4.4vw, 5.25rem); letter-spacing: -0.035em; }
+.btn-emphasis { background: rgb(var(--color-emphasis)); color: rgb(var(--color-on-emphasis)); }
+.btn-emphasis:hover { background: rgb(var(--color-emphasis-hover)); color: rgb(var(--color-on-emphasis)); }
+.btn-emphasis:active { background: rgb(var(--color-emphasis-active)); }
+.home-hero .tone-band { margin-inline: auto; }

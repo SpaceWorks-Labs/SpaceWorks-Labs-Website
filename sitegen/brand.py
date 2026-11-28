@@ -43,15 +43,6 @@ def lockup():
     return f'<span class="sw-logo" data-logo>{svgs}<span class="sw-logo-box" aria-hidden="true"></span></span>'
 
 
-def facets():
-    """The symbol's flap shapes as a quiet background accent (brand/graphics: flap shapes as accents, logo intact).
-    Drawn in surface and line tokens and folded in once by the design-system `sw-facets` entrance."""
-    svg = (DESIGN / "logo/symbol.svg").read_text(encoding="utf-8")
-    paths = re.findall(r' d="([^"]+)"', svg)
-    shapes = "".join(f'<path d="{d}"/>' for d in paths)
-    return f'<svg class="facets sw-facets" viewBox="0 0 136 126" aria-hidden="true" focusable="false">{shapes}</svg>'
-
-
 def box_markup():
     return (DESIGN / "motion/box-open/box-open-markup.html").read_text(encoding="utf-8").strip()
 
@@ -71,7 +62,7 @@ def motion_css():
 COPIES = {
     "fonts": ["Gilroy-ExtraBold.woff2", "Gilroy-Light.woff2", "Outfit-Variable.woff2", "Unbounded-Variable.woff2"],
     "icons": ["favicon.svg", "icon-32.png", "icon-180.png", "icon-192.png", "icon-512.png", "og-1200x630.png"],
-    "logo": ["symbol.svg", "lockup-horizontal.svg", "lockup-horizontal-reversed.svg", "app-icon.png"],
+    "logo": ["symbol.svg", "symbol-one-colour-ink.svg", "lockup-horizontal.svg", "lockup-horizontal-reversed.svg", "app-icon.png"],
 }
 
 

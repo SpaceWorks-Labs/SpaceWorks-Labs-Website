@@ -1,13 +1,12 @@
 """Reusable page sections, all drawn from design-system tokens in assets/site.css."""
 from .core import e, pill, Page
 from .icons import icon
-from .brand import facets
 from . import schema
 
 
 def hero(h1, lead, *, eyebrow="", para="", actions="", pills="", cls=""):
     return f'''<section class="page-hero {cls}" aria-labelledby="page-title">
-  {facets()}
+  <div class="sw-land-pattern" aria-hidden="true"></div>
   <div class="wrap hero-inner">
     {f'<p class="eyebrow">{e(eyebrow)}</p>' if eyebrow else ""}
     <h1 id="page-title">{e(h1)}</h1>

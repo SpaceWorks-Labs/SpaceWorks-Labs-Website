@@ -90,7 +90,7 @@
     splash.addEventListener('focusin', play);
   });
 
-  // One loader everywhere: when a page takes longer than a moment to arrive, the box opens with a status label.
+  // The box loader, only on the way to the landing page: if the home page takes longer than a moment to arrive.
   var loader = doc.querySelector('[data-page-loader]');
   if (loader && hasWindow) {
     var pending;
@@ -99,7 +99,7 @@
       if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (link.target && link.target !== '_self' || link.hasAttribute('download')) return;
       var url = new URL(link.href, location.href);
-      if (url.origin !== location.origin || (url.pathname === location.pathname && url.hash)) return;
+      if (url.origin !== location.origin || url.pathname !== '/' || location.pathname === '/') return;
       clearTimeout(pending);
       pending = setTimeout(function () {
         withBox(function (html) { loader.querySelector('.sw-box').innerHTML = html; loader.hidden = false; });
