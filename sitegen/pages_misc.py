@@ -73,13 +73,26 @@ def tinkerspace():
 
 
 def not_found():
-    links = "".join(f'<a href="/{p["slug"]}/">{e(p["short"])}</a>' for p in PRODUCTS)
+    # Patch's sneeze loop from design/mascot (compressed, about 150 KB), the dark/ sticker cut on dark surfaces, and a
+    # still frame under reduced motion.
+    patch = "".join(
+        f'<picture class="only-{k}"><source media="(prefers-reduced-motion: reduce)" srcset="/brand/{still}">'
+        f'<img class="patch" src="/brand/{loop}" width="200" height="200" alt="" decoding="async"></picture>'
+        for k, loop, still in (("lt", "patch-loop.webp", "patch-still.png"), ("dk", "patch-loop-dark.webp", "patch-still-dark.webp")))
+    places = [{"href": "/platform/", "title": "The platform", "text": "Every area of Space Works: lending, machines, events, bookings, members, the shop and payments."},
+              {"href": "/docs/", "title": "Documentation", "text": "Search the guides for the platform, the apps and the mobile apps, from install to role manuals."},
+              {"href": "/guides/", "title": "Guides", "text": "Answer-first guides to makerspace, fab lab and tool library software."},
+              {"href": "/compare/", "title": "Compare", "text": "Space Works side by side with other makerspace software, with sources and dates."},
+              {"href": "/hardware/", "title": "Hardware", "text": "Scanners, labels, ID cards, kiosks, screens and the Device Adapter API."},
+              {"href": "/#install", "title": "Install Space Works", "text": "One command on a 64-bit Linux server, with every question asked before anything changes."}]
     body = f'''<section class="page-hero not-found"><div class="wrap hero-inner">
-  <img class="patch" src="/brand/patch.svg" width="160" height="160" alt="">
-  <p class="eyebrow">Page not found</p><h1 id="page-title">This shelf is empty.</h1>
-  <p class="lead">The page you were looking for is not here. Try the home page, the platform, the docs or one of the apps.</p>
-  <div class="actions">{b.btn("Go to the home page", "/")}{b.btn("Browse the docs", "/docs/", "neutral", arrow=False)}</div>
-  <p class="more-links">{links}</p></div></section>'''
+  {patch}
+  <p class="eyebrow">Error 404</p><h1 id="page-title">This shelf is empty.</h1>
+  <p class="lead">Nothing is stored at this address. The page may have moved, or the link may have a typo. Patch looked everywhere.</p>
+  <div class="actions">{b.btn("Go to the home page", "/")}{b.btn("Search the docs", "/docs/", "neutral", arrow=False)}</div></div></section>
+{b.section("elsewhere", "Try one of these shelves", b.cards(places, "cards-3"), eyebrow="Popular pages", alt=True)}
+<section class="section not-found-report"><div class="wrap"><p>Followed a broken link on this site?
+  <a class="text-link" href="{gh("SpaceWorks-Labs-Website", "issues/new")}">Tell us on GitHub{icon("arrow-up-right", 16)}</a></p></div></section>'''
     return Page(path="404.html", title="Page not found | Space Works", description="This page is not on the Space Works website. Try the home page, the platform, the apps or the docs.",
                 body=body, noindex=True)
 

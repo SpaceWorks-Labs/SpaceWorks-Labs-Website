@@ -94,5 +94,6 @@ def copy_assets(out: Path):
     (assets / "box-open.html").write_text(box_markup(), encoding="utf-8")
     (out / "brand/logo-sprite.svg").write_text(logo_sprite(), encoding="utf-8")
     (out / "favicon.ico").write_bytes(favicon_ico())
-    for name in ("patch.svg",):
-        shutil.copy2(DESIGN / "mascot" / name, out / "brand" / name)
+    for src, name in (("compressed/patch-animated.webp", "patch-loop.webp"), ("dark/compressed/patch-animated.webp", "patch-loop-dark.webp"),
+                      ("original/frames/patch-01-idle.png", "patch-still.png"), ("dark/compressed/patch.webp", "patch-still-dark.webp")):
+        shutil.copy2(DESIGN / "mascot" / src, out / "brand" / name)

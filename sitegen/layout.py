@@ -104,17 +104,19 @@ def header(current, ui=None):
     ui = ui or {}
     links = "".join(f'<a href="{h}"{" aria-current=page" if current.startswith(h.strip("/")) and h != "/" and current else ""}>{e(t)}</a>'
                     for t, h in nav_links(ui))
-    stars = (f'<span class="gh-stars" aria-hidden="true">★ {GITHUB["stars"]:,}</span><span class="sr-only">, {GITHUB["stars"]:,} stars</span>'
-             if GITHUB.get("stars") else "")
-    links += f'<a href="{gh(SITE["hub"]["repo"])}" class="ext">GitHub{stars}{icon("arrow-up-right", 16)}</a>'
+    repo = gh(SITE["hub"]["repo"])
+    gh_link = f'<a href="{repo}" class="ext">GitHub{icon("arrow-up-right", 16)}</a>'
+    chip = (f'<a class="gh-chip" href="{repo}" aria-label="Space Works on GitHub: {gh_count_text()}"><span>GitHub</span>'
+            f'<span class="gh-n">★ {GITHUB["stars"]:,}</span><span class="gh-n">{GITHUB["forks"]:,} {"fork" if GITHUB["forks"] == 1 else "forks"}</span></a>'
+            if gh_count_text() else "")
     home, start, menu = ui.get("root", "/"), ui.get("start", "Get started"), ui.get("menu", "Menu")
     return f'''<header class="top" data-header>
   <div class="wrap bar">
     <a class="brand" href="{home}" data-sw-logo-target aria-label="{e(ui.get("home", "Space Works home"))}">{lockup()}</a>
-    <nav class="nav" aria-label="Main">{links}</nav>
-    <div class="bar-actions">{theme_toggle()}<a class="btn btn-primary btn-sm" href="{home}#install">{e(start)}</a>
+    <nav class="nav" aria-label="Main">{links}{"" if chip else gh_link}</nav>
+    <div class="bar-actions">{chip}{theme_toggle()}<a class="btn btn-primary btn-sm" href="{home}#install">{e(start)}</a>
       <details class="mobile-menu"><summary aria-label="{e(menu)}">{icon("menu")}<span class="sr-only">{e(menu)}</span></summary>
-        <nav class="mobile-nav" aria-label="Mobile">{links}<a href="{home}#install">{e(start)}</a></nav></details>
+        <nav class="mobile-nav" aria-label="Mobile">{links}{gh_link}<a href="{home}#install">{e(start)}</a></nav></details>
     </div>
   </div>
 </header>'''
