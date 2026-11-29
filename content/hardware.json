@@ -49,7 +49,7 @@
         "Status and telemetry use one normalised set of states (idle, preparing, running, paused, finished, failed, error, offline, maintenance) with progress, ETA and typed error codes.",
         "Job dispatch and file fetch let an adapter lease approved machine jobs, report progress and send a terminal report with measured consumption back to the machine-service workflow.",
         "Staff controls (pause, resume, cancel, power) travel as audited commands with a lease, an acknowledgement and a result.",
-        "Access for machines and doors: a member's card QR, NFC tag or PIN is sent to Space Works, which decides with the real permission, induction and session rules and answers allow or deny with a reason and a time limit.",
+        "Access for machines and doors: a member's card QR, NFC tag or PIN is sent to Space Works, which decides with the real machine-access and session rules and answers allow or deny with a reason and a time limit.",
         "Metered sessions and usage logs, consumable levels and runout, sensor readings and alarms, scans and maintenance faults all arrive as typed, append-only events.",
         "Shelf pointers, label printing, camera watch over WebRTC with no recording by default, kiosk self-checkout, an offline access cache, remote config and time sync are capabilities an adapter can choose to implement.",
         "Every command, event and payload has a published JSON Schema, generated from the same registry the server validates with, and a conformance kit proves an adapter before it goes live.",

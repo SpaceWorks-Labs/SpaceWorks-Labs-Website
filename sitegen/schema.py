@@ -17,10 +17,14 @@ FOUNDER = {"@type": "Person", "@id": URL + "#founder", "name": SITE["founder"]["
            "description": "The maker who made Space Works.",
            "knowsAbout": ["makerspace operations", "hardware inventory management", "self-hosted software"],
            "worksFor": {"@id": ORG_ID}, "homeLocation": {"@type": "Place", "name": "Kochi, Kerala, India"}}
-TINKERHUB = {"@type": "Organization", "@id": URL + "#tinkerhub", "name": "TinkerHub", "url": SITE["tinkerhub"]["url"],
-             "sameAs": [SITE["tinkerhub"]["github"]]}
-TINKERSPACE = {"@type": "Place", "@id": URL + "#tinkerspace-kochi", "name": "TinkerSpace Kochi", "url": SITE["tinkerhub"]["tinkerspace"],
-               "address": {"@type": "PostalAddress", "addressLocality": "Kochi", "addressRegion": "Kerala", "addressCountry": "IN"},
+TINKERHUB = {"@type": "NGO", "@id": URL + "#tinkerhub", "name": "TinkerHub", "url": SITE["tinkerhub"]["url"],
+             "sameAs": [SITE["tinkerhub"]["github"]], "location": [{"@id": URL + "#tinkerspace-kochi"}, {"@id": URL + "#tinkerspace-calicut"}]}
+TINKERSPACE = {"@type": "Place", "@id": URL + "#tinkerspace-kochi", "name": "TinkerSpace Kochi",
+               "alternateName": ["TinkerSpace", "TinkerSpace Kalamassery"], "url": SITE["tinkerhub"]["tinkerspace"],
+               "description": "TinkerHub's free, 24/7 open tech lab and hackerspace in Kalamassery, Kochi, described by The Hindu as Kerala's first "
+                              "hackerspace. It uses Space Works for its inventory, tool lending and machine management.",
+               "address": {"@type": "PostalAddress", "streetAddress": "Seaport-Airport Road, Thrikkakara", "addressLocality": "Kalamassery, Kochi",
+                           "postalCode": "682022", "addressRegion": "Kerala", "addressCountry": "IN"},
                "containedInPlace": {"@type": "AdministrativeArea", "name": "Kerala, India"}}
 WEBSITE = {"@type": "WebSite", "@id": URL + "#website", "url": URL, "name": "Space Works",
            "alternateName": ["SpaceWorks", "Space Works Labs", "spaceworkslabs.tech"], "inLanguage": ["en"] + [l["hreflang"] for l in LANGS],

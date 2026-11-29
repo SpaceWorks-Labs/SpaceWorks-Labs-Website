@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "hub": {
     "title": "Makerspace software compared: Space Works and others",
     "description": "Fair, source-linked comparisons of Space Works with Fabman, Nexudus, Skedda, myTurn, Lend Engine, Snipe-IT and Wild Apricot, from official sites.",
@@ -201,7 +201,7 @@
           },
           {
             "heading": "How do the features compare side by side?",
-            "body": "Both products handle members, plans, machine permissions, room and machine bookings, billing and a public API. Fabman adds training courses, credits, prepaid balances, usage charts and file attachments such as machine manuals and signed waivers. Space Works adds QR tool lending with an issue photo and a return photo at every handover, a machine service queue for 3D printing and other jobs, events with ticketing and offline check-in, and a shop with desk sales and pickup orders. Fabman's site does not describe tool lending, event ticketing or a shop, so check with Fabman if you need them."
+            "body": "Both products handle members, plans, machine permissions, room and machine bookings, billing and a public API. Fabman adds credits, prepaid balances, usage charts and file attachments such as machine manuals and signed waivers. Space Works adds QR tool lending with an issue photo and a return photo at every handover, a machine service queue for 3D printing and other jobs, events with ticketing and offline check-in, and a shop with desk sales and pickup orders. Fabman's site does not describe tool lending, event ticketing or a shop, so check with Fabman if you need them."
           },
           {
             "heading": "How do pricing and hosting differ?",
@@ -213,7 +213,7 @@
           },
           {
             "heading": "Who should choose Fabman and who should choose Space Works?",
-            "body": "Choose Fabman if switching machines and doors on for trained members is your main need and you want hardware and software from one supplier, with hosting handled for you. Choose Space Works if you lend tools and kits, run events or hackathons, sell consumables, or host several spaces, and want one free install that you control. Space Works also suits spaces that need to settle payments offline or use Razorpay. Some spaces may use both, with Fabman on the machines and Space Works for lending and events, connected through their APIs."
+            "body": "Choose Fabman if switching machines and doors on for authorised members is your main need and you want hardware and software from one supplier, with hosting handled for you. Choose Space Works if you lend tools and kits, run events or hackathons, sell consumables, or host several spaces, and want one free install that you control. Space Works also suits spaces that need to settle payments offline or use Razorpay. Some spaces may use both, with Fabman on the machines and Space Works for lending and events, connected through their APIs."
           },
           {
             "heading": "How do you switch from Fabman to Space Works?",
@@ -247,7 +247,7 @@
       "url": "https://nexudus.com/",
       "category": "Hosted coworking and flexible workspace management platform",
       "summary": "Nexudus is a hosted platform for coworking spaces and flexible workspaces that runs members, desk and room bookings, billing, access control, events and a white-label members' app. It says it has powered more than 3,000 locations in over 90 countries since 2012.",
-      "pricing": "Coworking professional from $150, €150 or £125 a month per location, rising with the number of active users per location; contact sales above 500 active users. The members' app (Passport) is included; the white-label version costs an extra $/£/€150 a month for up to 5 locations. Paid training packages are optional.",
+      "pricing": "Coworking professional from $150, €150 or £125 a month per location, rising with the number of active users per location; contact sales above 500 active users. The members' app (Passport) is included; the white-label version costs an extra $/£/€150 a month for up to 5 locations.",
       "pricing_source": "https://nexudus.com/coworking-pricing/",
       "open_source": false,
       "self_hosted": false,
