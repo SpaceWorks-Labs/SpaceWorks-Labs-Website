@@ -1,6 +1,6 @@
 """Build the Space Works website into dist/ for Cloudflare Workers Static Assets.
 
-    .venv/bin/python build.py          # writes dist/ and the GitHub Pages redirect stubs at the repo root
+    .venv/bin/python build.py          # writes dist/
 
 Content lives in content/, docs Markdown in vendor/docs/ (scripts/sync_docs.py), and every colour, font, logo and
 animation comes from the design system submodule in design/.
@@ -82,10 +82,6 @@ def build(out=DIST):
     for name, text in files.items():
         (out / name).write_text(text, encoding="utf-8")
     check(all_pages, out)
-    for name, text in crawl.legacy_stubs().items():
-        target = ROOT / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(text, encoding="utf-8")
     return all_pages
 
 

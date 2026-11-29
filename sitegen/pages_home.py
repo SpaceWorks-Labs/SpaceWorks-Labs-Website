@@ -63,9 +63,9 @@ def hero(T, lang, over=None):
     h1 = e(h["h1"]) + (f'<br><span>{e(h["h1b"])}</span>' if h.get("h1b") else "")
     return f'''<div class="sw-hub-seq" data-hero-seq>
   <div class="sw-hub-seq-scene" data-seq="scene">
+    <div class="sw-land-pattern" aria-hidden="true"></div>
     <div class="sw-hub-seq-backdrop" data-seq="backdrop"></div>
     <div class="sw-hub-seq-copy" data-seq="copy">
-      <div class="sw-land-pattern" aria-hidden="true"></div>
       <div class="wrap home-hero">
         <div class="splash" data-splash aria-hidden="true"><div class="sw-box once">{box_markup()}</div></div>
         <p class="eyebrow">{e(h["eyebrow"])}</p>

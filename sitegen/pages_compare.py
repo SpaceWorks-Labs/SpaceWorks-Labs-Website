@@ -28,7 +28,7 @@ def cell(value):
 
 
 def legend():
-    return ('<p class="legend">' + " ".join(f'{cell(k)} {e(t)}' for k, t in (("yes", "listed on the official site"), ("partial", "partly, or through an add-on"),
+    return ('<p class="legend">' + " ".join(f'<span class="legend-item">{cell(k)} {e(t)}</span>' for k, t in (("yes", "listed on the official site"), ("partial", "partly, or through an add-on"),
             ("no", "not offered or not listed"), ("unknown", "the site does not make it clear"))) + "</p>")
 
 

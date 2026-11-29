@@ -1,11 +1,11 @@
 {
   "design_system": {
-    "title": "Space Works Design System v2.6 | Space Works",
+    "title": "Space Works Design System v2.7 | Space Works",
     "description": "The Space Works Design System sets the logo, colour, type, voice, motion, tokens, components and rules for every Space Works app on web, Android and iOS.",
     "h1": "The Space Works Design System",
     "definition": "The Space Works Design System is the open-source brand and interface kit, with logo masters, colours, fonts, design tokens, motion templates, components and product rules, that every Space Works product is built with on web, Android and iOS.",
-    "summary": "Every Space Works screen draws from one design system, so the web apps, the Android app and the iOS app look and behave the same in light and dark themes. It holds the logo masters, seven brand colours, two type families, the voice rules, Patch the mascot, a motion kit, semantic design tokens, named components, an accessibility contract and the product rules every repository follows. The current release is v2.6.0, which added shared rules for sign-in, outside services and analytics without changing any token, component, motion or asset. The kit is licensed AGPL-3.0-or-later and is published at system.spaceworkslabs.tech.",
-    "version": "2.6.0",
+    "summary": "Every Space Works screen draws from one design system, so the web apps, the Android app and the iOS app look and behave the same in light and dark themes. It holds the logo masters, seven brand colours, two type families, the voice rules, Patch the mascot, a motion kit, semantic design tokens, named components, an accessibility contract and the product rules every repository follows. The current release is v2.7.2: since v2.7 the design-system site is in eleven languages, with TinkerSpace and comparison pages, and no token, component, motion or asset changed. The kit is licensed AGPL-3.0-or-later and is published at system.spaceworkslabs.tech.",
+    "version": "2.7.2",
     "sections": [
       {
         "name": "Brand and logo",
@@ -77,7 +77,7 @@
         "text": "The product rules are stated once and apply in the same way to every web app, native app, landing page and product doc. They cover the stack and install, money and payments, audit and analytics, the API and tenancy, accessibility, testing and release, the CI/CD pipeline, and since v2.6 one list of sign-in methods and one contract for outside services.",
         "links": [
           {"label": "Product rules", "href": "https://system.spaceworkslabs.tech/rules/"},
-          {"label": "What's new in v2.6", "href": "https://system.spaceworkslabs.tech/whats-new-v2-6/"}
+          {"label": "What's new in v2.7", "href": "https://system.spaceworkslabs.tech/whats-new-v2-7/"}
         ]
       },
       {
@@ -94,7 +94,7 @@
     ],
     "faqs": [
       {"q": "What is the Space Works Design System?", "a": "The Space Works Design System is the shared kit of logo masters, colours, fonts, design tokens, motion templates, components and product rules behind every Space Works product. It keeps the web, Android and iOS apps consistent in light and dark themes."},
-      {"q": "Which version of the Space Works Design System is current?", "a": "The current release of the Space Works Design System is v2.6.0. It added rules for sign-in, outside services and analytics and changed no tokens, components, motion or assets."},
+      {"q": "Which version of the Space Works Design System is current?", "a": "The current release of the Space Works Design System is v2.7.2. Since v2.7 its site is in eleven languages, including Malayalam and Hindi, with TinkerSpace and comparison pages; no tokens, components, motion or assets changed."},
       {"q": "Is the Space Works Design System free to use?", "a": "Yes. The Space Works Design System is open source under AGPL-3.0-or-later. Outfit and Unbounded are under the SIL Open Font License, and the two free Gilroy weights follow the Gilroy free-font licence."},
       {"q": "Does the Space Works Design System support dark mode?", "a": "Yes. Every Space Works Design System colour token has a light and a dark value, and dark mode is one solid black neutral family with the brand brights unchanged."},
       {"q": "Can I use the Space Works Design System in an Android or iOS app?", "a": "Yes. The Space Works Design System ships Android and iOS token sources and starter screens for Android Compose and iOS SwiftUI, and the Space Works mobile apps draw their theme from it."}

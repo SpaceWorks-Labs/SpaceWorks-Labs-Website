@@ -61,6 +61,14 @@ main:focus { outline: none; }
 .gh-chip:hover { background: rgb(var(--color-hover)); }
 @media (min-width: 1080px) { .gh-chip { display: inline-flex; } }
 @media (min-width: 1080px) and (max-width: 1279px) { .gh-chip .gh-n + .gh-n { display: none; } }
+/* Translated nav labels run longer: tighter link padding on desktop, the in-page menu until 1280 px and no fork count, so the bar fits the 1200 px wrap. */
+@media (min-width: 1080px) { .bar { gap: 16px; } .nav { gap: 0; } .nav a { padding: 0 10px; white-space: nowrap; } }
+@media (min-width: 1080px) and (max-width: 1279px) {
+  html:not(:lang(en)) .nav, html:not(:lang(en)) .gh-chip { display: none; }
+  html:not(:lang(en)) .mobile-menu { display: block; }
+  html:not(:lang(en)) .bar-actions { margin-left: auto; } }
+html:not(:lang(en)) .gh-chip .gh-n + .gh-n { display: none; }
+@media (min-width: 1080px) { html:not(:lang(en)) .nav a { padding: 0 8px; } }
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
 .mobile-menu { position: relative; }
@@ -497,7 +505,11 @@ html.sw-splash .cold-splash .sw-box { width: 78px; height: 72px; display: block;
 .mini dd { margin: 0; }
 
 /* The quiet symbol pattern from the design-system landing page (design/site/src/styles/landing.css .sw-land-pattern). */
-.page-hero, .home .sw-hub-seq-copy { isolation: isolate; }
+.page-hero, .sw-hub-seq-scene { isolation: isolate; }
+/* The pattern fills its hero from the top edge and stays inside it: the hero is its containing block, and on the home page it sits
+   behind the whole scene, so the stage, the reveal band and the pinned backdrop (all opaque) cover it instead of it showing over them. */
+.page-hero, .sw-hub-seq-scene { position: relative; }
+.glance { position: relative; z-index: 1; }
 .sw-land-pattern { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-color: rgb(var(--color-ink)); opacity: 0.045;
   -webkit-mask-image: url('/brand/symbol-one-colour-ink.svg'), linear-gradient(90deg, black, transparent 30%, transparent 70%, black);
   mask-image: url('/brand/symbol-one-colour-ink.svg'), linear-gradient(90deg, black, transparent 30%, transparent 70%, black);
@@ -505,6 +517,15 @@ html.sw-splash .cold-splash .sw-box { width: 78px; height: 72px; display: block;
   -webkit-mask-repeat: repeat, no-repeat; mask-repeat: repeat, no-repeat; -webkit-mask-composite: source-in; mask-composite: intersect; }
 :root.dark .sw-land-pattern { background-color: rgb(var(--color-ink)); opacity: 0.09; }
 @media (max-width: 767px) { .sw-land-pattern { -webkit-mask-size: 120px 112px, 100% 100%; mask-size: 120px 112px, 100% 100%; opacity: 0.035; } }
+/* Below 1024 px the hero stacks (the at-a-glance panel drops under the copy), so the pattern fades out over the hero's top band. */
+@media (max-width: 1023px) {
+  .page-hero .sw-land-pattern {
+    -webkit-mask-image: url('/brand/symbol-one-colour-ink.svg'), linear-gradient(90deg, black, transparent 30%, transparent 70%, black), linear-gradient(black 0 35%, transparent 75%);
+    mask-image: url('/brand/symbol-one-colour-ink.svg'), linear-gradient(90deg, black, transparent 30%, transparent 70%, black), linear-gradient(black 0 35%, transparent 75%);
+    -webkit-mask-size: 172px 160px, 100% 100%, 100% 100%; mask-size: 172px 160px, 100% 100%, 100% 100%;
+    -webkit-mask-repeat: repeat, no-repeat, no-repeat; mask-repeat: repeat, no-repeat, no-repeat; }
+}
+@media (max-width: 767px) { .page-hero .sw-land-pattern { -webkit-mask-size: 120px 112px, 100% 100%, 100% 100%; mask-size: 120px 112px, 100% 100%, 100% 100%; } }
 
 /* Home hero, centred like the design-system landing: box, badge, title, lede, one orange action. */
 .home .sw-hub-seq-copy { text-align: center; }
@@ -693,7 +714,18 @@ h3, .card h3, .tile h3, .panel h3, .area-panel h3, .mobile-one h3 { font-size: 1
 .foot-langs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding-block: 0 32px; }
 .foot-langs .foot-title { margin: 0 8px 0 0; }
 .foot-langs a { display: inline-flex; align-items: center; min-height: 44px; color: rgb(var(--color-ink)); text-decoration: none; font-size: 0.9375rem; }
-.foot-langs a:hover { color: rgb(var(--color-accent-ink)); text-decoration: underline; }
+.foot-langs a:hover { color: rgb(var(--color-accent-ink)); }
 .foot-langs a[aria-current] { font-weight: 700; color: rgb(var(--color-accent-ink)); }
 :lang(ja) h1, :lang(ja) h2, :lang(zh-Hans) h1, :lang(zh-Hans) h2, :lang(hi) h1, :lang(hi) h2, :lang(ml) h1, :lang(ml) h2 { letter-spacing: 0; line-height: 1.25; }
 :lang(ja), :lang(zh-Hans) { line-break: strict; word-break: normal; overflow-wrap: anywhere; }
+
+/* Narrow phones and long translated words (visual audit 2026-11-29): grids never grow past the screen, buttons and headings wrap instead of overflowing. */
+.home-hero, .sw-hub-intro, .explorer { grid-template-columns: minmax(0, 1fr); }
+.area-panel > * { min-width: 0; }
+h1, h2, h3 { overflow-wrap: break-word; }
+.actions .btn, .more .btn { max-width: 100%; padding-block: 8px; white-space: normal; text-align: center; line-height: 1.25; }
+:lang(ml) .home-hero h1 { font-size: clamp(2rem, 0.9rem + 4.4vw, 5.25rem); }
+.para + .para { margin-top: 16px; }
+.sources-note { margin-top: 24px; max-width: 60rem; color: rgb(var(--color-muted)); font-size: 0.875rem; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 639px) { .table-matrix th:first-child { min-width: 128px; } .table-matrix td { min-width: 116px; } .table th, .table td { padding: 12px; } }
