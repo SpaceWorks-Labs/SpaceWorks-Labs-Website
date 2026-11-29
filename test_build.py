@@ -1,5 +1,5 @@
 """Regression checks for the generated site: every page, its metadata and structured data, crawler files,
-design-system use, docs link rewriting and the GitHub Pages redirect stubs."""
+design-system use, docs link rewriting."""
 from html.parser import HTMLParser
 from pathlib import Path
 import json
@@ -283,13 +283,6 @@ class SiteTest(unittest.TestCase):
             self.assertTrue((DIST / asset).is_file(), asset)
         self.assertIn('data-logo', self.html[""])
         self.assertIn('data-hero-seq', self.html[""])
-
-    def test_github_pages_stubs_redirect_to_the_new_domain(self):
-        for path in ("", "inventory/", "machines/", "events/"):
-            stub = (build.ROOT / path / "index.html").read_text()
-            self.assertIn(f'<link rel="canonical" href="{URL}{path}">', stub)
-        self.assertIn(URL, (build.ROOT / "404.html").read_text())
-
 
 class SanitiseTest(unittest.TestCase):
     def test_vendored_docs_html_is_allowlisted(self):

@@ -1,11 +1,10 @@
-"""Files for crawlers, answer engines and the host: sitemap, robots, llms.txt, headers, manifest, IndexNow, stubs."""
+"""Files for crawlers, answer engines and the host: sitemap, robots, llms.txt, headers, manifest, IndexNow."""
 import json
 from .content import AREAS, PRODUCTS, HARDWARE, MOBILE, FAQ, DOCS, DEPLOYMENTS, LANGS
 from .core import SITE, URL, gh, load, CONTENT
 from .layout import PREPAINT_HASH
 
 HUB = SITE["hub"]
-LEGACY_PATHS = ["", "inventory/", "machines/", "events/", "bookings/", "organization/", "workspace/", "mobile/"]
 
 
 def sitemap(pages):
@@ -212,28 +211,3 @@ def llms_full():
                              + "".join(f"- [{r['label']}]({r['href'] if r['href'].startswith('http') else URL + r['href'].lstrip('/')}): {r['text']}\n" for r in s.get("table", []))
                              for s in g.get("sections", [])))
     return "\n".join(out)
-
-
-def stub(path):
-    target = URL + path
-    return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Space Works has moved to spaceworkslabs.tech</title>
-<link rel="canonical" href="{target}"><meta http-equiv="refresh" content="0; url={target}">
-<script>location.replace("{target}"+location.search+location.hash)</script></head>
-<body><p>Space Works has moved to <a href="{target}">{target}</a>.</p></body></html>
-'''
-
-
-def stub_404():
-    return f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Space Works has moved to spaceworkslabs.tech</title>
-<script>var p=location.pathname.replace(/^\\/SpaceWorks-Labs-Website\\/?/,"");location.replace("{URL}"+p+location.search+location.hash)</script></head>
-<body><p>Space Works has moved to <a href="{URL}">{URL}</a>.</p></body></html>
-'''
-
-
-def legacy_stubs():
-    files = {f"{p}index.html": stub(p) for p in LEGACY_PATHS}
-    files["404.html"] = stub_404()
-    files[".nojekyll"] = ""
-    return files

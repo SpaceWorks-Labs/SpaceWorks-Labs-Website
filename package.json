@@ -10,7 +10,8 @@
     "github:sync": "python3 scripts/sync_github.py",
     "indexnow": "$( [ -x .venv/bin/python ] && echo .venv/bin/python || echo python3 ) scripts/indexnow.py",
     "docs:sync": "python3 scripts/sync_docs.py",
-    "docs:update": "python3 scripts/sync_docs.py --update"
+    "docs:update": "python3 scripts/sync_docs.py --update",
+    "readme:screens": "node scripts/capture_readme_screens.mjs"
   },
   "devDependencies": {
     "wrangler": "4.166.0"
