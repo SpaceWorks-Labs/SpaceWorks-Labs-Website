@@ -41,6 +41,10 @@ deployed to Cloudflare Workers Static Assets (`wrangler.jsonc`). `CLAUDE.md` is 
   (`rel="noopener"`, never implying they use Space Works) and an honest language line: the app and docs are English.
   Never claim GDPR/DSGVO/DPDP compliance; say the duties stay with the organisation. Re-check Stripe and every ecosystem
   link when you touch the file, and bump `updated`.
+- Need pages: each category in `content/categories.json` (`/compare/<slug>/`) pairs with a guide in `content/guides.json`
+  through `guide`. Hackerspace and hackspace searches are served by `/guides/hackerspace-software/` and
+  `/compare/hackerspace-software/`, with `/tinkerspace/` (Kerala's first hackerspace, per The Hindu) as the reference;
+  each language's `content/i18n.json` keywords carry its local hackerspace term after the head term.
 - Favicons: `/favicon.ico` (16, 32, 192 px, packed from `design/icons` at build), the SVG and the 192 px PNG.
 - Machine access is granted by staff per machine or machine type. Space Works has no training, certification or
   induction feature: never claim one, and comparison pages leave competitors' training features out.

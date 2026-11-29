@@ -46,24 +46,58 @@ def tinkerspace():
     th = SITE["tinkerhub"]
     sites = "".join(f'<div class="panel"><p class="eyebrow">{e(s["place"])}</p><h3>{e(s["name"])}</h3><p>{e(s["note"])}</p>'
                     f'<a class="text-link" href="{e(s["url"])}">About TinkerSpace{icon("arrow-up-right", 16)}</a></div>' for s in DEPLOYMENTS["sites"])
+    definition = ("TinkerSpace is TinkerHub’s free, 24/7 open tech lab and hackerspace in Kalamassery, Kochi, Kerala, and it runs its inventory, "
+                  "tool lending and machine management on Space Works. Every loan is recorded with a QR scan, a photo and a remark, machines and "
+                  "the 3D print queue are run with access granted per machine by staff, and consumables are recorded, across TinkerHub Kochi and "
+                  "TinkerHub Calicut for more than 1,000 members.")
+    about = ["TinkerSpace is TinkerHub’s open space, established in 2021, where anyone can walk in and learn about new technology. It sits off "
+             "Seaport-Airport Road in Thrikkakara, Kalamassery, near the CUSAT campus, and The Hindu reports it has been open 24 hours a day, "
+             "seven days a week since 2022, free of charge. The Hindu calls it Kerala’s first hackerspace and India’s first open tech lab.",
+             "TinkerHub describes TinkerSpace as an evolution of Kerala’s library culture. It is not a coworking space: it is a place to learn "
+             "and build with technology. The space and its activities are funded by donations from community members, startup founders and "
+             "well-wishers, TinkerHub is a non-profit supported by grants and donors such as FOSS United, and Samagata Foundation backs the "
+             "running of the space. YourStory reported in September 2025 that more than 120 people visit every day and around 100 community "
+             "organisations use the space for developer meetups and hackathons."]
+    facilities = ["Maker Station: tools and components for hands-on building and experiments.",
+                  "3D printing, from prototypes to detailed models.",
+                  "A GPU station that anyone can use free of charge for AI and graphics-heavy work.",
+                  "A VR zone for immersive learning, games and 3D design.",
+                  "A learning space, also called the Hacker Space, for workshops, hackathons and self-learning.",
+                  "An event hall for up to 120 people with a sound and microphone system."]
+    programmes = ["AI Wednesday: an open session on artificial intelligence every Wednesday from 6 pm to 8 pm.",
+                  "Maker Thursday: a weekly hands-on making session for beginners and experienced builders.",
+                  "Kutty Makers: workshops for ages 8 to 18 in electronics, robotics, programming, 3D modelling, CAD and 3D printing.",
+                  "Gramasabha: guided visits with live demonstrations of the technology in the space."]
     uses = ["Members browse the public catalogue and request tools, and staff issue and take back every loan with a QR scan, a photo and a remark.",
-            "Machines and the 3D print queue run through Machine service, with access granted per machine and consumables recorded.",
+            "Machines and the 3D print queue run through Machine service, with access granted per machine by staff and consumables recorded.",
             "Events, workshops and hackathons use registration, QR check-in that works offline, badges and certificates.",
             "Each TinkerSpace runs as its own space with its own staff roles, settings and audit trail on Space Works."]
+    sources = [("TinkerHub: TinkerSpace", "https://tinkerhub.org/tinkerspace"),
+               ("The Hindu, 4 October 2025", "https://www.thehindu.com/sci-tech/tinkerspace-kochi-a-free-247-open-tech-lab-for-young-innovators-fostering-community-self-learning-and-peer-mentoring-in-kerala/article70116411.ece"),
+               ("YourStory, 26 September 2025", "https://yourstory.com/socialstory/2025/09/tinkerhub-students-tech-campuses-kerala-education"),
+               ("Samagata Foundation projects", "https://samagata.org/projects/")]
+    src = "; ".join(f'<a href="{e(h)}" rel="noopener">{e(t)}</a>' for t, h in sources)
     body = [b.hero("Space Works at TinkerSpace", "Space Works was built at TinkerSpace Kochi, the community makerspace run by TinkerHub, and now runs across TinkerSpace at TinkerHub Kochi and TinkerHub Calicut for more than 1,000 members.",
-                   eyebrow="Used across TinkerSpace", para="TinkerSpace is TinkerHub’s open space, established in 2021, where anyone can walk in and learn about new technology. It describes itself as an evolution of Kerala’s library culture, funded by community members, founders and well-wishers.",
+                   eyebrow="Used across TinkerSpace", para=definition,
                    actions=b.btn("Visit TinkerSpace", th["tinkerspace"], external=True) + b.btn("Install Space Works", "/platform/#install", "neutral")),
-            f'<section class="section section-tight" aria-label="At a glance"><div class="wrap">{b.facts([("Locations", "TinkerHub Kochi and TinkerHub Calicut, Kerala, India"), ("Members", e(DEPLOYMENTS["members"])), ("Running", "The Space Works platform, self-hosted"), ("Founded by", f'<a href="{SITE["founder"]["url"]}" rel="author">Shaan Shoukath</a>'), ("Deployment source", f'<a href="https://github.com/tinkerhub/SpaceWorks">tinkerhub/SpaceWorks</a>')])}</div></section>',
-            b.section("sites", "Two TinkerSpaces, one platform", f'<div class="two-col">{sites}</div>', eyebrow="Where it runs"),
-            b.section("use", "How TinkerSpace uses Space Works", b.checklist(uses), eyebrow="In practice", alt=True),
+            f'<section class="section section-tight" aria-label="At a glance"><div class="wrap">{b.facts([("Locations", "TinkerHub Kochi and TinkerHub Calicut, Kerala, India"), ("Address", "Seaport-Airport Road, Thrikkakara, Kalamassery, Kochi 682022"), ("Opening hours", "Free and open 24/7"), ("Members", e(DEPLOYMENTS["members"])), ("Running", "The Space Works platform, self-hosted"), ("Founded by", f'<a href="{SITE["founder"]["url"]}" rel="author">Shaan Shoukath</a>'), ("Deployment source", f'<a href="https://github.com/tinkerhub/SpaceWorks">tinkerhub/SpaceWorks</a>')])}</div></section>',
+            b.section("about", "Kerala’s first hackerspace", "".join(f'<p class="para wide">{e(t)}</p>' for t in about), eyebrow="What TinkerSpace is"),
+            b.section("facilities", "What is inside TinkerSpace", b.checklist(facilities), eyebrow="Facilities", alt=True),
+            b.section("programmes", "Recurring programmes", b.checklist(programmes), eyebrow="Every week"),
+            b.section("sites", "Two TinkerSpaces, one platform", f'<div class="two-col">{sites}</div>', eyebrow="Where it runs", alt=True),
+            b.section("use", "How TinkerSpace uses Space Works", b.checklist(uses), eyebrow="In practice"),
             b.section("story", "Built in a makerspace, shared with everyone",
-                      f'<p class="para wide">Space Works started as the tool that TinkerSpace Kochi needed to lend its shared hardware with proof at every handover. It grew into a full platform for machines, events, bookings and members, and every part of it is open source so any makerspace can run it. It was founded by <a href="{SITE["founder"]["url"]}">Shaan Shoukath</a> (<a href="{SITE["founder"]["github"]}">GitHub</a>), a core organiser of Maker Faire Kochi, and is built in the open at <a href="{SITE["org"]}">SpaceWorks-Labs on GitHub</a>.</p>', eyebrow="The story")]
+                      f'<p class="para wide">Space Works started as the tool that TinkerSpace Kochi needed to lend its shared hardware with proof at every handover. It grew into a full platform for machines, events, bookings and members, and every part of it is open source so any makerspace or hackerspace can run it. It was founded by <a href="{SITE["founder"]["url"]}">Shaan Shoukath</a> (<a href="{SITE["founder"]["github"]}">GitHub</a>), a core organiser of Maker Faire Kochi, and is built in the open at <a href="{SITE["org"]}">SpaceWorks-Labs on GitHub</a>. Read about <a href="{SITE["design"]}tinkerspace/">TinkerSpace on the design-system site</a>, or see <a href="/compare/hackerspace-software/">hackerspace software compared</a>.</p>', eyebrow="The story", alt=True),
+            f'<section class="section section-tight" aria-label="Sources"><div class="wrap"><p class="para wide">Sources: {src}.</p></div></section>']
     faqs = [{"q": "Where is Space Works used?", "a": "Space Works runs across TinkerSpace at TinkerHub Kochi and TinkerHub Calicut in Kerala, India, for more than 1,000 members. It was first built and deployed at TinkerSpace Kochi."},
-            {"q": "What is TinkerSpace?", "a": "TinkerSpace is TinkerHub's community makerspace, established in 2021, where anyone can walk in and learn about new technology. Its activities are funded by community members, founders and well-wishers."},
+            {"q": "What is TinkerSpace?", "a": "TinkerSpace is TinkerHub's free, 24/7 open tech lab and hackerspace in Kalamassery, Kochi, established in 2021, where anyone can walk in and learn about new technology. The Hindu calls it Kerala's first hackerspace and India's first open tech lab. Its activities are funded by community members, founders and well-wishers."},
+            {"q": "Does TinkerSpace use Space Works?", "a": "Yes. TinkerSpace runs its inventory, tool lending and machine management on Space Works: every loan has a QR scan, a photo and a remark, machines and the 3D print queue have access granted per machine by staff, and consumables are recorded. It runs across TinkerHub Kochi and TinkerHub Calicut for more than 1,000 members."},
+            {"q": "What facilities does TinkerSpace have?", "a": "TinkerSpace has a Maker Station with tools and components, 3D printers, a GPU station that is free to use, a VR zone, a learning space for workshops, hackathons and self-learning, and an event hall for up to 120 people."},
+            {"q": "Is TinkerSpace a coworking space?", "a": "No. TinkerHub says TinkerSpace is not a coworking space but a free space for people to learn and build with new technology. Around 100 community organisations use it for developer meetups and hackathons, according to YourStory."},
             {"q": "Who built Space Works?", "a": "Space Works was made by a maker, Shaan Shoukath, at TinkerSpace Kochi and is built in the open by the Space Works community on GitHub at SpaceWorks-Labs."}]
     body.append(b.section("faq", "TinkerSpace and Space Works: questions and answers", b.faq(faqs), eyebrow="FAQ"))
-    page = Page(path="tinkerspace/", title="Space Works at TinkerSpace Kochi and Calicut",
-                description="Space Works was built at TinkerSpace Kochi by TinkerHub's maker community and runs across TinkerSpace in Kochi and Calicut for 1,000+ members.",
+    page = Page(path="tinkerspace/", title="TinkerSpace Kochi hackerspace runs on Space Works",
+                description="TinkerSpace, TinkerHub's free 24/7 hackerspace in Kochi, runs inventory, tool lending and machines on Space Works in Kochi and Calicut for 1,000+ members.",
                 body="\n".join(body), crumbs=[("Used at TinkerSpace", "tinkerspace/")])
     from .schema import TINKERHUB
     calicut = {"@type": "Place", "@id": URL + "#tinkerspace-calicut", "name": "TinkerSpace Calicut", "url": SITE["tinkerhub"]["tinkerspace"],

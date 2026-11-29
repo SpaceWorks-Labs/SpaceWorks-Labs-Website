@@ -16,9 +16,9 @@
      "features": [0, 1, 2, 3, 8, 10, 11], "guide": "/guides/tool-library-software/", "platform": "/platform/inventory/"},
     {"slug": "fab-lab-software", "name": "Fab lab software",
      "title": "Fab lab management software compared | Space Works",
-     "description": "Fab lab management software compared: Space Works, Fab Manager, Fabman and Recursion on machine queues, access hardware, trainings, events and hosting.",
+     "description": "Fab lab management software compared: Space Works, Fab Manager, Fabman and Recursion on machine queues, access hardware, events, bookings and hosting.",
      "h1": "Fab lab management software, compared",
-     "intro": "A fab lab needs to know who is trained on which machine, run a fair queue for 3D printers and lasers, and keep its events and members in order. These fab lab tools are compared from their own websites.",
+     "intro": "A fab lab needs to know who may use which machine, run a fair queue for 3D printers and lasers, and keep its events and members in order. These fab lab tools are compared from their own websites.",
      "products": ["fab-manager", "fabman", "recursion"],
      "features": [0, 1, 4, 5, 6, 7, 8, 10], "guide": "/guides/fab-lab-management-software/", "platform": "/platform/machines/"},
     {"slug": "booking-software-for-makerspaces", "name": "Booking software for makerspaces",
@@ -48,6 +48,13 @@
      "h1": "Equipment check-out and asset tracking, compared",
      "intro": "Equipment check-out software records who took which item, when it is due back and in what state it returned. These tools are compared for labs, schools and makerspaces, from their own websites.",
      "products": ["snipe-it", "itemtally", "myturn"],
-     "features": [0, 1, 2, 3, 10, 11], "guide": "/guides/university-and-school-lab-equipment-tracking/", "platform": "/platform/inventory/"}
+     "features": [0, 1, 2, 3, 10, 11], "guide": "/guides/university-and-school-lab-equipment-tracking/", "platform": "/platform/inventory/"},
+    {"slug": "hackerspace-software", "name": "Hackerspace software",
+     "title": "Hackerspace software compared (2026) | Space Works",
+     "description": "Hackerspace and hackspace software compared: Space Works, MemberMatters, Fabman, Recursion, Fab Manager and Snipe-IT on lending, machines, members and hosting.",
+     "h1": "Hackerspace software, compared",
+     "intro": "Hackerspace software runs a community-run hackerspace or hackspace: who the members are, what is lent out, who may use which machine and what is booked, ideally on a server the members control. These are the tools hackerspaces most often consider, set side by side from their own websites.",
+     "products": ["membermatters", "fabman", "recursion", "fab-manager", "snipe-it"],
+     "features": [0, 1, 2, 3, 4, 7, 8, 10, 11], "guide": "/guides/hackerspace-software/", "platform": "/platform/"}
   ]
 }

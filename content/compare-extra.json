@@ -5,14 +5,14 @@
       "name": "Fab Manager",
       "url": "https://www.fab-manager.com/",
       "category": "Open-source fab lab management software",
-      "summary": "Fab Manager is an open-source fab lab management application built by the French company Sleede, covering a booking calendar for machines, trainings and events, member accounts, subscriptions, invoicing, an online store and a project gallery. It is licensed under the AGPL and can be self-hosted or bought as a hosted cloud service.",
+      "summary": "Fab Manager is an open-source fab lab management application built by the French company Sleede, covering a booking calendar for machines and events, member accounts, subscriptions, invoicing, an online store and a project gallery. It is licensed under the AGPL and can be self-hosted or bought as a hosted cloud service.",
       "pricing": "Self-hosted Fab Manager v5 is free under the AGPL v3, with paid installation and support on quote. Cloud plans as of 2026-11-28: Workshop €45 a month excluding VAT (200 active members), Factory €85 a month excluding VAT (no member limit) and Foundry on quote.",
       "pricing_source": "https://www.fab-manager.com/saas-offer",
       "open_source": true,
       "self_hosted": true,
       "strengths": [
         "Fab Manager is open source under the AGPL v3 and can be installed on your own server with a setup script.",
-        "Fab Manager puts machine slots, trainings, workshops and events in one booking calendar that members use from a personal area.",
+        "Fab Manager puts machine slots, workshops and events in one booking calendar that members use from a personal area.",
         "Fab Manager has a mature billing side: card payment through Stripe, on-site payment, an electronic wallet, credit notes and accounting exports.",
         "Fab Manager states compliance with the French 2018 VAT anti-fraud law, with a certificate available on its Foundry cloud plan.",
         "Fab Manager includes a project gallery where members document and share projects, linked to the wider Open Projects network.",
@@ -25,7 +25,7 @@
         "Space Works records charges in a ledger without any payment provider and can add Stripe or Razorpay; Fab Manager's online card payments use Stripe.",
         "Fab Manager has a project gallery and French accounting compliance that Space Works does not offer."
       ],
-      "best_for": "Fab labs, especially in France and other French-speaking regions, that mainly book machine time, trainings and workshops and want accounting-grade invoicing and a project gallery.",
+      "best_for": "Fab labs, especially in France and other French-speaking regions, that mainly book machine time and workshops and want accounting-grade invoicing and a project gallery.",
       "sources": [
         "https://www.fab-manager.com/",
         "https://www.fab-manager.com/features",
@@ -39,19 +39,19 @@
         "no | not listed on the features page",
         "no | not listed",
         "partial | machines are booked in calendar slots; no job queue",
-        "unknown | training unlocks machine bookings; no access hardware listed",
-        "yes | events and trainings with paid places",
+        "unknown | no access hardware listed",
+        "yes | events with paid places",
         "yes | rooms and coworking spaces",
         "yes | subscriptions and plans",
         "partial | online store with on-site payment; no dedicated till listed",
         "unknown | not stated",
-        "partial | API for events, trainings, bookings and invoices"
+        "partial | API for events, bookings and invoices"
       ],
       "page": {
         "title": "Fab Manager alternative: Space Works vs Fab Manager",
         "description": "Space Works vs Fab Manager: two open-source, self-hosted tools for fab labs compared on lending, machine queues, bookings, billing and multi-space hosting.",
         "h1": "Space Works vs Fab Manager: open-source fab lab software compared",
-        "definition": "Fab Manager is an open-source fab lab management application that books machines, trainings, events and rooms and handles subscriptions, invoices and an online store.",
+        "definition": "Fab Manager is an open-source fab lab management application that books machines, events and rooms and handles subscriptions, invoices and an online store.",
         "sections": [
           {
             "heading": "What is Fab Manager and who makes it?",
@@ -59,7 +59,7 @@
           },
           {
             "heading": "How do Fab Manager and Space Works handle machines?",
-            "body": "Fab Manager lists your 3D printers, cutters and milling machines and lets members book them in time slots on a shared calendar. Training sessions can open access rights to certain machines. Space Works takes a different approach: alongside machine access grants per machine or machine type, it runs a machine service queue where members request a job and staff quote, run and hand it back. Its 3D print queue adds a public print form, a print tracker and filament pools, which suits spaces that print on behalf of members."
+            "body": "Fab Manager lists your 3D printers, cutters and milling machines and lets members book them in time slots on a shared calendar. Space Works takes a different approach: alongside machine access grants per machine or machine type, it runs a machine service queue where members request a job and staff quote, run and hand it back. Its 3D print queue adds a public print form, a print tracker and filament pools, which suits spaces that print on behalf of members."
           },
           {
             "heading": "Can either tool lend tools and equipment?",
@@ -78,7 +78,7 @@
             "body": "Fab Manager presents each installation as one fab lab with its own branding and domain. One Space Works server can host many makerspaces, each with its own members, inventory, roles, settings and audit trail, fully separate from the others. Organisations can link several spaces under one public page. If you run a network of labs, that difference affects how many servers you maintain."
           }
         ],
-        "verdict": "Choose Fab Manager if your fab lab mainly books machine time, trainings and rooms, wants French accounting compliance or values a project gallery. Choose Space Works if you lend tools and need photo evidence at every handover, run a job queue for machines and 3D printers, or want to host several spaces on one server. Both are AGPL software you can run yourself.",
+        "verdict": "Choose Fab Manager if your fab lab mainly books machine time and rooms, wants French accounting compliance or values a project gallery. Choose Space Works if you lend tools and need photo evidence at every handover, run a job queue for machines and 3D printers, or want to host several spaces on one server. Both are AGPL software you can run yourself.",
         "faqs": [
           {
             "q": "Is Fab Manager open source?",
@@ -104,16 +104,16 @@
       "name": "Recursion",
       "url": "https://recursion.space/",
       "category": "Hosted makerspace management platform with access control hardware",
-      "summary": "Recursion is a cloud platform for makerspaces, school STEM spaces and workshops that combines equipment training, membership payments, resource scheduling and its own door and equipment controllers. The core software is free to use, and the company sells hub, door and equipment nodes for physical access control.",
+      "summary": "Recursion is a cloud platform for makerspaces, school STEM spaces and workshops that combines membership payments, resource scheduling and its own door and equipment controllers. The core software is free to use, and the company sells hub, door and equipment nodes for physical access control.",
       "pricing": "Standard features free with unlimited members, plus the Stripe processing fee of 2.9% + 30¢ per payment (as of 2026-11-28). Hardware: Hub $350 (at least one per site), Door Node $200, Equipment Node $150.",
       "pricing_source": "https://recursion.space/pricing/",
       "open_source": false,
       "self_hosted": false,
       "strengths": [
         "Recursion's standard features are free with unlimited members, so a small space can start without a subscription.",
-        "Recursion sells its own equipment node that physically locks out tools until a trained member is authorised.",
+        "Recursion sells its own equipment node that physically locks out tools until a member is authorised.",
         "Recursion's hub keeps an onsite backup record so doors and equipment keep working when the internet drops.",
-        "Recursion links equipment training modules and safety instructions to who may use each tool.",
+        "Recursion links safety instructions to who may use each tool.",
         "Recursion publishes API documentation and MIT-licensed access control projects, OpenSesame and OpenPod, on GitHub."
       ],
       "differences": [
@@ -122,7 +122,7 @@
         "Space Works lends tools with QR scans and photo evidence at issue and return; Recursion does not list tool lending.",
         "Space Works runs a machine job queue and 3D print queue, events with ticketing, a shop and many spaces on one install."
       ],
-      "best_for": "Makerspaces, school STEM spaces and university workshops that want free hosted software and ready-made door and tool lockout hardware tied to safety training.",
+      "best_for": "Makerspaces, school STEM spaces and university workshops that want free hosted software and ready-made door and tool lockout hardware.",
       "sources": [
         "https://recursion.space/",
         "https://recursion.space/pricing/",
@@ -148,11 +148,11 @@
         "title": "Recursion alternative: Space Works vs Recursion",
         "description": "Space Works vs Recursion: a self-hosted open-source makerspace platform compared with a free hosted platform that sells door and tool lockout hardware.",
         "h1": "Space Works vs Recursion: makerspace software and access control",
-        "definition": "Recursion is a hosted makerspace management platform that combines equipment training, membership payments and scheduling with its own door and equipment lockout hardware.",
+        "definition": "Recursion is a hosted makerspace management platform that combines membership payments and scheduling with its own door and equipment lockout hardware.",
         "sections": [
           {
             "heading": "What is Recursion?",
-            "body": "Recursion describes itself as a space management platform built by makers for makerspaces, workshops, tech shops and fab shops. It also targets K-12 and university STEM spaces where student safety and controlled equipment access matter. The software covers equipment training, payment processing and resource scheduling. What sets it apart is that Recursion designs and sells its own hardware for doors and equipment."
+            "body": "Recursion describes itself as a space management platform built by makers for makerspaces, workshops, tech shops and fab shops. It also targets K-12 and university STEM spaces where student safety and controlled equipment access matter. The software covers payment processing and resource scheduling. What sets it apart is that Recursion designs and sells its own hardware for doors and equipment."
           },
           {
             "heading": "How does Recursion's hardware compare with Space Works?",
@@ -168,10 +168,10 @@
           },
           {
             "heading": "Which covers more of a makerspace's daily work?",
-            "body": "Recursion focuses on members, training, scheduling and access. Space Works covers a wider set of jobs in one install: QR tool lending with photo evidence, a machine job queue and 3D print queue, events with ticketing and check-in, room and resource bookings, memberships, a shop with a point of sale, and a permanent payments ledger. You turn on only the areas you use. One Space Works server can also host many separate makerspaces."
+            "body": "Recursion focuses on members, scheduling and access. Space Works covers a wider set of jobs in one install: QR tool lending with photo evidence, a machine job queue and 3D print queue, events with ticketing and check-in, room and resource bookings, memberships, a shop with a point of sale, and a permanent payments ledger. You turn on only the areas you use. One Space Works server can also host many separate makerspaces."
           }
         ],
-        "verdict": "Choose Recursion if you want free hosted software and ready-made hardware that locks tools until a member has passed training. Choose Space Works if you want open-source software on your own server that lends tools with photo evidence, runs machine and print queues, events, bookings and a shop, and hosts several spaces. Space Works does not supply lockout hardware, so pair it with your own devices through its Device Adapter API if you need that.",
+        "verdict": "Choose Recursion if you want free hosted software and ready-made hardware that locks tools until a member is authorised. Choose Space Works if you want open-source software on your own server that lends tools with photo evidence, runs machine and print queues, events, bookings and a shop, and hosts several spaces. Space Works does not supply lockout hardware, so pair it with your own devices through its Device Adapter API if you need that.",
         "faqs": [
           {
             "q": "Is Recursion free?",
@@ -202,7 +202,6 @@
         "MemberMatters is MIT-licensed and free, distributed as an official Docker image for AMD64 and ARM64.",
         "MemberMatters includes access control for doors and tool interlocks, with ESP32 firmware that keeps an offline cache of permissions.",
         "MemberMatters automatically deactivates swipe cards on overdue payments and reactivates them for returning members.",
-        "MemberMatters can require an online induction course in Canvas or Moodle during sign-up.",
         "MemberMatters acts as a single sign-on provider over OIDC and the Discourse protocol, and logs every swipe."
       ],
       "differences": [
@@ -251,7 +250,7 @@
           },
           {
             "heading": "How do memberships and payments compare?",
-            "body": "MemberMatters takes recurring membership payments by card through Stripe and adds a Memberbucks balance for on-site and in-portal purchases, and an induction course in Canvas or Moodle at sign-up. Space Works runs join requests, plans and terms, member numbers and member cards, and raises a renewal charge before each term ends. It records every charge in a permanent ledger without needing a payment provider, and online payment through Stripe or Razorpay is an optional module."
+            "body": "MemberMatters takes recurring membership payments by card through Stripe and adds a Memberbucks balance for on-site and in-portal purchases. Space Works runs join requests, plans and terms, member numbers and member cards, and raises a renewal charge before each term ends. It records every charge in a permanent ledger without needing a payment provider, and online payment through Stripe or Razorpay is an optional module."
           },
           {
             "heading": "What does it take to run each one?",
@@ -287,7 +286,7 @@
       "self_hosted": false,
       "strengths": [
         "Spacebring automates membership plans, credits, day passes, invoicing and payment retries, with many payment methods through gateways.",
-        "Spacebring lets members book rooms, workstations and equipment such as CNC machines, 3D printers and laser cutters, with admin approval for trained users.",
+        "Spacebring lets members book rooms, workstations and equipment such as CNC machines, 3D printers and laser cutters, with optional admin approval.",
         "Spacebring offers a white-label iOS and Android member app as a paid add-on, plus an admin mobile app with in-person payments.",
         "Spacebring manages several locations from one dashboard, each with its own time zone, language and currency.",
         "Spacebring reports more than 500 shared spaces in over 60 countries and integrates with access control systems such as Salto KS, Kisi and Brivo."
@@ -332,7 +331,7 @@
           },
           {
             "heading": "How do Spacebring and Space Works handle machines and tools?",
-            "body": "Spacebring lets members reserve workstations and equipment such as CNC machines, 3D printers and laser cutters, and you can require admin approval so only trained users book them. Space Works also grants machine access per machine or machine type, then goes further for workshop work. Members submit jobs to a machine service queue with a live queue position, staff quote and run them, and the 3D print queue tracks filament pools. For hand tools and kit, Space Works lends with a QR scan, an issue photo and a return photo, which Spacebring does not list."
+            "body": "Spacebring lets members reserve workstations and equipment such as CNC machines, 3D printers and laser cutters, and you can require admin approval before they are booked. Space Works also grants machine access per machine or machine type, then goes further for workshop work. Members submit jobs to a machine service queue with a live queue position, staff quote and run them, and the 3D print queue tracks filament pools. For hand tools and kit, Space Works lends with a QR scan, an issue photo and a return photo, which Spacebring does not list."
           },
           {
             "heading": "What does each option cost?",
@@ -355,7 +354,7 @@
           },
           {
             "q": "Is Spacebring good for makerspaces?",
-            "a": "Spacebring has a makerspace solution for membership billing, booking machines with trained-user approval, events and community. It is built first for coworking and does not list tool lending or a machine job queue."
+            "a": "Spacebring has a makerspace solution for membership billing, booking machines with admin approval, events and community. It is built first for coworking and does not list tool lending or a machine job queue."
           },
           {
             "q": "Does Space Works have a member app like Spacebring?",
@@ -465,12 +464,12 @@
         "ItemTally lets members take and return items themselves at a kiosk tablet, with optional approval and signatures per folder.",
         "ItemTally records every take, return, count and move as a dated, never-edited line in its logbook.",
         "ItemTally prints QR labels on A4 sheets or Brother label rolls and offers a REST API, webhooks and an MCP server.",
-        "ItemTally publishes clear limits, such as no offline mode yet and no training records, which makes it easy to judge."
+        "ItemTally publishes clear limits, such as no offline mode yet, which makes it easy to judge."
       ],
       "differences": [
         "Space Works is free and open source and runs on your own server; ItemTally is hosted with paid plans above one editor and ten borrowers.",
         "Space Works takes an issue photo and a return photo at each handover; ItemTally records a signature on the logbook line.",
-        "Space Works grants machine access per machine and runs a job and print queue; ItemTally has no training records and schedules machine checks only.",
+        "Space Works grants machine access per machine and runs a job and print queue; ItemTally schedules machine checks only.",
         "Space Works adds memberships, events, room bookings and a shop; ItemTally focuses on inventory and checkout.",
         "Space Works kiosk stations keep an encrypted offline queue; ItemTally's kiosk needs a connection."
       ],
@@ -489,7 +488,7 @@
         "yes | QR labels, scanning and kiosk",
         "no | signature on each take instead",
         "partial | machine checks scheduled; no job queue",
-        "no | no training records or access hardware",
+        "no | no access hardware listed",
         "no | not listed",
         "partial | item reservations; not a room booking system",
         "no | not listed",
@@ -513,7 +512,7 @@
           },
           {
             "heading": "Which handles machines and members better?",
-            "body": "ItemTally tracks machines as items with scheduled checks such as a laser lens clean, and says plainly that it keeps no training records or certifications. Space Works grants machine access per machine or machine type and runs a machine service queue and a 3D print queue with filament pools. It also runs memberships with plans and renewals, events with ticketing, room bookings and a shop. If you want one system for the whole space, Space Works covers more ground."
+            "body": "ItemTally tracks machines as items with scheduled checks such as a laser lens clean. Space Works grants machine access per machine or machine type and runs a machine service queue and a 3D print queue with filament pools. It also runs memberships with plans and renewals, events with ticketing, room bookings and a shop. If you want one system for the whole space, Space Works covers more ground."
           },
           {
             "heading": "What happens when the internet drops?",

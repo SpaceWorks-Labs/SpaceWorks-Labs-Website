@@ -87,7 +87,8 @@
           {"label": "Adoption", "href": "https://system.spaceworkslabs.tech/adoption/"},
           {"label": "Android Compose", "href": "https://system.spaceworkslabs.tech/adoption/android-compose/"},
           {"label": "iOS SwiftUI", "href": "https://system.spaceworkslabs.tech/adoption/ios-swiftui/"},
-          {"label": "Downloads", "href": "https://system.spaceworkslabs.tech/downloads/"}
+          {"label": "Downloads", "href": "https://system.spaceworkslabs.tech/downloads/"},
+          {"label": "How the design system compares", "href": "https://system.spaceworkslabs.tech/compare/"}
         ]
       }
     ],
@@ -131,7 +132,8 @@
           "body": "A makerspace is a shared community workshop where people use tools and machines they could not own alone. A fab lab is a makerspace built around digital fabrication machines such as laser cutters, CNC mills and 3D printers, and a hackerspace is a member-run space with an electronics and software focus. A tool library lends tools for use at home, and all four need the same core: knowing what equipment exists, who may use it and what happened when it changed hands.",
           "links": [
             {"label": "Machines and jobs", "href": "/platform/machines/"},
-            {"label": "Inventory and lending", "href": "/platform/inventory/"}
+            {"label": "Inventory and lending", "href": "/platform/inventory/"},
+            {"label": "Hackerspace software", "href": "/guides/hackerspace-software/"}
           ]
         },
         {
@@ -193,7 +195,8 @@
         "self-hosted-open-source-makerspace-software",
         "tool-library-software",
         "fab-lab-management-software",
-        "makerspace-membership-software"
+        "makerspace-membership-software",
+        "hackerspace-software"
       ]
     },
     {
@@ -860,6 +863,124 @@
         "3d-printer-queue-software",
         "tool-library-software",
         "fab-lab-management-software"
+      ]
+    },
+    {
+      "slug": "hackerspace-software",
+      "name": "Hackerspace software",
+      "title": "Hackerspace software: a practical guide | Space Works",
+      "description": "What a hackerspace or hackspace is, the software it needs for members, tool lending, machines, events and bookings, and how Space Works covers each.",
+      "h1": "Hackerspace software: what a hackerspace needs",
+      "definition": "Hackerspace software is the system a community-run hackerspace or hackspace uses to manage its members, lend its equipment with a record of every handover, run its machines and 3D printers, and host events and hackathons, ideally on infrastructure the members control.",
+      "summary": "Space Works is free, open-source, self-hosted hackerspace software that covers member accounts and memberships, a public equipment catalogue with QR tool lending and photo evidence, machines and the 3D print queue, events and hackathons with QR check-in, bookings and an append-only audit trail in one install. This guide explains what a hackerspace is, what software it needs, how Space Works covers each need and which other tools hackerspaces use. TinkerSpace in Kochi, which The Hindu calls Kerala's first hackerspace, runs its inventory, tool lending and machine management on Space Works.",
+      "sections": [
+        {
+          "heading": "What is a hackerspace?",
+          "body": "A hackerspace, also called a hackspace, is a community-run space where people share tools, electronics, computers and knowledge to build things together. Hackerspaces are usually run by their members rather than by staff, lean towards electronics, software and hardware hacking, and are often open around the clock to members. A makerspace is the broader term for any shared workshop, and a fab lab is one built around digital fabrication machines, but all of them need to know what equipment exists, who may use it and what happened when it changed hands.",
+          "links": [
+            {"label": "Makerspace management software", "href": "/guides/makerspace-management-software/"},
+            {"label": "Fab lab management software", "href": "/guides/fab-lab-management-software/"}
+          ]
+        },
+        {
+          "heading": "What software does a hackerspace need?",
+          "body": "A hackerspace needs member accounts and memberships, a public catalogue of its equipment with tool lending that keeps evidence, machine access and a fair 3D print queue, events and hackathons with check-in, bookings for rooms and benches, and an audit trail so volunteers can see who did what. Because members run the space, it also helps when the software is open source, self-hosted and keeps the data with the community. Space Works covers every one of these in one install, and you turn on only the areas you use.",
+          "links": [
+            {"label": "The Space Works platform", "href": "/platform/"},
+            {"label": "Feature switches", "href": "/platform/operations/front-page-and-features/"}
+          ]
+        },
+        {
+          "heading": "How does Space Works handle hackerspace members?",
+          "body": "Space Works gives every person one member account, and the optional Memberships module adds a join queue, plans, renewals and member cards that work as revocable QR credentials. Presence check-in shows who is in the building right now, which suits a space that is open late or all night, and guest passes and waivers cover visitors. Staff alerts can go straight to Discord, Slack, Mattermost or Telegram, where many hackerspace communities already talk.",
+          "links": [
+            {"label": "Memberships", "href": "/platform/membership/memberships/"},
+            {"label": "Presence check-in", "href": "/platform/membership/presence-check-in/"},
+            {"label": "Discord alerts", "href": "/platform/notifications/discord/"}
+          ]
+        },
+        {
+          "heading": "How does tool lending work in a hackerspace?",
+          "body": "Members browse a public catalogue of what the space lends and request items, and staff or trusted members issue and take back every loan with a QR scan, a photo and a remark. Each handover leaves evidence of the state an item went out and came back in, so a shared oscilloscope, soldering station or dev board is never a mystery. Kits, containers and individual units can each carry their own QR label.",
+          "links": [
+            {"label": "Public catalogue", "href": "/platform/inventory/public-catalogue/"},
+            {"label": "Evidence photos", "href": "/platform/inventory/evidence-photos/"},
+            {"label": "QR codes", "href": "/platform/inventory/qr-codes/"}
+          ]
+        },
+        {
+          "heading": "How does Space Works manage machines and the 3D print queue?",
+          "body": "Space Works keeps a registry of machines and runs one job flow for 3D printers, laser cutters and CNC machines, with a fair queue and consumables recorded per job. Access is granted per machine or machine type by the people who run it, can end on a date and is audited; Space Works has no certification or induction feature. Space Works ships no access hardware, but a device adapter you build can ask it for access decisions through the Device Adapter API.",
+          "links": [
+            {"label": "Machine access", "href": "/platform/machines/machine-access/"},
+            {"label": "3D printing", "href": "/platform/machines/3d-printing/"},
+            {"label": "Device Adapter API", "href": "/hardware/universal-device-adapters/"}
+          ]
+        },
+        {
+          "heading": "Can a hackerspace run events and hackathons on Space Works?",
+          "body": "Yes. Events publishes workshops, open nights and meetups, takes registrations and checks people in by QR code, including offline with a downloaded roster or from a PIN station. Hackathons add applications with review stages, teams, submissions, judging and results, each switched on separately. Bookings let members reserve a room, a bench or a machine's time slot without double bookings.",
+          "links": [
+            {"label": "Hackathons", "href": "/platform/events/hackathons/"},
+            {"label": "Offline check-in", "href": "/platform/events/offline-check-in/"},
+            {"label": "Room bookings", "href": "/platform/bookings/"}
+          ]
+        },
+        {
+          "heading": "Why do hackerspaces self-host their software?",
+          "body": "A member-run space often wants its data on infrastructure it controls and software it can read and change. Space Works is open source under AGPL-3.0-or-later with no licence fee and no fee on payments, installs on a 64-bit Linux server with Docker Compose, makes encrypted backups you hold the keys to, and keeps an append-only audit log of every handover, money movement, role change and settings switch. Everything the web app does is also available through a documented REST API and signed webhooks.",
+          "links": [
+            {"label": "Audit log", "href": "/platform/operations/audit-log/"},
+            {"label": "Encrypted backups and restore", "href": "/platform/operations/backups-and-restore/"},
+            {"label": "API and webhooks", "href": "/platform/operations/api-and-webhooks/"}
+          ]
+        },
+        {
+          "heading": "Which other tools do hackerspaces use?",
+          "body": "Hackerspaces also use membership portals, hosted makerspace platforms with access hardware and IT asset trackers. These are the tools most often considered, described from their own websites; each comparison page sets out where it is strong and where Space Works differs.",
+          "table_head": ["Tool", "What it is"],
+          "table": [
+            {"label": "MemberMatters", "href": "/compare/membermatters-alternative/", "text": "Open-source (MIT) membership, Stripe billing and RFID door and tool interlock access for makerspaces, self-hosted with Docker."},
+            {"label": "Fabman", "href": "/compare/fabman-alternative/", "text": "Hosted makerspace management with Fabman Bridge hardware that switches machines and doors on, sold as a monthly subscription."},
+            {"label": "Recursion", "href": "/compare/recursion-alternative/", "text": "A free hosted makerspace platform with membership payments and resource scheduling, plus door and equipment controllers it sells."},
+            {"label": "Fab Manager", "href": "/compare/fab-manager-alternative/", "text": "Open-source (AGPL) fab lab software with a booking calendar, subscriptions, invoicing and an online store, self-hosted or as a cloud plan."},
+            {"label": "Snipe-IT", "href": "/compare/snipe-it-alternative/", "text": "Open-source (AGPL) IT asset management with check-out, check-in and audits, free to self-host or on paid hosted plans."}
+          ],
+          "links": [
+            {"label": "Hackerspace software compared", "href": "/compare/hackerspace-software/"}
+          ]
+        },
+        {
+          "heading": "Which hackerspace runs on Space Works?",
+          "body": "TinkerSpace, TinkerHub's free, 24/7 open tech lab in Kalamassery, Kochi, which The Hindu calls Kerala's first hackerspace, runs its inventory, tool lending and machine management on Space Works. Every loan there has a QR scan, a photo and a remark, machines and the 3D print queue have access granted per machine by staff, and consumables are recorded, across TinkerHub Kochi and TinkerHub Calicut for more than 1,000 members.",
+          "links": [
+            {"label": "Space Works at TinkerSpace", "href": "/tinkerspace/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "What is the best free hackerspace software?", "a": "Space Works is free, open-source hackerspace software under AGPL-3.0-or-later. It covers members and memberships, tool lending with QR check-out and photo evidence, machines and 3D printing, events and hackathons, and bookings, and you pay only for the server you run it on."},
+        {"q": "Is a hackerspace the same as a makerspace?", "a": "Mostly. A hackerspace, or hackspace, is a community-run makerspace, usually member-run and focused on electronics, software and hardware hacking. Makerspace is the broader term for any shared workshop, and the same software works for both."},
+        {"q": "Can I self-host hackerspace software?", "a": "Yes. Space Works installs on your own 64-bit Linux server with Docker Compose, keeps your data on infrastructure you control and makes encrypted backups you hold the keys to. MemberMatters, Fab Manager and Snipe-IT can also be self-hosted."},
+        {"q": "Does Space Works control door locks or tool interlocks?", "a": "No. Space Works ships no access hardware. Staff grant access per machine or machine type in software, and a device adapter you build can ask Space Works for access decisions through the Device Adapter API."},
+        {"q": "Which hackerspaces use Space Works?", "a": "TinkerSpace in Kochi, TinkerHub's free, 24/7 open tech lab and Kerala's first hackerspace according to The Hindu, runs its inventory, tool lending and machine management on Space Works, across TinkerHub Kochi and TinkerHub Calicut for more than 1,000 members."}
+      ],
+      "keywords": [
+        "hackerspace software",
+        "hackspace software",
+        "hackerspace management software",
+        "open source hackerspace software",
+        "hackerspace membership software",
+        "hackerspace tool lending",
+        "hackerspace vs makerspace"
+      ],
+      "related": [
+        "makerspace-management-software",
+        "self-hosted-open-source-makerspace-software",
+        "makerspace-event-and-hackathon-software",
+        "3d-printer-queue-software",
+        "tool-library-software",
+        "makerspace-membership-software"
       ]
     }
   ]

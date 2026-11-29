@@ -35,7 +35,7 @@ def module_note(m):
 def hub_node():
     node = schema.software(NODE_ID, "Space Works", HUB["definition"], URL + "platform/", category="Makerspace management software",
                            version=HUB["version"], repo=HUB["repo"], features=HUB["features"],
-                           keywords=["makerspace management software", "tool library software", "fab lab software"])
+                           keywords=["makerspace management software", "tool library software", "fab lab software", "hackerspace software"])
     node["audience"] = [{"@type": "Audience", "audienceType": t} for t in
                         ("Makerspaces", "Fab labs", "Hackerspaces", "Tool libraries", "School and university labs", "Hardware startups", "Personal workshops")]
     return node
