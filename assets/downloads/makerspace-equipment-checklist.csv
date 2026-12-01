@@ -1,0 +1,42 @@
+area,item,used for,safety note,source
+Workspace,Workbenches,Shared work surfaces for every area,,Makerspace Playbook
+Workspace,Shop vacuum,Cleaning up dust and offcuts,,Makerspace Playbook
+Workspace,Storage with labelled bins and shelves,Keeping tools and parts findable,,Makerspace Playbook
+General tools,Screwdrivers and hand tools,Joining and assembling,,Makerspace Playbook
+General tools,Clamps and vices,Holding work (fixturing),,Makerspace Playbook
+General tools,Cordless drill,Drilling and driving,Eye protection,Makerspace Playbook
+General tools,Jigsaw,Cutting curves in sheet material,Eye protection,Makerspace Playbook
+General tools,Rotary tool (Dremel type),Sanding grinding and engraving small parts,Eye protection,Makerspace Playbook
+General tools,Heat gun,Heat-shrink and forming plastics,,Makerspace Playbook
+Woodworking,Table saw,Straight cuts in sheet and board,Only for people the space has cleared to use it,Makerspace Playbook
+Woodworking,Orbital sander,Finishing wood,Dust mask and extraction,Makerspace Playbook
+Woodworking,Large CNC router (about 4 x 8 ft bed),Furniture and large sheet parts,Never leave running unattended,Fab Foundation inventory
+Electronics,Soldering stations,Joining components,Fume extraction; HSE says rosin flux fume is a top cause of occupational asthma,HSE; Fab Foundation inventory
+Electronics,Hot-air rework station,Surface-mount rework,Fume extraction,Fab Foundation inventory
+Electronics,Fume extractor or soldering booth,Removing solder fume at the bench,HSE says a soldering booth is best,HSE; Fab Foundation inventory
+Electronics,Digital multimeters,Measuring voltage current and resistance,,Makerspace Playbook; Fab Foundation inventory
+Electronics,Oscilloscope,Viewing signals,,Fab Foundation inventory
+Electronics,Bench DC power supply,Powering circuits under test,,Fab Foundation inventory
+Electronics,Magnifier or digital microscope,Inspecting small joints,,Fab Foundation inventory
+Electronics,Tweezers flush cutters and wire strippers,Handling and preparing parts,Eye protection when cutting leads,Fab Foundation inventory
+Electronics,Solder and desoldering wick,Consumables for soldering,,Fab Foundation inventory
+Electronics,Microcontroller boards and programmers,Embedded projects,,Fab Foundation inventory
+Electronics,Logic analyser,Debugging digital signals,,Fab Foundation inventory
+Digital fabrication,FDM 3D printers,Printing plastic parts,Ventilated enclosure or local exhaust (NIOSH),Fab Foundation inventory; NIOSH
+Digital fabrication,Resin (MSLA) 3D printer,High-detail printed parts,Gloves and ventilation,Fab Foundation inventory
+Digital fabrication,3D scanner,Capturing objects as 3D models,,Fab Foundation inventory
+Digital fabrication,CO2 laser cutter (for example 40 W) with air filter,Cutting and engraving sheet material,Never leave running unattended; never cut PVC; exhaust and fire extinguisher nearby,Fab Foundation inventory; MIT EHS; UW-Madison EHS
+Digital fabrication,Vinyl cutter,Stickers stencils and flexible circuits,,Fab Foundation inventory
+Digital fabrication,Desktop PCB mill,Milling circuit boards and precision parts,Eye protection,Fab Foundation inventory
+Moulding and casting,Vacuum former,Forming plastic sheet over moulds,,Fab Foundation inventory
+Moulding and casting,Silicone and urethane resins and casting stone,Moulding and casting,Gloves and ventilation,Fab Foundation inventory
+Textiles,Sewing machine,Sewing and soft circuits,,Makerspace Playbook
+Textiles,Serger (overlocker),Finishing seams,,Makerspace Playbook
+Textiles,Iron,Pressing fabric,,Makerspace Playbook
+Computers,Computers with design software,CAD CAM and programming,,Fab Foundation inventory; Make:
+Safety,Safety glasses or goggles for everyone,Eye protection at all times in the workshop,,Makerspace Playbook
+Safety,Ear protection and gloves,Personal protective equipment,,Makerspace Playbook
+Safety,Dust masks,Sanding and cutting,,Makerspace Playbook
+Safety,First aid kits in plain view,Treating minor injuries,,Makerspace Playbook
+Safety,Fire extinguishers,Especially near the laser cutter,,Makerspace Playbook; UW-Madison EHS
+Safety,Ventilation and air filtering,Lasers soldering and 3D printing,,Makerspace Playbook; NIOSH

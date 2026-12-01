@@ -12,6 +12,7 @@ to `main` deploys and notifies IndexNow (`.github/workflows/deploy-cloudflare.ym
 - Preview: `npm run preview` (http://localhost:8787)
 - Deploy: `npm run deploy`, then `npm run indexnow`
 - Docs: `npm run docs:sync` / `npm run docs:update`
+- Keywords: `BING_WEBMASTER_API_KEY=... npm run seo:keywords` (Bing Webmaster API, writes git-ignored `seo-data/`)
 
 ## Rules
 - Facts must match the source repos (SpaceWorks-Labs/*). Hardware and app statuses stay honest: the mobile apps are in
@@ -61,4 +62,9 @@ to `main` deploys and notifies IndexNow (`.github/workflows/deploy-cloudflare.ym
   `content/site.json`; the beacon script and the CSP hosts appear only when it is set. Unique visitors are in zone analytics.
 - Microsoft Clarity (owner decision, design DS-12): `clarity_project` in `content/site.json` renders `<meta name="sw-clarity">`;
   `site.js` loads `clarity.ms/tag/<id>` on every page, no consent banner. CSP allows `https://*.clarity.ms` only when set.
+- SEO: `docs/seo/ROADMAP.md` holds the measured baseline, topic clusters, content calendar, backlink tracker and the
+  monthly routine; `docs/seo/OUTREACH.md` holds outreach drafts the owner posts. Definition guides (`what-is-a-makerspace`,
+  `what-is-a-fab-lab`, `how-to-start-a-library-of-things`, `makerspace-equipment-list`, `atal-tinkering-lab-equipment`)
+  link every number and date to a source in the same section, and lead to the software guides. Never invent search
+  volumes, rankings or backlinks. Downloads live in `assets/downloads/` (copied by `build.py`).
 - Pin new dependencies to releases at least 7 days old.
