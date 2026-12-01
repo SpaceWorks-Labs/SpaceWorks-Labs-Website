@@ -59,6 +59,7 @@ def build(out=DIST):
     brand.copy_assets(out)
     docs.copy_images(out)
     shutil.copytree(ROOT / "assets/deployments", out / "assets/deployments", ignore=shutil.ignore_patterns("*.md"))
+    shutil.copytree(ROOT / "assets/downloads", out / "assets/downloads")
     (out / "assets/site.css").write_text(brand.tokens_css() + "\n" + brand.motion_css() + "\n" + (ROOT / "src/site.css").read_text(encoding="utf-8"), encoding="utf-8")
     for name in ("site.js", "docs-search.js"):
         shutil.copy2(ROOT / "src" / name, out / "assets" / name)

@@ -133,7 +133,8 @@
           "links": [
             {"label": "Machines and jobs", "href": "/platform/machines/"},
             {"label": "Inventory and lending", "href": "/platform/inventory/"},
-            {"label": "Hackerspace software", "href": "/guides/hackerspace-software/"}
+            {"label": "Hackerspace software", "href": "/guides/hackerspace-software/"},
+            {"label": "What is a makerspace?", "href": "/guides/what-is-a-makerspace/"}
           ]
         },
         {
@@ -154,7 +155,9 @@
           "heading": "How do you choose makerspace management software?",
           "body": "Walk one member through borrowing one tool, end to end, and check that both bulk stock and individually numbered tools are tracked, that every check-out and return records who, when and evidence, and that staff get exactly the permissions they need per space. Check that you can host it yourself and export your data. If you need door locks or machine interlocks, pair Space Works with dedicated access-control hardware, because it does not drive them.",
           "links": [
-            {"label": "Space Works at TinkerSpace", "href": "/tinkerspace/"}
+            {"label": "Space Works at TinkerSpace", "href": "/tinkerspace/"},
+            {"label": "Space Works vs Zipper", "href": "/compare/zipper-alternative/"},
+            {"label": "Space Works vs MakerOps", "href": "/compare/makerops-alternative/"}
           ]
         },
         {
@@ -213,7 +216,8 @@
           "body": "It should show what you lend, take requests and record every loan from issue to return. In Space Works, a public catalogue lists your items with per-item control over visibility and how much stock visitors see. Borrow requests move from submission to return through one tracked workflow, reviewed one request at a time.",
           "links": [
             {"label": "Inventory and lending", "href": "/platform/inventory/"},
-            {"label": "Public catalogue", "href": "/platform/inventory/public-catalogue/"}
+            {"label": "Public catalogue", "href": "/platform/inventory/public-catalogue/"},
+            {"label": "How to start a library of things", "href": "/guides/how-to-start-a-library-of-things/"}
           ]
         },
         {
@@ -243,7 +247,8 @@
           "heading": "Can I run a tool library without machines?",
           "body": "Yes. Without the machines module there is no registry, service queue or machine maintenance, and the space runs as a lending library. If lending is all you need, Space Works Inventory installs on its own with its own database and connects to other systems through its REST API and signed webhooks.",
           "links": [
-            {"label": "Space Works Inventory", "href": "/inventory/"}
+            {"label": "Space Works Inventory", "href": "/inventory/"},
+            {"label": "Space Works vs Patio", "href": "/compare/patio-alternative/"}
           ]
         }
       ],
@@ -280,7 +285,8 @@
           "body": "A fab lab is a makerspace built around digital fabrication machines such as laser cutters, CNC mills and 3D printers, often following the Fab Foundation's shared inventory. That puts the weight on machine types, operators, documents, usage and service queues. The Space Works registry holds machine types and machines with their operators, documents, usage, sessions and consumables.",
           "links": [
             {"label": "Machines and jobs", "href": "/platform/machines/"},
-            {"label": "Machine registry", "href": "/platform/machines/machine-registry/"}
+            {"label": "Machine registry", "href": "/platform/machines/machine-registry/"},
+            {"label": "What is a fab lab?", "href": "/guides/what-is-a-fab-lab/"}
           ]
         },
         {
@@ -336,9 +342,9 @@
     {
       "slug": "3d-printer-queue-software",
       "name": "3D printer queue software",
-      "title": "3D printer queue software for makerspaces | Space Works",
-      "description": "Take 3D print requests, show each maker their place in a fair queue, track filament pools and run every print to collection with Space Works, self-hosted.",
-      "h1": "3D printer queue software for makerspaces",
+      "title": "Makerspace 3D printing and print queues | Space Works",
+      "description": "Run makerspace 3D printing with a fair queue: members request prints, see their place in line and collect them, with filament tracked for every job.",
+      "h1": "Makerspace 3D printing with a fair print queue",
       "definition": "3D printer queue software is the system a shared space uses to take print requests, order them fairly, run them on its printers and record the filament each job uses.",
       "summary": "In Space Works the 3D print queue is one machine type inside machine service, so print jobs share the same quotes, queue, failure outcomes and pickup codes as lasers and CNC. Members send a request from the space's public print page and follow it to collection, while staff quote, queue and run it on a named printer. Space Works Machines offers the same workflow as a standalone app, and its brand-specific printer connections are coming soon.",
       "sections": [
@@ -386,6 +392,8 @@
         {"q": "Is 3D printing a separate module in Space Works?", "a": "No. The Space Works 3D print queue is a machine type inside machine service, so prints use the same queue as every other machine."}
       ],
       "keywords": [
+        "makerspace 3d printing",
+        "3d printing software for makerspaces",
         "3d printer queue software",
         "3d print request form makerspace",
         "3d printing queue makerspace",
@@ -413,7 +421,8 @@
           "body": "It needs events and recurring series with approval, waitlists and the right audience, whether members, signed-in accounts or invitees. Space Works handles registration, QR check-in, feedback and certificates with public verification. Hackathons, ticketing, certificates and travel support are opt-in, so a simple event space stays simple.",
           "links": [
             {"label": "Events and hackathons", "href": "/platform/events/"},
-            {"label": "Event registration and check-in", "href": "/platform/events/event-management/"}
+            {"label": "Event registration and check-in", "href": "/platform/events/event-management/"},
+            {"label": "Email campaigns", "href": "/workspace/email-campaigns/"}
           ]
         },
         {
@@ -436,14 +445,16 @@
           "body": "Teams submit projects with links to code, a demo and a video, and judges score them against a rubric of up to 20 weighted criteria. Judges never see entrant emails and can never score an entry they are registered on. Results go on a results page, and the Mentor Desk runs a help queue with timed claims and bookable office hours.",
           "links": [
             {"label": "Hackathon judging and results", "href": "/events/hackathons/"},
-            {"label": "Hackathon applications and teams", "href": "/platform/events/hackathons/"}
+            {"label": "Hackathon applications and teams", "href": "/platform/events/hackathons/"},
+            {"label": "Machine use for events", "href": "/platform/machines/machine-use-for-events/"}
           ]
         },
         {
           "heading": "Should I use the platform or Space Works Events?",
           "body": "Use the Space Works platform when events are one part of running a makerspace. Use Space Works Events, version 0.12.0, when you only run events: it installs on its own with its own database and connects to other systems through its API and signed webhooks.",
           "links": [
-            {"label": "Space Works Events", "href": "/events/"}
+            {"label": "Space Works Events", "href": "/events/"},
+            {"label": "Events API and webhooks", "href": "/events/api-and-webhooks/"}
           ]
         }
       ],
@@ -553,7 +564,8 @@
           "body": "Each person has one account across every space on the server, with a username and a profile they control. People can sign up themselves and sign in with a password, Google, Apple, GitHub or a phone code. Presence records who is at the space for a limited time and can show it as Here now.",
           "links": [
             {"label": "Member accounts", "href": "/platform/membership/member-accounts/"},
-            {"label": "Presence check-in", "href": "/platform/membership/presence-check-in/"}
+            {"label": "Presence check-in", "href": "/platform/membership/presence-check-in/"},
+            {"label": "Display screens", "href": "/platform/membership/display-screens/"}
           ]
         },
         {
@@ -576,7 +588,10 @@
           "heading": "What if I run an association rather than a makerspace?",
           "body": "Space Works Organization, version 0.11.0, is membership software for clubs, associations, alumni bodies and federations. It handles plans, join applications, fees, GST-correct receipts, member cards, certificates and renewals, and is built for Indian organisations first.",
           "links": [
-            {"label": "Space Works Organization", "href": "/organization/"}
+            {"label": "Space Works Organization", "href": "/organization/"},
+            {"label": "Sign-in options", "href": "/organization/sign-in-options/"},
+            {"label": "Numbered certificates", "href": "/organization/certificates/"},
+            {"label": "Public pages", "href": "/organization/public-pages/"}
           ]
         }
       ],
@@ -678,7 +693,8 @@
           "heading": "Why do teaching labs need equipment tracking?",
           "body": "Shared kits pass through many hands, so a lab needs to know who had what, in what state and when it came back. Space Works records every handover with a QR scan, photos, remarks and an audit entry. A loss or damage ties back to the borrower's access status.",
           "links": [
-            {"label": "Inventory and lending", "href": "/platform/inventory/"}
+            {"label": "Inventory and lending", "href": "/platform/inventory/"},
+            {"label": "Atal Tinkering Lab records", "href": "/guides/atal-tinkering-lab-equipment/"}
           ]
         },
         {
@@ -702,7 +718,8 @@
           "heading": "Can one install serve several labs or campuses?",
           "body": "Yes. A university, network or chain can run every site from one install, and each space owns its inventory, staff, QR namespace and audit scope without seeing another's data. Isolation reaches down to PostgreSQL row-level security, and stock can move between spaces through recorded transfers.",
           "links": [
-            {"label": "Many spaces on one server", "href": "/platform/operations/many-spaces/"}
+            {"label": "Many spaces on one server", "href": "/platform/operations/many-spaces/"},
+            {"label": "Stock transfers", "href": "/platform/inventory/stock-transfers/"}
           ]
         },
         {
@@ -812,7 +829,8 @@
           "body": "No. Staff and members scan QR codes with any phone, tablet or laptop camera in the browser, and a USB scanner that types like a keyboard works in the same screens. Where a browser has no native QR reader, a reader served from your own server takes over.",
           "links": [
             {"label": "Hardware and devices", "href": "/hardware/"},
-            {"label": "QR scanning", "href": "/hardware/qr-scanning/"}
+            {"label": "QR scanning", "href": "/hardware/qr-scanning/"},
+            {"label": "Makerspace equipment list", "href": "/guides/makerspace-equipment-list/"}
           ]
         },
         {
@@ -828,7 +846,8 @@
           "body": "It is a vendor-neutral contract that separate programs next to hardware use to talk to Space Works. A bridge enrols with a one-time token, signs every request and sends heartbeats, and enrolled printers, label printers, shelf pointers and kiosks each work under their own switches. Space Works stores, shows and notifies, while automation stays in the adapter, and no vendor adapters, firmware or devices ship.",
           "links": [
             {"label": "Universal device adapters", "href": "/hardware/universal-device-adapters/"},
-            {"label": "Connected devices", "href": "/platform/devices/"}
+            {"label": "Connected devices", "href": "/platform/devices/"},
+            {"label": "Shelf pointer", "href": "/hardware/shelf-pointer/"}
           ]
         },
         {
@@ -981,6 +1000,546 @@
         "3d-printer-queue-software",
         "tool-library-software",
         "makerspace-membership-software"
+      ]
+    },
+    {
+      "slug": "what-is-a-makerspace",
+      "name": "What is a makerspace?",
+      "title": "What is a makerspace? Types, costs and how to start",
+      "description": "What a makerspace is, how it differs from a hackerspace, fab lab or tool library, the kinds of makerspace, what it costs and how to start and run one.",
+      "h1": "What is a makerspace?",
+      "definition": "A makerspace is a shared workshop, inside a school, library, university or a separate public or private space, where people make, learn, explore and share using tools that range from hand tools and sewing machines to 3D printers, laser cutters and electronics benches.",
+      "summary": "Makerspaces grew from the hackerspaces of the 1990s and the maker movement that Make: magazine and Maker Faire popularised from 2005. This guide explains how a makerspace differs from a hackerspace, a fab lab and a tool library, the kinds of makerspace you will find, the steps the Makerspace Playbook recommends for starting one, what the published cost figures say, and how to run a space day to day. Space Works is free, open-source software that runs a makerspace's members, tool lending, machines, events, bookings and shop in one install.",
+      "sections": [
+        {
+          "heading": "What makes a space a makerspace?",
+          "body": "Makerspaces.com describes a makerspace as a collaborative work space for making, learning, exploring and sharing that uses anything from high-tech to no-tech tools, and says no particular tool is required. The Makerspace Playbook puts it the same way: a collection of tools does not define a makerspace; what it enables, making, does. The American Library Association calls makerspaces places to create, build and craft. Most makerspaces are funded by membership fees or by a link to a university, company, non-profit or library.",
+          "links": [
+            {"label": "What is a makerspace? Makerspaces.com", "href": "https://www.makerspaces.com/what-is-a-makerspace/"},
+            {"label": "Makerspaces, American Library Association", "href": "https://www.ala.org/tools/atoz/makerspaces"}
+          ]
+        },
+        {
+          "heading": "What is the difference between a makerspace, a hackerspace, a fab lab and a tool library?",
+          "body": "A hackerspace is a community-operated space where people share an interest in tinkering with technology, usually run by its members and leaning towards electronics and software; the Makerspace Playbook notes that makerspaces focus more on learning and education. A fab lab follows the Fab Charter, shares a common set of digital fabrication tools and offers public access. A tool library or library of things lends tools for use at home rather than in a workshop. Many spaces mix all four, which is why one system for members, lending and machines helps.",
+          "links": [
+            {"label": "What is a fab lab?", "href": "/guides/what-is-a-fab-lab/"},
+            {"label": "Hackerspace software", "href": "/guides/hackerspace-software/"},
+            {"label": "How to start a library of things", "href": "/guides/how-to-start-a-library-of-things/"}
+          ]
+        },
+        {
+          "heading": "Where did makerspaces come from?",
+          "body": "c-base in Berlin, founded in August 1995, is recognised as one of the first hackerspaces. The first issue of Make: magazine came out in February 2005 and the first Maker Faire was held in San Mateo, California, in May 2006. According to Make:, the word makerspace barely existed before about 2005 and became popular in 2011. A study cited by Wikipedia counted 1,393 active or planned hackerspaces in 2016, fourteen times as many as in 2006, and on 1 December 2026 the fablabs.io directory listed 2,032 active fab labs.",
+          "links": [
+            {"label": "c-base, Wikipedia", "href": "https://en.wikipedia.org/wiki/C-base"},
+            {"label": "The maker movement, Make:", "href": "https://make.co/maker-movement/"},
+            {"label": "Hackerspaces, makerspaces and fab labs, Make:", "href": "https://makezine.com/article/education/the-difference-between-hackerspaces-makerspaces-techshops-and-fablabs/"},
+            {"label": "Hackerspace, Wikipedia", "href": "https://en.wikipedia.org/wiki/Hackerspace"},
+            {"label": "fablabs.io", "href": "https://www.fablabs.io/"}
+          ]
+        },
+        {
+          "heading": "What kinds of makerspace are there?",
+          "body": "Community makerspaces are run by members or as a business and funded by memberships. Library makerspaces offer patrons a place to create, and Wikipedia credits the Fayetteville Free Library as the first public library with one. University and college makerspaces serve students and staff, often alongside teaching labs. School makerspaces are spreading too: in India, the Atal Innovation Mission reports 10,000 Atal Tinkering Labs in schools.",
+          "links": [
+            {"label": "Library makerspace, Wikipedia", "href": "https://en.wikipedia.org/wiki/Library_makerspace"},
+            {"label": "Atal Tinkering Labs, AIM", "href": "https://aim.gov.in/atl.php"},
+            {"label": "Atal Tinkering Lab records", "href": "/guides/atal-tinkering-lab-equipment/"},
+            {"label": "University and school lab equipment tracking", "href": "/guides/university-and-school-lab-equipment-tracking/"}
+          ]
+        },
+        {
+          "heading": "How do you start a makerspace?",
+          "body": "The Makerspace Playbook starts with ground rules: the purpose of the space, how people gain and lose membership, how the space is used, what happens in an emergency, and who may use which tools. It advises making sure a legal entity owns the space, whether a school district's cover or a company formed to shield members from liability, and having a liability waiver. Funding usually comes from grants, crowdfunding, business sponsors, memberships or the founders themselves, and the Playbook recommends reaching out to the community and joining existing maker networks.",
+          "links": [
+            {"label": "Makerspace Playbook", "href": "https://makered.gitbook.io/makerspace-playbook"},
+            {"label": "Starting a makerspace, Nation of Makers", "href": "https://www.nationofmakers.us/starting-a-makerspace"}
+          ]
+        },
+        {
+          "heading": "What equipment should a new makerspace buy first?",
+          "body": "The Makerspace Playbook says to assess real needs first and buy general-use equipment before task-specific tools, and to be sure there is both demand and expertise before buying a major machine. It suggests buying used, which it says can save 50 per cent or more, running tool drives, borrowing from tool libraries, outsourcing laser or CNC work until demand is proven, and building out in basic, intermediate and advanced stages. Budget for upkeep too: filters, laser tubes, filament and maintenance contracts for lasers and mills.",
+          "links": [
+            {"label": "Makerspace Playbook", "href": "https://makered.gitbook.io/makerspace-playbook"},
+            {"label": "Makerspace equipment list", "href": "/guides/makerspace-equipment-list/"},
+            {"label": "Machine registry", "href": "/platform/machines/machine-registry/"}
+          ]
+        },
+        {
+          "heading": "How much does a makerspace cost?",
+          "body": "Few sources publish numbers, and costs depend on rent, staff and equipment. The Fab Foundation estimates 25,000 to 65,000 US dollars in capital equipment and 15,000 to 40,000 US dollars in consumables for a fab lab. The 2013 Makerspace Playbook's sample budget for US school makerspaces runs from 2,000 to 25,500 US dollars, with a 10,000 dollar laser cutter in its 17,000 dollar tier. In India, an Atal Tinkering Lab grant is 10 lakh rupees to set up and 10 lakh for running costs over five years. Software does not have to add to the bill: Space Works is free and open source.",
+          "links": [
+            {"label": "Getting started, Fab Foundation", "href": "https://fabfoundation.org/getting-started/"},
+            {"label": "Makerspace Playbook", "href": "https://makered.gitbook.io/makerspace-playbook"},
+            {"label": "ATL questions, AIM", "href": "https://aim.gov.in/faq.php"},
+            {"label": "Self-hosted open-source makerspace software", "href": "/guides/self-hosted-open-source-makerspace-software/"}
+          ]
+        },
+        {
+          "heading": "How do you run a makerspace day to day?",
+          "body": "Once the doors open, the work is people and equipment: who is a member, who may use which machine, who borrowed the multimeter, which 3D printer is free and when the laser cutter was last serviced. Space Works runs all of it in one install: member accounts and memberships, a public catalogue with QR tool lending and a photo at every handover, a machine registry with access granted by staff and a fair job queue, events and hackathons, room and equipment bookings, and a shop. It is free and open source under AGPL-3.0-or-later, and TinkerSpace in Kochi runs its inventory, tool lending and machines on it.",
+          "links": [
+            {"label": "Makerspace management software", "href": "/guides/makerspace-management-software/"},
+            {"label": "Makerspace management software compared", "href": "/compare/makerspace-management-software/"},
+            {"label": "Space Works at TinkerSpace", "href": "/tinkerspace/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "What is a makerspace in simple words?", "a": "A makerspace is a shared workshop where people make things, learn and share tools and skills, from sewing and woodworking to electronics, 3D printing and laser cutting. It can be part of a school, library or university, or a separate community space."},
+        {"q": "Is a makerspace the same as a hackerspace?", "a": "They overlap. A hackerspace is a community-operated space, usually member-run and focused on electronics and software, while makerspace is the broader term and often has more of a focus on learning and education. The same software works for both."},
+        {"q": "What equipment does a makerspace need?", "a": "Start with general-use equipment: workbenches, hand and power tools, an electronics bench with soldering and measuring tools, computers and safety equipment. Add 3D printers, a laser cutter, a vinyl cutter or CNC machines when there is demand and someone who knows how to run them."},
+        {"q": "How much does it cost to start a makerspace?", "a": "It depends on rent, staff and equipment. The Fab Foundation estimates 25,000 to 65,000 US dollars in equipment and 15,000 to 40,000 US dollars in consumables for a fab lab, and an Atal Tinkering Lab in India is funded with 20 lakh rupees over five years."},
+        {"q": "Is there free software to run a makerspace?", "a": "Yes. Space Works is free, open-source makerspace software under AGPL-3.0-or-later. It covers members, QR tool lending with photo evidence, machines and 3D printing, events, bookings and a shop, and runs on a server you control."}
+      ],
+      "keywords": [
+        "makerspace",
+        "what is a makerspace",
+        "maker space",
+        "makerspaces",
+        "how to start a makerspace",
+        "how much does it cost to start a makerspace",
+        "makerspace vs hackerspace",
+        "library makerspace",
+        "school makerspace"
+      ],
+      "related": [
+        "makerspace-equipment-list",
+        "what-is-a-fab-lab",
+        "hackerspace-software",
+        "how-to-start-a-library-of-things",
+        "makerspace-management-software",
+        "atal-tinkering-lab-equipment"
+      ]
+    },
+    {
+      "slug": "what-is-a-fab-lab",
+      "name": "What is a fab lab?",
+      "title": "What is a fab lab? Charter, machines and costs",
+      "description": "What a fab lab is, where fab labs came from, the Fab Charter, the machines a fab lab shares, set-up costs, fab labs in India and Kerala, and how one is run.",
+      "h1": "What is a fab lab?",
+      "definition": "A fab lab, short for digital fabrication laboratory, is a workshop open to the public that shares a common set of digital fabrication tools, such as a laser cutter, CNC milling machines, a vinyl cutter and electronics benches, and belongs to a worldwide network of labs that follow the Fab Charter written at MIT's Center for Bits and Atoms.",
+      "summary": "The first fab labs grew out of MIT's Center for Bits and Atoms between 2002 and 2004. On 1 December 2026 fablabs.io, the network's official directory, listed 2,032 active labs. This guide explains what makes a lab a fab lab, which machines it shares, what the Fab Foundation says it costs to set up, how a fab lab differs from a makerspace or a hackerspace, and where fab labs are in India and Kerala. Space Works is free, open-source software a fab lab can use to run machine access, the job queue, consumables, maintenance and events.",
+      "sections": [
+        {
+          "heading": "Where did fab labs come from?",
+          "body": "Fab labs began at MIT's Center for Bits and Atoms, which opened in 2001 with a National Science Foundation award and where Neil Gershenfeld teaches the course How to Make (almost) Anything. Vigyan Ashram in Pabal, Maharashtra, says Gershenfeld introduced digital fabrication to its team in 2002, which led to a fab lab there. In December 2003 a team led by Sherry Lassiter set up what Gershenfeld calls the first fab lab, at the South End Technology Center in Boston, followed in 2004 by a lab in Sekondi-Takoradi, Ghana. The Fab Foundation, a US non-profit that grew out of the MIT programme, was formed in 2009 to support the network.",
+          "links": [
+            {"label": "How to Make (Almost) Anything, Foreign Affairs", "href": "https://www.foreignaffairs.com/articles/2012-09-27/how-make-almost-anything"},
+            {"label": "Fab Foundation", "href": "https://fabfoundation.org/about/"},
+            {"label": "Vigyan Ashram fab lab", "href": "https://vigyanashram.com/education/fablab"}
+          ]
+        },
+        {
+          "heading": "What is the Fab Charter?",
+          "body": "The Fab Charter is the short set of principles every fab lab signs up to. It describes fab labs as a global network of local labs that enable invention by giving access to digital fabrication tools, and says labs share an evolving inventory of core capabilities so that people and projects can move between them. Labs offer open access for individuals as well as scheduled access for programmes, and users are responsible for safety, for helping clean, maintain and improve the lab, and for contributing documentation. Designs made in a fab lab can be protected and sold, but should stay available for people to learn from, and businesses can be prototyped in a lab as long as they grow beyond it.",
+          "links": [
+            {"label": "The Fab Charter", "href": "https://fab.cba.mit.edu/about/charter/"}
+          ]
+        },
+        {
+          "heading": "What machines does a fab lab have?",
+          "body": "The Fab Foundation says fab labs typically include a laser cutter, a high-resolution CNC milling machine for circuit boards, precision parts and moulds, a large CNC wood router for furniture and building parts, and electronics components with tools to program microcontrollers. The shared inventory, published as a public list of about 400 line items, also covers a vinyl cutter, medium-format machining, 3D printers and the soldering and test equipment for making electronics. Because every lab shares the same core kit, a design made in one fab lab can be made again in another. The Fab Foundation is clear that a 3D printer on its own is not a fab lab.",
+          "links": [
+            {"label": "Fab lab inventory", "href": "https://inventory.fabcloud.io/"},
+            {"label": "Makerspace equipment list", "href": "/guides/makerspace-equipment-list/"},
+            {"label": "Machine registry", "href": "/platform/machines/machine-registry/"}
+          ]
+        },
+        {
+          "heading": "How much does it cost to set up a fab lab?",
+          "body": "The Fab Foundation puts the cost of a fab lab at about 25,000 to 65,000 US dollars in capital equipment and about 15,000 to 40,000 US dollars in consumables. Those figures cover the machines and materials only, so a plan also needs the space, power and ventilation, people to run the lab and money for maintenance and repairs. Registering a lab on fablabs.io is free, and the directory asks anyone who is charged for registration to report it.",
+          "links": [
+            {"label": "Getting started with a fab lab", "href": "https://fabfoundation.org/getting-started/"},
+            {"label": "fablabs.io", "href": "https://www.fablabs.io/"}
+          ]
+        },
+        {
+          "heading": "How does a lab become an official fab lab?",
+          "body": "The Fab Foundation sets four criteria: public access to the lab for free or for in-kind service at least part of each week, support for the Fab Charter, the common set of tools and processes, and taking part in the global network through video conferences, the annual meeting, collaboration and the Fab Academy. A lab then adds itself to fablabs.io, the official list, as a fab lab, a mini fab lab or a mobile lab, and the application is approved by two of three existing labs it names as referees. The Fab Academy is a five-month programme, directed by Neil Gershenfeld, that teaches digital fabrication through local labs with shared global lectures.",
+          "links": [
+            {"label": "fablabs.io", "href": "https://www.fablabs.io/"},
+            {"label": "Fab Academy", "href": "https://fabacademy.org/about/"}
+          ]
+        },
+        {
+          "heading": "What is the difference between a fab lab, a makerspace and a hackerspace?",
+          "body": "A fab lab is defined by its shared core tools, the Fab Charter and public access, and is often focused on education. A hackerspace is a community-operated space where people share an interest in tinkering with technology, usually run by its members and leaning towards electronics and programming. Makerspace is the broader term that became popular around 2011 for any shared workshop, from woodworking and textiles to 3D printing. All three need to know which machines they have, who may use each one and what happened when equipment changed hands.",
+          "links": [
+            {"label": "What is a makerspace?", "href": "/guides/what-is-a-makerspace/"},
+            {"label": "Hackerspace software", "href": "/guides/hackerspace-software/"},
+            {"label": "hackerspaces.org", "href": "https://hackerspaces.org/"}
+          ]
+        },
+        {
+          "heading": "Where are the fab labs in India and Kerala?",
+          "body": "On 1 December 2026 the fablabs.io directory listed 104 labs in India, 71 of them active, and Kerala had the most of any state with 24 listed, 11 active and 13 planned. Kerala Startup Mission runs FabLab Kerala, a state-supported initiative that is part of the MIT-affiliated network, and in January 2020 opened a Super Fab Lab at the Kinfra Hi-Tech Park in Kalamassery, Kochi, built with MIT and reported as India's first. Many Kerala colleges run mini fab labs, including CUSAT, SNGCE, FISAT, Saintgits and Adi Shankara. Space Works itself was started at TinkerSpace, a hackerspace in Kochi.",
+          "links": [
+            {"label": "FabLab Kerala", "href": "https://startupmission.kerala.gov.in/fablab"},
+            {"label": "Super Fab Lab opening, The Logical Indian", "href": "https://thelogicalindian.com/countrys-first-super-fab-lab-19465/"},
+            {"label": "Fab labs on fablabs.io", "href": "https://www.fablabs.io/labs"},
+            {"label": "Makerspace software in India", "href": "/makerspace-software/india/"}
+          ]
+        },
+        {
+          "heading": "How can software help a fab lab run?",
+          "body": "A fab lab has to keep its shared machines safe, available and fairly shared. Space Works keeps a registry of every machine, lets staff grant access per machine or machine type, runs one job queue for laser, CNC and 3D printing work with consumables recorded per job, schedules maintenance and lets people book machine time and come to workshops. It is free and open source under AGPL-3.0-or-later and runs on a server the lab controls. Space Works has no training or certification feature, so a lab keeps its own induction process and staff grant access when someone is ready.",
+          "links": [
+            {"label": "Fab lab management software", "href": "/guides/fab-lab-management-software/"},
+            {"label": "Fab lab software compared", "href": "/compare/fab-lab-software/"},
+            {"label": "Machine access", "href": "/platform/machines/machine-access/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "What does fab lab stand for?", "a": "Fab lab is short for fabrication laboratory, or digital fabrication laboratory: a workshop with shared digital fabrication tools such as a laser cutter, CNC milling machines and electronics benches, open to the public and part of a worldwide network."},
+        {"q": "Who started the fab lab network?", "a": "Fab labs grew out of MIT's Center for Bits and Atoms, directed by Neil Gershenfeld. Vigyan Ashram in India says digital fabrication was introduced to its team in 2002, which led to its fab lab, the South End Technology Center lab in Boston opened in December 2003, and the Fab Foundation was formed in 2009 to support the network."},
+        {"q": "How many fab labs are there?", "a": "The fablabs.io directory, the official list of fab labs, showed 2,032 active labs on 1 December 2026, 71 of them in India. Counts on other sites differ because they include planned and closed labs."},
+        {"q": "Is a fab lab the same as a makerspace?", "a": "Not quite. Every fab lab is a kind of makerspace, but a fab lab also shares the network's core set of tools, supports the Fab Charter, offers public access at least part of each week and takes part in the global network."},
+        {"q": "How much does a fab lab cost to set up?", "a": "The Fab Foundation estimates about 25,000 to 65,000 US dollars for capital equipment and about 15,000 to 40,000 US dollars for consumables, before the cost of the space, staff and maintenance."},
+        {"q": "Is there free software to run a fab lab?", "a": "Yes. Space Works is free, open-source software under AGPL-3.0-or-later that covers the machine registry, machine access, the job queue, consumables, maintenance, bookings and events. Fab Manager is another open-source option built for fab labs."}
+      ],
+      "keywords": [
+        "fab lab",
+        "fablab",
+        "what is a fab lab",
+        "fab lab meaning",
+        "fab lab full form",
+        "fab lab definition",
+        "fab charter",
+        "fab lab equipment",
+        "fab labs in india",
+        "fab lab kerala",
+        "fab lab vs makerspace"
+      ],
+      "related": [
+        "fab-lab-management-software",
+        "what-is-a-makerspace",
+        "makerspace-equipment-list",
+        "hackerspace-software",
+        "3d-printer-queue-software",
+        "makerspace-management-software"
+      ]
+    },
+    {
+      "slug": "how-to-start-a-library-of-things",
+      "name": "How to start a library of things",
+      "title": "How to start a library of things or tool library",
+      "description": "How to start a library of things or tool library: team, space, donated tools, fee models, waivers, insurance, loan rules, late returns and software.",
+      "h1": "How to start a library of things or a tool library",
+      "definition": "A library of things lends useful objects, such as tools, kitchen appliances, garden equipment, games and camping gear, to its members the way a library lends books, and a tool library is a library of things that lends mainly tools, equipment and how-to material.",
+      "summary": "Shareable estimates there are roughly 2,000 formal libraries of things worldwide, and its 2024 survey found that most volunteer-run ones have budgets under 10,000 US dollars a year and fewer than 200 members on average. This guide sets out the steps that the people who run them recommend, in order: a core team and a plan, a place, the first inventory, a fee model, waivers and insurance, loan rules for late returns and damage, and volunteers with software to keep track. Space Works is free, open-source software that lends with a QR scan and a photo at every handover.",
+      "sections": [
+        {
+          "heading": "What is the difference between a library of things and a tool library?",
+          "body": "A library of things is any collection of objects that is lent out, and the organisation that lends them; it can sit inside a public, academic or special library or stand on its own. A tool library is the kind that lends tools, equipment and how-to material, and is found in many public libraries and makerspaces. The two often overlap with makerspaces: the Toronto Tool Library opened a tool lending library and makerspace with a wood shop, laser cutter and 3D printers in 2013.",
+          "links": [
+            {"label": "Library of things, Wikipedia", "href": "https://en.wikipedia.org/wiki/Library_of_things"},
+            {"label": "Tool library software", "href": "/guides/tool-library-software/"}
+          ]
+        },
+        {
+          "heading": "Where did tool libraries start?",
+          "body": "The Rotary Club of Grosse Pointe, Michigan, says it started the first tool lending library in 1943. Wikipedia records tool libraries in Columbus, Ohio, in 1976 and the Phinney Tool Library in Seattle in 1978, and the Berkeley Tool Lending Library opened in 1979 with 30,000 US dollars from a federal Community Development Block Grant. A newer wave followed: the West Philly Tool Library in 2007, the Toronto Tool Library and Leila, a lending shop in Berlin, in 2012, and the Library of Things in south London in 2014.",
+          "links": [
+            {"label": "Tool library, Wikipedia", "href": "https://en.wikipedia.org/wiki/Tool_library"},
+            {"label": "Berkeley Tool Lending Library", "href": "https://www.berkeleypubliclibrary.org/locations/tool-lending-library"},
+            {"label": "Toronto Tool Library, Wikipedia", "href": "https://en.wikipedia.org/wiki/Toronto_Tool_Library"},
+            {"label": "Leila Berlin, Grist", "href": "https://grist.org/living/the-sharing-economy-is-thriving-in-berlins-borrowing-shops"},
+            {"label": "West Philly Tool Library", "href": "https://www.westphillytools.org/resources"},
+            {"label": "Library of Things", "href": "https://www.libraryofthings.co.uk/"}
+          ]
+        },
+        {
+          "heading": "Step 1: How do you build a team and a plan?",
+          "body": "Shareable's guide recommends a core team of three to seven people, a look at how existing libraries work and a light business plan. Choose a structure early: a non-profit, a co-operative, a business, part of a public library or an offshoot of a group you already belong to. Pick a visible, accessible location with room to grow, because, as the guide puts it, almost every library it has helped start has run out of space.",
+          "links": [
+            {"label": "How to start a tool library, Shareable (2021)", "href": "https://www.shareable.net/?p=18104"},
+            {"label": "Library of Things Toolkit, Shareable", "href": "https://www.shareable.net/library-of-things-toolkit/"}
+          ]
+        },
+        {
+          "heading": "Step 2: Which items should a library of things lend?",
+          "body": "Start with durable, repairable things people need only now and then, and leave out items that are dangerous or hard to clean. Survey your members, publish a wish list and take donations, then buy the items that wear out fastest or that donors do not give. Label every item from day one so you always know which drill or which pressure washer went out, and record the parts in each kit.",
+          "links": [
+            {"label": "QR codes on every item", "href": "/platform/inventory/qr-codes/"},
+            {"label": "Kits and containers", "href": "/platform/inventory/containers/"}
+          ]
+        },
+        {
+          "heading": "Step 3: How should a library of things charge?",
+          "body": "Shareable names four fee models: a membership, a fee per item, a mix of the two, or free lending, which is typical of public libraries. It calls the mix usually the most sustainable, ideally on a sliding scale so that cost does not keep anyone out. Some libraries add a usage fee for items with high consumable costs, and many take a deposit for expensive items.",
+          "links": [
+            {"label": "Fee models, Shareable", "href": "https://www.shareable.net/?p=18104"},
+            {"label": "Library of Things Toolkit, Shareable", "href": "https://www.shareable.net/library-of-things-toolkit/"},
+            {"label": "Deposits and paid lending", "href": "/inventory/paid-lending/"}
+          ]
+        },
+        {
+          "heading": "Step 4: What about waivers, insurance and safety checks?",
+          "body": "Borrowers should show an ID and sign a liability waiver, as Shareable's guide advises, and your insurer may want to review the waiver. Shareable's toolkit reports that the most common insurance cost among libraries it surveyed was 1,000 to 2,000 US dollars a year, that property cover usually does not pay for items borrowers never return, and that liability cover is hard to get for ladders and scaffolding. In the UK, the Library of Things PAT tests every electrical item each year, and the Ilkley Thingery tests on arrival and after every loan, following HSE guidance for hire equipment.",
+          "links": [
+            {"label": "Library of Things Toolkit, Shareable", "href": "https://www.shareable.net/library-of-things-toolkit/"},
+            {"label": "Library of Things terms of borrowing", "href": "https://libraryofthings.co.uk/terms-of-borrowing"},
+            {"label": "PAT testing, Ilkley Thingery", "href": "https://ilkleythingery.org/pat-testing-9"},
+            {"label": "How to start a tool library, Shareable", "href": "https://www.shareable.net/how-to-start-a-tool-library/"}
+          ]
+        },
+        {
+          "heading": "Step 5: How do you handle late returns and damage?",
+          "body": "Set clear loan periods first: the Toronto Tool Library offers 3, 7 or 14 days depending on the membership tier, and the Berkeley Tool Lending Library lends everything for seven days. The Library of Things in London charges a late fee of 1.5 times the daily cost for each late day, counts an item not back within 24 hours of its due date as not returned, and does not charge for reasonable wear if it is reported honestly. Several libraries report that late fees do not reliably bring items back on time and can fall hardest on members with low incomes, and Berkeley stopped charging overdue fines in October 2022. A photo at check-out and return settles most damage questions before they become arguments.",
+          "links": [
+            {"label": "Library of Things terms of borrowing", "href": "https://libraryofthings.co.uk/terms-of-borrowing"},
+            {"label": "Library of Things Toolkit, Shareable", "href": "https://www.shareable.net/library-of-things-toolkit/"},
+            {"label": "Berkeley Public Library, Wikipedia", "href": "https://en.wikipedia.org/wiki/Berkeley_Public_Library"},
+            {"label": "Evidence photos at every handover", "href": "/platform/inventory/evidence-photos/"}
+          ]
+        },
+        {
+          "heading": "Step 6: How do volunteers and software keep it running?",
+          "body": "Most libraries of things are run by volunteers, typically in roles such as librarian at the desk, inventory control, fixers and maintenance, and the system has to be simple enough that they do not burn out. Shareable advises using software from the start, because tracking by hand becomes a burden past a couple of dozen items or members. Libraries name tools such as myTurn, Lend Engine, Circulate, Tool Librarian and the CommonsBooking plugin for WordPress. Space Works is free and open source: members browse a public catalogue and request items, and every loan goes out and comes back with a QR scan, a photo and a remark, with deposits, late fees and self-checkout kiosks available.",
+          "links": [
+            {"label": "Library of Things Toolkit, Shareable", "href": "https://www.shareable.net/library-of-things-toolkit/"},
+            {"label": "Starting out, Shareable", "href": "https://www.shareable.net/?p=18104"},
+            {"label": "Public catalogue", "href": "/platform/inventory/public-catalogue/"},
+            {"label": "Tool library software compared", "href": "/compare/tool-library-software/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "What is a library of things?", "a": "A library of things lends useful objects, such as tools, kitchen appliances, garden equipment, games and camping gear, to members the way a library lends books. It can be part of a public library or an independent group."},
+        {"q": "How much does it cost to start a tool library?", "a": "It depends on space and staffing. Shareable's 2024 survey found most volunteer-run libraries of things have budgets under 10,000 US dollars a year, and its toolkit reports insurance most commonly costs 1,000 to 2,000 US dollars a year. Much of the inventory usually comes from donations."},
+        {"q": "Do tool libraries need insurance?", "a": "Most do. Libraries usually carry liability and property insurance and ask borrowers to sign a waiver. Property cover usually does not pay for items that are never returned, and cover for ladders and scaffolding can be hard to get."},
+        {"q": "What was the first tool library?", "a": "The Rotary Club of Grosse Pointe, Michigan, says it started the first tool lending library in 1943. The Berkeley Tool Lending Library, opened in 1979, is one of the best-known early public library examples."},
+        {"q": "What software do tool libraries use?", "a": "Libraries use tools such as myTurn, Lend Engine, Circulate, Tool Librarian and CommonsBooking. Space Works is free, open-source software that adds a QR scan and a photo to every check-out and return, with a public catalogue, deposits, late fees and self-checkout."}
+      ],
+      "keywords": [
+        "library of things",
+        "how to start a library of things",
+        "tool library",
+        "how to start a tool library",
+        "tool lending library",
+        "lending library",
+        "community tool library",
+        "tool library insurance"
+      ],
+      "related": [
+        "tool-library-software",
+        "what-is-a-makerspace",
+        "makerspace-membership-software",
+        "self-hosted-open-source-makerspace-software",
+        "university-and-school-lab-equipment-tracking",
+        "makerspace-management-software"
+      ]
+    },
+    {
+      "slug": "makerspace-equipment-list",
+      "name": "Makerspace equipment list",
+      "title": "Makerspace equipment list and safety checklist",
+      "description": "A makerspace equipment list by area, from workbenches and electronics to 3D printers, laser cutters and safety kit, with sources and a free CSV checklist.",
+      "h1": "Makerspace equipment list: what to buy and how to keep it safe",
+      "definition": "A makerspace equipment list is the plan of tools a shared workshop needs, grouped by area, usually workspace, general tools, woodworking, metalworking, electronics, textiles, computers and digital fabrication, with the safety equipment each area requires.",
+      "summary": "This list is built from the Fab Foundation's published fab lab inventory, the Makerspace Playbook and Make:'s guide to stocking school makerspaces, with safety notes from the UK Health and Safety Executive, NIOSH and university safety offices. It gives no prices, because they change by country and supplier. Download the checklist as a CSV file to plan your own space, then keep every item tracked, lent and maintained in Space Works, which is free and open source.",
+      "sections": [
+        {
+          "heading": "How should you plan a makerspace equipment list?",
+          "body": "Make:'s guide to stocking school makerspaces groups equipment into eight areas: workspace, general tools, woodworking, metalworking, electronics, textiles, computers and digital fabrication. The Makerspace Playbook advises buying general-use equipment before task-specific tools, building out in basic, intermediate and advanced stages, and buying a major machine only when there is both demand and someone who can run it. Plan for consumables and upkeep from the start, such as filters, laser tubes, filament and maintenance contracts.",
+          "links": [
+            {"label": "Stocking up school makerspaces, Make:", "href": "https://makezine.com/article/maker-news/stocking-up-school-makerspaces/"},
+            {"label": "Makerspace Playbook", "href": "https://makered.gitbook.io/makerspace-playbook"},
+            {"label": "Makerspace equipment checklist (CSV)", "href": "/assets/downloads/makerspace-equipment-checklist.csv"}
+          ]
+        },
+        {
+          "heading": "What goes in the workspace and general tools area?",
+          "body": "Start with sturdy workbenches, a shop vacuum and storage with labelled bins and shelves so tools are always findable. The Makerspace Playbook's general tool list covers joining, cutting and fixturing tools such as screwdrivers, clamps and vices, plus power tools such as a cordless drill, a jigsaw, a rotary tool and a heat gun. These are the tools most often borrowed, so give each one a label from day one.",
+          "links": [
+            {"label": "QR labels and sheets", "href": "/hardware/qr-labels-and-sheets/"},
+            {"label": "Containers and locations", "href": "/platform/inventory/containers/"}
+          ]
+        },
+        {
+          "heading": "What does an electronics bench need?",
+          "body": "The Fab Foundation inventory for electronics production lists soldering and hot-air rework stations, a fume absorber, oscilloscopes, digital multimeters, bench power supplies, a magnifier or digital microscope, tweezers, flush cutters, wire strippers, solder and desoldering wick, with microcontroller boards, programmers and logic analysers for embedded work. Fume extraction matters: the UK Health and Safety Executive says rosin-based solder flux fume is a top cause of occupational asthma, that a soldering booth is the best form of extraction, and that bench boxes are of limited use without a HEPA filter.",
+          "links": [
+            {"label": "Soldering and asthma, HSE", "href": "https://www.hse.gov.uk/asthma/solderers.htm"},
+            {"label": "Fab lab inventory", "href": "https://inventory.fabcloud.io/"}
+          ]
+        },
+        {
+          "heading": "Which digital fabrication machines does a makerspace need?",
+          "body": "The core digital fabrication kit in the Fab Foundation inventory is FDM and resin 3D printers, a 3D scanner, a CO2 laser cutter with an air filter, a vinyl cutter, a large CNC router with a bed of about 4 by 8 feet and a desktop mill for circuit boards and precision parts. Laser cutters need the most care: MIT's safety office says never to leave an operating laser cutter unattended and warns that PVC produces hydrogen chloride gas, and the University of Wisconsin-Madison asks for a maintained fire extinguisher near the machine and exhaust ducted outside. For 3D printers, NIOSH recommends ventilated enclosures or local exhaust over general room ventilation.",
+          "links": [
+            {"label": "Laser cutter safety, MIT EHS", "href": "https://ehs.mit.edu/?p=385"},
+            {"label": "Safe 3D printing, NIOSH", "href": "https://doi.org/10.26616/NIOSHPUB2024103"},
+            {"label": "Makerspace 3D printing", "href": "/guides/3d-printer-queue-software/"}
+          ]
+        },
+        {
+          "heading": "What about woodworking, textiles, moulding and casting?",
+          "body": "The Makerspace Playbook's extended list adds a table saw and an orbital sander for woodworking, and a sewing machine, a serger and an iron for textiles and soft circuits. The Fab Foundation inventory adds a vacuum former, silicone and urethane resins and casting stone for moulding and casting. Larger machines like the table saw should be used only by people the space has cleared to use them, which in Space Works staff record as access per machine or machine type.",
+          "links": [
+            {"label": "Machine access", "href": "/platform/machines/machine-access/"},
+            {"label": "Machine registry", "href": "/platform/machines/machine-registry/"}
+          ]
+        },
+        {
+          "heading": "What safety equipment does a makerspace need?",
+          "body": "The Makerspace Playbook asks for eye protection at all times, personal protective equipment such as goggles, earplugs, gloves and dust masks, first aid kits in plain view, and everyone knowing where the first aid kits and fire extinguishers are. It also says never to walk away from a tool that is still on, and that many tools need ventilation or air filtering. Keep safety equipment on the same list as everything else, so it is checked and restocked like any other item.",
+          "links": [
+            {"label": "Makerspace Playbook", "href": "https://makered.gitbook.io/makerspace-playbook"},
+            {"label": "Laser cutter safety, UW-Madison", "href": "https://ehs.wisc.edu/laser-cutter-safety/"}
+          ]
+        },
+        {
+          "heading": "How do you use the equipment checklist?",
+          "body": "The checklist lists every item above with its area, what it is used for, a safety note and its source, as a CSV file that opens in any spreadsheet. Mark what you have, what you need and in which stage you will buy it. When you are ready to track it, Space Works imports CSV and Excel files: you match the columns, review a preview and import only the valid rows.",
+          "links": [
+            {"label": "Download the checklist (CSV)", "href": "/assets/downloads/makerspace-equipment-checklist.csv"},
+            {"label": "Import inventory from a spreadsheet", "href": "/platform/inventory/bulk-import/"}
+          ]
+        },
+        {
+          "heading": "How do you keep track of shared equipment?",
+          "body": "Shared equipment goes missing, wears out and needs servicing. Space Works gives every item or unit its own QR label, lends it with a scan and a photo at check-out and return, keeps a registry of machines with maintenance schedules and service history, warns when consumables reach their reorder point and runs stocktakes that record every difference in an audit log. It is free and open source, and runs on a server you control.",
+          "links": [
+            {"label": "Evidence photos", "href": "/platform/inventory/evidence-photos/"},
+            {"label": "Machine maintenance", "href": "/platform/machines/maintenance/"},
+            {"label": "Stocktake", "href": "/platform/stocktake/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "What equipment does a makerspace need first?", "a": "General-use equipment comes first: workbenches, hand and power tools, an electronics bench with soldering and measuring tools, computers and safety equipment. Add 3D printers, a laser cutter or CNC machines when there is demand and someone who can run them."},
+        {"q": "What is on a fab lab equipment list?", "a": "The Fab Foundation's inventory centres on a laser cutter, a vinyl cutter, a large CNC router, a precision mill for circuit boards, 3D printers and an electronics production bench, plus moulding and casting supplies and computers."},
+        {"q": "What safety equipment does a makerspace need?", "a": "Eye protection for everyone, gloves, ear protection and dust masks, first aid kits in plain view, fire extinguishers, especially near the laser cutter, and ventilation or extraction for soldering, laser cutting and 3D printing."},
+        {"q": "Can I download the makerspace equipment checklist?", "a": "Yes. The checklist is a free CSV file with each item's area, use, safety note and source. It opens in any spreadsheet and can be imported into Space Works."},
+        {"q": "How do I track makerspace equipment?", "a": "Label each item with a QR code and record every loan, check and repair. Space Works does this for free: QR check-out with photo evidence, a machine registry with maintenance, reorder alerts for consumables and stocktakes."}
+      ],
+      "keywords": [
+        "makerspace equipment list",
+        "makerspace equipment",
+        "best makerspace equipment",
+        "fab lab equipment list",
+        "lab equipment list",
+        "maker lab equipment list",
+        "school makerspace equipment",
+        "makerspace safety equipment"
+      ],
+      "related": [
+        "what-is-a-makerspace",
+        "what-is-a-fab-lab",
+        "atal-tinkering-lab-equipment",
+        "3d-printer-queue-software",
+        "university-and-school-lab-equipment-tracking",
+        "makerspace-hardware-integration"
+      ]
+    },
+    {
+      "slug": "atal-tinkering-lab-equipment",
+      "name": "Atal Tinkering Lab equipment and records",
+      "title": "Atal Tinkering Lab equipment, grant and records",
+      "description": "What an Atal Tinkering Lab is, the ATL grant, the equipment packages, and the inventory, stock and compliance records the ATL in-charge must keep, with sources.",
+      "h1": "Atal Tinkering Labs: equipment, grant and record-keeping",
+      "definition": "An Atal Tinkering Lab (ATL) is a makerspace in an Indian school, funded by the Atal Innovation Mission of NITI Aayog, where students from class VI upwards learn by building with electronics, robotics, sensors, 3D printers and mechanical tools.",
+      "summary": "The Atal Innovation Mission was launched by NITI Aayog in 2016, AIM reports 10,000 ATLs in 722 districts, and the Union Budget 2025-26 promised 50,000 more in government schools over five years. Under AIM's grant-in-aid guideline a school receives up to 20 lakh rupees over five years and must keep detailed records of its equipment, consumables and spending. This guide summarises the grant, the equipment packages and the record-keeping rules from the official AIM documents, and shows how a school can keep those records in Space Works, which is free and open source.",
+      "sections": [
+        {
+          "heading": "What is an Atal Tinkering Lab?",
+          "body": "The Press Information Bureau describes ATLs as dedicated makerspaces in schools that give access to DIY electronic kits, 3D printers, sensors, robotics equipment and mechanical tools, and dates the Atal Innovation Mission to 2016, when NITI Aayog launched it. AIM's ATL page reports 10,000 labs in 722 districts across 35 states and union territories. In the Union Budget 2025-26 the government announced that fifty thousand Atal Tinkering Labs will be set up in government schools in the next five years.",
+          "links": [
+            {"label": "Atal Tinkering Labs, AIM", "href": "https://aim.gov.in/atl.php"},
+            {"label": "PIB backgrounder on AIM, December 2025", "href": "https://www.pib.gov.in/PressNoteDetails.aspx?NoteId=156329&ModuleId=3&reg=3&lang=1"},
+            {"label": "Union Budget 2025-26 speech", "href": "https://www.indiabudget.gov.in/budget2025-26/doc/budget_speech.pdf"}
+          ]
+        },
+        {
+          "heading": "How much is the ATL grant and how is it paid?",
+          "body": "AIM's grant-in-aid guideline sets a grant of 20 lakh rupees: 10 lakh as a one-time establishment cost and 10 lakh for operations and maintenance at 2 lakh a year for five years. The 2024 ATL Guidebook pays it in three tranches: 12 lakh in the first year, then 4 lakh for years two and three and 4 lakh for years four and five. Under the guideline, up to 7 lakh of the establishment money is for equipment, up to 1.5 lakh for laptops and a projector and up to 1.5 lakh for refurbishment and furniture, and the operations money can pay for repairs, consumables and spares, ATL events and an optional honorarium for the ATL in-charge. Payments are recorded on PFMS, with cash limited to 500 rupees.",
+          "links": [
+            {"label": "Grant-in-aid fund utilisation guideline", "href": "https://www.aim.gov.in/pdf/Grant-in-Aid_Fund_Utilization_Guideline.pdf"},
+            {"label": "ATL Guidebook 2024", "href": "https://aim.gov.in/pdf/ATL-Guidebook.pdf"}
+          ]
+        },
+        {
+          "heading": "Which schools can apply for an ATL?",
+          "body": "Under the 2024 ATL Guidebook, a school needs at least classes VI to X, recognition and management by a government, local body, trust or society, an all-weather area of 1,500 square feet (1,000 in hilly, Himalayan and island areas), at least 400 students in classes VI to X (250 in hilly states), attendance of 75 per cent or more, a computer lab with internet, steady electricity and a science lab. The April 2026 AIM 2.0 guideline for new labs in the Frontier Region programme asks for at least 750 square feet, 200 students and 60 per cent attendance, and its funding terms can differ, so check which document applies to your school.",
+          "links": [
+            {"label": "ATL Guidebook 2024", "href": "https://aim.gov.in/pdf/ATL-Guidebook.pdf"},
+            {"label": "AIM 2.0 Frontier Region guideline, April 2026", "href": "https://aimapp2.aim.gov.in/atl_application_frp/download/Guidlines%20for%20Setting%20Up%20Lab%20_AIM%208_May_2026_V3.pdf"},
+            {"label": "Guidelines for schools, AIM", "href": "https://aim.gov.in/guidelines-for-school.php"}
+          ]
+        },
+        {
+          "heading": "What equipment does an Atal Tinkering Lab have?",
+          "body": "AIM's procurement guideline groups ATL equipment into four packages: electronics development, robotics, the internet of things and sensors; rapid prototyping tools; mechanical, electrical and measurement tools; and power supply, accessories and safety equipment. The ATL equipment manual lists 113 items, from Arduino, NodeMCU and Raspberry Pi boards, sensors and RFID kits to a 3D printer, filament, a drill, vernier calipers, multimeters, a digital oscilloscope, soldering kits, first aid kits, fire extinguishers, safety goggles and gloves. Equipment is bought only through GeM, with installation, training, a two-year comprehensive warranty, including for 3D printers, and a three-year maintenance contract.",
+          "links": [
+            {"label": "ATL equipment manual", "href": "https://aim.gov.in/pdf/equipment-manual-pdf.pdf"},
+            {"label": "Procurement guideline for ATL schools", "href": "https://aim.gov.in/pdf/Procurement_Guidelines.pdf"},
+            {"label": "Makerspace equipment list", "href": "/guides/makerspace-equipment-list/"}
+          ]
+        },
+        {
+          "heading": "Which inventory records must an ATL keep?",
+          "body": "The 2024 ATL Guidebook makes the ATL in-charge responsible for the inventory and security of equipment and consumables. It asks for a list of all equipment in the lab, kept on paper and online; detailed records of consumed materials, supplies and obsolete stock, countersigned by the principal or vice-principal and the in-charge; forms for safety, replenishment and outdated stock; a minimum stock level so supplies are ordered well in advance; an approval request to the ATL Advisory Board before stock runs out; and a complete record of bills for compliance and the ATL audit. AIM's safety guideline adds fortnightly monitoring of all tools for maintenance, with documents to show it.",
+          "links": [
+            {"label": "ATL Guidebook 2024", "href": "https://aim.gov.in/pdf/ATL-Guidebook.pdf"},
+            {"label": "ATL safety guideline", "href": "https://aim.gov.in/pdf/ATL_Safety_Guideline.pdf"}
+          ]
+        },
+        {
+          "heading": "What reporting and compliance does AIM expect?",
+          "body": "Schools report their activities every month on the MyATL Dashboard, by the 15th of each month according to its user manual, in three parts: monthly activity, innovation projects and monthly grant management. The next tranche needs a utilisation certificate in the GFR-12A format with an audited statement of accounts, and the ATL Sarthi framework warns that a missing certificate suspends further tranches and that school visits check the equipment actually installed and the lab's records. Under the AIM 2.0 agreement the lab's assets belong to the Government of India and cannot be disposed of without NITI Aayog's permission.",
+          "links": [
+            {"label": "MyATL user manual", "href": "https://aim.gov.in/MyATL-User-Manual.pdf"},
+            {"label": "ATL Sarthi document", "href": "https://aim.gov.in/pdf/ATL-Sarthi-Document.pdf"}
+          ]
+        },
+        {
+          "heading": "How can Space Works keep ATL records?",
+          "body": "Space Works keeps the equipment list online: import the ATL equipment list from a spreadsheet, give every item or unit a QR label, and see where each one is. Students borrow kits and tools with a QR scan and a photo at check-out and return, consumables are recorded as they are used, items at their reorder point appear on a to-buy list, and a stocktake compares what is on the shelf with what should be there and records the difference in an audit log. Reports export as CSV or Excel for the principal's countersignature, the advisory board and the audit. Space Works does not file anything with AIM: the MyATL Dashboard, PFMS and the utilisation certificate stay with the school.",
+          "links": [
+            {"label": "Import inventory from a spreadsheet", "href": "/platform/inventory/bulk-import/"},
+            {"label": "Low stock and to-buy", "href": "/inventory/stock-counts/"},
+            {"label": "Stocktake", "href": "/platform/stocktake/"},
+            {"label": "Reports and exports", "href": "/platform/reports/reports-and-exports/"}
+          ]
+        },
+        {
+          "heading": "What does Space Works cost a school?",
+          "body": "Nothing for the software. Space Works is free and open source under AGPL-3.0-or-later, with no licence fee and no fee on payments, and runs on a 64-bit Linux server with Docker Compose that the school, a partner college or a district team controls. One install can serve several labs or schools, each with its own staff and records. The app and its documentation are in English.",
+          "links": [
+            {"label": "University and school lab equipment tracking", "href": "/guides/university-and-school-lab-equipment-tracking/"},
+            {"label": "Many spaces on one server", "href": "/platform/operations/many-spaces/"},
+            {"label": "Makerspace software in India", "href": "/makerspace-software/india/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "What is an Atal Tinkering Lab?", "a": "An Atal Tinkering Lab is a makerspace in an Indian school, funded by the Atal Innovation Mission of NITI Aayog, where students learn by building with electronics, robotics, sensors, 3D printers and mechanical tools."},
+        {"q": "How much is the Atal Tinkering Lab grant?", "a": "Under AIM's grant-in-aid guideline it is 20 lakh rupees: 10 lakh as a one-time establishment cost and 10 lakh for operations and maintenance at 2 lakh a year for five years, paid in three tranches according to the 2024 ATL Guidebook."},
+        {"q": "How many Atal Tinkering Labs are there?", "a": "AIM reports 10,000 Atal Tinkering Labs in 722 districts across 35 states and union territories. The Union Budget 2025-26 announced 50,000 more in government schools over the next five years."},
+        {"q": "What records does an ATL in-charge keep?", "a": "The 2024 ATL Guidebook asks for an equipment list on paper and online, countersigned records of consumed materials and obsolete stock, a minimum stock level, replenishment and safety forms, and a complete record of bills for compliance and the ATL audit."},
+        {"q": "Can Space Works file the MyATL monthly report?", "a": "No. Space Works keeps the equipment, loan, consumable and stocktake records and exports them as CSV or Excel, but the school still files its monthly report on the MyATL Dashboard and its grant records on PFMS."}
+      ],
+      "keywords": [
+        "atal tinkering lab",
+        "atal tinkering lab equipment list",
+        "atal tinkering lab grant",
+        "atal tinkering lab scheme",
+        "atl lab inventory register",
+        "tinkering lab",
+        "atal innovation mission",
+        "school makerspace india"
+      ],
+      "related": [
+        "university-and-school-lab-equipment-tracking",
+        "makerspace-equipment-list",
+        "what-is-a-makerspace",
+        "what-is-a-fab-lab",
+        "3d-printer-queue-software",
+        "makerspace-management-software"
       ]
     }
   ]
