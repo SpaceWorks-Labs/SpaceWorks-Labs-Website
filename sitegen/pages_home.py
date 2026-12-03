@@ -1,6 +1,7 @@
 """The landing page: the design-system scroll story, then one section per part of the ecosystem. Every string comes from
 home_strings (English from the content files, other languages from content/home/<code>.json), so the language home
 pages and the country pages share this exact order and layout."""
+import re
 import xml.etree.ElementTree as ET
 from . import blocks as b, schema
 from .brand import box_markup
@@ -52,8 +53,16 @@ def preview(T):
 </figure>'''
 
 
+def definition(T):
+    """The first sentence of the answer-first definition (T["summary"]["definition"]), shown right below the H1 so the page
+    says what Space Works is before anything else."""
+    d = T["summary"]["definition"]
+    m = re.search(r"(?<=[.。।])\s*(?=\S)", d)
+    return d[:m.start()].strip() if m else d
+
+
 def hero(T, lang, over=None):
-    h = {**T["hero"], **(over or {})}
+    h = {**T["hero"], "lead": definition(T), **(over or {})}
     note = e(h["note"].replace("{members}", members(lang)))
     gh_txt = counts(lang)
     if gh_txt and not (over or {}).get("note"):
@@ -70,7 +79,7 @@ def hero(T, lang, over=None):
         <div class="splash" data-splash aria-hidden="true"><div class="sw-box once">{box_markup()}</div></div>
         <p class="eyebrow">{e(h["eyebrow"])}</p>
         <h1 id="page-title">{h1}</h1>
-        <p class="lead">{e(h["lead"])}</p>
+        <p class="lead answer">{e(h["lead"])}</p>
         <div class="actions">{b.btn(h["cta_setup"], "#install", "emphasis")}{b.btn(h["cta_platform"], "/platform/", "neutral")}{b.btn(h["cta_compare"], "/compare/", "ghost")}</div>
         <p class="hero-note">{note}</p>
         <div class="tone-band" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
@@ -94,7 +103,8 @@ def summary(T, lang):
     source = f'<a href="{gh(HUB["repo"])}">github.com/SpaceWorks-Labs/SpaceWorks</a>' + (f", {e(counts(lang))}" if counts(lang) else "")
     values = [e(s["what"]), e(s["for"]), e(s["covers"]), e(s["runs"]), e(s["licence"]), e(s["made_by"]).replace("{founder}", founder),
               e(s["used_at"]).replace("{sites}", sites).replace("{members}", e(members(lang))), source]
-    return b.section("what", s["title"], f'<p class="lead answer">{e(s["definition"])}</p>' + b.facts(list(zip(s["labels"], values))), eyebrow=s["eyebrow"])
+    # The definition leads the hero; this section opens with what a day in the space looks like, then the facts.
+    return b.section("what", s["title"], f'<p class="lead">{e(T["hero"]["lead"])}</p>' + b.facts(list(zip(s["labels"], values))), eyebrow=s["eyebrow"])
 
 
 def deployments(T, lang):

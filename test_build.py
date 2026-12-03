@@ -8,8 +8,8 @@ import unittest
 import xml.etree.ElementTree as ET
 
 import build
-from sitegen.content import AREAS, PRODUCTS, HARDWARE, MOBILE, area_modules
-from sitegen.core import URL
+from sitegen.content import AREAS, LANGS, PRODUCTS, HARDWARE, MOBILE, area_modules
+from sitegen.core import URL, e
 from sitegen.layout import PREPAINT, PREPAINT_HASH
 
 DIST = build.DIST
@@ -145,12 +145,22 @@ class SiteTest(unittest.TestCase):
                 self.assertTrue(120 <= len(page.description) <= 160, f"{path}: {page.description}")
             graph = json.loads(parse(html).ld[0])["@graph"]
             app = next(n for n in graph if n["@type"] == "SoftwareApplication")
+            self.assertEqual(app["@id"], f"{URL}platform/#software", path)
             self.assertEqual(app["offers"]["priceCurrency"], countries[p["country"]]["currency"], path)
             self.assertEqual(app["areaServed"]["identifier"], p["country"], path)
             self.assertEqual(len(app["featureList"]), len(SITE["hub"]["features"]), path)
             self.assertIn("FAQPage", {n["@type"] for n in graph}, path)
-            self.assertIn('id="install"', html, path)
             main = html.split("<main", 1)[1].split("</main>", 1)[0]
+            root = "/" if p["lang"] == "en" else f'/{p["lang"]}/'
+            self.assertIn(f'href="{root}#install"', main, path)
+            self.assertIn(f'href="{root}"', main, path)
+            self.assertIn('href="/platform/"', main, path)
+            sections = [s for s in re.findall(r'aria-labelledby="([a-z-]+)-title"', main) if s != "page"]
+            self.assertEqual(sections, ["local", "overview", "scene", "faq", "countries"], path)
+            from sitegen.home_strings import strings
+            for q, _ in strings(p["lang"])["faq"]["items"]:
+                if q not in {x for x, _ in p["faq"]}:
+                    self.assertNotIn(e(q), main, f"{path}: home question {q}")
             self.assertNotRegex(main, r"(?i)\b(training|induction|certification)\b", path)
             for x in p["ecosystem"]:
                 self.assertIn(f'href="{x["url"]}" rel="noopener"', html, path)
@@ -158,6 +168,10 @@ class SiteTest(unittest.TestCase):
                 for english in ("Skip to content", "Get started", "Questions, answered", "Copy command", "Everything in one install"):
                     self.assertNotIn(english, html, f"{path}: {english}")
             self.assertIn(f"{URL}{path}", llms)
+        # Language landings and the worldwide page describe the same single software entity as the platform page.
+        for path in [f'{l["code"]}/' for l in LANGS] + ["makerspace-software/"]:
+            ids = {n["@id"] for n in json.loads(parse(self.html[path]).ld[0])["@graph"] if n["@type"] == "SoftwareApplication"}
+            self.assertEqual(ids, {f"{URL}platform/#software"}, path)
         world = self.html["makerspace-software/"]
         self.assertEqual(world.count("<tr>") - 1, len(COUNTRIES["countries"]))
         self.assertEqual(len({c["code"] for c in COUNTRIES["countries"]}), len(COUNTRIES["countries"]))
@@ -185,8 +199,21 @@ class SiteTest(unittest.TestCase):
             for a, b in zip(leaves(en), leaves(t)):
                 self.assertEqual(set(re.findall(r"\{\w+\}", a)), set(re.findall(r"\{\w+\}", b)), f'{l["code"]}: {a}')
             self.assertEqual(order(f'{l["code"]}/'), home, l["code"])
+
+    def test_country_pages_are_not_near_duplicates_of_their_language_home(self):
+        """Search engines leave near-duplicates out of the index, so each country page must say mostly its own thing:
+        the 8-word shingle Jaccard similarity of its <main> text with its language home page stays below 0.5."""
+        import html as H
+        from sitegen.pages_i18n import COUNTRIES, country_path
+        def shingles(path):
+            main = self.html[path].split("<main", 1)[1].split("</main>", 1)[0]
+            main = re.sub(r"(?is)<(script|style|svg)\b.*?</\1>", " ", main)
+            words = re.findall(r"\w+", H.unescape(re.sub(r"<[^>]+>", " ", main)).lower())
+            return {tuple(words[i:i + 8]) for i in range(len(words) - 7)}
         for p in COUNTRIES["pages"]:
-            self.assertEqual(order(country_path(p)), home, country_path(p))
+            a, b = shingles(country_path(p)), shingles("" if p["lang"] == "en" else f'{p["lang"]}/')
+            similarity = len(a & b) / len(a | b)
+            self.assertLess(similarity, 0.5, f"{country_path(p)}: {similarity:.2f}")
 
     def test_every_page_meets_the_search_snippet_and_image_rules(self):
         import re
@@ -201,6 +228,25 @@ class SiteTest(unittest.TestCase):
                 self.assertIn(' src="', img, f"/{page.path}: {img}")
                 if 'src="/docs-assets/' in img and ".svg" not in img:
                     self.assertIn(" width=", img, f"/{page.path}: {img}")
+
+    def test_no_description_ends_with_an_ellipsis(self):
+        for page in self.pages:
+            self.assertFalse(page.description.rstrip().endswith(("…", "...")), f"/{page.path}: {page.description}")
+
+    def test_docs_articles_list_related_guides_from_their_section(self):
+        for page in self.pages:
+            if hasattr(page, "search") and page.path.startswith("docs/space-works/"):
+                self.assertIn('id="related-title"', self.html[page.path], page.path)
+
+    def test_home_pages_define_space_works_right_below_the_h1(self):
+        from sitegen.content import LANGS
+        from sitegen.home_strings import strings
+        from sitegen.pages_home import definition
+        for code, path in [("en", "")] + [(l["code"], f'{l["code"]}/') for l in LANGS]:
+            html = self.html[path]
+            after_h1 = html.split("</h1>", 1)[1]
+            first = re.search(r"<p[^>]*>(.*?)</p>", after_h1, re.S).group(1)
+            self.assertEqual(first, e(definition(strings(code))), code)
 
     def test_every_product_area_module_hardware_and_doc_has_a_page(self):
         paths = {p.path for p in self.pages}
@@ -218,8 +264,14 @@ class SiteTest(unittest.TestCase):
         if MOBILE:
             expected |= {"mobile/"} | {f"mobile/{f['slug']}/" for f in MOBILE["features"]}
         self.assertEqual(expected - paths, set())
-        vendored = sum(1 for _ in (build.ROOT / "vendor/docs").rglob("*.md"))
+        # Retired sources (hidden in the product) are not published.
+        vendored = sum(1 for f in (build.ROOT / "vendor/docs").rglob("*.md")
+                       if "Retired (decision" not in f.read_text(encoding="utf-8", errors="replace"))
         self.assertEqual(sum(1 for p in self.pages if hasattr(p, "search")), vendored)
+
+    def test_retired_certification_docs_are_not_published(self):
+        # Space Works has no certification feature; the retired help articles must not become pages.
+        self.assertEqual([p.path for p in self.pages if "certifications" in p.path], [])
 
     def test_product_pages_link_source_install_and_breadcrumbs(self):
         for p in PRODUCTS:
@@ -267,6 +319,11 @@ class SiteTest(unittest.TestCase):
         headers = (DIST / "_headers").read_text()
         self.assertIn(f"'{PREPAINT_HASH}'", headers)
         self.assertIn("frame-ancestors 'none'", headers)
+        self.assertIn(f'/index.md\n  Link: <{URL}>; rel="canonical"\n', headers)
+        self.assertIn(f'/*/index.md\n  Link: <{URL}:splat/>; rel="canonical"\n', headers)
+        self.assertIn("/*.md\n  Content-Type: text/markdown; charset=utf-8\n", headers)
+        self.assertIn("https://:worker.:account.workers.dev/*\n  X-Robots-Tag: noindex\n", headers)
+        self.assertIn("/assets/box-open.html\n  X-Robots-Tag: noindex\n", headers)
         for page in self.pages:
             inline = re.findall(r"<script>(.*?)</script>", self.html[page.path], re.S)
             self.assertEqual(inline, [PREPAINT], page.path)

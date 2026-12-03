@@ -34,9 +34,11 @@ def landing(t):
     body = [sec[k] for k in home.ORDER] + [countries.landing_links(t["code"])]
     page = Page(path=f'{t["code"]}/', title=t["title"], description=t["description"], body="\n".join(body), lang=t["hreflang"],
                 locale=t["locale"], alternates=alternates(), ui=ui(t), body_class="home intl", styles=["/assets/box-open.css"])
-    app = schema.software(page.url + "#software", "Space Works", T["summary"]["definition"], page.url, category=t["keywords"][0],
+    from .pages_platform import NODE_ID
+    # One software entity site-wide: the localised description and audience attach to the platform's @id.
+    app = schema.software(NODE_ID, "Space Works", T["summary"]["definition"], URL + "platform/", category=t["keywords"][0],
                           version=HUB["version"], repo=HUB["repo"], features=[a["name"] for a in T["explorer"]["areas"]], keywords=t["keywords"])
-    app |= {"alternateName": "SpaceWorks", "inLanguage": t["hreflang"], "sameAs": URL + "platform/",
+    app |= {"alternateName": "SpaceWorks", "inLanguage": "en",
             "audience": [{"@type": "Audience", "audienceType": w} for w in t["who"]]}
     page.graph = [app, schema.faq(home.faq_items(T), page.url)]
     return page

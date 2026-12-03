@@ -98,6 +98,85 @@ def clip(text, limit=158):
     return cut + "…"
 
 
+# Search snippets end on a sentence or clause, never on an ellipsis: an ellipsis reads as a truncated, low-effort snippet.
+SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"“‘(`])")
+CLAUSE = re.compile(r"(?:[,;:]|\s[—–]|\s\()\s")
+DANGLING = {"a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into", "is", "of", "on", "or", "so", "that", "the",
+            "their", "then", "to", "via", "which", "who", "with", "your", "its", "each", "every", "per", "are", "be", "can"}
+
+
+def tidy(text):
+    """One line, no space before punctuation, no Markdown leftovers."""
+    text = re.sub(r"\s+", " ", text.replace("`", "")).strip()
+    return re.sub(r"\s+([.,;:!?)])(?=\s|$)", r"\1", text).replace("( ", "(")
+
+
+def balanced(text):
+    return text.count("(") == text.count(")") and text.count("“") == text.count("”") and text.count('"') % 2 == 0
+
+
+SUBORDINATE = ("if ", "when ", "after ", "before ", "because ", "although ", "unless ", "while ", "once ", "since ", "until ", "for ")
+
+
+def shorten(text, limit, words=True):
+    """`text` cut to at most `limit` characters at its last clause boundary that leaves a whole clause (not a list item
+    or a lone 'if …' clause), ending with a full stop. With `words`, fall back to the last whole word that does not
+    leave a dangling 'and', 'the' or 'with'. '' when nothing sensible fits."""
+    text = text.rstrip(" .")
+    if len(text) + 1 <= limit:
+        return text + "."
+    head, last = text[:limit - 1], 0
+    cuts = []
+    for m in CLAUSE.finditer(head):
+        cuts.append((m.start(), head[last:m.start()]))
+        last = m.end()
+    for at, segment in reversed(cuts):
+        cut = head[:at].rstrip(" ,;:—–")
+        if len(segment.split()) < 4 or len(cut.split()) < 5 or not balanced(cut):
+            continue
+        if cut.lower().startswith(SUBORDINATE) and not CLAUSE.search(cut):
+            continue
+        if cut.split()[-1].lower() in DANGLING:
+            continue
+        return cut + "."
+    if not words:
+        return ""
+    parts = head.rsplit(" ", 1)[0].split()
+    while parts and (parts[-1].lower().strip(",;:") in DANGLING or not balanced(" ".join(parts))):
+        parts.pop()
+    return (" ".join(parts).rstrip(",;:—–(") + ".") if len(parts) >= 5 else ""
+
+
+def describe(sources, tail, low=120, high=160):
+    """A description of `low`–`high` characters from the page's own sentences (summary first, then the article's
+    paragraphs): whole sentences in order, and the first sentence cut at a clause when it is too long on its own.
+    `tail` holds short, page-specific closing sentences for an article whose opening is too short; later whole
+    sentences that fit are the last resort."""
+    pool = [x if x[-1] in ".!?" else x + "." for src in sources for x in SENTENCE.split(tidy(src))
+            if len(x) >= 12 and not x.endswith(":") and not re.match(r"(Tip|Note|Warning|Important)\b", x)]
+    out, rest = "", []
+    for i, sentence in enumerate(pool):
+        if sentence in out:
+            continue
+        joined = f"{out} {sentence}".strip()
+        if len(joined) <= high:
+            out = joined
+        elif not out:
+            out = shorten(sentence, high)
+        else:
+            rest = pool[i + 1:]
+            break
+        if len(out) >= low:
+            return out
+    for extra in tail + rest:
+        joined = f"{out} {extra}".strip()
+        if len(joined) <= high and extra not in out:
+            out = joined
+        if len(out) >= low:
+            break
+    return out
+
+
 class Doc:
     def __init__(self, product, section, path):
         self.product, self.section, self.path = product, section, path
@@ -114,6 +193,16 @@ class Doc:
         self.slug = slug_for(path)
         self.order = int(self.meta["order"]) if self.meta.get("order", "").isdigit() else 10_000
 
+    def description(self, html):
+        """120–160 characters from the article's own summary and paragraphs, ending on a full sentence or clause."""
+        if getattr(self, "_desc", None) is None:
+            paras = [plain(x) for x in re.findall(r"<p>(.*?)</p>", html, re.S)]
+            paras = [x for x in paras if len(x) >= 40 and x.count(" · ") < 2 and not x.lower().startswith(("documentation index", "from ", "see "))]
+            name = self.product["name"]
+            tail = [f"Part of {self.section} in the {name} docs.", f"{name} is free, open-source and self-hosted.", "Free and open source."]
+            self._desc = describe([self.meta.get("summary", "")] + paras, tail)
+        return self._desc
+
     @property
     def href(self):
         return f"/docs/{self.product['key']}/{self.slug}/"
@@ -123,7 +212,10 @@ def collect():
     out = {}
     for product in DOCS["products"]:
         base = VENDOR / product["key"]
-        files = sorted(str(p.relative_to(base)).replace(os.sep, "/") for p in base.rglob("*.md"))
+        # Sources marked "<!-- Retired (decision N) ... hidden -->" are hidden in the product itself (for example the
+        # retired certifications articles), so they are not published here either; links to them fall back to GitHub.
+        files = sorted(str(p.relative_to(base)).replace(os.sep, "/") for p in base.rglob("*.md")
+                       if "Retired (decision" not in p.read_text(encoding="utf-8", errors="replace"))
         docs, seen = [], set()
         for section in product["sections"]:
             picked = [f for f in files if any(matches(f, w) for w in section["files"]) and f not in seen]
@@ -203,27 +295,50 @@ MOVED = [(re.compile(r"github\.com/SpaceWorks-HQ/", re.I), "github.com/SpaceWork
          (re.compile(r"spaceworks-labs\.github\.io/SpaceWorks-Design(?:-System)?/?"), "system.spaceworkslabs.tech")]
 
 
+LOCAL = re.compile(r"\[([^\]]*)\]\((https?://(?:localhost|127\.0\.0\.1)[^)\s]*)\)")
+
+
 def moved(text):
-    """The organisation moved from SpaceWorks-HQ and the design site to its own host; point old links at the new homes."""
+    """The organisation moved from SpaceWorks-HQ and the design site to its own host; point old links at the new homes.
+    Addresses on the reader's own machine (localhost, 127.0.0.1) are shown as code, not links that lead nowhere."""
     for pattern, new in MOVED:
         text = pattern.sub(new, text)
-    return text
+    return LOCAL.sub(lambda m: f"`{m[2]}`" if m[1].strip("`") in m[2] else f"{m[1]} (`{m[2]}`)", text)
+
+
+def render(doc, by_path):
+    """The article's HTML, its table of contents and its description, worked out once (siblings list the description)."""
+    if getattr(doc, "_rendered", None) is None:
+        lock = DOCS_LOCK[doc.product["key"]]
+        md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "attr_list", "sane_lists"],
+                               extension_configs={"toc": {"toc_depth": "2-3"}})
+        html = sized_images(rewrite_links(clean(md.convert(moved(doc.markdown))), doc, by_path, lock))
+        html = html.replace("<table>", '<div class="table-wrap"><table class="table">').replace("</table>", "</table></div>")
+        toc = "".join(f'<li><a href="#{t["id"]}">{e(plain(t["name"]))}</a></li>' for t in md.toc_tokens for t in [t] + t.get("children", []))
+        doc._rendered = (html, toc, doc.description(html))
+    return doc._rendered
+
+
+def related_guides(doc, docs, by_path, n=6):
+    """The other articles in the same section, nearest first in reading order, each with its own description, so a short
+    article still leads readers to the guides around it."""
+    same = [d for d in docs if d.section == doc.section and d is not doc]
+    if not same:
+        return ""
+    here = docs.index(doc)
+    near = sorted(same, key=lambda d: (abs(docs.index(d) - here), docs.index(d)))[:n]
+    near.sort(key=docs.index)
+    items = "".join(f'<li><a href="{d.href}">{e(d.title)}</a><p>{e(render(d, by_path)[2])}</p></li>' for d in near)
+    count = len(same) + 1
+    intro = (f'This article is one of {count} in {e(doc.section)}, part of the {e(doc.product["name"])} docs.'
+             + (f' The {len(near)} nearest are listed here; the sidebar lists them all.' if len(same) > len(near) else ""))
+    return (f'<section class="doc-related" aria-labelledby="related-title"><h2 id="related-title">Related guides in {e(doc.section)}</h2>'
+            f'<p>{intro}</p><ul class="doc-related-list">{items}</ul></section>')
 
 
 def doc_page(doc, docs, by_path):
     lock = DOCS_LOCK[doc.product["key"]]
-    md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "attr_list", "sane_lists"],
-                           extension_configs={"toc": {"toc_depth": "2-3"}})
-    html = sized_images(rewrite_links(clean(md.convert(moved(doc.markdown))), doc, by_path, lock))
-    html = html.replace("<table>", '<div class="table-wrap"><table class="table">').replace("</table>", "</table></div>")
-    toc = "".join(f'<li><a href="#{t["id"]}">{e(plain(t["name"]))}</a></li>' for t in md.toc_tokens for t in [t] + t.get("children", []))
-    paras = [plain(x) for x in re.findall(r"<p>(.*?)</p>", html, re.S)]
-    first = next((x for x in paras if len(x) >= 60 and not x.lower().startswith("documentation index")), "")
-    desc = clip(doc.meta.get("summary") or first or f"{doc.title} in the {doc.product['name']} documentation.")
-    if len(desc) < 120:
-        desc = clip(f"{desc.rstrip('.…')}. {doc.title} in the {doc.product['name']} docs ({doc.section.lower()}), for running a self-hosted makerspace.")
-    if len(desc) < 120:
-        desc = clip(f"{desc} Free and open source under AGPL-3.0-or-later.")
+    html, toc, desc = render(doc, by_path)
     source = f"{ORG}/{doc.product['repo']}/blob/{lock['sha']}/{doc.path}"
     idx = docs.index(doc)
     nav = "".join(f'<a class="pager-{k}" href="{d.href}"><span>{label}</span>{e(d.title)}</a>' for k, label, d in
@@ -235,6 +350,7 @@ def doc_page(doc, docs, by_path):
     <h1 id="page-title">{e(doc.title)}</h1>
     <div class="prose">{html}</div>
     <p class="doc-source">From <a href="{source}">{e(doc.product["repo"])}/{e(doc.path)}</a> at {lock["sha"][:7]}, updated {lock["date"]}. {f'<a href="{ORG}/{doc.product["repo"]}/edit/{lock["ref"]}/{doc.path}">Suggest a change{icon("arrow-up-right", 16)}</a>'}</p>
+    {related_guides(doc, docs, by_path)}
     <nav class="pager" aria-label="Docs pages">{nav}</nav>
   </article>
   {f'<aside class="docs-toc" aria-label="On this page"><p class="small-title">On this page</p><ul>{toc}</ul></aside>' if toc else ""}
@@ -277,7 +393,8 @@ def product_index(product, docs):
   <div class="docs-article"><p class="eyebrow">Documentation</p><h1 id="page-title">{e(product["name"])} docs</h1>
     <p class="lead">{e(product["intro"])}</p>{product_link(product)}<p class="note">{len(docs)} pages from <a href="{ORG}/{product["repo"]}">{e(product["repo"])}</a> at {lock["sha"][:7]}, updated {lock["date"]}.</p>{secs}</div></div>'''
     title = f"{product['name']} documentation"
-    page = Page(path=f"docs/{product['key']}/", title=title if len(title) > 30 else f"{title} and guides", description=clip(f"{product['intro']} {len(docs)} pages, updated {lock['date']}."),
+    page = Page(path=f"docs/{product['key']}/", title=title if len(title) > 30 else f"{title} and guides", description=describe([product["intro"], f"{len(docs)} pages, updated {lock['date']}."],
+                                                                                              [f"{len(docs)} pages, updated {lock['date']}."]),
                 body=body, crumbs=[("Docs", "docs/"), (product["name"], f"docs/{product['key']}/")], body_class="docs", lastmod=lock["date"])
     page.graph = [schema.item_list(page.url + "#pages", f"{product['name']} docs", [(d.title, d.href.lstrip("/")) for d in docs])]
     return page
@@ -325,7 +442,7 @@ def all_pages():
             value = getattr(page, field)
             if value in seen and hasattr(page, "search"):
                 tail = page.path.rstrip("/").rsplit("/", 1)[-1].replace("-", " ")
-                setattr(page, field, title_case(value[:44].rstrip() + f" ({tail})") if field == "title" else f"{clip(value.rstrip('…'), 157 - len(page.search['p'] + tail))} ({page.search['p']}: {tail})")
+                setattr(page, field, title_case(value[:44].rstrip() + f" ({tail})") if field == "title" else f"{shorten(value, 155 - len(page.search['p'] + tail))[:-1]} ({page.search['p']}: {tail}).")
             seen[getattr(page, field)] = page
     return pages
 
