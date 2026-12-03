@@ -39,6 +39,12 @@ def headers():
            + (" https://cloudflareinsights.com" if beacon else "") + (" https://*.clarity.ms" if clarity else "")
            + "; manifest-src 'self'; frame-ancestors 'none'; "
            "base-uri 'self'; form-action 'self'; object-src 'none'")
+    # Each page's Markdown copy (<page>/index.md) names its HTML page as canonical, so search engines fold the copy into
+    # the page instead of reporting it as a crawled, unindexed duplicate. ":splat" expands to the matched path.
+    # Markdown copies declare UTF-8 so non-English text is not misread. The workers.dev host keeps the site off search
+    # results; host placeholders stop at a dot, and preview URLs (<version>-<worker>.<account>.workers.dev, also aliases)
+    # have the same three labels, so this one rule covers the production workers.dev copy and every preview.
+    # /assets/box-open.html is the logo box's bare SVG markup, fetched by site.js and docs-search.js; it is not a page.
     return f"""/*
   Content-Security-Policy: {csp}
   X-Content-Type-Options: nosniff
@@ -68,11 +74,29 @@ def headers():
 
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
+
+/assets/box-open.html
+  X-Robots-Tag: noindex
+
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+/index.md
+  Link: <{URL}>; rel="canonical"
+
+/*/index.md
+  Link: <{URL}:splat/>; rel="canonical"
+
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
 """
 
 
 REDIRECTS = {"/hardware/device-adapter-api/": "/hardware/universal-device-adapters/",
-             "/hardware/3d-printer-connections/": "/hardware/universal-device-adapters/"}
+             "/hardware/3d-printer-connections/": "/hardware/universal-device-adapters/",
+             # Retired certification articles (sitegen/docs.py skips them): machine access replaced them.
+             "/docs/space-works/member-certifications/": "/docs/space-works/member-machine-access/",
+             "/docs/space-works/machine-manager-certifications/": "/docs/space-works/machine-manager-machine-access/"}
 
 
 def redirects():

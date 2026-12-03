@@ -229,7 +229,7 @@ Without Redis, set `JOBS_INPROCESS=true` and leave `REDIS_URL` unset to run the 
 
 ## Design system
 
-Space Works Bookings follows [SpaceWorks-Design](https://spaceworks-labs.github.io/SpaceWorks-Design/): Gilroy,
+Space Works Bookings follows [SpaceWorks-Design](https://system.spaceworkslabs.tech/): Gilroy,
 pill-shaped controls, flat cards with 1px lines, light and dark mode for everything, and Patch, the Space Works
 wolf, on a few staff screens and the 404 page ([docs/DESIGN.md](docs/DESIGN.md), including its easter eggs).
 
@@ -288,7 +288,7 @@ Space Works membership platform, its background worker comes from
 [SpaceWorks-Workspace](https://github.com/SpaceWorks-Labs/SpaceWorks-Workspace), and parts of the platform from
 [SpaceWorks-Events](https://github.com/SpaceWorks-Labs/SpaceWorks-Events). The booking and payment rules are ported from
 the original [SpaceWorks](https://github.com/SpaceWorks-Labs/SpaceWorks) app. The name, logo, colours, fonts and Patch
-come from [SpaceWorks-Design](https://spaceworks-labs.github.io/SpaceWorks-Design/). See [NOTICE](NOTICE).
+come from [SpaceWorks-Design](https://system.spaceworkslabs.tech/). See [NOTICE](NOTICE).
 
 ## Licence
 

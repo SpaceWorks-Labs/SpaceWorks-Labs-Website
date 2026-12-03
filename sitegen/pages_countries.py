@@ -1,13 +1,15 @@
 """Country pages: Space Works for the makerspaces of one country, in that country's language (/de/oesterreich/,
 /es/mexico/, /makerspace-software/united-states/), plus the worldwide page listing every country with makerspaces.
-Each country page is a regional version of the landing page, so all of them share one reciprocal hreflang cluster
-with the English home and the language landing pages (pages_i18n.alternates). Copy lives in content/countries.json."""
+Each country page carries only its country's material plus one short overview linking to the language home page, and
+all of them share one reciprocal hreflang cluster with the English home and the language landing pages
+(pages_i18n.alternates). Copy lives in content/countries.json."""
 from . import blocks as b, schema
-from .content import LANGS
-from .core import SITE, e, title_case, Page
+from .content import AREAS, LANGS
+from .core import SITE, URL, e, title_case, Page
 from .icons import icon
 from . import home_strings, pages_home as home, pages_i18n
 from .pages_i18n import COUNTRIES, alternates, country_path
+from .pages_platform import NODE_ID
 
 HUB = SITE["hub"]
 BY_LANG = {l["code"]: l for l in LANGS}
@@ -43,9 +45,25 @@ def others(p):
             f'{"" if p["lang"] == "en" else " hreflang=en"}>{e(s["world_link"])}{icon("arrow-right", 18)}</a></p>')
 
 
+def overview(p, T, s):
+    """The one short platform section on a country page: the definition, the areas as links and the way to the full
+    tour. The full product story lives once, on the language home page and /platform/, not on every country page."""
+    lang = p["lang"]
+    en = "" if lang == "en" else " hreflang=en"
+    chips = "".join(f'<li><a href="/platform/{a["slug"]}/"{en}><span class="dot {home.AREA_DOTS[i % len(home.AREA_DOTS)]}" aria-hidden="true"></span>{e(x["name"])}</a></li>'
+                    for i, (a, x) in enumerate(zip(AREAS, T["explorer"]["areas"])))
+    root = "/" if lang == "en" else f"/{lang}/"
+    label = ui(p).get("home", "Space Works home")
+    links = (f'<p class="more link-row"><a class="text-link" href="{root}">{e(label)}{icon("arrow-right", 18)}</a> '
+             f'<a class="text-link" href="/platform/"{en}>{e(s["platform_link"])}{icon("arrow-right", 18)}</a></p>')
+    return b.section("overview", s["features_title"], f'<p class="para wide answer">{e(home.definition(T))}</p><ul class="area-chips">{chips}</ul>' + links,
+                     eyebrow=s["features_eyebrow"])
+
+
 def country_page(p):
-    """The home page in the page's language, section for section, with the country's own hero, local facts, maker scene,
-    questions and sibling links slotted in (pages_home.ORDER)."""
+    """Only what is specific to the country (hero, local facts, maker scene, questions, sibling links) plus one short
+    overview that links to the language home page and /platform/. Country pages used to repeat the whole home page and
+    were 85–91 % the same text as it and as each other, so search engines crawled them and left them out of the index."""
     s, c, lang = strings(p["lang"]), country(p["country"]), p["lang"]
     labels = s["labels"]
     local = ('<ul class="chips">' + "".join(f"<li>{e(w)}</li>" for w in p["who"]) + "</ul>"
@@ -55,20 +73,26 @@ def country_page(p):
            + "".join(f'<li>{icon("check", 20, "icon tick")}<span><strong>{ext(x["name"], x["url"])}</strong> {e(x["what"])}</span></li>' for x in p["ecosystem"])
            + "</ul>" + f'<p class="note">{e(s["eco_note"])}</p>')
     T = home_strings.strings(lang)
-    faqs = [{"q": q, "a": a} for q, a in p["faq"]] + home.faq_items(T)
-    sec = home.sections(T, lang, hero_over={"eyebrow": p["eyebrow"], "h1": p["h1"], "h1b": "", "lead": p["lead"], "note": p["note"]}, faq_items=faqs)
-    sec["local"] = b.section("local", s["facts_title"], local, eyebrow=p["name"], intro=p["facts_intro"], alt=True)
-    sec["scene"] = b.section("scene", p["eco_title"], eco, eyebrow=s["eco_eyebrow"], alt=True)
-    sec["countries"] = b.section("countries", s["others_title"], others(p))
-    order = home.ORDER[:2] + ["local"] + home.ORDER[2:12] + ["scene"] + home.ORDER[12:] + ["countries"]
+    faqs = [{"q": q, "a": a} for q, a in p["faq"]]
+    t = None if lang == "en" else BY_LANG[lang]
+    root = "/" if lang == "en" else f"/{lang}/"
+    actions = (b.btn(s["cta"] if lang == "en" else t["cta"], f"{root}#install", "emphasis")
+               + b.btn(s["platform_link"], "/platform/", "neutral"))
+    body = [b.hero(p["h1"], p["lead"], eyebrow=p["eyebrow"], para=p["note"], actions=actions),
+            b.section("local", s["facts_title"], local, eyebrow=p["name"], intro=p["facts_intro"]),
+            overview(p, T, s),
+            b.section("scene", p["eco_title"], eco, eyebrow=s["eco_eyebrow"], alt=True),
+            b.section("faq", s["faq_title"], b.faq(faqs)),
+            b.section("countries", s["others_title"], others(p), alt=True)]
     path = country_path(p)
     crumbs = ([(s["world_crumb"], WORLD)] if lang == "en" else []) + [(p["name"], path)]
     page = Page(path=path, title=title_case(p["title"]) if lang == "en" else p["title"], description=p["description"],
-                body="\n".join(sec[k] for k in order), crumbs=crumbs, lang=p["hreflang"], locale=p["locale"], alternates=alternates(), ui=ui(p),
-                lastmod=COUNTRIES["updated"], body_class="home" + ("" if lang == "en" else " intl"), styles=["/assets/box-open.css"])
-    app = schema.software(page.url + "#software", "Space Works", p["lead"], page.url, category=p["keywords"][0], version=HUB["version"],
+                body="\n".join(body), crumbs=crumbs, lang=p["hreflang"], locale=p["locale"], alternates=alternates(), ui=ui(p),
+                lastmod=COUNTRIES["updated"])
+    # One software entity site-wide: the localised description, offer and audience attach to the platform's @id.
+    app = schema.software(NODE_ID, "Space Works", p["lead"], URL + "platform/", category=p["keywords"][0], version=HUB["version"],
                           repo=HUB["repo"], features=s["features"], keywords=p["keywords"])
-    app |= {"alternateName": "SpaceWorks", "inLanguage": p["hreflang"],
+    app |= {"alternateName": "SpaceWorks", "inLanguage": "en",
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": c["currency"], "eligibleRegion": {"@type": "Country", "name": c["name"]}},
             "areaServed": {"@type": "Country", "name": c["name"], "identifier": c["code"]},
             "audience": [{"@type": "Audience", "audienceType": w, "geographicArea": {"@type": "Country", "name": c["name"]}} for w in p["who"]]}
@@ -110,7 +134,7 @@ def world():
     page = Page(path=WORLD, title=s["world_title"], description=s["world_description"], body="\n".join(body),
                 crumbs=[(s["world_crumb"], WORLD)], lastmod=COUNTRIES["updated"])
     listed = [(p["name"], country_path(p)) for p in local]
-    app = schema.software(page.url + "#software", "Space Works", s["world_lead"], page.url, category="Makerspace management software",
+    app = schema.software(NODE_ID, "Space Works", s["world_lead"], URL + "platform/", category="Makerspace management software",
                           version=HUB["version"], repo=HUB["repo"], features=s["features"])
     app |= {"alternateName": "SpaceWorks", "areaServed": [{"@type": "Country", "name": c["name"], "identifier": c["code"]} for c in COUNTRIES["countries"]]}
     page.graph = [app, schema.item_list(page.url + "#countries", "Space Works country pages", listed), schema.faq(faqs, page.url)]

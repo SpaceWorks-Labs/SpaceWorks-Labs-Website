@@ -1,4 +1,5 @@
 """Markdown copies of every page for AI agents (`/<path>/index.md`), content-equivalent to the HTML main region."""
+import re
 from html import unescape
 from html.parser import HTMLParser
 from .core import URL
@@ -69,7 +70,7 @@ class ToMarkdown(HTMLParser):
         elif tag == "li":
             self.in_li = max(0, self.in_li - 1)
         elif tag == "a" and self.href:
-            self.emit(f"]({self.href}) ")
+            self.emit(f"]({self.href})")
             self.href = None
         elif tag in {"ul", "ol"}:
             self.list_depth = max(0, self.list_depth - 1)
@@ -92,14 +93,17 @@ class ToMarkdown(HTMLParser):
             self.emit("  \n")
 
     def handle_data(self, data):
-        if not self.skip:
-            self.emit(" ".join(data.split()) if data.strip() else (" " if data else ""))
+        if not self.skip and data:
+            # Collapse whitespace but keep one space at either edge, so "read the [docs](...) first" keeps its spaces.
+            text = " ".join(data.split())
+            self.emit((" " if data[0].isspace() else "") + text + (" " if data[-1].isspace() and text else ""))
 
 
 def page_markdown(page):
     parser = ToMarkdown()
     parser.feed(page.body)
-    text = "".join(parser.out)
+    # Adjacent links (button rows) get a separator; runs of spaces inside a line collapse to one.
+    text = re.sub(r"(?<=\S) {2,}(?=\S)", " ", "".join(parser.out).replace(")[", ") · ["))
     lines, blank = [], 0
     for line in text.splitlines():
         line = line.rstrip()

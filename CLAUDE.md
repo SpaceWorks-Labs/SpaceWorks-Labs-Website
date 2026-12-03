@@ -32,14 +32,18 @@ to `main` deploys and notifies IndexNow (`.github/workflows/deploy-cloudflare.ym
   the identical shape (a test checks keys, list lengths, placeholders and section order). `content/i18n.json` keeps
   only each language's title, description, keywords (local search terms, head term first), chrome and audience.
   Reciprocal hreflang in the head and the sitemap, `x-default` = English, a footer language switcher and no
-  auto-redirects. Docs stay English and say so. Change a home string in English and update every
+  auto-redirects. Docs stay English and say so. The hero lead of every home page is the first sentence of
+  `summary.definition` (answer-first, right below the H1; `pages_home.definition`). Change a home string in English and update every
   `content/home/<code>.json` in the same commit.
 - Country pages: `content/countries.json` holds the worldwide page (`/makerspace-software/`, every country and territory
   in the Make: Makerspace Directory, names only, no listings copied) and one page per market in its language
   (`/makerspace-software/<country>/` for English, `/<lang>/<country>/` otherwise, built by `sitegen/pages_countries.py`).
-  Country pages are the home page in their language with the country's hero, local facts, maker scene, questions
-  and sibling links slotted in. Every country page, the home page and every language landing share one reciprocal hreflang cluster with regional codes
-  (`de-AT`, `es-MX`, `en-IN` …; `pages_i18n.alternates`). Each page carries the full hub feature list, local currency, tax,
+  A country page carries only its country's material (hero, local facts with currency, tax, payments and time zone,
+  the maker scene, the country questions and sibling links) plus one short overview (the definition, the areas as
+  links, the language home page and `/platform/`); it never repeats the home sections or the home FAQ, because the
+  full-home version was 85–91 % the same text as its home page and its siblings and Google left it unindexed (a test
+  keeps the 8-word shingle similarity with the language home below 0.5). Every country page, the home page and every language landing share one reciprocal hreflang cluster with regional codes
+  (`de-AT`, `es-MX`, `en-IN` …; `pages_i18n.alternates`). Each page carries the full hub feature list (schema `featureList`), local currency, tax,
   payments (Stripe availability from stripe.com/global, Razorpay only in India) and time zone, verified local networks
   (`rel="noopener"`, never implying they use Space Works) and an honest language line: the app and docs are English.
   Never claim GDPR/DSGVO/DPDP compliance; say the duties stay with the organisation. Re-check Stripe and every ecosystem
@@ -67,4 +71,9 @@ to `main` deploys and notifies IndexNow (`.github/workflows/deploy-cloudflare.ym
   `what-is-a-fab-lab`, `how-to-start-a-library-of-things`, `makerspace-equipment-list`, `atal-tinkering-lab-equipment`)
   link every number and date to a source in the same section, and lead to the software guides. Never invent search
   volumes, rankings or backlinks. Downloads live in `assets/downloads/` (copied by `build.py`).
+- Docs pages (`sitegen/docs.py`): descriptions come from the article's own sentences and end on a sentence or clause,
+  never an ellipsis (a test checks every page); each article lists related guides from its section with their
+  descriptions. Never edit `vendor/docs/` by hand: fix the source repo and run `npm run docs:update`.
+- Markdown copies (`<page>/index.md`) carry an HTTP `Link: <page URL>; rel="canonical"` header from `_headers`
+  (`crawl.headers()`), so search engines fold them into the HTML page; do not `noindex` them.
 - Pin new dependencies to releases at least 7 days old.
