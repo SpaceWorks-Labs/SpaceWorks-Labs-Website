@@ -40,14 +40,14 @@ def guide_page(g, all_guides):
     from .pages_compare import categories
     cat = next((k for k in categories() if k["guide"] == f"/guides/{g['slug']}/"), None)
     if cat:
-        body.append(b.section("compare", f"{cat['name']}, side by side", f'<p class="para">{e(cat["intro"])}</p><p class="more"><a class="btn btn-primary" href="/compare/{cat["slug"]}/">See the comparison{icon("arrow-right", 18)}</a></p>', eyebrow="Compare"))
+        body.append(b.section("compare", f"{cat['name']}, side by side", f'<p class="para">{e(cat["intro"])}</p><p class="more"><a class="btn btn-primary" href="/compare/{cat["slug"]}/">{e(cat.get("compare_label", "See the comparison"))}{icon("arrow-right", 18)}</a></p>', eyebrow="Compare"))
     if rel:
         body.append(b.section("related", "Related guides", b.cards([{"href": f"/guides/{r['slug']}/", "title": r["name"], "text": r["definition"]} for r in rel]), eyebrow="Keep reading"))
-    page = Page(path=f"guides/{g['slug']}/", title=g["title"], description=g["description"], body="\n".join(body), og_type="article",
+    page = Page(path=f"guides/{g['slug']}/", title=g["title"], description=g["description"], body="\n".join(body), og_type="article", lastmod=max(g.get("updated", ""), SITE["updated"]),
                 crumbs=[("Guides", "guides/"), (g["name"], f"guides/{g['slug']}/")])
     page.graph = [hub_node(), {"@type": "Article", "@id": page.url + "#article", "headline": g["h1"], "description": g["description"],
                                "about": {"@id": hub_node()["@id"]}, "author": {"@id": SITE["url"] + "#founder"},
-                               "publisher": {"@id": SITE["url"] + "#organization"}, "dateModified": SITE["updated"],
+                               "publisher": {"@id": SITE["url"] + "#organization"}, "dateModified": page.lastmod,
                                "keywords": ", ".join(g.get("keywords", [])), "mainEntityOfPage": {"@id": page.url + "#webpage"}}]
     if g.get("faqs"):
         page.graph.append(schema.faq(g["faqs"], page.url))

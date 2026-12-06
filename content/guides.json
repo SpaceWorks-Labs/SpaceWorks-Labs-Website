@@ -102,7 +102,7 @@
   },
   "guides": [
     {
-      "slug": "makerspace-management-software",
+      "slug": "makerspace-management-software", "updated": "2026-12-06",
       "name": "Makerspace management software",
       "title": "Makerspace management software guide | Space Works",
       "description": "What makerspace management software is, what it covers, who it suits, how makerspaces, fab labs and hackerspaces differ, and why many spaces self-host it.",
@@ -173,6 +173,9 @@
             {"label": "Events and hackathons", "href": "/platform/events/", "text": "Publishes events, handles registrations, tickets and QR check-in, and supports hackathon teams, submissions and judging."},
             {"label": "Payments and receipts", "href": "/platform/payments/", "text": "Records charges and payments in a permanent ledger, issues a numbered receipt for each settled payment, and supports optional online checkout through Stripe or Razorpay."},
             {"label": "Shop", "href": "/platform/shop/", "text": "Tracks each space's shop catalogue and stock for front-desk sales and online orders for collection."}
+          ],
+          "links": [
+            {"label": "Space Works makerspace management software", "href": "/"}
           ]
         }
       ],
@@ -272,7 +275,7 @@
       ]
     },
     {
-      "slug": "fab-lab-management-software",
+      "slug": "fab-lab-management-software", "updated": "2026-12-06",
       "name": "Fab lab management software",
       "title": "Fab lab management software | Space Works",
       "description": "Space Works runs a fab lab's machines: a machine registry, access grants, a fair job queue for lasers, CNC and 3D printers, consumables and maintenance.",
@@ -885,7 +888,7 @@
       ]
     },
     {
-      "slug": "hackerspace-software",
+      "slug": "hackerspace-software", "updated": "2026-12-06",
       "name": "Hackerspace software",
       "title": "Hackerspace software: a practical guide | Space Works",
       "description": "What a hackerspace or hackspace is, the software it needs for members, tool lending, machines, events and bookings, and how Space Works covers each.",

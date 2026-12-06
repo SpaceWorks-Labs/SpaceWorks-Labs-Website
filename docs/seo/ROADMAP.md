@@ -27,12 +27,42 @@ source, nothing is posted or submitted outside this repo without the owner's app
     `c.bing.com` request it makes.
   - Field data (Chrome UX Report) does not exist yet; re-check in Search Console once there is traffic.
 - **Indexing:** Bing Webmaster Tools is verified (DNS) and crawled the sitemap on 29 November 2026 (567 URLs, no crawl
-  issues), with no ranking data yet. Google Search Console is not verified (`content/site.json` `verification.google`
-  is empty). Third-party search tools did not show the site for any query, including `site:spaceworkslabs.tech`.
+  issues), with no ranking data yet. Google Search Console was not verified on 1 December 2026; it has since been
+  verified as a domain property (DNS), so `content/site.json` `verification.google` stays empty (see "Google Search
+  Console, 6 December 2026" below). Third-party search tools did not show the site for any query, including `site:spaceworkslabs.tech`.
 - **Brand:** "SpaceWorks" searches are dominated by SpaceWorks Enterprises (aerospace) and others, so titles keep
   "Space Works" next to "makerspace".
 - **Competitors seen in results:** Spacebring, Fabman, Zipper, Fab Manager, Cobot, Lend Engine, myTurn, plus GitHub
   projects and university pages. None runs real comparison pages; Space Works already has 23.
+
+## Google Search Console, 6 December 2026
+
+Measured in Google Search Console on 6 December 2026:
+
+- The domain property covers both `spaceworkslabs.tech` and `system.spaceworkslabs.tech`.
+- 466 pages indexed (first indexed on 28 November 2026) and 398 not indexed: 330 "Discovered – currently not
+  indexed", 57 "Excluded by noindex" and 11 "Crawled – currently not indexed".
+- Impressions per day: 31 on 28 November, 94 on 29 November and 155 on 30 November.
+- The 27 November drilldown listed `/`, `/guides/makerspace-management-software/`,
+  `/guides/fab-lab-management-software/`, `/tinkerspace/` and `/compare/` as "Crawled – currently not indexed" then.
+
+**Fix:** the design system's `/makerspace-management/` and `/tinkerspace/` pages (in 11 and 10+ languages) competed
+with the website for the same terms. They are being retired with 301 redirects to the website. On the website, each
+search intent now has one owner URL, and the guide and comparison in each cluster link to each other with the exact
+term in the link text:
+
+| Search intent | Owner URL |
+|---|---|
+| makerspace management software (product, brand) | `/` |
+| makerspace management software (what it is, what to look for) | `/guides/makerspace-management-software/` |
+| makerspace management software (best, vs, alternatives) | `/compare/makerspace-management-software/` |
+| what is a makerspace (definition, feeds the makerspace cluster) | `/guides/what-is-a-makerspace/` |
+| hackerspace software (guide) | `/guides/hackerspace-software/` |
+| hackerspace software (comparison) | `/compare/hackerspace-software/` |
+| hackerspace software (case study: TinkerSpace, Kerala's first hackerspace per The Hindu) | `/tinkerspace/` |
+| fab lab management software (guide) | `/guides/fab-lab-management-software/` |
+| fab lab software (comparison) | `/compare/fab-lab-software/` |
+| what is a fab lab (definition) | `/guides/what-is-a-fab-lab/` |
 
 ## Keyword data (Bing, 1 September to 30 November 2026, exact match, all markets)
 
@@ -78,18 +108,26 @@ sourced facts are what answer engines cite, and each one leads to the software g
   Patio comparisons).
 - `scripts/bing_keywords.py` and `npm run seo:keywords` for repeatable keyword pulls.
 - Outreach drafts in `OUTREACH.md`.
+- Cluster links (6 December 2026): each guide and comparison links to its pair with the exact term; the makerspace
+  guide and comparison link to `/`; the hackerspace comparison and `/tinkerspace/` link to each other and to the guide.
 
 ## Owner actions
 
 1. **www:** in Cloudflare, add a proxied DNS record for `www` and a redirect rule (Rules > Redirect rules, the
    "Redirect from WWW to root" template) to `https://spaceworkslabs.tech/` with status 301, keeping the path.
-2. **Google Search Console:** add the domain property (DNS) or the URL prefix property (put the meta tag code in
-   `content/site.json` `verification.google`), then submit `https://spaceworkslabs.tech/sitemap.xml`.
+2. **Google Search Console:** done, verified as a domain property (6 December 2026). Submit
+   `https://spaceworkslabs.tech/sitemap.xml` if it is not listed under Sitemaps yet.
 3. **Bing API key:** regenerate the key in Bing Webmaster Tools (Settings > API access) after it was shared in a chat,
    and keep it only in the `BING_WEBMASTER_API_KEY` environment variable.
 4. **Home page speed:** decide whether the cold-start splash may start after the hero is painted (see Lighthouse
    above), then re-run https://pagespeed.web.dev/ for `/` and a guide on mobile.
 5. **Outreach:** review and post the drafts in `OUTREACH.md` yourself.
+6. **Request indexing** (Search Console > URL inspection) for `/`, `/tinkerspace/`, `/guides/hackerspace-software/`
+   and `/guides/fab-lab-management-software/` once the cluster links are deployed.
+7. **Re-export the "Crawled – currently not indexed" drilldown** in 2–3 weeks (late December 2026) and compare it
+   with the 27 November list above.
+8. **Post the drafted backlinks** in `OUTREACH.md`, starting with the hackerspaces.org wiki row for
+   "hackerspace software".
 
 ## Content calendar
 
@@ -139,7 +177,8 @@ Status: `todo`, `drafted`, `posted`, `live`, `rejected`. Update this table when 
    from related guides.
 4. Pages with impressions but low click-through: rewrite the title and description only.
 5. Two pages competing for one query: merge them or give them clearly different intents.
-6. Re-check facts and dates on any guide older than six months, and bump `updated` in `content/site.json`.
+6. Re-check facts and dates on any guide older than six months, and bump `updated` in `content/site.json` (or the
+   guide's own `updated` in `content/guides.json`; a page shows the later of the two).
 7. Update the backlink tracker and the calendar.
 
 ## Writing rules for new guides

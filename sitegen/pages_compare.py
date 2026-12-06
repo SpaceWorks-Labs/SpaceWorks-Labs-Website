@@ -107,7 +107,9 @@ def category_page(d, k):
     sw = (f'<article class="panel entry entry-self"><p class="eyebrow">Our product</p><h3>Space Works</h3><p>{e(SITE["hub"]["definition"])}</p>'
           f'<dl class="mini"><div><dt>Pricing</dt><dd>Free (AGPL-3.0-or-later); you pay only for your own server</dd></div>'
           f'<div><dt>Open source</dt><dd>{yesno(True)}</dd></div><div><dt>Self-hosted</dt><dd>{yesno(True)}</dd></div></dl>'
-          f'<p class="link-row"><a class="text-link" href="{k["platform"]}">Explore Space Works{icon("arrow-right", 16)}</a></p></article>')
+          f'<p class="link-row"><a class="text-link" href="{k["platform"]}">Explore Space Works{icon("arrow-right", 16)}</a>'
+          + "".join(f'<a class="text-link" href="{e(l["href"])}">{e(l["label"])}{icon("arrow-right", 16)}</a>' for l in k.get("self_links", []))
+          + '</p></article>')
     entries = "".join(
         f'<article class="panel entry"><p class="eyebrow">{e(c["category"])}</p><h3>{e(c["name"])}</h3><p>{e(c["summary"])}</p>'
         f'<dl class="mini"><div><dt>Pricing</dt><dd>{e(c["pricing"])}</dd></div><div><dt>Open source</dt><dd>{yesno(c.get("open_source"))}</dd></div>'
@@ -123,13 +125,13 @@ def category_page(d, k):
             {"q": f"How was this {low} comparison made?", "a": f"{d['hub']['method']} Last checked {d['updated']}."}]
     cats = [x for x in categories() if x is not k]
     body = [b.hero(k["h1"], k["intro"], eyebrow="Compare makerspace software",
-                   actions=b.btn("Install Space Works", "/platform/#install") + b.btn("Read the guide", k["guide"], "neutral")),
+                   actions=b.btn("Install Space Works", "/platform/#install") + b.btn(k.get("guide_label", "Read the guide"), k["guide"], "neutral")),
             f'<div class="wrap note-wrap">{b.callout(e(d["hub"]["method"]) + f" Last checked {e(d["updated"])}.", "info")}</div>',
             b.section("table", f"{k['name']}: feature table", matrix(d, names, k["features"]) + legend(), eyebrow="Side by side"),
             b.section("options", f"The {len(names)} options, one by one", f'<div class="entries">{sw}{entries}</div>', eyebrow="Options", alt=True),
             b.section("faq", f"{k['name']}: questions and answers", b.faq(faqs), eyebrow="FAQ"),
             b.section("more", "Other categories", b.cards([{"href": f"/compare/{x['slug']}/", "title": x["name"], "text": x["intro"]} for x in cats]), eyebrow="Compare", alt=True)]
-    page = Page(path=f"compare/{k['slug']}/", title=k["title"], description=k["description"], body="\n".join(body), lastmod=d["updated"],
+    page = Page(path=f"compare/{k['slug']}/", title=k["title"], description=k["description"], body="\n".join(body), lastmod=max(k.get("updated", ""), d["updated"]),
                 crumbs=[("Compare", "compare/"), (k["name"], f"compare/{k['slug']}/")])
     rows = [("Space Works", "platform/")] + [(c["name"], path(c)) for c in cs]
     page.graph = [hub_node(), schema.item_list(page.url + "#options", f"{k['name']} compared", rows), schema.faq(faqs, page.url)]

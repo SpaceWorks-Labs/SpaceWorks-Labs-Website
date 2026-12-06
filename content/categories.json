@@ -6,7 +6,9 @@
      "h1": "Makerspace management software, compared",
      "intro": "Makerspace management software runs the day-to-day work of a shared workshop: who may use which machine, what is lent out, what is booked and who is a member. These are the tools most often considered for it, set side by side from their own websites.",
      "products": ["fabman", "fab-manager", "recursion", "membermatters", "spacebring", "nexudus", "zipper", "makerops"],
-     "features": [0, 1, 2, 3, 4, 5, 6, 7, 8, 10], "guide": "/guides/makerspace-management-software/", "platform": "/platform/"},
+     "features": [0, 1, 2, 3, 4, 5, 6, 7, 8, 10], "guide": "/guides/makerspace-management-software/", "platform": "/platform/",
+     "guide_label": "Makerspace management software guide", "compare_label": "Makerspace management software compared", "updated": "2026-12-06",
+     "self_links": [{"label": "Space Works makerspace management software", "href": "/"}]},
     {"slug": "tool-library-software", "name": "Tool library software",
      "title": "Tool library software compared (2026) | Space Works",
      "description": "Tool library and lending software compared: Space Works, myTurn, Lend Engine, Patio, ItemTally and Snipe-IT on lending, QR check-out, pricing and hosting.",
@@ -20,7 +22,8 @@
      "h1": "Fab lab management software, compared",
      "intro": "A fab lab needs to know who may use which machine, run a fair queue for 3D printers and lasers, and keep its events and members in order. These fab lab tools are compared from their own websites.",
      "products": ["fab-manager", "fabman", "recursion"],
-     "features": [0, 1, 4, 5, 6, 7, 8, 10], "guide": "/guides/fab-lab-management-software/", "platform": "/platform/machines/"},
+     "features": [0, 1, 4, 5, 6, 7, 8, 10], "guide": "/guides/fab-lab-management-software/", "platform": "/platform/machines/",
+     "guide_label": "Fab lab management software guide", "compare_label": "Fab lab management software compared", "updated": "2026-12-06"},
     {"slug": "booking-software-for-makerspaces", "name": "Booking software for makerspaces",
      "title": "Room and space booking software compared | Space Works",
      "description": "Room and space booking software for makerspaces compared: Space Works, Skedda, Nexudus and Spacebring on bookings, memberships, pricing and hosting.",
@@ -55,6 +58,8 @@
      "h1": "Hackerspace software, compared",
      "intro": "Hackerspace software runs a community-run hackerspace or hackspace: who the members are, what is lent out, who may use which machine and what is booked, ideally on a server the members control. These are the tools hackerspaces most often consider, set side by side from their own websites.",
      "products": ["membermatters", "fabman", "recursion", "fab-manager", "snipe-it"],
-     "features": [0, 1, 2, 3, 4, 7, 8, 10, 11], "guide": "/guides/hackerspace-software/", "platform": "/platform/"}
+     "features": [0, 1, 2, 3, 4, 7, 8, 10, 11], "guide": "/guides/hackerspace-software/", "platform": "/platform/",
+     "guide_label": "Hackerspace software guide", "compare_label": "Hackerspace software compared", "updated": "2026-12-06",
+     "self_links": [{"label": "TinkerSpace, a hackerspace on Space Works", "href": "/tinkerspace/"}]}
   ]
 }
