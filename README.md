@@ -197,7 +197,7 @@ flowchart LR
 | `src/` | The site stylesheet and scripts, built only on design-system tokens and motion |
 | `scripts/` | Docs, GitHub-count and version syncs, IndexNow, and the README gallery and banner scripts |
 | `docs/readme/` | The README banner and gallery images |
-| `design/` | The [Space Works design system](https://system.spaceworkslabs.tech/) submodule, pinned to v2.7.2 |
+| `design/` | The [Space Works design system](https://system.spaceworkslabs.tech/) submodule, pinned to v2.7.4 (main) |
 
 ## Hosting and deploys
 
@@ -238,7 +238,7 @@ Search engine accounts:
 ## Design system
 
 Colours, fonts, logos, icons and animation come from `design/`, the
-[Space Works design system](https://system.spaceworkslabs.tech/) submodule, pinned to v2.7.2:
+[Space Works design system](https://system.spaceworkslabs.tech/) submodule, pinned to v2.7.4 (main):
 
 - **Tokens and fonts:** `tokens/tokens.css` is prepended to the stylesheet, and the fonts are copied from `fonts/`.
 - **Logo and icons:** the logo masters are drawn from a sprite built from `logo/`, and the icons from `icons/`.

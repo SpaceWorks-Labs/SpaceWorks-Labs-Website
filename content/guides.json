@@ -102,7 +102,7 @@
   },
   "guides": [
     {
-      "slug": "makerspace-management-software", "updated": "2026-12-06",
+      "slug": "makerspace-management-software", "updated": "2026-12-10",
       "name": "Makerspace management software",
       "title": "Makerspace management software guide | Space Works",
       "description": "What makerspace management software is, what it covers, who it suits, how makerspaces, fab labs and hackerspaces differ, and why many spaces self-host it.",
@@ -177,13 +177,24 @@
           "links": [
             {"label": "Space Works makerspace management software", "href": "/"}
           ]
+        },
+        {
+          "heading": "How do you move a makerspace from spreadsheets to software?",
+          "body": "Most spaces start with a spreadsheet, and Space Works imports it. Bulk import takes CSV and Excel files: you match the columns, review a preview and import only the valid rows. Then give every item or unit its own QR label, lend it with a scan and a photo at check-out and return, let consumables at their reorder point appear on a to-buy list, and run stocktakes that record every difference in the audit log. Reports export as CSV or Excel, so the data stays yours. If you have no list yet, start from the makerspace equipment list and its free CSV checklist.",
+          "links": [
+            {"label": "Bulk import", "href": "/platform/inventory/bulk-import/"},
+            {"label": "QR codes", "href": "/platform/inventory/qr-codes/"},
+            {"label": "Stocktake", "href": "/platform/stocktake/"},
+            {"label": "Makerspace equipment list", "href": "/guides/makerspace-equipment-list/"}
+          ]
         }
       ],
       "faqs": [
         {"q": "What is the best free makerspace management software?", "a": "Space Works is free, open-source makerspace management software under AGPL-3.0-or-later. It covers lending, machines, events, bookings, memberships and a shop, and you pay only for the server you run it on."},
         {"q": "Can makerspace management software run several spaces?", "a": "Yes. One Space Works server hosts many makerspaces, each fully separate with its own members, inventory, roles, settings and audit trail."},
         {"q": "Which makerspaces use Space Works?", "a": "Space Works started at TinkerSpace Kochi, the makerspace run by TinkerHub, and runs at TinkerHub Kochi and TinkerHub Calicut for more than 1,000 members."},
-        {"q": "Does Space Works have a mobile app?", "a": "Native Space Works apps for Android and iOS are in development at version 0.1.0. They connect to your own Space Works server and are not yet in any app store."}
+        {"q": "Does Space Works have a mobile app?", "a": "Native Space Works apps for Android and iOS are in development at version 0.1.0. They connect to your own Space Works server and are not yet in any app store."},
+        {"q": "Can I import my makerspace inventory from a spreadsheet?", "a": "Yes. Space Works imports CSV and Excel files: you match the columns, review a preview and import only the valid rows, then label each item or unit with a QR code."}
       ],
       "keywords": [
         "makerspace management software",
@@ -195,18 +206,25 @@
         "member management software for makerspaces",
         "makerspace equipment management",
         "makerspace reservation system",
-        "makerspace inventory management"
+        "makerspace inventory management",
+        "makerspace management system",
+        "makerspace software",
+        "makerspace inventory",
+        "maker lab software",
+        "makerspace inventory spreadsheet"
       ],
       "related": [
         "self-hosted-open-source-makerspace-software",
         "tool-library-software",
         "fab-lab-management-software",
         "makerspace-membership-software",
-        "hackerspace-software"
+        "hackerspace-software",
+        "what-is-a-makerspace",
+        "makerspace-equipment-list"
       ]
     },
     {
-      "slug": "tool-library-software",
+      "slug": "tool-library-software", "updated": "2026-12-10",
       "name": "Tool library software",
       "title": "Tool library software with QR lending | Space Works",
       "description": "Run a tool library with Space Works: a public catalogue, borrow requests, QR check-out with photo evidence, self-checkout, deposits and late fees, self-hosted.",
@@ -253,12 +271,24 @@
             {"label": "Space Works Inventory", "href": "/inventory/"},
             {"label": "Space Works vs Patio", "href": "/compare/patio-alternative/"}
           ]
+        },
+        {
+          "heading": "Is there a free tool checkout system?",
+          "body": "Yes, several, and they suit different jobs. CommonsBooking is an open-source WordPress plugin for sharing items such as cargo bikes and tools, with more than 200 active installations listed on WordPress.org. Circulate, which calls itself an operating system for lending libraries, was built for the Chicago Tool Library and publishes its code on GitHub. Snipe-IT is free, open-source IT asset management under the AGPL that also checks equipment in and out. Space Works and Space Works Inventory are free under AGPL-3.0-or-later and add a QR scan and a photo at every check-out and return, so a tool inventory system and a lending desk are the same record.",
+          "links": [
+            {"label": "CommonsBooking, WordPress.org", "href": "https://wordpress.org/plugins/commonsbooking/"},
+            {"label": "Circulate, GitHub", "href": "https://github.com/rubyforgood/circulate"},
+            {"label": "Snipe-IT, GitHub", "href": "https://github.com/snipe/snipe-it"},
+            {"label": "Equipment checkout software compared", "href": "/compare/equipment-checkout-software/"},
+            {"label": "Tool library software compared", "href": "/compare/tool-library-software/"}
+          ]
         }
       ],
       "faqs": [
         {"q": "Is there free tool library software?", "a": "Yes. Space Works and Space Works Inventory are free and open source under AGPL-3.0-or-later, and you host them on your own server."},
         {"q": "Can a tool library charge late fees with Space Works?", "a": "Yes. Space Works Inventory supports late fees per day with grace days and a cap, plus deposits, rental and damage or loss charges, all optional."},
-        {"q": "Does Space Works have a tool library app?", "a": "Space Works apps for Android and iOS, where members browse and request equipment and staff hand over tools with photo evidence, are in development at version 0.1.0 and not yet in any store."}
+        {"q": "Does Space Works have a tool library app?", "a": "Space Works apps for Android and iOS, where members browse and request equipment and staff hand over tools with photo evidence, are in development at version 0.1.0 and not yet in any store."},
+        {"q": "What is the difference between tool library software and a tool inventory system?", "a": "A tool inventory system records what you own and where it is; tool library software also lends it to members, with requests, due dates and returns. Space Works does both in one record, with QR labels, stocktakes and photo evidence at each loan."}
       ],
       "keywords": [
         "tool library software",
@@ -266,16 +296,24 @@
         "qr code tool lending",
         "tool library late fees and deposits",
         "self checkout tool library",
-        "open source tool library software"
+        "open source tool library software",
+        "tool checkout system free",
+        "tool inventory system",
+        "tool lending library software",
+        "equipment checkout software"
       ],
       "related": [
         "makerspace-management-software",
         "university-and-school-lab-equipment-tracking",
-        "makerspace-hardware-integration"
+        "makerspace-hardware-integration",
+        "qr-code-equipment-tracking",
+        "library-makerspace",
+        "how-to-start-a-library-of-things",
+        "self-hosted-open-source-makerspace-software"
       ]
     },
     {
-      "slug": "fab-lab-management-software", "updated": "2026-12-06",
+      "slug": "fab-lab-management-software", "updated": "2026-12-10",
       "name": "Fab lab management software",
       "title": "Fab lab management software | Space Works",
       "description": "Space Works runs a fab lab's machines: a machine registry, access grants, a fair job queue for lasers, CNC and 3D printers, consumables and maintenance.",
@@ -321,12 +359,24 @@
           "links": [
             {"label": "Pricing and payments", "href": "/machines/pricing-and-payments/"}
           ]
+        },
+        {
+          "heading": "How does a fab lab keep its inventory and records?",
+          "body": "A fab lab manages far more than its machines. The Fab Foundation's shared inventory, published as Fab Inventory, is a table with columns for quantity, unit price and extended price that can be grouped by purpose, source or category, and the Fab Academy's 2026 lab manager agreement asks the manager to keep every machine and supply a class needs available and in good condition. In Space Works, components, hand tools and kits sit in inventory beside the machine registry: import the list from CSV or Excel, give every item or unit a QR label, lend it with a scan and a photo, see consumables at their reorder point on a to-buy list and run stocktakes that record every difference in the audit log.",
+          "links": [
+            {"label": "Fab Inventory", "href": "https://inventory.fabcloud.io/"},
+            {"label": "Fab Academy lab manager agreement", "href": "https://fabacademy.org/2026/doc/labs.md"},
+            {"label": "Bulk import", "href": "/platform/inventory/bulk-import/"},
+            {"label": "Stocktake", "href": "/platform/stocktake/"},
+            {"label": "What does a fab lab manager do?", "href": "/guides/what-is-a-fab-lab/"}
+          ]
         }
       ],
       "faqs": [
         {"q": "Is there open-source fab lab management software?", "a": "Yes. Space Works and Space Works Machines are open source under AGPL-3.0-or-later and run on your own server."},
         {"q": "Can Space Works handle laser cutters and CNC as well as 3D printers?", "a": "Yes. Space Works runs one job flow for every machine type, so laser cutter, CNC and 3D print jobs share the same quotes, queue and pickup codes."},
-        {"q": "Does Space Works control machine power or interlocks?", "a": "No. Space Works manages machines, access and jobs in software. A device adapter you build can ask Space Works for access decisions, but no interlock hardware ships."}
+        {"q": "Does Space Works control machine power or interlocks?", "a": "No. Space Works manages machines, access and jobs in software. A device adapter you build can ask Space Works for access decisions, but no interlock hardware ships."},
+        {"q": "Can Space Works track a fab lab's inventory as well as its machines?", "a": "Yes. Components, hand tools and kits are tracked in inventory with QR labels, loans with photos, reorder points and stocktakes, beside the machine registry, access, job queue and maintenance."}
       ],
       "keywords": [
         "fab lab management software",
@@ -334,16 +384,22 @@
         "laser cutter queue for fab labs",
         "fab lab machine maintenance tracking",
         "fab lab billing for machine time",
-        "machine access management makerspace"
+        "machine access management makerspace",
+        "fab lab management",
+        "fab lab inventory",
+        "fab lab inventory management",
+        "fab lab manager software"
       ],
       "related": [
         "3d-printer-queue-software",
         "makerspace-hardware-integration",
-        "makerspace-management-software"
+        "makerspace-management-software",
+        "what-is-a-fab-lab",
+        "makerspace-equipment-list"
       ]
     },
     {
-      "slug": "3d-printer-queue-software",
+      "slug": "3d-printer-queue-software", "updated": "2026-12-10",
       "name": "3D printer queue software",
       "title": "Makerspace 3D printing and print queues | Space Works",
       "description": "Run makerspace 3D printing with a fair queue: members request prints, see their place in line and collect them, with filament tracked for every job.",
@@ -387,12 +443,25 @@
           "links": [
             {"label": "Pricing and payments", "href": "/machines/pricing-and-payments/"}
           ]
+        },
+        {
+          "heading": "What is 3D print farm management software, and is any of it free?",
+          "body": "Print farm software controls many printers at once: it sends files, watches progress and queues jobs by printer availability. Several tools are free. OctoPrint is a free web interface for a 3D printer under the AGPL, and Klipper is free printer firmware. Bambu Lab announced Bambu Farm Manager on 3 July 2025, free, for Windows 10 and later, running on the local network without the cloud and supporting its P1, A1 and X1C printers at launch. Space Works covers the other half of a shared 3D printer queue system: who asked for what, a fair order, quotes, payments, filament and pickup. It does not send files to printers today; its OctoPrint, Moonraker/Klipper, Bambu Lab and PrusaLink connections are coming soon, so a space can run farm software for the printers and Space Works for the people.",
+          "links": [
+            {"label": "OctoPrint, GitHub", "href": "https://github.com/octoprint/octoprint"},
+            {"label": "Klipper", "href": "https://www.klipper3d.org/"},
+            {"label": "Bambu Farm Manager, Bambu Lab blog", "href": "https://blog.bambulab.com/bambu-lab-introduces-local-fleet-control-with-bambu-farm-manager/"},
+            {"label": "Printer connections", "href": "/machines/printer-connections/"},
+            {"label": "Machine service", "href": "/platform/machines/machine-service/"}
+          ]
         }
       ],
       "faqs": [
         {"q": "Does Space Works connect to Bambu Lab or Prusa printers?", "a": "Not yet. Space Works Machines lists Bambu Lab, PrusaLink, OctoPrint and Moonraker/Klipper connections as coming soon, and ships Manual and Simulated connections today."},
         {"q": "Can makers see their place in the Space Works print queue?", "a": "Yes. Space Works Machines shows each maker their queue position, the approved jobs ahead and an estimated wait on a private status link."},
-        {"q": "Is 3D printing a separate module in Space Works?", "a": "No. The Space Works 3D print queue is a machine type inside machine service, so prints use the same queue as every other machine."}
+        {"q": "Is 3D printing a separate module in Space Works?", "a": "No. The Space Works 3D print queue is a machine type inside machine service, so prints use the same queue as every other machine."},
+        {"q": "Is there free 3D printer management software?", "a": "Yes. OctoPrint and Klipper are free software for running printers, Bambu Farm Manager is free for Bambu Lab printers, and Space Works is free, open-source software for the request queue, filament and payments around them."},
+        {"q": "Can Space Works run several print jobs on one printer at once?", "a": "Yes. With batch start on, Space Works machine service runs several queued jobs on one machine run and splits the time and material across them."}
       ],
       "keywords": [
         "makerspace 3d printing",
@@ -402,16 +471,22 @@
         "3d printing queue makerspace",
         "filament spool tracking",
         "print farm job management",
-        "library 3d printing service software"
+        "library 3d printing service software",
+        "3d printer queue system",
+        "3d printing farm management software",
+        "3d printer management software free",
+        "3d print queue management software"
       ],
       "related": [
         "fab-lab-management-software",
         "makerspace-hardware-integration",
-        "makerspace-shop-and-merch"
+        "makerspace-shop-and-merch",
+        "room-and-equipment-booking-for-makerspaces",
+        "makerspace-equipment-list"
       ]
     },
     {
-      "slug": "makerspace-event-and-hackathon-software",
+      "slug": "makerspace-event-and-hackathon-software", "updated": "2026-12-10",
       "name": "Event and hackathon software",
       "title": "Makerspace events, tickets and hackathons | Space Works",
       "description": "Publish makerspace events, take registrations and tickets, check people in by QR even offline, and run hackathons with judging and mentors on Space Works.",
@@ -459,12 +534,23 @@
             {"label": "Space Works Events", "href": "/events/"},
             {"label": "Events API and webhooks", "href": "/events/api-and-webhooks/"}
           ]
+        },
+        {
+          "heading": "Is there an open-source hackathon management system on GitHub?",
+          "body": "Yes. Quill, from the team behind HackMIT, is a registration system designed for hackathons under the AGPL-3.0 licence: applicants fill in forms and form teams, organisers admit, waitlist and check people in. Space Works Events is on GitHub as SpaceWorks-Labs/SpaceWorks-Events under AGPL-3.0-or-later and is in development at version 0.12.0. Beyond registration it runs staged applications with reviewer panels, team sign-ups with team matching for solo entrants, project submissions, judging against weighted rubrics and the Mentor Desk. Both are self-hosted, so entrant data stays on your server.",
+          "links": [
+            {"label": "Quill, GitHub", "href": "https://github.com/techx/quill"},
+            {"label": "SpaceWorks-Events, GitHub", "href": "https://github.com/SpaceWorks-Labs/SpaceWorks-Events"},
+            {"label": "Applications and teams", "href": "/events/applications-and-teams/"},
+            {"label": "Hackathons in Space Works Events", "href": "/events/hackathons/"}
+          ]
         }
       ],
       "faqs": [
         {"q": "Does Space Works Events charge a ticket fee?", "a": "No. Space Works Events takes no platform fee; paid tickets go straight to the organiser's own Razorpay or Stripe account."},
         {"q": "Can Space Works check guests in without internet?", "a": "Yes. Space Works keeps an expiring roster on the device for offline check-in and syncs when the connection returns. PIN door stations always need a connection."},
-        {"q": "Can Space Works run a hackathon with judging?", "a": "Yes. Space Works Events handles submissions, weighted rubrics, judge assignment, results and a Mentor Desk."}
+        {"q": "Can Space Works run a hackathon with judging?", "a": "Yes. Space Works Events handles submissions, weighted rubrics, judge assignment, results and a Mentor Desk."},
+        {"q": "Can a hackathon accept teams and solo entrants in Space Works Events?", "a": "Yes. Team events set a minimum and maximum size, a team counts as one place, and solo registrants can list themselves as looking for a team with up to eight skills."}
       ],
       "keywords": [
         "makerspace event software",
@@ -472,16 +558,21 @@
         "event qr check-in offline",
         "hackathon judging software",
         "workshop registration software",
-        "open source event ticketing"
+        "open source event ticketing",
+        "hackathon management system",
+        "hackathon management system github",
+        "open source hackathon platform"
       ],
       "related": [
         "room-and-equipment-booking-for-makerspaces",
         "makerspace-membership-software",
-        "university-and-school-lab-equipment-tracking"
+        "university-and-school-lab-equipment-tracking",
+        "hackerspace-software",
+        "self-hosted-open-source-makerspace-software"
       ]
     },
     {
-      "slug": "room-and-equipment-booking-for-makerspaces",
+      "slug": "room-and-equipment-booking-for-makerspaces", "updated": "2026-12-10",
       "name": "Room and equipment booking",
       "title": "Booking rooms and equipment in a makerspace | Space Works",
       "description": "Let members book rooms, studios, benches and desks with hours, rules and prices, draw on plan hours or pay, and check arrivals in at the desk with Space Works.",
@@ -525,12 +616,32 @@
           "links": [
             {"label": "Contextual loans", "href": "/platform/inventory/contextual-loans/"}
           ]
+        },
+        {
+          "heading": "How do members book laser cutter time?",
+          "body": "Most spaces cap laser time so everyone gets a turn. The Harvard GSD Fab Lab lets students sign up for at most two hours a day and forfeits the whole reservation if someone is more than 10 minutes late, and the Rutgers makerspace asks members not to use the laser for more than three hours in a row or six hours a week. In the Space Works platform a laser cutter's time becomes a bookable resource: opening hours, rules, cut-offs and an optional approval step decide when it can be booked, availability is the resource's hours minus other reservations and machine repair windows, and only members a manager has given machine access can book it. Staff confirm arrival at check-in, and check-out records an outcome. If staff run the cutting for members instead, the Space Works machine job queue takes laser jobs with material, thickness and cut or engrave settings.",
+          "links": [
+            {"label": "Laser cutter policies, Harvard GSD Fab Lab", "href": "https://fablab.gsd.harvard.edu/places/laser-cutter/laser-cutter-policies"},
+            {"label": "Makerspace FAQ, Rutgers", "href": "https://makerspace.rutgers.edu/faq"},
+            {"label": "Bookings in the platform", "href": "/platform/bookings/"},
+            {"label": "Machine access", "href": "/platform/machines/machine-access/"},
+            {"label": "Laser and 3D print job queue", "href": "/machines/job-queue/"}
+          ]
+        },
+        {
+          "heading": "What does a makerspace booking calendar show?",
+          "body": "In Space Works Bookings, staff see a calendar of every space by day or week, with an overview of arrivals, requests and overdue payments. Each customer gets a private calendar feed of their own bookings, and staff can subscribe to a feed of every live booking without customer details, in any calendar app that reads ICS. Space Works Bookings books spaces only: rooms, studios, desks, halls and other spaces, so machine time is booked in the Space Works platform instead.",
+          "links": [
+            {"label": "Calendar feeds and notifications", "href": "/bookings/calendar-feeds-and-notifications/"},
+            {"label": "Front desk", "href": "/bookings/front-desk/"}
+          ]
         }
       ],
       "faqs": [
         {"q": "Can makerspace members book rooms online with Space Works?", "a": "Yes. Space Works publishes bookable resources with hours, rules and prices, and members book them online with optional staff approval."},
         {"q": "Does Space Works send calendar invites for bookings?", "a": "Yes. Space Works can send a private QR, a Google Calendar link and an .ics file, and Space Works Bookings adds private calendar subscriptions."},
-        {"q": "Can a booking be paid for with Space Works?", "a": "Yes. Space Works Bookings takes full payments, deposits or pay later through Razorpay, Stripe or the desk, and refunds by your own cancellation policy."}
+        {"q": "Can a booking be paid for with Space Works?", "a": "Yes. Space Works Bookings takes full payments, deposits or pay later through Razorpay, Stripe or the desk, and refunds by your own cancellation policy."},
+        {"q": "Can members book a laser cutter in Space Works?", "a": "Yes, in the Space Works platform. A laser cutter's time can be a bookable resource with opening hours, rules and optional approval, and only members with machine access to it can book. The standalone Space Works Bookings app books spaces only."}
       ],
       "keywords": [
         "makerspace room booking software",
@@ -538,16 +649,24 @@
         "studio and desk booking system",
         "resource booking with member rates",
         "open source room booking",
-        "coworking desk booking self-hosted"
+        "coworking desk booking self-hosted",
+        "laser cutter reservation",
+        "laser cutter booking",
+        "makerspace booking calendar",
+        "makerspace equipment booking"
       ],
       "related": [
         "makerspace-membership-software",
         "makerspace-event-and-hackathon-software",
-        "fab-lab-management-software"
+        "fab-lab-management-software",
+        "library-makerspace",
+        "makerspace-membership-models-and-fees",
+        "3d-printer-queue-software",
+        "makerspace-hardware-integration"
       ]
     },
     {
-      "slug": "makerspace-membership-software",
+      "slug": "makerspace-membership-software", "updated": "2026-12-10",
       "name": "Makerspace membership software",
       "title": "Makerspace membership software | Space Works",
       "description": "Run makerspace memberships with Space Works: join requests, plans and renewals, guest passes and waivers, guardian consent, member cards and wallet passes.",
@@ -614,11 +733,12 @@
       "related": [
         "room-and-equipment-booking-for-makerspaces",
         "makerspace-shop-and-merch",
-        "makerspace-management-software"
+        "makerspace-management-software",
+        "makerspace-membership-models-and-fees"
       ]
     },
     {
-      "slug": "makerspace-shop-and-merch",
+      "slug": "makerspace-shop-and-merch", "updated": "2026-12-10",
       "name": "Makerspace shop and merch",
       "title": "Selling kits and merch from a makerspace | Space Works",
       "description": "Sell filament, components, kits and merch from your makerspace with Space Works: a per-space catalogue, front-desk point of sale, cash-up and pickup orders.",
@@ -662,12 +782,22 @@
           "links": [
             {"label": "Charges and receipts", "href": "/platform/payments/charges-and-receipts/"}
           ]
+        },
+        {
+          "heading": "Does the shop keep a perpetual inventory?",
+          "body": "Yes. A perpetual inventory updates stock continuously as sales happen, usually by linking stock to the point of sale, whereas a periodic system only knows the figure after a count. In the Space Works shop, stock goes down on every desk or online sale, bundles take their parts' stock and a product can draw on an inventory consumable, so the shelf figure is always current. Counts still matter, because theft, breakage and mis-scans make the record drift from the shelf; for inventory, Space Works stocktake runs blind or expected-quantity counts and commits the difference as an audited adjustment.",
+          "links": [
+            {"label": "Perpetual inventory, Wikipedia", "href": "https://en.wikipedia.org/wiki/Perpetual_inventory"},
+            {"label": "Shop catalogue and stock", "href": "/platform/shop/catalogue-and-stock/"},
+            {"label": "Stocktake", "href": "/platform/stocktake/"}
+          ]
         }
       ],
       "faqs": [
         {"q": "Can a makerspace sell merch with Space Works?", "a": "Yes. The Space Works shop sells consumables, kits and merch from each space's own catalogue, at the front desk and online for pickup."},
         {"q": "Does the Space Works shop need a card terminal?", "a": "No. The Space Works point of sale takes cash and UPI, and a card on an external terminal is recorded as a payment method without any integration."},
-        {"q": "Can the Space Works shop sell at events?", "a": "Yes. Online shop orders in Space Works can be picked up at the space or at one of its events."}
+        {"q": "Can the Space Works shop sell at events?", "a": "Yes. Online shop orders in Space Works can be picked up at the space or at one of its events."},
+        {"q": "Does the Space Works shop show stock levels to buyers?", "a": "Yes. The public shop shows In stock, Low or Sold out, and exact counts only for products that opt in."}
       ],
       "keywords": [
         "makerspace shop software",
@@ -675,16 +805,21 @@
         "sell filament and kits makerspace",
         "makerspace merch store",
         "cash up and till software",
-        "click and collect for makerspaces"
+        "click and collect for makerspaces",
+        "makerspace inventory",
+        "perpetual inventory system",
+        "makerspace consumables stock"
       ],
       "related": [
         "3d-printer-queue-software",
         "makerspace-membership-software",
-        "makerspace-event-and-hackathon-software"
+        "makerspace-event-and-hackathon-software",
+        "university-and-school-lab-equipment-tracking",
+        "makerspace-management-software"
       ]
     },
     {
-      "slug": "university-and-school-lab-equipment-tracking",
+      "slug": "university-and-school-lab-equipment-tracking", "updated": "2026-12-10",
       "name": "University and school lab equipment tracking",
       "title": "University and school lab equipment tracking | Space Works",
       "description": "Track university and school lab equipment with Space Works: QR-labelled tools and units, accountable loans, stocktakes and many labs on one server.",
@@ -731,12 +866,23 @@
           "links": [
             {"label": "Sign-in and security", "href": "/platform/operations/sign-in-and-security/"}
           ]
+        },
+        {
+          "heading": "Can you track lab inventory in an Excel template?",
+          "body": "Yes, and many departments start that way. Idaho State University's biological sciences department records each item's equipment name, owner, serial number, room number and university tag number in a shared Google Sheet and updates it at least once a year. Those columns, plus condition and who has it, make a workable lab inventory management template. A spreadsheet stops working when items move every day: it cannot say who borrowed a kit an hour ago or prove the state it came back in. Space Works bulk import reads that same sheet as CSV, TSV or Excel, matches the columns and links any existing QR labels, so the spreadsheet becomes the first day of a tracked inventory rather than wasted work.",
+          "links": [
+            {"label": "Supplies and equipment inventory guidelines, Idaho State University", "href": "https://isu.edu/biology/departmental-resources/forms--guidelines/suppliesequipment-inventory-procedure"},
+            {"label": "Import inventory from a spreadsheet", "href": "/platform/inventory/bulk-import/"},
+            {"label": "Makerspace equipment list", "href": "/guides/makerspace-equipment-list/"}
+          ]
         }
       ],
       "faqs": [
         {"q": "Can Space Works track lab equipment for a school?", "a": "Yes. Space Works tracks equipment by quantity or as individual QR-labelled units, records every loan with evidence and runs stocktakes."},
         {"q": "Can a college issue student ID cards with Space Works?", "a": "Yes. Space Works ID programmes let colleges, clubs and networks issue numbered ID cards through a join page, imports and approvals."},
-        {"q": "Does Space Works keep lab data on our own servers?", "a": "Yes. Space Works is self-hosted, so the database, photos and backups stay on infrastructure your institution controls."}
+        {"q": "Does Space Works keep lab data on our own servers?", "a": "Yes. Space Works is self-hosted, so the database, photos and backups stay on infrastructure your institution controls."},
+        {"q": "Is there free lab inventory management software?", "a": "Yes. Space Works is free and open source under AGPL-3.0-or-later and tracks lab equipment with QR labels, loans and stocktakes on your own server. Snipe-IT, also free under the AGPL, suits IT devices, and InvenTree, under the MIT licence, suits parts and stock."},
+        {"q": "What columns should a lab equipment inventory have?", "a": "At least the item name, owner, serial number, room and asset tag number, as Idaho State University's biology department records, plus condition and current borrower if you lend items out."}
       ],
       "keywords": [
         "lab equipment tracking software",
@@ -744,16 +890,23 @@
         "school lab inventory system",
         "college workshop equipment checkout",
         "university makerspace network software",
-        "student equipment loan tracking"
+        "student equipment loan tracking",
+        "lab inventory management software free",
+        "lab inventory management excel template",
+        "lab equipment inventory spreadsheet"
       ],
       "related": [
         "tool-library-software",
         "fab-lab-management-software",
-        "self-hosted-open-source-makerspace-software"
+        "self-hosted-open-source-makerspace-software",
+        "qr-code-equipment-tracking",
+        "library-makerspace",
+        "atal-tinkering-lab-equipment",
+        "makerspace-equipment-list"
       ]
     },
     {
-      "slug": "self-hosted-open-source-makerspace-software",
+      "slug": "self-hosted-open-source-makerspace-software", "updated": "2026-12-10",
       "name": "Self-hosted open-source makerspace software",
       "title": "Self-hosted open-source makerspace software | Space Works",
       "description": "Space Works is open-source makerspace software under AGPL-3.0 that you host yourself, with a one-line installer, encrypted backups and verified updates.",
@@ -797,12 +950,33 @@
             {"label": "Move a space", "href": "/platform/operations/move-a-space/"},
             {"label": "Audit log", "href": "/platform/operations/audit-log/"}
           ]
+        },
+        {
+          "heading": "Which open-source inventory systems can you self-host?",
+          "body": "The right one depends on what you track. Snipe-IT is the best-known choice for IT assets, InvenTree for parts and stock, and Space Works for equipment that members borrow and machines they use. All four below publish their source code and run on your own server; Snipe-IT and Space Works are licensed under the AGPL and InvenTree under MIT. If you are looking for Snipe-IT alternatives that are open source because you lend tools rather than assign laptops, Space Works adds a public catalogue, borrow requests and a photo at every handover.",
+          "table_head": [
+            "Software",
+            "Best for"
+          ],
+          "table": [
+            {"label": "Snipe-IT", "href": "https://github.com/snipe/snipe-it", "text": "IT asset and licence management: devices, licences and who holds each one. AGPL-3.0."},
+            {"label": "InvenTree", "href": "https://github.com/inventree/InvenTree", "text": "Stock control and part tracking with a REST API and plugins. MIT licence."},
+            {"label": "Space Works", "href": "/platform/", "text": "Makerspace equipment management: lending with photo evidence, machines, events, bookings, memberships and a shop. AGPL-3.0-or-later."},
+            {"label": "Space Works Inventory", "href": "/inventory/", "text": "A self-hosted inventory system for lending only, with its own database, REST API and signed webhooks. AGPL-3.0-or-later."}
+          ],
+          "links": [
+            {"label": "Snipe-IT, GitHub", "href": "https://github.com/snipe/snipe-it"},
+            {"label": "InvenTree, GitHub", "href": "https://github.com/inventree/InvenTree"},
+            {"label": "Space Works vs Snipe-IT", "href": "/compare/snipe-it-alternative/"},
+            {"label": "Open-source makerspace software compared", "href": "/compare/open-source-makerspace-software/"}
+          ]
         }
       ],
       "faqs": [
         {"q": "Is Space Works really free?", "a": "Yes. Space Works is open source under AGPL-3.0-or-later with no licence fee and no fee on payments; you pay only for your own hosting."},
         {"q": "What server does Space Works need?", "a": "Space Works runs on a 64-bit Linux server with Docker Compose, PostgreSQL, Redis and S3-compatible object storage, set up by its one-line installer."},
-        {"q": "Where is Space Works data stored?", "a": "On your own server. Space Works keeps the database, photos and encrypted backups on infrastructure you control, with keys you hold."}
+        {"q": "Where is Space Works data stored?", "a": "On your own server. Space Works keeps the database, photos and encrypted backups on infrastructure you control, with keys you hold."},
+        {"q": "Is Space Works an open-source Snipe-IT alternative?", "a": "For makerspaces, yes. Both are open source under the AGPL and self-hosted, but Snipe-IT is built for IT assets while Space Works lends equipment with photo evidence and also runs machines, events, bookings and memberships."}
       ],
       "keywords": [
         "self-hosted makerspace software",
@@ -810,16 +984,23 @@
         "agpl makerspace management",
         "makerspace software docker",
         "free makerspace management system",
-        "host your own makerspace software"
+        "host your own makerspace software",
+        "self hosted inventory management",
+        "self hosted inventory system",
+        "equipment management software open source",
+        "snipe-it alternatives open source"
       ],
       "related": [
         "makerspace-management-software",
         "university-and-school-lab-equipment-tracking",
-        "makerspace-hardware-integration"
+        "makerspace-hardware-integration",
+        "tool-library-software",
+        "hackerspace-software",
+        "fab-lab-management-software"
       ]
     },
     {
-      "slug": "makerspace-hardware-integration",
+      "slug": "makerspace-hardware-integration", "updated": "2026-12-10",
       "name": "Makerspace hardware integration",
       "title": "Makerspace hardware integration guide | Space Works",
       "description": "Which scanners, printers, kiosks and screens work with Space Works, what the Device Adapter API does, and what ships today versus what is coming soon.",
@@ -866,12 +1047,22 @@
           "links": [
             {"label": "Display screens and Anthias", "href": "/hardware/display-screens-and-anthias/"}
           ]
+        },
+        {
+          "heading": "Is there free QR code asset tracking?",
+          "body": "Yes. The QR code was invented in 1994 by Masahiro Hara at Denso Wave to label car parts, and the technology is freely licensed for codes that follow the JIS or ISO/IEC standards, now ISO/IEC 18004:2024. That is why QR code equipment tracking needs no paid labels or special printer. Space Works is free, open-source software that generates a QR code for every box, product and asset unit, prints A4 label sheets on an ordinary printer, scans them with any phone camera or a USB scanner, and revokes a lost or copied label everywhere at once.",
+          "links": [
+            {"label": "QR code, Wikipedia", "href": "https://en.wikipedia.org/wiki/QR_code"},
+            {"label": "QR codes", "href": "/platform/inventory/qr-codes/"},
+            {"label": "QR labels and sheets", "href": "/hardware/qr-labels-and-sheets/"}
+          ]
         }
       ],
       "faqs": [
         {"q": "Does Space Works work with a USB barcode scanner?", "a": "Yes. Space Works staff screens keep a typed field next to the camera, so a USB scanner that types like a keyboard works exactly like a camera scan."},
         {"q": "Does Space Works ship hardware?", "a": "No. Space Works supplies software, printable files and a signed Device Adapter API; it ships no scanners, kiosks, screens, pointers or firmware."},
-        {"q": "Do the Space Works mobile apps scan QR codes?", "a": "Yes. The Space Works Android and iOS apps, still in development at version 0.1.0, scan with the native camera and capture handover photos."}
+        {"q": "Do the Space Works mobile apps scan QR codes?", "a": "Yes. The Space Works Android and iOS apps, still in development at version 0.1.0, scan with the native camera and capture handover photos."},
+        {"q": "Do I need a label printer for Space Works QR labels?", "a": "No. Space Works prints A4 QR label sheets on any office printer. A label printer can be added through the signed label protocol, but no label printer driver ships."}
       ],
       "keywords": [
         "makerspace hardware integration",
@@ -879,16 +1070,22 @@
         "device adapter api for makerspace",
         "makerspace kiosk hardware",
         "3d printer integration makerspace",
-        "digital signage makerspace"
+        "digital signage makerspace",
+        "qr code asset tracking free",
+        "qr code equipment tracking",
+        "free qr asset labels"
       ],
       "related": [
         "3d-printer-queue-software",
         "tool-library-software",
-        "fab-lab-management-software"
+        "fab-lab-management-software",
+        "qr-code-equipment-tracking",
+        "university-and-school-lab-equipment-tracking",
+        "self-hosted-open-source-makerspace-software"
       ]
     },
     {
-      "slug": "hackerspace-software", "updated": "2026-12-06",
+      "slug": "hackerspace-software", "updated": "2026-12-10",
       "name": "Hackerspace software",
       "title": "Hackerspace software: a practical guide | Space Works",
       "description": "What a hackerspace or hackspace is, the software it needs for members, tool lending, machines, events and bookings, and how Space Works covers each.",
@@ -978,6 +1175,28 @@
           "links": [
             {"label": "Space Works at TinkerSpace", "href": "/tinkerspace/"}
           ]
+        },
+        {
+          "heading": "How is a hackerspace run and paid for?",
+          "body": "Most hackerspaces are run by their members and paid for by membership fees. Hackerspaces.org defines hackerspaces, also called hacklabs or hackspaces, as community-operated physical places where people share their interest in tinkering with technology. In a 2013 Make: article, Gui Cavalcanti traced their collective, democratic decision-making to early spaces such as Noisebridge and NYC Resistor, and said membership payments cover the running costs. The Makerspace Playbook notes that hackerspaces often serve hobbyists who make for fun or use the space as an incubator for a small business. That shapes the software a hackerspace needs: volunteers share the work, so roles and an audit trail matter, and dues need a clear record, which Space Works keeps with memberships and a permanent payments ledger with numbered receipts.",
+          "links": [
+            {"label": "Hackerspaces.org", "href": "https://hackerspaces.org/"},
+            {"label": "Is it a hackerspace, makerspace, TechShop or fab lab? Make:", "href": "https://makezine.com/article/education/the-difference-between-hackerspaces-makerspaces-techshops-and-fablabs/"},
+            {"label": "Makerspace Playbook", "href": "https://makered.gitbook.io/makerspace-playbook"},
+            {"label": "Payments and receipts", "href": "/platform/payments/"},
+            {"label": "Hackerspace vs makerspace vs fab lab", "href": "/guides/what-is-a-makerspace/"}
+          ]
+        },
+        {
+          "heading": "Are there hackerspaces in India?",
+          "body": "Yes. Maker's Asylum, a makerspace and hackerspace founded in Mumbai in 2013 by Vaibhav Chhabra and Anool Mahidharia, is now headquartered in Goa, according to Wikipedia. In Kerala, Metro Vaartha reported in June 2023 that TinkerSpace, TinkerHub Foundation's maker space and hackerspace in Kochi with an electronics station and a 3D printer, had marked six months since its launch, and TinkerSpace runs its inventory, tool lending and machines on Space Works. India also has thousands of Atal Tinkering Labs in schools and a growing number of fab labs in colleges, and they need the same records of equipment, loans and machine access.",
+          "links": [
+            {"label": "Maker's Asylum, Wikipedia", "href": "https://en.wikipedia.org/wiki/Maker%27s_Asylum"},
+            {"label": "TinkerSpace at six months, Metro Vaartha", "href": "https://english.metrovaartha.com/discover/technology/day-long-event-on-artificial-intelligence-marks-6-months-since-the-launch-of-keralas-first-tinker-space-at-kochi-by-tinkerhub-foundation"},
+            {"label": "TinkerSpace case study", "href": "/tinkerspace/"},
+            {"label": "Makerspace software in India", "href": "/makerspace-software/india/"},
+            {"label": "Fab labs in India", "href": "/guides/what-is-a-fab-lab/"}
+          ]
         }
       ],
       "faqs": [
@@ -985,7 +1204,9 @@
         {"q": "Is a hackerspace the same as a makerspace?", "a": "Mostly. A hackerspace, or hackspace, is a community-run makerspace, usually member-run and focused on electronics, software and hardware hacking. Makerspace is the broader term for any shared workshop, and the same software works for both."},
         {"q": "Can I self-host hackerspace software?", "a": "Yes. Space Works installs on your own 64-bit Linux server with Docker Compose, keeps your data on infrastructure you control and makes encrypted backups you hold the keys to. MemberMatters, Fab Manager and Snipe-IT can also be self-hosted."},
         {"q": "Does Space Works control door locks or tool interlocks?", "a": "No. Space Works ships no access hardware. Staff grant access per machine or machine type in software, and a device adapter you build can ask Space Works for access decisions through the Device Adapter API."},
-        {"q": "Which hackerspaces use Space Works?", "a": "TinkerSpace in Kochi, TinkerHub's free, 24/7 open tech lab and Kerala's first hackerspace according to The Hindu, runs its inventory, tool lending and machine management on Space Works, across TinkerHub Kochi and TinkerHub Calicut for more than 1,000 members."}
+        {"q": "Which hackerspaces use Space Works?", "a": "TinkerSpace in Kochi, TinkerHub's free, 24/7 open tech lab and Kerala's first hackerspace according to The Hindu, runs its inventory, tool lending and machine management on Space Works, across TinkerHub Kochi and TinkerHub Calicut for more than 1,000 members."},
+        {"q": "How are hackerspaces funded?", "a": "Mostly by their members. A hackerspace is usually member-run, decides things together and pays its rent and running costs from membership fees, sometimes with donations or sponsors. Space Works records memberships, renewals and payments with numbered receipts."},
+        {"q": "Are there hackerspaces in India?", "a": "Yes. Maker's Asylum began in Mumbai in 2013 and is now based in Goa, and TinkerSpace, TinkerHub Foundation's maker space and hackerspace in Kochi, marked six months since its launch in June 2023, according to Metro Vaartha, and runs on Space Works."}
       ],
       "keywords": [
         "hackerspace software",
@@ -994,7 +1215,12 @@
         "open source hackerspace software",
         "hackerspace membership software",
         "hackerspace tool lending",
-        "hackerspace vs makerspace"
+        "hackerspace vs makerspace",
+        "hackerspace",
+        "what is a hackerspace",
+        "hackerspace india",
+        "hackerspaces in india",
+        "hacklab"
       ],
       "related": [
         "makerspace-management-software",
@@ -1002,11 +1228,13 @@
         "makerspace-event-and-hackathon-software",
         "3d-printer-queue-software",
         "tool-library-software",
-        "makerspace-membership-software"
+        "makerspace-membership-software",
+        "what-is-a-makerspace",
+        "what-is-a-fab-lab"
       ]
     },
     {
-      "slug": "what-is-a-makerspace",
+      "slug": "what-is-a-makerspace", "updated": "2026-12-10",
       "name": "What is a makerspace?",
       "title": "What is a makerspace? Types, costs and how to start",
       "description": "What a makerspace is, how it differs from a hackerspace, fab lab or tool library, the kinds of makerspace, what it costs and how to start and run one.",
@@ -1087,6 +1315,45 @@
             {"label": "Makerspace management software compared", "href": "/compare/makerspace-management-software/"},
             {"label": "Space Works at TinkerSpace", "href": "/tinkerspace/"}
           ]
+        },
+        {
+          "heading": "Hackerspace vs makerspace vs fab lab: how do they compare?",
+          "body": "In short, a hackerspace is run by its members, a fab lab follows the Fab Charter's shared tools and open access, and makerspace is the umbrella term for both and more. In a 2013 Make: article, Gui Cavalcanti described hackerspaces as member-run groups that decide things collectively and democratically, pay their running costs from membership fees and focus on programming, electronics and reusing hardware, and makerspaces as often run more like businesses because professional craft areas are expensive to keep. The Makerspace Playbook adds that makerspaces focus on learning and education, that hackerspaces often have an adult atmosphere, partly because opening the door to minors raises safety questions, and that, unlike a fab lab, a makerspace is not tied to one prescribed set of tools. The Fab Charter asks fab labs to offer open access to individuals and to share a core set of capabilities.",
+          "table_head": [
+            "Type of space",
+            "Who runs it, who uses it and what defines it"
+          ],
+          "table": [
+            {"label": "Makerspace", "href": "/guides/makerspace-management-software/", "text": "The umbrella term for any shared workshop. Run by members, a business, a school, a library or a university; covers many crafts with no required tool list, and often focuses on learning."},
+            {"label": "Hackerspace", "href": "/guides/hackerspace-software/", "text": "Run by its members, who decide together and pay membership fees; leans towards programming, electronics and hardware hacking, often with an adult atmosphere."},
+            {"label": "Fab lab", "href": "/guides/what-is-a-fab-lab/", "text": "Usually run by a local non-profit, school or university; follows the Fab Charter, shares a common set of digital fabrication tools and offers open access to the public."},
+            {"label": "Tool library", "href": "/guides/how-to-start-a-library-of-things/", "text": "Lends tools and other things for use at home rather than in a shared workshop."},
+            {"label": "Atal Tinkering Lab", "href": "/guides/atal-tinkering-lab-equipment/", "text": "A makerspace in an Indian school, funded by the Atal Innovation Mission, where students learn by building with electronics, robotics and 3D printers."}
+          ],
+          "links": [
+            {"label": "Is it a hackerspace, makerspace, TechShop or fab lab? Make:", "href": "https://makezine.com/article/education/the-difference-between-hackerspaces-makerspaces-techshops-and-fablabs/"},
+            {"label": "Makerspace Playbook", "href": "https://makered.gitbook.io/makerspace-playbook"},
+            {"label": "The Fab Charter", "href": "https://fab.cba.mit.edu/about/charter/"},
+            {"label": "Hackerspaces.org", "href": "https://hackerspaces.org/"},
+            {"label": "Atal Tinkering Labs, AIM", "href": "https://aim.gov.in/atl.php"}
+          ]
+        },
+        {
+          "heading": "What is a school or high school makerspace like?",
+          "body": "A school makerspace is usually a shared room that several classes and clubs use, rather than a space for one course. The Makerspace Playbook, published by Maker Media in 2013 for a DARPA-funded programme that brought making to high school students, imagines it as a classroom for physics and robotics, a room for electives, a resource centre teachers use in their free periods, a maker club's meeting place and, after hours, a space for the neighbourhood. It suggests turning an existing room into one: a computer lab with fewer desktops, the library, a home economics room or the space behind a stage. With 5 to 40 students working on different projects at once, it describes the teacher as a project manager or coach who recruits adult mentors, hands some duties to advanced students and asks students to agree to use tools safely and document their work. In India, the school model is the Atal Tinkering Lab.",
+          "links": [
+            {"label": "Makerspace Playbook", "href": "https://makered.gitbook.io/makerspace-playbook"},
+            {"label": "School makerspace equipment", "href": "/guides/makerspace-equipment-list/"},
+            {"label": "Atal Tinkering Lab equipment", "href": "/guides/atal-tinkering-lab-equipment/"}
+          ]
+        },
+        {
+          "heading": "What is a university makerspace like?",
+          "body": "A university makerspace is usually open to the whole campus, staffed by a mix of students and specialist staff, and built around 3D printers and laser cutters. A 2015 American Society for Engineering Education paper searched the 127 colleges and universities in the 2014 U.S. News top 100 undergraduate engineering programmes and found 40 makerspaces at 35 of them. Of the spaces whose access rules it could find, 32 were open to everyone on campus and four were limited to engineering, and just five explicitly allowed people from outside the university. The 3D printer was the most common machine, followed by the laser cutter, then wood and metal working and electronics, and the paper suggests the library may be the most common home, as at Carnegie Mellon, Stanford and the University of Maryland.",
+          "links": [
+            {"label": "A review of university maker spaces, ASEE 2015", "href": "https://peer.asee.org/a-review-of-university-maker-spaces.pdf"},
+            {"label": "University and school lab equipment tracking", "href": "/guides/university-and-school-lab-equipment-tracking/"}
+          ]
         }
       ],
       "faqs": [
@@ -1094,7 +1361,10 @@
         {"q": "Is a makerspace the same as a hackerspace?", "a": "They overlap. A hackerspace is a community-operated space, usually member-run and focused on electronics and software, while makerspace is the broader term and often has more of a focus on learning and education. The same software works for both."},
         {"q": "What equipment does a makerspace need?", "a": "Start with general-use equipment: workbenches, hand and power tools, an electronics bench with soldering and measuring tools, computers and safety equipment. Add 3D printers, a laser cutter, a vinyl cutter or CNC machines when there is demand and someone who knows how to run them."},
         {"q": "How much does it cost to start a makerspace?", "a": "It depends on rent, staff and equipment. The Fab Foundation estimates 25,000 to 65,000 US dollars in equipment and 15,000 to 40,000 US dollars in consumables for a fab lab, and an Atal Tinkering Lab in India is funded with 20 lakh rupees over five years."},
-        {"q": "Is there free software to run a makerspace?", "a": "Yes. Space Works is free, open-source makerspace software under AGPL-3.0-or-later. It covers members, QR tool lending with photo evidence, machines and 3D printing, events, bookings and a shop, and runs on a server you control."}
+        {"q": "Is there free software to run a makerspace?", "a": "Yes. Space Works is free, open-source makerspace software under AGPL-3.0-or-later. It covers members, QR tool lending with photo evidence, machines and 3D printing, events, bookings and a shop, and runs on a server you control."},
+        {"q": "Hackerspace vs makerspace vs fab lab: what is the difference?", "a": "A hackerspace is run by its members, who decide together and pay membership fees, and leans towards electronics and programming. A fab lab follows the Fab Charter, shares a common set of digital fabrication tools and offers open access. Makerspace is the umbrella term for any shared workshop, and often focuses on learning."},
+        {"q": "What is a high school makerspace?", "a": "A shared room in a school where students build their own projects with hand tools, electronics, sewing machines and, later, 3D printers and laser cutters. The Makerspace Playbook suggests one room used by several classes and clubs, often a converted computer lab, library or home economics room."},
+        {"q": "Do universities have makerspaces?", "a": "Many do. A 2015 ASEE review of 127 top US engineering schools found 40 makerspaces at 35 of them, most open to everyone on campus, with 3D printers and laser cutters the most common machines."}
       ],
       "keywords": [
         "makerspace",
@@ -1105,7 +1375,13 @@
         "how much does it cost to start a makerspace",
         "makerspace vs hackerspace",
         "library makerspace",
-        "school makerspace"
+        "school makerspace",
+        "hackerspace vs makerspace",
+        "hackerspace vs makerspace vs fab lab",
+        "makerspace vs fab lab",
+        "high school makerspace",
+        "university makerspace",
+        "makerspace in schools"
       ],
       "related": [
         "makerspace-equipment-list",
@@ -1113,11 +1389,14 @@
         "hackerspace-software",
         "how-to-start-a-library-of-things",
         "makerspace-management-software",
-        "atal-tinkering-lab-equipment"
+        "atal-tinkering-lab-equipment",
+        "makerspace-membership-models-and-fees",
+        "university-and-school-lab-equipment-tracking",
+        "library-makerspace"
       ]
     },
     {
-      "slug": "what-is-a-fab-lab",
+      "slug": "what-is-a-fab-lab", "updated": "2026-12-10",
       "name": "What is a fab lab?",
       "title": "What is a fab lab? Charter, machines and costs",
       "description": "What a fab lab is, where fab labs came from, the Fab Charter, the machines a fab lab shares, set-up costs, fab labs in India and Kerala, and how one is run.",
@@ -1193,6 +1472,15 @@
             {"label": "Fab lab software compared", "href": "/compare/fab-lab-software/"},
             {"label": "Machine access", "href": "/platform/machines/machine-access/"}
           ]
+        },
+        {
+          "heading": "What does a fab lab manager do?",
+          "body": "A fab lab manager keeps the machines and supplies ready, decides who may use what and keeps the lab safe. The Fab Academy's 2026 lab manager agreement makes the manager responsible for having every machine and supply a class needs available and in good condition, giving students enough lab access, choosing, supervising and supporting local instructors, monitoring safe and responsible use and following local health and safety guidance. A job posting for the laboratory director of MIT's Center for Bits and Atoms gives 80 per cent of that role to tools and users, from the selection, installation, maintenance and repair of major tools to policies for access and safety, stock and consumables and spending against budgets, and splits the rest between classes and outreach to other fab labs. Space Works keeps the records for much of that work in one place: the machine registry, access granted per machine or machine type, maintenance schedules and consumables recorded per job.",
+          "links": [
+            {"label": "Fab Academy lab manager agreement", "href": "https://fabacademy.org/2026/doc/labs.md"},
+            {"label": "Laboratory director job posting, MIT CBA", "href": "https://cba.mit.edu/l/labdir"},
+            {"label": "Fab lab management software", "href": "/guides/fab-lab-management-software/"}
+          ]
         }
       ],
       "faqs": [
@@ -1201,7 +1489,8 @@
         {"q": "How many fab labs are there?", "a": "The fablabs.io directory, the official list of fab labs, showed 2,032 active labs on 1 December 2026, 71 of them in India. Counts on other sites differ because they include planned and closed labs."},
         {"q": "Is a fab lab the same as a makerspace?", "a": "Not quite. Every fab lab is a kind of makerspace, but a fab lab also shares the network's core set of tools, supports the Fab Charter, offers public access at least part of each week and takes part in the global network."},
         {"q": "How much does a fab lab cost to set up?", "a": "The Fab Foundation estimates about 25,000 to 65,000 US dollars for capital equipment and about 15,000 to 40,000 US dollars for consumables, before the cost of the space, staff and maintenance."},
-        {"q": "Is there free software to run a fab lab?", "a": "Yes. Space Works is free, open-source software under AGPL-3.0-or-later that covers the machine registry, machine access, the job queue, consumables, maintenance, bookings and events. Fab Manager is another open-source option built for fab labs."}
+        {"q": "Is there free software to run a fab lab?", "a": "Yes. Space Works is free, open-source software under AGPL-3.0-or-later that covers the machine registry, machine access, the job queue, consumables, maintenance, bookings and events. Fab Manager is another open-source option built for fab labs."},
+        {"q": "What does a fab lab manager do?", "a": "A fab lab manager keeps machines and supplies available and in good condition, gives people access to the lab, supports the instructors, watches that the lab is used safely and looks after maintenance, stock and the budget, according to the Fab Academy's lab manager agreement and MIT's Center for Bits and Atoms."}
       ],
       "keywords": [
         "fab lab",
@@ -1214,7 +1503,10 @@
         "fab lab equipment",
         "fab labs in india",
         "fab lab kerala",
-        "fab lab vs makerspace"
+        "fab lab vs makerspace",
+        "fab lab manager",
+        "fab lab manager role",
+        "fabrication laboratory"
       ],
       "related": [
         "fab-lab-management-software",
@@ -1226,7 +1518,7 @@
       ]
     },
     {
-      "slug": "how-to-start-a-library-of-things",
+      "slug": "how-to-start-a-library-of-things", "updated": "2026-12-10",
       "name": "How to start a library of things",
       "title": "How to start a library of things or tool library",
       "description": "How to start a library of things or tool library: team, space, donated tools, fee models, waivers, insurance, loan rules, late returns and software.",
@@ -1308,6 +1600,22 @@
             {"label": "Public catalogue", "href": "/platform/inventory/public-catalogue/"},
             {"label": "Tool library software compared", "href": "/compare/tool-library-software/"}
           ]
+        },
+        {
+          "heading": "How do you find a library of things near you?",
+          "body": "Check your public library first: many lend things beyond books, and the Capital Area District Libraries host ThingsMap, a map that any library can add its collection of things to, as long as it charges no rental, subscription or usage fees. Tool libraries and other free-standing groups are often outside public libraries, so a search for tool library or library of things with your town's name finds them more reliably than any single list. If there is none nearby, the steps above are how the existing ones began.",
+          "links": [
+            {"label": "ThingsMap, Capital Area District Libraries", "href": "https://www.cadl.org/books-more/library-things/thingsmap"},
+            {"label": "Library of things, Wikipedia", "href": "https://en.wikipedia.org/wiki/Library_of_things"}
+          ]
+        },
+        {
+          "heading": "Is a lending library the same as a Little Free Library?",
+          "body": "No. A Little Free Library is a public book exchange, usually a small bookcase where anyone can take a book or leave one, with no members, loans or returns. The first was built by Todd Bol in Hudson, Wisconsin, in 2009, and Wikipedia reports that more than 150,000 are registered with the non-profit behind them, based in St Paul, Minnesota. A tool lending library or library of things keeps a catalogue, knows who has each item and expects it back, which is why it needs loan rules and software from the start.",
+          "links": [
+            {"label": "Little Free Library, Wikipedia", "href": "https://en.wikipedia.org/wiki/Little_Free_Library"},
+            {"label": "Tool library software", "href": "/guides/tool-library-software/"}
+          ]
         }
       ],
       "faqs": [
@@ -1315,7 +1623,8 @@
         {"q": "How much does it cost to start a tool library?", "a": "It depends on space and staffing. Shareable's 2024 survey found most volunteer-run libraries of things have budgets under 10,000 US dollars a year, and its toolkit reports insurance most commonly costs 1,000 to 2,000 US dollars a year. Much of the inventory usually comes from donations."},
         {"q": "Do tool libraries need insurance?", "a": "Most do. Libraries usually carry liability and property insurance and ask borrowers to sign a waiver. Property cover usually does not pay for items that are never returned, and cover for ladders and scaffolding can be hard to get."},
         {"q": "What was the first tool library?", "a": "The Rotary Club of Grosse Pointe, Michigan, says it started the first tool lending library in 1943. The Berkeley Tool Lending Library, opened in 1979, is one of the best-known early public library examples."},
-        {"q": "What software do tool libraries use?", "a": "Libraries use tools such as myTurn, Lend Engine, Circulate, Tool Librarian and CommonsBooking. Space Works is free, open-source software that adds a QR scan and a photo to every check-out and return, with a public catalogue, deposits, late fees and self-checkout."}
+        {"q": "What software do tool libraries use?", "a": "Libraries use tools such as myTurn, Lend Engine, Circulate, Tool Librarian and CommonsBooking. Space Works is free, open-source software that adds a QR scan and a photo to every check-out and return, with a public catalogue, deposits, late fees and self-checkout."},
+        {"q": "How do I start a tool lending library?", "a": "Form a core team of three to seven people, find a visible space, collect donated tools, choose a fee model, set up waivers and insurance, write loan rules and track every loan with software from day one. Space Works is free, open-source software for the last step."}
       ],
       "keywords": [
         "library of things",
@@ -1325,7 +1634,10 @@
         "tool lending library",
         "lending library",
         "community tool library",
-        "tool library insurance"
+        "tool library insurance",
+        "how to start a tool lending library",
+        "library of things near me",
+        "lending library vs little free library"
       ],
       "related": [
         "tool-library-software",
@@ -1333,11 +1645,13 @@
         "makerspace-membership-software",
         "self-hosted-open-source-makerspace-software",
         "university-and-school-lab-equipment-tracking",
-        "makerspace-management-software"
+        "makerspace-management-software",
+        "library-makerspace",
+        "qr-code-equipment-tracking"
       ]
     },
     {
-      "slug": "makerspace-equipment-list",
+      "slug": "makerspace-equipment-list", "updated": "2026-12-10",
       "name": "Makerspace equipment list",
       "title": "Makerspace equipment list and safety checklist",
       "description": "A makerspace equipment list by area, from workbenches and electronics to 3D printers, laser cutters and safety kit, with sources and a free CSV checklist.",
@@ -1411,6 +1725,25 @@
             {"label": "Machine maintenance", "href": "/platform/machines/maintenance/"},
             {"label": "Stocktake", "href": "/platform/stocktake/"}
           ]
+        },
+        {
+          "heading": "What should a school makerspace buy first?",
+          "body": "Start with hand tools, a few electronics tools and plenty of safety kit, and buy machines later. The Makerspace Playbook, written in 2013 for high school makerspaces, sets out a Makerspace-in-a-Box in stages. Its first tool purchases include storage containers, a first aid kit, a fire extinguisher, five pairs of safety glasses and gloves, five dust masks and five aprons, hand tools for cutting, measuring and clamping, two soldering irons, two digital multimeters, two cordless drills, a jigsaw and two sewing machines, with consumables such as LEDs, resistors, breadboards and two Arduino Uno boards. A 3D printer, a laser cutter, a CNC machine, a vinyl cutter, a table saw and a drill press come only in its third stage of additional tool purchases. Make: adds that first aid kits should be well stocked and at hand, and that a vacuum is needed wherever there are cutting tools. Atal Tinkering Labs in India buy from AIM's equipment manual instead.",
+          "links": [
+            {"label": "Makerspace Playbook", "href": "https://makered.gitbook.io/makerspace-playbook"},
+            {"label": "Stocking up school makerspaces, Make:", "href": "https://makezine.com/article/maker-news/stocking-up-school-makerspaces/"},
+            {"label": "Atal Tinkering Lab equipment", "href": "/guides/atal-tinkering-lab-equipment/"},
+            {"label": "What is a school makerspace like?", "href": "/guides/what-is-a-makerspace/"}
+          ]
+        },
+        {
+          "heading": "What equipment do university makerspaces have?",
+          "body": "A 2015 American Society for Engineering Education review of 40 makerspaces at 35 leading US engineering schools found the 3D printer the most common machine, followed by the laser cutter, then wood and metal working and electronics and soldering. Other common equipment included CNC routers and mills, CAD and CAM stations, circuit board mills, plasma cutters, vinyl cutters, 3D scanners and welding. A university space usually serves a whole campus, so the same machine may have hundreds of possible users: that is where a registry, access granted per machine and a fair job queue help.",
+          "links": [
+            {"label": "A review of university maker spaces, ASEE 2015", "href": "https://peer.asee.org/a-review-of-university-maker-spaces.pdf"},
+            {"label": "University and school lab equipment tracking", "href": "/guides/university-and-school-lab-equipment-tracking/"},
+            {"label": "3D printer queue software", "href": "/guides/3d-printer-queue-software/"}
+          ]
         }
       ],
       "faqs": [
@@ -1418,7 +1751,9 @@
         {"q": "What is on a fab lab equipment list?", "a": "The Fab Foundation's inventory centres on a laser cutter, a vinyl cutter, a large CNC router, a precision mill for circuit boards, 3D printers and an electronics production bench, plus moulding and casting supplies and computers."},
         {"q": "What safety equipment does a makerspace need?", "a": "Eye protection for everyone, gloves, ear protection and dust masks, first aid kits in plain view, fire extinguishers, especially near the laser cutter, and ventilation or extraction for soldering, laser cutting and 3D printing."},
         {"q": "Can I download the makerspace equipment checklist?", "a": "Yes. The checklist is a free CSV file with each item's area, use, safety note and source. It opens in any spreadsheet and can be imported into Space Works."},
-        {"q": "How do I track makerspace equipment?", "a": "Label each item with a QR code and record every loan, check and repair. Space Works does this for free: QR check-out with photo evidence, a machine registry with maintenance, reorder alerts for consumables and stocktakes."}
+        {"q": "How do I track makerspace equipment?", "a": "Label each item with a QR code and record every loan, check and repair. Space Works does this for free: QR check-out with photo evidence, a machine registry with maintenance, reorder alerts for consumables and stocktakes."},
+        {"q": "What equipment does a school makerspace need?", "a": "Safety kit first, such as safety glasses, gloves, dust masks, a first aid kit and a fire extinguisher, then hand tools, soldering irons, multimeters, cordless drills, sewing machines and microcontroller kits. The Makerspace Playbook leaves 3D printers, laser cutters and CNC machines to a later stage."},
+        {"q": "What equipment do university makerspaces have?", "a": "Mostly 3D printers and laser cutters, followed by wood and metal working and electronics benches, according to a 2015 ASEE review of 40 university makerspaces. Many also have CNC routers and mills, vinyl cutters, 3D scanners and welding."}
       ],
       "keywords": [
         "makerspace equipment list",
@@ -1428,7 +1763,12 @@
         "lab equipment list",
         "maker lab equipment list",
         "school makerspace equipment",
-        "makerspace safety equipment"
+        "makerspace safety equipment",
+        "school makerspace equipment list",
+        "high school makerspace equipment",
+        "university makerspace equipment",
+        "fabrication lab equipment list",
+        "makerspace in a box"
       ],
       "related": [
         "what-is-a-makerspace",
@@ -1440,7 +1780,7 @@
       ]
     },
     {
-      "slug": "atal-tinkering-lab-equipment",
+      "slug": "atal-tinkering-lab-equipment", "updated": "2026-12-10",
       "name": "Atal Tinkering Lab equipment and records",
       "title": "Atal Tinkering Lab equipment, grant and records",
       "description": "What an Atal Tinkering Lab is, the ATL grant, the equipment packages, and the inventory, stock and compliance records the ATL in-charge must keep, with sources.",
@@ -1517,6 +1857,15 @@
             {"label": "Many spaces on one server", "href": "/platform/operations/many-spaces/"},
             {"label": "Makerspace software in India", "href": "/makerspace-software/india/"}
           ]
+        },
+        {
+          "heading": "What does the Atal Tinkering Lab scheme include beyond the lab?",
+          "body": "The ATL scheme adds mentors, national challenges and monitoring to the lab itself. AIM's ATL page states its vision as cultivating one million children in India as neoteric innovators, and reports more than 1.1 crore students engaged, more than 16 lakh innovation projects and more than 6,200 Mentors of Change engaged to mentor students; over 60 per cent of ATLs are in government or government-aided schools and 96 per cent in girls' or co-educational schools. The ATL Marathon is AIM's flagship innovation challenge: in the 2022-23 edition, teams of up to three students from class VI to XII, from ATL and non-ATL schools, with one ATL in-charge or teacher, picked a community problem and sent a research document and a video of about three minutes showing a working prototype. AIM also publishes Tinkerpreneur results and runs ATL Sarthi for monitoring and evaluation. A school that runs its own challenge can take applications, form teams and judge submissions in Space Works Events.",
+          "links": [
+            {"label": "Atal Tinkering Labs, AIM", "href": "https://aim.gov.in/atl.php"},
+            {"label": "ATL Marathon 2022-23, MyGov", "href": "https://innovateindia.mygov.in/atl-marathon-2022/"},
+            {"label": "Event and hackathon software", "href": "/guides/makerspace-event-and-hackathon-software/"}
+          ]
         }
       ],
       "faqs": [
@@ -1524,7 +1873,9 @@
         {"q": "How much is the Atal Tinkering Lab grant?", "a": "Under AIM's grant-in-aid guideline it is 20 lakh rupees: 10 lakh as a one-time establishment cost and 10 lakh for operations and maintenance at 2 lakh a year for five years, paid in three tranches according to the 2024 ATL Guidebook."},
         {"q": "How many Atal Tinkering Labs are there?", "a": "AIM reports 10,000 Atal Tinkering Labs in 722 districts across 35 states and union territories. The Union Budget 2025-26 announced 50,000 more in government schools over the next five years."},
         {"q": "What records does an ATL in-charge keep?", "a": "The 2024 ATL Guidebook asks for an equipment list on paper and online, countersigned records of consumed materials and obsolete stock, a minimum stock level, replenishment and safety forms, and a complete record of bills for compliance and the ATL audit."},
-        {"q": "Can Space Works file the MyATL monthly report?", "a": "No. Space Works keeps the equipment, loan, consumable and stocktake records and exports them as CSV or Excel, but the school still files its monthly report on the MyATL Dashboard and its grant records on PFMS."}
+        {"q": "Can Space Works file the MyATL monthly report?", "a": "No. Space Works keeps the equipment, loan, consumable and stocktake records and exports them as CSV or Excel, but the school still files its monthly report on the MyATL Dashboard and its grant records on PFMS."},
+        {"q": "What is the Atal Tinkering Lab scheme?", "a": "A scheme of the Atal Innovation Mission, NITI Aayog, that funds makerspaces in Indian schools with up to 20 lakh rupees over five years, and adds Mentors of Change, the ATL Marathon and Tinkerpreneur. AIM reports 10,000 labs and more than 1.1 crore students engaged."},
+        {"q": "What is the ATL Marathon?", "a": "AIM's flagship innovation challenge. In the 2022-23 edition, teams of up to three students from class VI to XII, from ATL and non-ATL schools, with one teacher, built a working prototype for a community problem and sent a research document and a short video."}
       ],
       "keywords": [
         "atal tinkering lab",
@@ -1534,7 +1885,11 @@
         "atl lab inventory register",
         "tinkering lab",
         "atal innovation mission",
-        "school makerspace india"
+        "school makerspace india",
+        "atl scheme",
+        "atl marathon",
+        "mentors of change",
+        "atal innovation mission scheme"
       ],
       "related": [
         "university-and-school-lab-equipment-tracking",
@@ -1542,6 +1897,425 @@
         "what-is-a-makerspace",
         "what-is-a-fab-lab",
         "3d-printer-queue-software",
+        "makerspace-management-software",
+        "makerspace-event-and-hackathon-software"
+      ]
+    },
+    {
+      "slug": "library-makerspace",
+      "updated": "2026-12-10",
+      "name": "Library makerspace",
+      "title": "Library makerspace: equipment, programmes and funding",
+      "description": "How public and school libraries run makerspaces: typical equipment, open labs and workshops, lending tools, booking time, funding, staff and real examples.",
+      "h1": "Library makerspaces: equipment, programmes, lending and funding",
+      "definition": "A library makerspace is a place or service inside a public, school or academic library where patrons use shared tools, from sewing machines and craft cutters to 3D printers, laser cutters and electronics benches, to create, build and learn, often free of charge.",
+      "summary": "The American Library Association calls makerspaces places to create, build and craft, and libraries from Chicago to Helsinki now run them next to their books. This guide covers what library makerspaces have in common, the equipment and programmes they offer, ideas a small library can start with, the three ways libraries let people use tools (lend them home, book time on site, or have staff make the object), and how they are funded and staffed, with real library examples. Space Works is free, open-source software that runs the catalogue, QR lending, bookings and machine queue behind a makerspace or library of things.",
+      "sections": [
+        {
+          "heading": "What is a library makerspace?",
+          "body": "It is a library service that gives patrons access to tools they could not easily own. The American Library Association describes makerspaces as places to create, build and craft, and points out that a library can buy equipment that one person could not justify for occasional use. Wikipedia notes that librarians classify the makerspace as a library service and that it needs no dedicated room: an existing space can be adapted for a session. What sets a library makerspace apart from a community makerspace is that it serves the library's patrons rather than paying members.",
+          "links": [
+            {"label": "Makerspaces, American Library Association", "href": "https://www.ala.org/tools/atoz/makerspaces"},
+            {"label": "Library makerspace, Wikipedia", "href": "https://en.wikipedia.org/wiki/Library_makerspace"},
+            {"label": "What is a makerspace?", "href": "/guides/what-is-a-makerspace/"}
+          ]
+        },
+        {
+          "heading": "Where did library makerspaces start?",
+          "body": "Wikipedia names the Fayetteville Free Library in New York State as the first public library with a makerspace, and Designing Libraries calls The Edge at the State Library of Queensland, opened in 2010, arguably the first library makerspace. On 28 October 2013 the American Library Association announced Make it @ your library, built with Instructables, so librarians could search maker projects by cost, age and content. The Libraries Taskforce's guidance on libraries and makerspaces, last updated on 4 October 2019, lists library makerspaces and fab labs from Barnstaple and Exeter to Hull, Manchester and South Shields.",
+          "links": [
+            {"label": "Library makerspace, Wikipedia", "href": "https://en.wikipedia.org/wiki/Library_makerspace"},
+            {"label": "A starter guide to library makerspaces, Designing Libraries", "href": "https://designinglibraries.org.uk/resources/reimagining-the-library/a-starter-guide-to-library-makerspaces/"},
+            {"label": "Makerspaces, American Library Association", "href": "https://www.ala.org/tools/atoz/makerspaces"},
+            {"label": "Libraries and makerspaces, GOV.UK", "href": "https://www.gov.uk/government/publications/libraries-and-makerspaces/libraries-and-makerspaces"}
+          ]
+        },
+        {
+          "heading": "What equipment does a library makerspace have?",
+          "body": "Most mix craft tools with digital fabrication. Wikipedia lists 3D printers, sewing machines, soldering irons, robotics kits, laser cutters and coding tools. Helsinki's Oodi central library has two 3D printers, two sewing machines and two overlockers, electronics workstations with a soldering iron, multimeter and oscilloscope, a vinyl cutter and heat press, a UV printer and a large-format printer for 130 cm wide paper. Chicago Public Library's Maker Lab opened on 8 July 2013 with three 3D printers, two laser cutters, a milling machine and a vinyl cutter. Start smaller than that: buy for the projects your patrons ask for, and see the equipment list for what each machine needs.",
+          "links": [
+            {"label": "Library makerspace, Wikipedia", "href": "https://en.wikipedia.org/wiki/Library_makerspace"},
+            {"label": "Urban Workshop, Oodi Helsinki", "href": "https://oodihelsinki.fi/en/services/urban-workshop/"},
+            {"label": "Chicago Maker Lab opening, DNAinfo (2013)", "href": "https://www.dnainfo.com/chicago/20130620/loop/harold-washington-library-open-lab-with-3d-printers-laser-cutters"},
+            {"label": "Makerspace equipment list", "href": "/guides/makerspace-equipment-list/"}
+          ]
+        },
+        {
+          "heading": "What programmes do library makerspaces run?",
+          "body": "Programmes follow the audience. The American Library Association gives examples of children building Lego robots, teens making digital music, films and games, students engineering projects and adults prototyping products for a small business, and says academic libraries use makerspaces for classwork and research. Wikipedia lists programming, electronics, 3D modelling, digital privacy workshops and traditional crafts, and notes that patrons largely learn from each other. Kyle Public Library in Texas runs scheduled open lab sessions and workshops from its events calendar, which is a common pattern: open hours for drop-in making, and booked workshops for a skill or a machine.",
+          "links": [
+            {"label": "Makerspaces, American Library Association", "href": "https://www.ala.org/tools/atoz/makerspaces"},
+            {"label": "Library makerspace, Wikipedia", "href": "https://en.wikipedia.org/wiki/Library_makerspace"},
+            {"label": "Makerspace, Kyle Public Library", "href": "https://www.cityofkyle.gov/living-here/library/books-and-services/makerspace/"},
+            {"label": "Makerspace event software", "href": "/guides/makerspace-event-and-hackathon-software/"}
+          ]
+        },
+        {
+          "heading": "What makerspace ideas work for a small library?",
+          "body": "You do not need a room or a laser cutter to start. Kent libraries run Digital Dens at set times using Makercarts, and Designing Libraries suggests pop-up makerspaces for piloting a service before committing space to it. Brookline's ideaSPACE lends sewing machines, Cricut cutters, an engraver, a graphics tablet and a small Toybox 3D printer for two weeks, renewable, with video walkthroughs from staff. A fabrication service, where patrons send a design and staff cut or print it, avoids unsupervised machine use. Make it @ your library offers project ideas searchable by cost and age, and a try-it cabinet of rotating kits, as Kyle Public Library keeps, costs little to run.",
+          "links": [
+            {"label": "A starter guide to library makerspaces, Designing Libraries", "href": "https://designinglibraries.org.uk/resources/reimagining-the-library/a-starter-guide-to-library-makerspaces/"},
+            {"label": "ideaSPACE, Public Library of Brookline", "href": "https://www.brooklinelibrary.org/ideaspace/home"},
+            {"label": "Makerspaces, American Library Association", "href": "https://www.ala.org/tools/atoz/makerspaces"},
+            {"label": "Makerspace, Kyle Public Library", "href": "https://www.cityofkyle.gov/living-here/library/books-and-services/makerspace/"}
+          ]
+        },
+        {
+          "heading": "How do libraries lend tools and book makerspace time?",
+          "body": "Libraries use three models, often side by side. Lend it home: Brookline lends 50 or more tools from its Coolidge Corner branch for two weeks, renewable, and asks for a safety waiver at every tool check-out. Book time on site: Oodi's equipment is booked through Varaamo, the City of Helsinki's reservation service, and is free to use while materials are charged. Check it out while in use: at Kyle Public Library, machines are checked out to individuals while in use and returned when the session ends, the space is open to ages 13 and up with a signed waiver for under-18s, and each household gets one free one-hour 3D print a month. Staff make it: Brookline's team cuts and prints patrons' designs, charging 25 cents per gram of plastic for 3D prints. A library that also lends everyday things is running a library of things, which has its own guide.",
+          "links": [
+            {"label": "ideaSPACE, Public Library of Brookline", "href": "https://www.brooklinelibrary.org/ideaspace/home"},
+            {"label": "Urban Workshop, Oodi Helsinki", "href": "https://oodihelsinki.fi/en/services/urban-workshop/"},
+            {"label": "Makerspace, Kyle Public Library", "href": "https://www.cityofkyle.gov/living-here/library/books-and-services/makerspace/"},
+            {"label": "How to start a library of things", "href": "/guides/how-to-start-a-library-of-things/"}
+          ]
+        },
+        {
+          "heading": "How are library makerspaces funded?",
+          "body": "Mostly through grants, partners and the library's own budget. In December 2012 the Institute of Museum and Library Services awarded 249,999 US dollars to the Chicago Public Library Foundation for a public digital design and fabrication lab at its main library, with the Museum of Science and Industry as a partner and a how-to guidebook for other libraries as part of the project. In England, the Libraries: Opportunities for Everyone innovation fund supported several library makerspaces, and EU money funded the Solihull Fab Lab for people aged 15 to 29 not in work, education or training. Designing Libraries notes that partner organisations can supply expertise, equipment or space. Plan for running costs as well as purchase: materials, repairs and replacement parts.",
+          "links": [
+            {"label": "IMLS grant to Chicago Public Library Foundation (2012)", "href": "https://www.imls.gov/news/imls-awards-249999-chicago-public-library-foundation-create-maker-space"},
+            {"label": "Libraries and makerspaces, GOV.UK", "href": "https://www.gov.uk/government/publications/libraries-and-makerspaces/libraries-and-makerspaces"},
+            {"label": "A starter guide to library makerspaces, Designing Libraries", "href": "https://designinglibraries.org.uk/resources/reimagining-the-library/a-starter-guide-to-library-makerspaces/"}
+          ]
+        },
+        {
+          "heading": "How are library makerspaces staffed and kept safe?",
+          "body": "Staff time matters more than equipment. Oodi's staff help people of every skill level get started and run staff-led first sessions for the laser cutter before experienced users book on their own, and Brookline's team publishes step-by-step videos for its loanable machines. The Chicago grant describes mentor-guided learning for adults, families, teens and children. Wikipedia notes that liability was an early worry for librarians and that resources exist for waivers and safety forms, which is why Brookline and Kyle both use waivers. Record who may use which machine, and keep each loan and session traceable.",
+          "links": [
+            {"label": "Urban Workshop, Oodi Helsinki", "href": "https://oodihelsinki.fi/en/services/urban-workshop/"},
+            {"label": "ideaSPACE, Public Library of Brookline", "href": "https://www.brooklinelibrary.org/ideaspace/home"},
+            {"label": "IMLS grant to Chicago Public Library Foundation (2012)", "href": "https://www.imls.gov/news/imls-awards-249999-chicago-public-library-foundation-create-maker-space"},
+            {"label": "Library makerspace, Wikipedia", "href": "https://en.wikipedia.org/wiki/Library_makerspace"}
+          ]
+        },
+        {
+          "heading": "How do school libraries run makerspaces?",
+          "body": "In schools the librarian often leads making as part of teaching. Education Week reported in May 2015 that a school librarian in Liberty, Missouri, built a library makerspace with an 8,000 US dollar district grant plus donations, stocking craft supplies, sewing machines, snap circuits, Lego sets and a 3D printer the PTA donated, and that students had one or two sessions a week. The same article quotes Leslie Preddy, then president-elect of the American Association of School Librarians, calling makerspaces the next evolutionary step in school libraries. Short, timetabled sessions make it worth tracking kits carefully, because the same kit passes through many classes.",
+          "links": [
+            {"label": "School librarians push for more maker spaces, Education Week (2015)", "href": "https://www.edweek.org/teaching-learning/school-librarians-push-for-more-maker-spaces/2015/05"},
+            {"label": "University and school lab equipment tracking", "href": "/guides/university-and-school-lab-equipment-tracking/"}
+          ]
+        },
+        {
+          "heading": "How should a library lay out its makerspace?",
+          "body": "Layout shapes who feels welcome. A 2016 paper at the IFLA World Library and Information Congress by Shannon Crawford Barniskis studied two public library makerspaces and argues that how a space is arranged, along with library policy, shapes what people can do there, and offers recommendations for sharing power between the library, its staff and its users. Designing Libraries advises asking why the space is being built and who it is for, and changing it with regular feedback from users rather than assumptions.",
+          "links": [
+            {"label": "Creating space, IFLA WLIC 2016", "href": "https://repository.ifla.org/items/6261ce50-2390-41e1-8bb1-54d54e65e553/full"},
+            {"label": "A starter guide to library makerspaces, Designing Libraries", "href": "https://designinglibraries.org.uk/resources/reimagining-the-library/a-starter-guide-to-library-makerspaces/"}
+          ]
+        },
+        {
+          "heading": "How does a library keep track of its tools and machines?",
+          "body": "With a catalogue, a record of every loan and a booking calendar. Space Works is free, open-source software under AGPL-3.0-or-later that a library can host itself: a public catalogue shows what it lends with per-item control over what visitors see, patrons send borrow requests, and every check-out and return records a QR scan and a photo, with optional self-checkout kiosks. Rooms and equipment can be booked, 3D printers and laser cutters sit in a machine registry with a fair job queue, and staff grant machine access per machine or machine type.",
+          "links": [
+            {"label": "QR code equipment tracking", "href": "/guides/qr-code-equipment-tracking/"},
+            {"label": "Tool library software", "href": "/guides/tool-library-software/"},
+            {"label": "Room and equipment booking", "href": "/guides/room-and-equipment-booking-for-makerspaces/"},
+            {"label": "Machine access", "href": "/platform/machines/machine-access/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "What is a library makerspace?", "a": "A library makerspace is a place or service in a public, school or academic library where patrons use shared tools, such as sewing machines, 3D printers, laser cutters and electronics benches, to make things and learn, often free of charge."},
+        {"q": "What equipment do library makerspaces have?", "a": "Common equipment includes 3D printers, sewing machines, craft cutters such as Cricut machines, vinyl cutters, soldering irons, robotics kits, laser cutters and computers with design software. Many start with a cart of kits rather than a full room."},
+        {"q": "Are library makerspaces free?", "a": "Usually the equipment is free to use and materials are charged. Helsinki's Oodi charges only for materials, and Brookline Public Library charges 25 cents per gram of plastic for 3D prints its staff make."},
+        {"q": "Can you borrow tools and makerspace equipment from a library?", "a": "Many libraries lend them. Brookline Public Library in Massachusetts lends sewing machines, Cricut cutters, a small 3D printer and more than 50 tools for two weeks, renewable, and other libraries lend equipment only for use on site."},
+        {"q": "How do libraries pay for makerspaces?", "a": "Through grants, partners, donations and their own budgets. The Institute of Museum and Library Services gave 249,999 US dollars in 2012 for Chicago Public Library's maker space, and the Libraries: Opportunities for Everyone innovation fund supported several in England."},
+        {"q": "Is there free software to run a library makerspace or library of things?", "a": "Yes. Space Works is free and open source: it lists what you lend in a public catalogue, records every loan with a QR scan and a photo, takes room and equipment bookings and queues jobs for 3D printers and laser cutters."}
+      ],
+      "keywords": [
+        "library makerspace",
+        "makerspace ideas for libraries",
+        "public library makerspace",
+        "school library makerspace",
+        "library makerspace equipment",
+        "makerspace in the library",
+        "library of things makerspace",
+        "library makerspace funding"
+      ],
+      "related": [
+        "how-to-start-a-library-of-things",
+        "what-is-a-makerspace",
+        "qr-code-equipment-tracking",
+        "tool-library-software",
+        "makerspace-equipment-list",
+        "room-and-equipment-booking-for-makerspaces"
+      ]
+    },
+    {
+      "slug": "qr-code-equipment-tracking",
+      "updated": "2026-12-10",
+      "name": "QR code equipment tracking",
+      "title": "QR code equipment tracking, step by step",
+      "description": "How QR code equipment tracking works for makerspaces, schools and tool libraries: labels, scanning, check-out and return, condition photos, audits, free tools.",
+      "h1": "QR code equipment and asset tracking, step by step",
+      "definition": "QR code equipment tracking is a way of keeping an inventory in which every tool, kit, box and shelf carries a QR label, and a phone or scanner reads that label at each check-out, return and audit, so the system always knows what exists, where it is, who has it and in what state it came back.",
+      "summary": "A QR label turns a drill or a bin into a record you can scan in a second, without typing a serial number. This guide walks through setting it up: what to label and how, which code to print, how to scan without special hardware, how a check-out and return should work, why condition photos settle disputes, how to run audits, and which free and open-source tools can do it. Space Works is free, open-source software that does all of it, with a QR scan and a photo at every handover. For a side-by-side of check-out products, see the equipment check-out software comparison.",
+      "sections": [
+        {
+          "heading": "How does QR code equipment tracking work?",
+          "body": "Each item gets a label whose QR code points to its record, and every movement starts with a scan. A check-out scan ties the item to a borrower and a due date, a return scan closes the loan, and an audit scan confirms the item is where the record says. The idea is old: Wikipedia records that Masahiro Hara of Denso Wave invented the QR code in 1994 for labelling automobile parts, to keep track of the types and numbers of parts. Denso Wave's own FAQ says no application is needed and anyone may use the code freely as long as they follow the JIS or ISO standards, so printing your own labels costs nothing but stickers.",
+          "links": [
+            {"label": "QR code, Wikipedia", "href": "https://en.wikipedia.org/wiki/QR_code"},
+            {"label": "QR Code FAQ, Denso Wave", "href": "https://www.qrcode.com/en/faq.html"},
+            {"label": "Equipment check-out software compared", "href": "/compare/equipment-checkout-software/"}
+          ]
+        },
+        {
+          "heading": "Step 1: What should you label?",
+          "body": "Label anything someone could take, lose or need to find. Decide first whether an item is tracked by quantity, such as a bag of resistors, or as an individual unit, such as drill number three; only individual units need their own label, while quantity items share one label per shelf or bin. Label the storage too: boxes, kits, shelves and bins, so a scan tells you where things belong and what a kit should contain. If your inventory lives in a spreadsheet, import it first, then print labels for the rows you have.",
+          "links": [
+            {"label": "Asset units", "href": "/platform/inventory/asset-units/"},
+            {"label": "Kits and containers", "href": "/platform/inventory/containers/"},
+            {"label": "Bulk import from a spreadsheet", "href": "/platform/inventory/bulk-import/"}
+          ]
+        },
+        {
+          "heading": "Step 2: Which QR code and label should you print?",
+          "body": "Put an opaque code on the label, not the item's details, so a lost sticker reveals nothing and a label can be moved to a new record. Add a short human-readable code under the QR for when a camera cannot read it. Denso Wave explains that QR codes carry error correction, with level M restoring about 15 per cent of the data and the most commonly chosen, and that levels Q or H suit places where codes get dirty, such as a workshop floor, at the cost of a larger code. Space Works prints labels on standard A4 self-adhesive sheets in three sizes, 65, 21 or 8 to a page, draws the QR as vector shapes with a quiet zone, and uses random codes that expose nothing about the space or the item.",
+          "links": [
+            {"label": "Error correction, Denso Wave", "href": "https://www.qrcode.com/en/about/error_correction.html"},
+            {"label": "QR labels and sheets", "href": "/hardware/qr-labels-and-sheets/"},
+            {"label": "QR labels in Space Works Inventory", "href": "/inventory/qr-labels/"}
+          ]
+        },
+        {
+          "heading": "Step 3: How do you scan without buying scanners?",
+          "body": "Use the cameras you already have. A browser-based scanner reads QR codes from a phone, tablet or laptop camera, and a USB scanner that behaves like a keyboard can type into the same field at a busy desk. In Space Works the hub scanner uses the browser's built-in barcode reader where it exists and falls back to a reader served from your own server, opens the rear camera with a torch button and keeps a typed field beside the camera. There is no built-in NFC or RFID reader; the Space Works mobile apps are in development.",
+          "links": [
+            {"label": "QR code scanning", "href": "/hardware/qr-scanning/"},
+            {"label": "QR scanner", "href": "/platform/inventory/qr-scanner/"}
+          ]
+        },
+        {
+          "heading": "Step 4: How should check-out and return work?",
+          "body": "Make every handover the same short routine: scan the borrower, scan each item, confirm the due date, and on return scan again and note the condition. Refuse a check-out that skips the scan, otherwise the record drifts from the shelf within weeks. For kits, scan the box and check its contents before it leaves. Members can be allowed to check out simple items themselves at a kiosk, while bundles and expensive tools still go through a person. Space Works refuses a reviewed loan without a box QR scan and an issue photo, needs a photo and a remark on every return, and refuses container labels at self-checkout so kits still go through the desk.",
+          "links": [
+            {"label": "Front-desk handover", "href": "/platform/inventory/front-desk-handover/"},
+            {"label": "Self-checkout", "href": "/inventory/self-checkout/"},
+            {"label": "Kiosk stations", "href": "/hardware/kiosk-stations/"}
+          ]
+        },
+        {
+          "heading": "Step 5: Why take condition photos at every handover?",
+          "body": "A photo at check-out and another at return settles most damage questions before they become arguments. Without them, a cracked case or a missing bit is one person's word against another's. Keep the photos private, strip their location data and make them impossible to replace afterwards, so the record holds up. In Space Works an issue cannot be recorded without an issue photo, a return needs a return photo and a remark, and photos are stored privately, cleaned of location data and kept as immutable records, with an optional retention window that deletes old image bytes while keeping the record.",
+          "links": [
+            {"label": "Photo evidence", "href": "/hardware/photo-evidence/"},
+            {"label": "Evidence photos", "href": "/platform/inventory/evidence-photos/"}
+          ]
+        },
+        {
+          "heading": "Step 6: How often should you audit, and how?",
+          "body": "Count on a schedule, by scanning, and fix differences through the count rather than by editing numbers. For equipment bought with US federal grant money, the Uniform Guidance at 2 CFR 200.313 requires property records with a serial or other identification number, a physical inventory reconciled with those records at least once every two years, and a control system to prevent loss, damage or theft. Smaller spaces often count a few shelves every month. Blind counts, where the counter cannot see the expected quantity, give honest numbers. Space Works stocktake opens a count per container, compares what was scanned with what was expected and commits the difference to the ledger as an audited entry, and Space Works Inventory adds scheduled cycle counts and four-eyes posting above a variance threshold.",
+          "links": [
+            {"label": "2 CFR 200.313, Cornell LII", "href": "https://www.law.cornell.edu/cfr/text/2/200.313"},
+            {"label": "Stocktake", "href": "/platform/stocktake/"},
+            {"label": "Cycle counts", "href": "/inventory/stock-counts/"}
+          ]
+        },
+        {
+          "heading": "Which free and open-source tools can track equipment with QR codes?",
+          "body": "Several, built for different jobs. Snipe-IT describes itself as a free, open-source IT asset and licence management system under AGPL-3.0, free when you host it yourself, with check-out of assets to people, generated labels with 2D barcodes and bulk audits by scanning asset tags. InvenTree is an open-source inventory system under the MIT licence for parts and stock, which scans barcodes to find, receive, move and count stock and has a companion mobile app. Space Works, under AGPL-3.0-or-later, is built for lending: a public catalogue, borrow requests, a QR scan and photo at every handover, self-checkout and stocktake. A spreadsheet with printed QR codes works for a few dozen items but keeps no handover history. For features and pricing side by side, see the comparisons.",
+          "links": [
+            {"label": "Snipe-IT", "href": "https://snipeitapp.com/"},
+            {"label": "Snipe-IT on GitHub", "href": "https://github.com/grokability/snipe-it"},
+            {"label": "Snipe-IT documentation", "href": "https://snipe-it.readme.io/docs/overview"},
+            {"label": "InvenTree", "href": "https://inventree.org/"},
+            {"label": "InvenTree on GitHub", "href": "https://github.com/inventree/InvenTree"},
+            {"label": "Equipment check-out software compared", "href": "/compare/equipment-checkout-software/"},
+            {"label": "Tool library software compared", "href": "/compare/tool-library-software/"}
+          ]
+        },
+        {
+          "heading": "What goes wrong with QR equipment tracking?",
+          "body": "Most failures are human, not technical. Labels peel or fade, so keep spares and a way to revoke a lost label and print a new one for the same record. Staff skip the scan when the desk is busy, so make the scan part of the only way to record a loan. Codes copied onto other items cause mix-ups, so use codes that the system can revoke everywhere at once. And a record nobody checks drifts, so schedule counts. In Space Works a lost or copied label can be revoked across the space at once, a damaged one reprinted, and an unlinked label scanned to create or link a record.",
+          "links": [
+            {"label": "QR code management", "href": "/platform/inventory/qr-codes/"},
+            {"label": "Tool library software", "href": "/guides/tool-library-software/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "How does QR code asset tracking work?", "a": "Every item carries a QR label linked to its record. Staff or members scan it at check-out, return and audit, so the system knows what exists, where it is, who has it and what state it came back in."},
+        {"q": "Is there free QR code asset tracking software?", "a": "Yes. Snipe-IT and InvenTree are open source and free to host yourself, and Space Works is free, open-source software under AGPL-3.0-or-later that adds a QR scan and a photo to every check-out and return."},
+        {"q": "Do I need a barcode scanner for QR equipment tracking?", "a": "No. A phone, tablet or laptop camera can read QR codes in the browser. A USB scanner that types like a keyboard is useful at a busy desk but optional."},
+        {"q": "Is it free to use QR codes on equipment labels?", "a": "Yes. Denso Wave, which invented the QR code in 1994, says no application is needed and the code can be used freely as long as it follows the JIS or ISO standards."},
+        {"q": "How often should equipment be audited?", "a": "It depends on the rules you work under. Equipment bought with US federal grants must be physically inventoried and reconciled with the records at least once every two years, and many spaces count a few shelves each month."},
+        {"q": "What is the best free tool checkout system for a makerspace or tool library?", "a": "It depends on what you lend and to whom. Space Works is free and open source and built for lending with photo evidence; the equipment check-out comparison sets it beside Snipe-IT, ItemTally and myTurn."}
+      ],
+      "keywords": [
+        "qr code equipment tracking",
+        "qr code asset tracking free",
+        "tool checkout system free",
+        "tool inventory system",
+        "qr code inventory system",
+        "equipment check out with qr codes",
+        "asset tag qr labels",
+        "equipment audit with qr codes"
+      ],
+      "related": [
+        "tool-library-software",
+        "university-and-school-lab-equipment-tracking",
+        "how-to-start-a-library-of-things",
+        "library-makerspace",
+        "makerspace-hardware-integration",
+        "makerspace-equipment-list"
+      ]
+    },
+    {
+      "slug": "makerspace-membership-models-and-fees",
+      "updated": "2026-12-10",
+      "name": "Makerspace membership models and fees",
+      "title": "Makerspace membership fees: models and real prices",
+      "description": "What a makerspace membership costs: dues, tiers, day passes, machine time, concessions and work-trade, with hackerspace and fab lab prices from their own pages.",
+      "h1": "Makerspace membership fees and models",
+      "definition": "A makerspace membership model is the set of ways a space charges for access: monthly or annual dues, tiers by hours or perks, day passes, pay-per-use machine time, reduced rates, volunteer work-trade and sponsorship.",
+      "summary": "There is no standard makerspace membership fee. Hackerspaces often ask for modest monthly dues, larger community workshops sell tiers by hours and perks, and some fab labs charge only for the machine time you use. This guide sets out each model, what a set of real makerspaces, hackerspaces and fab labs listed on their own pricing pages when we checked them, how to choose a model for your space, and how to run renewals and guest passes. For the software that runs plans, renewals and passes, see the makerspace membership software guide.",
+      "sections": [
+        {
+          "heading": "How much does a makerspace membership cost?",
+          "body": "It depends on the space, the city and what the fee covers. On 10 December 2026, the pages we checked listed monthly memberships from £18 (a concession at Leigh Hackspace in England) to $250 for 24/7 access at Artisan's Asylum near Boston, and Rs 2,000 to Rs 10,000 a month, plus 18 per cent tax, at Workbench Projects in Bengaluru. The Champaign-Urbana Community Fab Lab charged no membership at all, only fees for the tools you use. Each row below is only what that space's own page said that day; prices change, so check the page before you rely on a figure.",
+          "table_head": [
+            "Space",
+            "What its own page listed on 10 December 2026"
+          ],
+          "table": [
+            {"label": "London Hackspace (UK)", "href": "https://wiki.london.hackspace.org.uk/view/Membership", "text": "Pay what you think the space is worth; each member needs to pay an average of £20 a month, and anyone who cannot afford £20 is asked to email the membership team."},
+            {"label": "Leigh Hackspace (UK)", "href": "https://wiki.leighhack.org/membership/membership_types", "text": "Standard £24 a month, Patron £30, Concession £18, Family £40 and a Day Pass at £10, paid by Direct Debit."},
+            {"label": "Artisan's Asylum (US)", "href": "https://www.artisansasylum.com/memberships", "text": "24/7 at $250 a month, part-time at $150, Student at $130, Family at $350, Small Business from $750 and day passes at $40, or $300 for ten."},
+            {"label": "HackerspaceSG (Singapore)", "href": "https://hackerspace.sg/membership", "text": "Prices shown in $ without naming the currency: Concessionary $64, Community $128, Co-working $256 and Dedicated $512 a month, and Supporter $365 a year."},
+            {"label": "Bitterroot College FabLab (US)", "href": "https://umt.edu/bitterroot-college-fablab/membership", "text": "Individual $90 for six months or $150 for twelve, Student/Educator and Senior $100 for twelve months, and a $15 day pass."},
+            {"label": "CU Community Fab Lab (US)", "href": "https://cucfablab.web.illinois.edu/programs-and-services/open-hours-appointments/", "text": "No membership fees; laser cutters at $7 per 30-minute appointment and FDM 3D printing at $0.15 a gram with a $2 minimum."},
+            {"label": "Workbench Projects (India)", "href": "https://workbenchprojects.com/membership/", "text": "Online Maker Rs 1,000, Co-working Maker Rs 2,000 and Serious Maker Rs 10,000 a month, plus temporary passes, all excluding 18 per cent tax."},
+            {"label": "MakeHaven (US)", "href": "https://makehaven.org/sliding", "text": "Sliding-scale rates of $30 to $50 a month based on household income; the page does not show the standard rate."}
+          ],
+          "links": [
+            {"label": "Membership, London Hackspace wiki", "href": "https://wiki.london.hackspace.org.uk/view/Membership"},
+            {"label": "Membership types, Leigh Hackspace", "href": "https://wiki.leighhack.org/membership/membership_types"},
+            {"label": "Memberships, Artisan's Asylum", "href": "https://www.artisansasylum.com/memberships"},
+            {"label": "Membership, HackerspaceSG", "href": "https://hackerspace.sg/membership"},
+            {"label": "Membership, Bitterroot College FabLab", "href": "https://umt.edu/bitterroot-college-fablab/membership"},
+            {"label": "Open hours, CU Community Fab Lab", "href": "https://cucfablab.web.illinois.edu/programs-and-services/open-hours-appointments/"},
+            {"label": "Membership, Workbench Projects", "href": "https://workbenchprojects.com/membership/"},
+            {"label": "Sliding scale, MakeHaven", "href": "https://makehaven.org/sliding"}
+          ]
+        },
+        {
+          "heading": "What membership models do makerspaces use?",
+          "body": "Most spaces combine a few of these. Flat monthly dues: London Hackspace asks members to pay what they think the space is worth, and its wiki explains why the average must reach £20 a month: the monthly budget is £11,000, most of it rent. Tiers by access hours: Artisan's Asylum sells part-time plans for days and weekends or nights and weekends at $150 against $250 for 24/7, and HackerspaceSG ties its tiers to 9 or 18 hours a week or unlimited hours. Prepaid terms: Artisan's Asylum takes 5 per cent off for six months paid upfront and 10 per cent for a year, and Bitterroot College FabLab sells only six- and twelve-month memberships. Household and supporter plans: Leigh Hackspace lists a £40 family plan for two adults and children, and HackerspaceSG a $365 Supporter plan for evenings only. All figures as listed on 10 December 2026.",
+          "links": [
+            {"label": "Membership, London Hackspace wiki", "href": "https://wiki.london.hackspace.org.uk/view/Membership"},
+            {"label": "Memberships, Artisan's Asylum", "href": "https://www.artisansasylum.com/memberships"},
+            {"label": "Membership, HackerspaceSG", "href": "https://hackerspace.sg/membership"},
+            {"label": "Membership, Bitterroot College FabLab", "href": "https://umt.edu/bitterroot-college-fablab/membership"},
+            {"label": "Membership types, Leigh Hackspace", "href": "https://wiki.leighhack.org/membership/membership_types"}
+          ]
+        },
+        {
+          "heading": "Can people pay per visit or per machine hour instead?",
+          "body": "Yes, at many spaces. Day passes: Leigh Hackspace listed a £10 Day Pass, Artisan's Asylum $40 a day or $300 for ten, and Bitterroot College FabLab $15 a visit or $50 for five visits in three months. Pay-per-use: the Champaign-Urbana Community Fab Lab says it does not charge membership fees, only a small area fee for the tools you use, such as $7 per 30-minute laser appointment, $1 an hour for vinyl cutting and $0.15 a gram for FDM printing; it also rents the lab unassisted at $25 an hour for the lasers and $20 for any other tool, materials extra. Workbench Projects in Bengaluru sells temporary passes such as welding at Rs 300 an hour and power tools and workshop at Rs 400 a day, excluding 18 per cent tax. All as listed on 10 December 2026.",
+          "links": [
+            {"label": "Membership types, Leigh Hackspace", "href": "https://wiki.leighhack.org/membership/membership_types"},
+            {"label": "Memberships, Artisan's Asylum", "href": "https://www.artisansasylum.com/memberships"},
+            {"label": "Membership, Bitterroot College FabLab", "href": "https://umt.edu/bitterroot-college-fablab/membership"},
+            {"label": "Open hours, CU Community Fab Lab", "href": "https://cucfablab.web.illinois.edu/programs-and-services/open-hours-appointments/"},
+            {"label": "Rentals, CU Community Fab Lab", "href": "https://cucfablab.web.illinois.edu/?p=556"},
+            {"label": "Membership, Workbench Projects", "href": "https://workbenchprojects.com/membership/"}
+          ]
+        },
+        {
+          "heading": "Do makerspaces offer student, concession or sliding-scale rates?",
+          "body": "Many do, and they set the rules differently. On 10 December 2026, Leigh Hackspace offered a £18 Concession for people on low incomes, students and pensioners; Artisan's Asylum a $130 Student plan for current students and recent graduates, plus a Financial Aid membership you apply for; and Bitterroot College FabLab $100 a year for people over 60 and for students and educators, who must show proof of enrolment or employment. HackerspaceSG's $64 Concessionary plan, for people earning under $2,500 a month, gives 9 hours a week and needs a three-month commitment. MakeHaven runs a sliding scale from $30 to $50 a month based on household income before tax, and says a sliding-scale membership whose renewal is not completed reverts to the standard rate.",
+          "links": [
+            {"label": "Membership types, Leigh Hackspace", "href": "https://wiki.leighhack.org/membership/membership_types"},
+            {"label": "Memberships, Artisan's Asylum", "href": "https://www.artisansasylum.com/memberships"},
+            {"label": "Membership, Bitterroot College FabLab", "href": "https://umt.edu/bitterroot-college-fablab/membership"},
+            {"label": "Membership, HackerspaceSG", "href": "https://hackerspace.sg/membership"},
+            {"label": "Sliding scale, MakeHaven", "href": "https://makehaven.org/sliding"}
+          ]
+        },
+        {
+          "heading": "How do volunteer work-trade and sponsorship work?",
+          "body": "Work-trade swaps hours for access. On 10 December 2026, Artisan's Asylum offered tool testers and shop assistants who give at least 10 hours a month a complimentary 24/7 membership and half price on up to two classes a month, and MakeHaven gave facilitators who volunteer four hours a week, three of them on site, a free membership and a $10 monthly storage credit. The Fab Charter asks every fab lab user to help with cleaning, maintaining and improving the lab. Sponsorship brings in businesses: Leigh Hackspace offers tailored packages for companies that want to use the space or sponsor it, Artisan's Asylum lists a Small Business plan from $750 a month for three adults, and the Fab Charter allows commercial work in a fab lab as long as it does not conflict with other uses. Space Works records sponsors with tiers, logos, perk checklists and sponsorship charges, and recurring pledges by month, quarter or year.",
+          "links": [
+            {"label": "Volunteer, Artisan's Asylum", "href": "https://www.artisansasylum.com/volunteer"},
+            {"label": "Facilitators, MakeHaven", "href": "https://makehaven.org/facilitate"},
+            {"label": "The Fab Charter", "href": "https://fab.cba.mit.edu/about/charter/"},
+            {"label": "Membership types, Leigh Hackspace", "href": "https://wiki.leighhack.org/membership/membership_types"},
+            {"label": "Memberships, Artisan's Asylum", "href": "https://www.artisansasylum.com/memberships"},
+            {"label": "Donations and sponsors", "href": "/platform/payments/donations-and-sponsors/"}
+          ]
+        },
+        {
+          "heading": "How do you choose a membership model for your space?",
+          "body": "Start from your monthly costs, not from other spaces' prices. London Hackspace works backwards from an £11,000 monthly budget to the £20 average it needs from each member. Writing in Make: in July 2016, Will Holman of Open Works in Baltimore explained why it chose tiers over one flat price: a flat price high enough to work would have been over $100 a month and would have put off casual members, students and neighbours, so the entry tier was set at $70, about the cost of a phone plan, and the top tier at $250 for a studio with full membership. Then decide who you want to keep in: a concession or sliding-scale rate, day passes for occasional makers, and pay-per-use machine time if consumables would otherwise make dues unfair to light users. Keep the number of tiers small enough that members can tell which one is theirs.",
+          "links": [
+            {"label": "Membership, London Hackspace wiki", "href": "https://wiki.london.hackspace.org.uk/view/Membership"},
+            {"label": "Pricing your memberships, Make:", "href": "https://makezine.com/article/workshop/made-in-baltimore-pricing-your-memberships-for-everyone-in-the-community/"},
+            {"label": "What is a makerspace?", "href": "/guides/what-is-a-makerspace/"}
+          ]
+        },
+        {
+          "heading": "How do you run membership renewals?",
+          "body": "Make paying automatic and lapsing predictable. London Hackspace asks members to set up a bank standing order with their membership number as the reference, Leigh Hackspace takes every payment by Direct Debit through GoCardless, and Artisan's Asylum rewards upfront payment for six or twelve months. HackerspaceSG sets minimum commitments and refunds no part of a month, and MakeHaven moves a sliding-scale member who does not renew back to the standard rate. Whatever you choose, tell members before a term ends, decide how long the grace period is, and decide what a lapsed member may still do. In Space Works, plans can be rolling, financial year, fixed end date or lifetime with separate new and renewal prices and an optional joining fee; each term freezes its price, a renewal charge is raised before the term ends, a grace period delays the lapse, nobody is revoked automatically, and an optional rule stops lapsed members from borrowing.",
+          "links": [
+            {"label": "Membership, London Hackspace wiki", "href": "https://wiki.london.hackspace.org.uk/view/Membership"},
+            {"label": "Membership types, Leigh Hackspace", "href": "https://wiki.leighhack.org/membership/membership_types"},
+            {"label": "Memberships, Artisan's Asylum", "href": "https://www.artisansasylum.com/memberships"},
+            {"label": "Membership, HackerspaceSG", "href": "https://hackerspace.sg/membership"},
+            {"label": "Sliding scale, MakeHaven", "href": "https://makehaven.org/sliding"},
+            {"label": "Membership plans and renewals", "href": "/platform/membership/memberships/"},
+            {"label": "Makerspace membership software", "href": "/guides/makerspace-membership-software/"}
+          ]
+        },
+        {
+          "heading": "How do you run guest passes and day passes?",
+          "body": "Write down who may bring a guest, what a guest may use, who pays if something breaks and whether a waiver comes first. London Hackspace admits a guest only at the invitation of a member, and lets under-16s attend with adult supervision but not join; HackerspaceSG sells a $16 Desk Pass and gives members half price for their guests. In Space Works a guest pass is a dated permit that a member sponsors, staff issue, an event registration brings or a guest buys as a day pass, and it records the waiver version the guest accepted. The space decides what a pass unlocks and whether the guest or the sponsoring member pays for lost or damaged items, staff may waive a day pass price, and a revoked or expired pass stops working at once. Machines still need access granted by staff, per machine or machine type, for guests as for members.",
+          "links": [
+            {"label": "Membership, London Hackspace wiki", "href": "https://wiki.london.hackspace.org.uk/view/Membership"},
+            {"label": "Membership, HackerspaceSG", "href": "https://hackerspace.sg/membership"},
+            {"label": "Guest passes and waivers", "href": "/platform/membership/guest-passes-and-waivers/"},
+            {"label": "Machine access", "href": "/platform/machines/machine-access/"},
+            {"label": "Makerspace membership software", "href": "/guides/makerspace-membership-software/"}
+          ]
+        },
+        {
+          "heading": "How do you charge for machine time and materials?",
+          "body": "Decide whether dues include machine time or whether members pay for it as they go, as the Champaign-Urbana Community Fab Lab does with its per-appointment and per-gram fees. Space Works rate cards price machine time per hour with a billing increment and a minimum, material per unit and a per-job price; each machine can inherit the default, be free or carry its own price, and member discounts can apply to everyone, one plan's members or one member. A metered session starts from a machine's QR code and bills the type's hourly rate, frozen at the start, only while machine charges are switched on. Payment can be offline with numbered receipts or online through the space's own Stripe or Razorpay account. To compare membership tools side by side, see the membership software comparison.",
+          "links": [
+            {"label": "Open hours, CU Community Fab Lab", "href": "https://cucfablab.web.illinois.edu/programs-and-services/open-hours-appointments/"},
+            {"label": "Rate cards and fees", "href": "/platform/payments/rate-cards-and-fees/"},
+            {"label": "Machine registry", "href": "/platform/machines/machine-registry/"},
+            {"label": "Online payments", "href": "/platform/payments/online-payments/"},
+            {"label": "Membership software compared", "href": "/compare/membership-software-for-makerspaces/"}
+          ]
+        }
+      ],
+      "faqs": [
+        {"q": "How much does a makerspace membership cost?", "a": "There is no standard price. On 10 December 2026, the spaces we checked listed from £18 a month for a concession at Leigh Hackspace to $250 a month for 24/7 access at Artisan's Asylum, Rs 2,000 to Rs 10,000 a month plus tax at Workbench Projects in Bengaluru, and no membership fee at the Champaign-Urbana Community Fab Lab, which charges per tool instead."},
+        {"q": "How much does a hackerspace membership cost?", "a": "Hackerspaces tend to ask for modest monthly dues. On 10 December 2026 London Hackspace asked members to pay what they think the space is worth, needing an average of £20 a month, and Leigh Hackspace listed £24 a month standard and £18 for a concession."},
+        {"q": "Can I use a makerspace without being a member?", "a": "Often, yes. Many spaces sell day passes or let members bring guests, and some fab labs charge only for the tools you use. Check each space's own rules on guests, waivers and which machines a visitor may use."},
+        {"q": "What is a work-trade makerspace membership?", "a": "It is free or reduced membership in return for volunteer hours, such as running open nights, testing tools or helping keep the shop in order. The hours and what they earn are set by each space."},
+        {"q": "What software runs makerspace memberships and renewals?", "a": "Space Works is free, open-source software that runs membership plans and renewals, guest passes and day passes, waivers, member cards and machine rate cards in one install. The makerspace membership software guide and comparison cover it in detail."}
+      ],
+      "keywords": [
+        "makerspace membership fees",
+        "how much does a makerspace membership cost",
+        "makerspace membership cost",
+        "hackerspace membership",
+        "hackerspace membership fees",
+        "how to run a makerspace membership model",
+        "makerspace day pass",
+        "fab lab membership prices",
+        "makerspace work trade"
+      ],
+      "related": [
+        "makerspace-membership-software",
+        "what-is-a-makerspace",
+        "hackerspace-software",
+        "what-is-a-fab-lab",
+        "room-and-equipment-booking-for-makerspaces",
         "makerspace-management-software"
       ]
     }

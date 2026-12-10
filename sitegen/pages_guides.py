@@ -31,12 +31,12 @@ def guide_page(g, all_guides):
         f'<section class="guide-sec" aria-labelledby="s-{i}"><h2 id="s-{i}">{e(s["heading"])}</h2>'
         f'<p class="para">{e(s["body"])}</p>{section_table(s)}{links(s.get("links"))}</section>'
         for i, s in enumerate(g.get("sections", [])))
-    rel = [by[r] for r in g.get("related", []) if r in by][:6]
+    rel = [by[r] for r in g.get("related", []) if r in by][:9]
     body = [b.hero(g["h1"], g["definition"], eyebrow="Guide", para=g.get("summary", ""),
                    actions=b.btn("Install Space Works", "/platform/#install") + b.btn("Explore the platform", "/platform/", "neutral")),
             f'<div class="wrap guide-body" data-reveal>{secs}</div>']
     if g.get("faqs"):
-        body.append(b.section("faq", f"{g['name']}: questions and answers", b.faq(g["faqs"]), eyebrow="FAQ", alt=True))
+        body.append(b.section("faq", f"{g['name'].rstrip('?')}: questions and answers", b.faq(g["faqs"]), eyebrow="FAQ", alt=True))
     from .pages_compare import categories
     cat = next((k for k in categories() if k["guide"] == f"/guides/{g['slug']}/"), None)
     if cat:

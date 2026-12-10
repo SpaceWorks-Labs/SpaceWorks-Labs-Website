@@ -63,6 +63,14 @@ term in the link text:
 | fab lab management software (guide) | `/guides/fab-lab-management-software/` |
 | fab lab software (comparison) | `/compare/fab-lab-software/` |
 | what is a fab lab (definition) | `/guides/what-is-a-fab-lab/` |
+| hackerspace vs makerspace vs fab lab (comparison table, 10 December 2026) | `/guides/what-is-a-makerspace/` |
+| library makerspace, makerspace ideas for libraries (10 December 2026) | `/guides/library-makerspace/` |
+| qr code equipment tracking, qr code asset tracking free (how-to; the product comparison stays `/compare/equipment-checkout-software/`) | `/guides/qr-code-equipment-tracking/` |
+| makerspace membership fees, hackerspace membership (models and prices; the software stays `/guides/makerspace-membership-software/`) | `/guides/makerspace-membership-models-and-fees/` |
+| laser cutter booking, makerspace booking calendar | `/guides/room-and-equipment-booking-for-makerspaces/` |
+| 3d print farm management, 3d printer queue system | `/guides/3d-printer-queue-software/` |
+| lab inventory excel template, lab inventory software free | `/guides/university-and-school-lab-equipment-tracking/` |
+| makerspace software in a country or language (50 pages, 10 languages, 10 December 2026) | `/makerspace-software/<country>/`, `/<lang>/<country>/` |
 
 ## Keyword data (Bing, 1 September to 30 November 2026, exact match, all markets)
 

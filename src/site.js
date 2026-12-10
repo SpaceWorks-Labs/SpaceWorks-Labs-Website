@@ -145,7 +145,23 @@
   // Scroll story and reveal-on-scroll, once.
   if (hasWindow && window.SwScroll) {
     var seq = doc.querySelector('[data-hero-seq]');
-    if (seq) window.SwScroll.initSequence(seq, { scale: 1.18 });
+    if (seq) {
+      // The pinned story starts the preview at 92 % of the scene and the copy at 12 %, so on a short window
+      // (a laptop with toolbars, a zoomed page, a long translation) the frame would slide over the buttons.
+      // Pin only while the copy ends 24 px above the preview's start line; otherwise keep the plain stacked hero.
+      var story = null, settle = 0;
+      var copyEl = seq.querySelector('[data-seq="copy"]'), sceneEl = seq.querySelector('[data-seq="scene"]');
+      var fits = function () { var h = sceneEl.offsetHeight; return h > 0 && h * 0.12 + copyEl.offsetHeight + 24 <= h * 0.92; };
+      // The preview starts rising once the copy has mostly faded (lift runs 0–0.25), so mid-scroll it never sits
+      // over buttons that are still visible; it still settles by 0.42, well before the zoom at 0.55.
+      window.SwScroll.RANGES.rise = [0.12, 0.42];
+      var place = function () {
+        if (!story) story = window.SwScroll.initSequence(seq, { scale: 1.18 });
+        if (story && seq.hasAttribute('data-animated') && !fits()) { story.destroy(); story = null; }
+      };
+      place();
+      window.addEventListener('resize', function () { clearTimeout(settle); settle = setTimeout(place, 150); });
+    }
     window.SwScroll.initReveal(doc.body);
   }
 

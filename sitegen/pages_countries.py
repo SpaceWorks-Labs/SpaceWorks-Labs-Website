@@ -8,7 +8,7 @@ from .content import AREAS, LANGS
 from .core import SITE, URL, e, title_case, Page
 from .icons import icon
 from . import home_strings, pages_home as home, pages_i18n
-from .pages_i18n import COUNTRIES, alternates, country_path
+from .pages_i18n import COUNTRIES, alternates, country_path, world_text
 from .pages_platform import NODE_ID
 
 HUB = SITE["hub"]
@@ -123,7 +123,7 @@ def world():
     cards = b.cards([{"href": "/" + country_path(p), "title": p["name"], "text": p["description"], "meta": "English" if p["lang"] == "en" else BY_LANG[p["lang"]]["name"]}
                      for p in sorted(local, key=lambda p: (p["lang"] != "en", p["lang"], p["name"]))], "cards-3")
     faqs = [{"q": q, "a": a} for q, a in s["world_faq"]]
-    body = [b.hero(s["world_h1"], s["world_lead"], eyebrow=s["world_eyebrow"], para=s["world_note"],
+    body = [b.hero(s["world_h1"], world_text("world_lead"), eyebrow=s["world_eyebrow"], para=s["world_note"],
                    actions=b.btn("Set up your space", "#install", "emphasis") + b.btn("Read the docs", "/docs/", "neutral")),
             b.section("pages", "Space Works in your country and language", cards, eyebrow=f"{len(local)} local pages"),
             b.section("countries", f'Every country with makerspaces: {len(COUNTRIES["countries"])}', table, eyebrow="Worldwide", alt=True,
@@ -131,10 +131,10 @@ def world():
             b.section("features", s["features_title"], b.tiles_list(s["features"]), eyebrow=s["features_eyebrow"]),
             b.section("install", s["install_title"], b.terminal(HUB["install"]), intro=s["install_intro"], alt=True),
             b.section("faq", s["faq_title"], b.faq(faqs))]
-    page = Page(path=WORLD, title=s["world_title"], description=s["world_description"], body="\n".join(body),
+    page = Page(path=WORLD, title=s["world_title"], description=world_text("world_description"), body="\n".join(body),
                 crumbs=[(s["world_crumb"], WORLD)], lastmod=COUNTRIES["updated"])
     listed = [(p["name"], country_path(p)) for p in local]
-    app = schema.software(NODE_ID, "Space Works", s["world_lead"], URL + "platform/", category="Makerspace management software",
+    app = schema.software(NODE_ID, "Space Works", world_text("world_lead"), URL + "platform/", category="Makerspace management software",
                           version=HUB["version"], repo=HUB["repo"], features=s["features"])
     app |= {"alternateName": "SpaceWorks", "areaServed": [{"@type": "Country", "name": c["name"], "identifier": c["code"]} for c in COUNTRIES["countries"]]}
     page.graph = [app, schema.item_list(page.url + "#countries", "Space Works country pages", listed), schema.faq(faqs, page.url)]

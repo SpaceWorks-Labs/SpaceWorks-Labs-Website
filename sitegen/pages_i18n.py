@@ -9,6 +9,12 @@ HUB = SITE["hub"]
 COUNTRIES = load("countries.json")
 
 
+def world_text(key):
+    """World-page copy with the live counts, so "{pages} local pages in {languages} languages" never goes stale."""
+    pages = COUNTRIES["pages"]
+    return COUNTRIES["languages"]["en"][key].replace("{pages}", str(len(pages))).replace("{languages}", str(len({p["lang"] for p in pages})))
+
+
 def country_path(p):
     return f'makerspace-software/{p["slug"]}/' if p["lang"] == "en" else f'{p["lang"]}/{p["slug"]}/'
 

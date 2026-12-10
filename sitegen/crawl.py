@@ -130,8 +130,8 @@ def llms():
     mobile = f"- [{MOBILE['name']}]({URL}mobile/): {MOBILE['definition']}\n" if MOBILE else ""
     faqs = "\n".join(f"- {i['q']} {i['a']}" for i in FAQ[:5] + [i for i in FAQ[5:] if i.get("llms")])
     langs = "\n".join(f"- [{l['name']}]({URL}{l['code']}/) ({l['hreflang']}): {l['description']}" for l in LANGS)
-    from .pages_i18n import COUNTRIES, country_path
-    countries = "\n".join([f"- [Makerspace software for every country]({URL}makerspace-software/): {COUNTRIES['languages']['en']['world_description']}"] +
+    from .pages_i18n import COUNTRIES, country_path, world_text
+    countries = "\n".join([f"- [Makerspace software for every country]({URL}makerspace-software/): {world_text('world_description')}"] +
                            [f"- [{p['name']}]({URL}{country_path(p)}) ({p['hreflang']}): {p['description']}" for p in COUNTRIES["pages"]])
     return f"""# Space Works
 
@@ -225,7 +225,7 @@ def llms_full():
         out += [_feature_block(f, f"{URL}mobile/{f['slug']}/") for f in MOBILE["features"]]
     out.append(f"## Hardware\n\nPage: {URL}hardware/\n\n{HARDWARE.get('definition', '')}\n")
     out += [_feature_block(i, f"{URL}hardware/{i['slug']}/") + f"Status: {i['status']}. {i.get('status_note', '')}\n" for i in HARDWARE["items"]]
-    from .pages_i18n import COUNTRIES, country_path
+    from .pages_i18n import COUNTRIES, country_path, world_text
     for c in COUNTRIES["pages"]:
         out.append(f"## Space Works in {next(x['name'] for x in COUNTRIES['countries'] if x['code'] == c['country'])} ({c['hreflang']})\n\nPage: {URL}{country_path(c)}\n\n{c['lead']}\n\n"
                    + "".join(f"- {v}\n" for v in c["facts"].values()) + "".join(f"\nQ: {q}\nA: {a}\n" for q, a in c["faq"]))

@@ -70,7 +70,10 @@ def front_matter(text):
             for line in text[4:end].splitlines():
                 if ":" in line and not line.startswith(" "):
                     k, v = line.split(":", 1)
-                    meta[k.strip()] = v.strip().strip('"').strip("'")
+                    v = v.strip()
+                    if len(v) > 1 and v[0] == v[-1] and v[0] in "\"'":  # strip only a matched pair of quotes
+                        v = v[1:-1]
+                    meta[k.strip()] = v
             text = text[end + 4:].lstrip("\n")
     return meta, text
 
@@ -262,7 +265,12 @@ def rewrite_links(html, doc, by_path, lock):
             return f'{attr}="/docs-assets/{doc.product["key"]}/{resolved}"'
         kind = "blob" if PurePosixPath(resolved).suffix else "tree"
         return f'{attr}="{ORG}/{repo}/{kind}/{sha}/{resolved}{frag}"'
+    # README banners use <picture> sources keyed to the OS theme with relative srcset paths that do not exist here;
+    # drop the sources so the rewritten <img> always shows, whatever the OS or site theme.
+    html = re.sub(r'<source [^>]*>\s*', '', html)
     html = re.sub(r'(href|src)="([^"]+)"', fix, html)
+    # Code blocks scroll sideways; tabindex lets keyboard users scroll them too.
+    html = html.replace('<pre>', '<pre tabindex="0">')
     # Root links inside a product's docs point at that product's own routes; they mean nothing on this site.
     html = re.sub(r'<a href="' + IN_APP + r'[^"]*"[^>]*>(.*?)</a>', r'<span class="in-app">\1</span>', html, flags=re.S)
     return re.sub(r'<img [^>]*src="' + IN_APP + r'[^"]*"[^>]*>', "", html)
