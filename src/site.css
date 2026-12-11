@@ -397,7 +397,7 @@ a.area { color: inherit; text-decoration: none; }
 .guide-body { display: grid; gap: 40px; padding-bottom: 80px; max-width: 56rem; }
 /* Same left edge as the hero and FAQ on wide screens; the reading width stays 56rem. */
 .wrap.guide-body { max-width: var(--maxw); }
-.guide-body > * { max-width: 56rem; }
+.guide-body > * { max-width: 56rem; min-width: 0; }
 .guide-sec h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 12px; }
 .ds-motion { display: grid; place-items: center; width: 160px; height: 148px; margin-bottom: 24px; border-radius: 16px; background: rgb(var(--color-panel)); border: 1px solid rgb(var(--color-line)); }
 .ds-motion .sw-box { width: 102px; height: 94px; display: block; }
@@ -734,7 +734,7 @@ h3, .card h3, .tile h3, .panel h3, .area-panel h3, .mobile-one h3 { font-size: 1
 /* Narrow phones and long translated words (visual audit 2026-11-29): grids never grow past the screen, buttons and headings wrap instead of overflowing. */
 .home-hero, .sw-hub-intro, .explorer { grid-template-columns: minmax(0, 1fr); }
 .area-panel > * { min-width: 0; }
-h1, h2, h3 { overflow-wrap: break-word; }
+h1, h2, h3, p, li, dd { overflow-wrap: break-word; }
 .actions .btn, .more .btn { max-width: 100%; padding-block: 8px; white-space: normal; text-align: center; line-height: 1.25; }
 :lang(ml) .home-hero h1 { font-size: clamp(2rem, 0.9rem + 4.4vw, 5.25rem); }
 .para + .para { margin-top: 16px; }
@@ -766,6 +766,9 @@ h1, h2, h3 { overflow-wrap: break-word; }
 /* Docs audit, 10 December 2026. */
 .prose { overflow-wrap: break-word; }
 .prose td code, .prose th code { overflow-wrap: normal; }
+/* Safari ignores the code chip's end padding when it wraps a long identifier, so on phones it may break anywhere;
+   table code stays whole and the table scrolls instead. */
+@media (max-width: 639px) { .prose code { word-break: break-all; } .prose td code, .prose th code { word-break: normal; } }
 .doc-source { overflow-wrap: anywhere; }
 .doc-source a { display: inline; }
 .doc-source a .icon { vertical-align: -3px; }
