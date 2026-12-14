@@ -15,9 +15,10 @@
   "choose_app": "Choisir une application autonome"
  },
  "preview": {
-  "aria": "Exemple d’écran d’inventaire avec des données fictives",
-  "caption": "Space Works / Inventaire",
+  "aria": "Exemples d’écrans Space Works avec des données fictives",
+  "caption": "Space Works",
   "sample": "Données fictives",
+  "tabs": "Domaines de Space Works",
   "side": [
    "Inventaire",
    "Demandes",
@@ -26,34 +27,241 @@
    "Réservations",
    "Boutique"
   ],
-  "title": "Inventaire",
-  "search": "Pièces, outils, matériaux",
-  "cols": [
-   "Article",
-   "Étagère",
-   "Statut"
-  ],
-  "rows": [
-   [
-    "Arduino Uno",
-    "Électronique",
-    "12 disponibles"
-   ],
-   [
-    "Raspberry Pi 4",
-    "Électronique",
-    "Plus que 2"
-   ],
-   [
-    "Plaque d’essai",
-    "Composants",
-    "24 disponibles"
-   ],
-   [
-    "Perceuse sans fil 07",
-    "Outillage",
-    "En prêt"
-   ]
+  "views": [
+   {
+    "search": "Pièces, outils, matériaux",
+    "cols": [
+     "Article",
+     "Étagère",
+     "Statut"
+    ],
+    "rows": [
+     [
+      "Arduino Uno",
+      "Électronique",
+      "A-03",
+      "12 disponibles"
+     ],
+     [
+      "Raspberry Pi 4",
+      "Électronique",
+      "A-04",
+      "Plus que 2"
+     ],
+     [
+      "Plaque d’essai",
+      "Composants",
+      "B-01",
+      "24 disponibles"
+     ],
+     [
+      "Perceuse sans fil 07",
+      "Outillage",
+      "C-12",
+      "En prêt"
+     ]
+    ],
+    "features": [
+     "Scan QR et photo à chaque remise",
+     "Catalogue public avec gestion du stock",
+     "Emprunt en libre-service pour les adhérents"
+    ]
+   },
+   {
+    "search": "Adhérents, articles, prêts",
+    "cols": [
+     "Demande",
+     "Heure",
+     "Statut"
+    ],
+    "rows": [
+     [
+      "Perceuse sans fil 07",
+      "Prêt, 3 jours",
+      "10:14",
+      "Demandé"
+     ],
+     [
+      "Station de soudage 2",
+      "Prêt, 1 jour",
+      "11:30",
+      "Accepté"
+     ],
+     [
+      "Oscilloscope",
+      "Prêt, 1 semaine",
+      "14:02",
+      "Remis"
+     ],
+     [
+      "Multimètre 04",
+      "Prêt, 2 jours",
+      "17:41",
+      "Rendu"
+     ]
+    ],
+    "features": [
+     "Demandes examinées une à une",
+     "L’acceptation réserve le stock",
+     "Remise avec scan QR et photo"
+    ]
+   },
+   {
+    "search": "Machines, travaux, matériaux",
+    "cols": [
+     "Machine",
+     "File d’attente",
+     "Statut"
+    ],
+    "rows": [
+     [
+      "Imprimante 3D 01",
+      "Impression 3D",
+      "3 travaux",
+      "En cours d’impression"
+     ],
+     [
+      "Découpeuse laser",
+      "Découpe laser",
+      "2 travaux",
+      "Devis envoyé"
+     ],
+     [
+      "Fraiseuse CNC",
+      "Fraisage",
+      "Intervention 12",
+      "Consignée"
+     ],
+     [
+      "Découpeuse vinyle",
+      "Découpe",
+      "Aucun travail",
+      "Disponible"
+     ]
+    ],
+    "features": [
+     "File d’attente avec devis et codes de retrait",
+     "Accès par machine ou par type",
+     "Maintenance, consignations et ordres d’intervention"
+    ]
+   },
+   {
+    "search": "Événements, billets, participants",
+    "cols": [
+     "Événement",
+     "Billets",
+     "Statut"
+    ],
+    "rows": [
+     [
+      "Atelier d’initiation à Arduino",
+      "Gratuit",
+      "18 sur 24",
+      "Inscriptions ouvertes"
+     ],
+     [
+      "Hackathon du week-end",
+      "Équipes de quatre",
+      "32 équipes",
+      "Évaluation par le jury"
+     ],
+     [
+      "Initiation à la découpe laser",
+      "Payant, deux catégories",
+      "24 sur 24",
+      "6 en liste d’attente"
+     ],
+     [
+      "Café réparation",
+      "Série mensuelle",
+      "Pass de série",
+      "Enregistrement ouvert"
+     ]
+    ],
+    "features": [
+     "Billets, listes d’attente et pass de série",
+     "Enregistrement par QR et hors ligne",
+     "Hackathons avec équipes et jury"
+    ]
+   },
+   {
+    "search": "Salles, établis, créneaux",
+    "cols": [
+     "Ressource",
+     "Créneau",
+     "Statut"
+    ],
+    "rows": [
+     [
+      "Établi d’électronique 2",
+      "Établi",
+      "14:00–16:00",
+      "Confirmée"
+     ],
+     [
+      "Salle de réunion",
+      "Salle, validation requise",
+      "10:00–11:00",
+      "En attente de validation"
+     ],
+     [
+      "Studio photo",
+      "Studio, heures de la formule",
+      "16:00–18:00",
+      "Arrivée enregistrée"
+     ],
+     [
+      "Poste de couture",
+      "Poste",
+      "11:00–12:00",
+      "Départ enregistré"
+     ]
+    ],
+    "features": [
+     "Règles, tarifs et validation facultative",
+     "Confirmations avec QR et liens d’agenda",
+     "Enregistrement à l’arrivée et au départ"
+    ]
+   },
+   {
+    "search": "Kits, consommables, goodies",
+    "cols": [
+     "Produit",
+     "Stock",
+     "Statut"
+    ],
+    "rows": [
+     [
+      "Kit de démarrage Arduino",
+      "Kits",
+      "14",
+      "En stock"
+     ],
+     [
+      "Filament PLA 1 kg",
+      "Consommables",
+      "3",
+      "Stock faible"
+     ],
+     [
+      "T-shirt du makerspace",
+      "Goodies, du S au XL",
+      "22",
+      "Commande en ligne"
+     ],
+     [
+      "Kit de soudage",
+      "Kits",
+      "6",
+      "Réservé pour retrait"
+     ]
+    ],
+    "features": [
+     "Caisse avec reçus immédiats",
+     "Commandes en ligne avec retrait",
+     "Alertes de stock faible"
+    ]
+   }
   ]
  },
  "summary": {

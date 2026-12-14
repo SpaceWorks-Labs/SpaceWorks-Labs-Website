@@ -200,6 +200,53 @@ class SiteTest(unittest.TestCase):
                 self.assertEqual(set(re.findall(r"\{\w+\}", a)), set(re.findall(r"\{\w+\}", b)), f'{l["code"]}: {a}')
             self.assertEqual(order(f'{l["code"]}/'), home, l["code"])
 
+    def test_home_hero_preview_tabs_have_the_static_markup(self):
+        class PreviewParser(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.nodes, self.stack = [], []
+            def handle_starttag(self, tag, attrs):
+                node = (tag, dict(attrs), tuple(self.stack), [])
+                self.nodes.append(node)
+                if tag not in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}:
+                    self.stack.append(node)
+            def handle_endtag(self, tag):
+                if self.stack and self.stack[-1][0] == tag:
+                    self.stack.pop()
+            def handle_data(self, data):
+                for _, attrs, _, label in self.stack:
+                    if "data-pv" in attrs or "data-pv-title" in attrs:
+                        label.append(data)
+        def inside(nodes, parent):
+            return [n for n in nodes if any(a is parent for a in n[2])]
+        ids = "inventory requests machines events bookings shop".split()
+        for path in [""] + [f'{l["code"]}/' for l in LANGS]:
+            with self.subTest(path="/" + path):
+                parsed = PreviewParser()
+                parsed.feed(self.html[path])
+                figures = [n for n in parsed.nodes if n[0] == "figure" and "data-preview" in n[1]]
+                self.assertEqual(len(figures), 1)
+                nodes = inside(parsed.nodes, figures[0])
+                for tag, attrs, _, _ in figures + nodes:
+                    self.assertFalse({"aria-controls", "aria-labelledby"} & attrs.keys(), (tag, attrs))
+                    self.assertNotIn(attrs.get("role"), {"tab", "tablist", "tabpanel"}, (tag, attrs))
+                tabs = [n for n in nodes if "data-pv-tabs" in n[1]]
+                self.assertEqual([n[1].get("aria-hidden") for n in tabs], ["true"])
+                self.assertTrue((tabs[0][1].get("data-label") or "").strip())
+                buttons = [n for n in nodes if n[0] == "button" and "data-pv" in n[1]]
+                self.assertEqual([(a["data-pv"], a.get("tabindex")) for _, a, _, _ in buttons], [(i, "-1") for i in ids])
+                self.assertEqual(len(inside(buttons, tabs[0])), len(ids))
+                titles = [n for n in nodes if "data-pv-title" in n[1] and any(a[0] == "figcaption" for a in n[2])]
+                self.assertEqual(["".join(n[3]).strip() for n in titles], ["".join(buttons[0][3]).strip()])
+                panels = [n for n in nodes if "preview-panel" in n[1].get("class", "").split()]
+                self.assertCountEqual([(tag, a.get("id"), a.get("data-pv-panel"), "hidden" in a) for tag, a, _, _ in panels],
+                                      [("div", f"pv-{i}", i, i != "inventory") for i in ids])
+                for panel in panels:
+                    children, name = inside(nodes, panel), panel[1]["id"]
+                    self.assertEqual(sum(n[0] == "tr" and n[2][-1][0] == "tbody" for n in children), 4, name)
+                    lists = [n for n in children if n[0] == "ul" and "preview-features" in n[1].get("class", "").split()]
+                    self.assertEqual([sum(n[0] == "li" for n in inside(children, ul)) for ul in lists], [3], name)
+
     def test_country_pages_are_not_near_duplicates_of_their_language_home(self):
         """Search engines leave near-duplicates out of the index, so each country page must say mostly its own thing:
         the 8-word shingle Jaccard similarity of its <main> text with its language home page stays below 0.5."""

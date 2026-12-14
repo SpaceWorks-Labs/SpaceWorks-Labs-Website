@@ -18,6 +18,46 @@ AREA_DOTS = ["c-sky", "c-citron", "c-yellow", "c-orange", "c-teal"]
 MEMBERS = {"de": "1.000+", "es": "1000+", "pt": "1.000+", "it": "1.000+", "fr": "1 000+", "id": "1.000+"}
 ORDER = ["hero", "what", "deployed", "lending", "areas", "built-in", "install", "ecosystem", "apps", "hardware", "mobile",
          "foundations", "learn", "story", "faq"]
+PREVIEW_IDS = ["inventory", "requests", "machines", "events", "bookings", "shop"]
+# Tile number, tile colour class, sample code and status pill class, in each view's row order.
+PREVIEW_META = {
+    "inventory": [
+        ("01", "item-teal", "ARD-001", "pill-success"),
+        ("02", "item-orange", "RPI-004", "pill-warn"),
+        ("03", "item-sky", "BRD-001", "pill-success"),
+        ("04", "item-teal", "DRL-007", "pill-neutral"),
+    ],
+    "requests": [
+        ("01", "item-teal", "REQ-2391", "pill-warn"),
+        ("02", "item-orange", "REQ-2392", "pill-success"),
+        ("03", "item-sky", "REQ-2393", "pill-info"),
+        ("04", "item-teal", "REQ-2394", "pill-neutral"),
+    ],
+    "machines": [
+        ("01", "item-teal", "MCH-01", "pill-info"),
+        ("02", "item-orange", "MCH-02", "pill-info"),
+        ("03", "item-sky", "MCH-03", "pill-warn"),
+        ("04", "item-teal", "MCH-04", "pill-success"),
+    ],
+    "events": [
+        ("01", "item-teal", "EVT-101", "pill-success"),
+        ("02", "item-orange", "EVT-102", "pill-info"),
+        ("03", "item-sky", "EVT-103", "pill-warn"),
+        ("04", "item-teal", "EVT-104", "pill-success"),
+    ],
+    "bookings": [
+        ("01", "item-teal", "BKG-201", "pill-success"),
+        ("02", "item-orange", "BKG-202", "pill-warn"),
+        ("03", "item-sky", "BKG-203", "pill-info"),
+        ("04", "item-teal", "BKG-204", "pill-neutral"),
+    ],
+    "shop": [
+        ("01", "item-teal", "SKU-301", "pill-success"),
+        ("02", "item-orange", "SKU-302", "pill-warn"),
+        ("03", "item-sky", "SKU-303", "pill-info"),
+        ("04", "item-teal", "SKU-304", "pill-neutral"),
+    ],
+}
 
 
 def qr_path():
@@ -37,18 +77,35 @@ def counts(lang):
 
 def preview(T):
     p = T["preview"]
-    meta = [("01", "item-teal", "ARD-001", "A-03", "pill-success"), ("02", "item-orange", "RPI-004", "A-04", "pill-warn"),
-            ("03", "item-sky", "BRD-001", "B-01", "pill-info"), ("04", "item-teal", "DRL-007", "C-12", "pill-neutral")]
-    trs = "".join(f'<tr><td><span class="item-icon {c}" aria-hidden="true">{n}</span><span><strong>{e(t)}</strong><small>{e(code)} · {e(s)}</small></span></td>'
-                  f'<td>{e(loc)}</td><td><span class="pill {pc}">{e(st)}</span></td></tr>' for (n, c, code, loc, pc), (t, s, st) in zip(meta, p["rows"]))
-    side = "".join(f'<span{" class=\"active\"" if i == 0 else ""}>{e(x)}</span>' for i, x in enumerate(p["side"]))
-    cols = "".join(f'<th scope="col">{e(c)}</th>' for c in p["cols"])
-    return f'''<figure class="preview" aria-label="{e(p["aria"])}">
-  <figcaption><span>{e(p["caption"])}</span><span>{e(p["sample"])}</span></figcaption>
+    tabs, panels = [], []
+    for i, (view_id, label, view) in enumerate(zip(PREVIEW_IDS, p["side"], p["views"], strict=True)):
+        title = e(label)
+        active = ' class="active"' if i == 0 else ""
+        hidden = " hidden" if i else ""
+        tabs.append(f'<button type="button" tabindex="-1" data-pv="{view_id}"{active}>{title}</button>')
+        cols = "".join(f'<th scope="col">{e(col)}</th>' for col in view["cols"])
+        rows = "".join(
+            f'<tr><td><span class="preview-item"><span class="item-icon {colour}" aria-hidden="true">{number}</span>'
+            f'<span><strong>{e(name)}</strong><small>{code} · {e(detail)}</small></span></span></td>'
+            f'<td>{e(middle)}</td><td><span class="pill {pill_class}">{e(status)}</span></td></tr>'
+            for (number, colour, code, pill_class), (name, detail, middle, status)
+            in zip(PREVIEW_META[view_id], view["rows"], strict=True)
+        )
+        features = "".join(f'<li>{icon("check", 16)}{e(feature)}</li>' for feature in view["features"])
+        panels.append(f'''<div class="preview-panel" id="pv-{view_id}" data-pv-panel="{view_id}"{hidden}>
+        <div class="preview-head"><strong class="preview-title">{title}</strong><span class="preview-search">{icon("search", 16)} {e(view["search"])}</span></div>
+        <table><thead><tr>{cols}</tr></thead><tbody>{rows}</tbody></table>
+        <ul class="preview-features" role="list">{features}</ul>
+      </div>''')
+    return f'''<figure class="preview" data-preview aria-label="{e(p["aria"])}">
+  <figcaption><span>{e(p["caption"])} / <span data-pv-title>{e(p["side"][0])}</span></span><span>{e(p["sample"])}</span></figcaption>
   <div class="preview-window">
-    <aside class="preview-side" aria-hidden="true">{side}</aside>
-    <div class="preview-main"><div class="preview-head"><strong>{e(p["title"])}</strong><span class="preview-search">{icon("search", 16)} {e(p["search"])}</span></div>
-      <table><thead><tr>{cols}</tr></thead><tbody>{trs}</tbody></table></div>
+    <div class="preview-side" data-pv-tabs aria-hidden="true" inert data-label="{e(p["tabs"])}">
+      <span class="sw-indicator" aria-hidden="true"></span>{"".join(tabs)}
+    </div>
+    <div class="preview-main"><div class="preview-panels">
+      {"".join(panels)}
+    </div></div>
   </div>
 </figure>'''
 

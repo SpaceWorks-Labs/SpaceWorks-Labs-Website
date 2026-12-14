@@ -57,6 +57,11 @@ to `main` deploys and notifies IndexNow (`.github/workflows/deploy-cloudflare.ym
   induction feature: never claim one, and comparison pages leave competitors' training features out.
 - Guide sections may add `table_head` and `table` rows (`label`, `href`, `text`); append new sections at the end so
   existing `s-{i}` heading ids do not shift.
+- Hero preview tabs (`pages_home.preview`, `[data-preview]` in `site.js`): six views (Inventory, Requests, Machines,
+  Events, Bookings, Shop) from `preview.views`, each with four sample rows and three highlighted features taken from the
+  area content. Static HTML is a decorative Inventory screen; `site.js` upgrades it to tabs (sliding `.sw-indicator`
+  from design/motion/sidebar, `.sw-route-enter` lateral panel entrance) and hands keyboard focus across the pinned
+  scroll story. Keep `PREVIEW_IDS` and `PREVIEW_META` in step with `preview.views`.
 - Cold-start splash (design/docs/motion.md): home page only, first view of a session. The pre-paint script adds
   `html.sw-splash` when `<html data-cold-splash>` and `sessionStorage['sw.splash']` is unset; `site.js` flies the box to
   `[data-sw-logo-target]` (1700 ms open, 520 ms flight, 200 ms fade; 150 ms fade only under reduced motion).

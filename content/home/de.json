@@ -15,9 +15,10 @@
   "choose_app": "Eigenständige App wählen"
  },
  "preview": {
-  "aria": "Beispielansicht des Inventars mit Musterdaten",
-  "caption": "Space Works / Inventar",
+  "aria": "Beispielansichten von Space Works mit Musterdaten",
+  "caption": "Space Works",
   "sample": "Musterdaten",
+  "tabs": "Bereiche von Space Works",
   "side": [
    "Inventar",
    "Anfragen",
@@ -26,34 +27,241 @@
    "Buchungen",
    "Shop"
   ],
-  "title": "Inventar",
-  "search": "Bauteile, Werkzeuge, Material",
-  "cols": [
-   "Artikel",
-   "Regal",
-   "Status"
-  ],
-  "rows": [
-   [
-    "Arduino Uno",
-    "Elektronik",
-    "12 verfügbar"
-   ],
-   [
-    "Raspberry Pi 4",
-    "Elektronik",
-    "Noch 2"
-   ],
-   [
-    "Steckbrett",
-    "Bauteile",
-    "24 verfügbar"
-   ],
-   [
-    "Akkubohrer 07",
-    "Werkzeuge",
-    "Verliehen"
-   ]
+  "views": [
+   {
+    "search": "Bauteile, Werkzeuge, Material",
+    "cols": [
+     "Artikel",
+     "Regal",
+     "Status"
+    ],
+    "rows": [
+     [
+      "Arduino Uno",
+      "Elektronik",
+      "A-03",
+      "12 verfügbar"
+     ],
+     [
+      "Raspberry Pi 4",
+      "Elektronik",
+      "A-04",
+      "Noch 2"
+     ],
+     [
+      "Steckbrett",
+      "Bauteile",
+      "B-01",
+      "24 verfügbar"
+     ],
+     [
+      "Akkubohrer 07",
+      "Werkzeuge",
+      "C-12",
+      "Verliehen"
+     ]
+    ],
+    "features": [
+     "QR-Scan und Foto bei jeder Übergabe",
+     "Öffentlicher Katalog mit Bestandsverwaltung",
+     "Selbstausleihe für Mitglieder"
+    ]
+   },
+   {
+    "search": "Mitglieder, Artikel, Ausleihen",
+    "cols": [
+     "Anfrage",
+     "Uhrzeit",
+     "Status"
+    ],
+    "rows": [
+     [
+      "Akkubohrer 07",
+      "Ausleihe, 3 Tage",
+      "10:14",
+      "Angefragt"
+     ],
+     [
+      "Lötstation 2",
+      "Ausleihe, 1 Tag",
+      "11:30",
+      "Angenommen"
+     ],
+     [
+      "Oszilloskop",
+      "Ausleihe, 1 Woche",
+      "14:02",
+      "Ausgegeben"
+     ],
+     [
+      "Multimeter 04",
+      "Ausleihe, 2 Tage",
+      "17:41",
+      "Zurückgegeben"
+     ]
+    ],
+    "features": [
+     "Anfragen werden einzeln geprüft",
+     "Annahme reserviert den Bestand",
+     "Ausgabe mit QR-Scan und Foto"
+    ]
+   },
+   {
+    "search": "Maschinen, Aufträge, Material",
+    "cols": [
+     "Maschine",
+     "Warteschlange",
+     "Status"
+    ],
+    "rows": [
+     [
+      "3D-Drucker 01",
+      "3D-Druck",
+      "3 Aufträge",
+      "Druckt"
+     ],
+     [
+      "Lasercutter",
+      "Laserschneiden",
+      "2 Aufträge",
+      "Angebot gesendet"
+     ],
+     [
+      "CNC-Fräse",
+      "Fräsen",
+      "Arbeitsauftrag 12",
+      "Gesperrt"
+     ],
+     [
+      "Schneideplotter",
+      "Schneiden",
+      "Keine Aufträge",
+      "Verfügbar"
+     ]
+    ],
+    "features": [
+     "Warteschlange mit Angeboten und Abholcodes",
+     "Freigabe pro Maschine oder Typ",
+     "Wartung, Sperren und Arbeitsaufträge"
+    ]
+   },
+   {
+    "search": "Events, Tickets, Teilnehmende",
+    "cols": [
+     "Event",
+     "Tickets",
+     "Status"
+    ],
+    "rows": [
+     [
+      "Arduino-Grundlagenworkshop",
+      "Kostenlos",
+      "18 von 24",
+      "Anmeldung offen"
+     ],
+     [
+      "Wochenend-Hackathon",
+      "Viererteams",
+      "32 Teams",
+      "Jurybewertung"
+     ],
+     [
+      "Einführung ins Laserschneiden",
+      "Kostenpflichtig, zwei Kategorien",
+      "24 von 24",
+      "6 auf der Warteliste"
+     ],
+     [
+      "Repair-Café",
+      "Monatliche Reihe",
+      "Serienpass",
+      "Check-in offen"
+     ]
+    ],
+    "features": [
+     "Tickets, Wartelisten und Serienpässe",
+     "Check-in per QR und offline",
+     "Hackathons mit Teams und Jurybewertung"
+    ]
+   },
+   {
+    "search": "Räume, Werkbänke, Termine",
+    "cols": [
+     "Ressource",
+     "Zeitfenster",
+     "Status"
+    ],
+    "rows": [
+     [
+      "Elektronik-Werkbank 2",
+      "Werkbank",
+      "14:00–16:00",
+      "Bestätigt"
+     ],
+     [
+      "Besprechungsraum",
+      "Raum, Freigabe nötig",
+      "10:00–11:00",
+      "Freigabe ausstehend"
+     ],
+     [
+      "Fotostudio",
+      "Studio, Stunden im Tarif",
+      "16:00–18:00",
+      "Eingecheckt"
+     ],
+     [
+      "Nähplatz",
+      "Arbeitsplatz",
+      "11:00–12:00",
+      "Ausgecheckt"
+     ]
+    ],
+    "features": [
+     "Regeln, Preise und optionale Freigabe",
+     "Bestätigungen mit QR-Code und Kalenderlinks",
+     "Check-in bei Ankunft und Check-out"
+    ]
+   },
+   {
+    "search": "Bausätze, Verbrauchsmaterial, Merch",
+    "cols": [
+     "Produkt",
+     "Bestand",
+     "Status"
+    ],
+    "rows": [
+     [
+      "Arduino-Starterset",
+      "Bausätze",
+      "14",
+      "Auf Lager"
+     ],
+     [
+      "PLA-Filament 1 kg",
+      "Verbrauchsmaterial",
+      "3",
+      "Geringer Bestand"
+     ],
+     [
+      "Makerspace-T-Shirt",
+      "Merch, S bis XL",
+      "22",
+      "Onlinebestellung"
+     ],
+     [
+      "Lötbausatz",
+      "Bausätze",
+      "6",
+      "Zur Abholung reserviert"
+     ]
+    ],
+    "features": [
+     "Kasse mit sofortigen Quittungen",
+     "Onlinebestellungen zur Abholung",
+     "Meldungen bei niedrigem Bestand"
+    ]
+   }
   ]
  },
  "summary": {

@@ -142,28 +142,185 @@
   var demo = doc.querySelector('[data-box-demo]');
   if (demo) withBox(function (html) { demo.innerHTML = html; });
 
-  // Scroll story and reveal-on-scroll, once.
-  if (hasWindow && window.SwScroll) {
-    var seq = doc.querySelector('[data-hero-seq]');
-    if (seq) {
-      // The pinned story starts the preview at 92 % of the scene and the copy at 12 %, so on a short window
-      // (a laptop with toolbars, a zoomed page, a long translation) the frame would slide over the buttons.
-      // Pin only while the copy ends 24 px above the preview's start line; otherwise keep the plain stacked hero.
-      var story = null, settle = 0;
-      var copyEl = seq.querySelector('[data-seq="copy"]'), sceneEl = seq.querySelector('[data-seq="scene"]');
-      var fits = function () { var h = sceneEl.offsetHeight; return h > 0 && h * 0.12 + copyEl.offsetHeight + 24 <= h * 0.92; };
-      // The preview starts rising once the copy has mostly faded (lift runs 0–0.25), so mid-scroll it never sits
-      // over buttons that are still visible; it still settles by 0.42, well before the zoom at 0.55.
-      window.SwScroll.RANGES.rise = [0.12, 0.42];
-      var place = function () {
-        if (!story) story = window.SwScroll.initSequence(seq, { scale: 1.18 });
-        if (story && seq.hasAttribute('data-animated') && !fits()) { story.destroy(); story = null; }
-      };
-      place();
-      window.addEventListener('resize', function () { clearTimeout(settle); settle = setTimeout(place, 150); });
+  // The preview upgrades before the scroll story measures the height of its stacked panels.
+  var seq = doc.querySelector('[data-hero-seq]');
+  var sceneEl = seq && seq.querySelector('[data-seq="scene"]'), copyEl = seq && seq.querySelector('[data-seq="copy"]');
+  var previewWide = hasWindow && window.matchMedia && window.matchMedia('(min-width: 720px)');
+  var preview = doc.querySelector('[data-preview]');
+  var refreshPreview = preview && initPreview(preview);
+
+  function initPreview(preview) {
+    var row = preview.querySelector('[data-pv-tabs]');
+    if (!row) return;
+    var tabs = Array.prototype.slice.call(row.querySelectorAll('[data-pv]'));
+    var panels = tabs.map(function (tab) {
+      var id = tab.getAttribute('data-pv');
+      return id && preview.querySelector('[data-pv-panel="' + id + '"]');
+    });
+    if (!tabs.length || panels.some(function (panel) { return !panel; })) return;
+    var title = preview.querySelector('[data-pv-title]'), indicator = row.querySelector('.sw-indicator');
+    var figure = seq && seq.querySelector('[data-seq="figure"]'), reveal = seq && seq.querySelector('[data-seq="reveal"]');
+    var focusable = 'a[href], button:not([disabled]), [tabindex="0"]';
+    var active = -1, viaKeys = false, inPreview = false, handingOff = false, arriveTimer = 0;
+    if (indicator) indicator.addEventListener('transitionend', function (event) { if (event.propertyName === 'transform') arrive(); });
+
+    function vertical() { return previewWide && previewWide.matches; }
+    function pinned() {
+      return hasWindow && seq && sceneEl && seq.hasAttribute('data-animated') && typeof window.__swPaint === 'function';
     }
-    window.SwScroll.initReveal(doc.body);
+    function toProgress(progress) {
+      var header = parseFloat(window.getComputedStyle(seq).getPropertyValue('--sw-hub-header-h')) || 0;
+      var top = seq.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, top - header + progress * (seq.offsetHeight - sceneEl.offsetHeight));
+      window.__swPaint(); // Update inert before moving focus to the destination.
+    }
+    function placeIndicator(animate) {
+      if (!indicator) return;
+      var tab = tabs[active], x = tab.offsetLeft, y = tab.offsetTop, w = tab.offsetWidth, h = tab.offsetHeight;
+      indicator.style.transition = animate && !reduced() ? '' : 'none';
+      indicator.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+      indicator.style.width = w + 'px'; indicator.style.height = h + 'px';
+      indicator.style.opacity = '1';
+      // The selected label turns light only once the dark box is under it, so it never sits light on the light row.
+      clearTimeout(arriveTimer);
+      if (animate && !reduced()) { row.removeAttribute('data-arrived'); arriveTimer = setTimeout(arrive, 260); }
+      else arrive();
+    }
+    function arrive() { clearTimeout(arriveTimer); row.setAttribute('data-arrived', ''); }
+    function scrollRow() {
+      if (vertical()) return;
+      var tab = tabs[active], left = tab.offsetLeft, right = left + tab.offsetWidth;
+      if (left < row.scrollLeft) row.scrollLeft = left;
+      else if (right > row.scrollLeft + row.clientWidth) row.scrollLeft = right - row.clientWidth;
+    }
+    function select(index) {
+      active = index;
+      tabs.forEach(function (tab, i) {
+        var on = i === index, panel = panels[i];
+        tab.setAttribute('aria-selected', String(on)); tab.tabIndex = on ? 0 : -1;
+        tab.classList.toggle('active', on);
+        if (!on) panel.removeAttribute('tabindex');
+        else panel.tabIndex = 0;
+        panel.hidden = !on;
+      });
+      if (title) title.textContent = tabs[index].textContent;
+    }
+    function activate(index) {
+      inPreview = true;
+      if (index !== active) {
+        select(index);
+        placeIndicator(true);
+        var panel = panels[index];
+        panel.classList.remove('sw-route-enter');
+        if (!reduced()) {
+          panel.setAttribute('data-sw-enter', 'lateral');
+          void panel.offsetWidth;
+          panel.classList.add('sw-route-enter');
+        }
+      }
+      tabs[index].focus({ preventScroll: true });
+      scrollRow();
+    }
+
+    row.removeAttribute('aria-hidden');
+    row.inert = false; row.removeAttribute('inert');
+    row.setAttribute('role', 'tablist');
+    var tabLabel = row.getAttribute('data-label');
+    if (tabLabel !== null) row.setAttribute('aria-label', tabLabel);
+    tabs.forEach(function (tab, i) {
+      var id = tab.getAttribute('data-pv'), panel = panels[i];
+      tab.id = 'pv-tab-' + id;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-controls', 'pv-' + id);
+      panel.setAttribute('role', 'tabpanel');
+      panel.setAttribute('aria-labelledby', tab.id);
+      tab.addEventListener('click', function () { activate(i); });
+      tab.addEventListener('keydown', function (event) {
+        var next, isVertical = vertical();
+        if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else if (event.key === (isVertical ? 'ArrowDown' : 'ArrowRight')) next = (i + 1) % tabs.length;
+        else if (event.key === (isVertical ? 'ArrowUp' : 'ArrowLeft')) next = (i + tabs.length - 1) % tabs.length;
+        else return;
+        event.preventDefault();
+        if (pinned()) toProgress(0.48);
+        activate(next);
+      });
+    });
+    preview.setAttribute('data-live', '');
+    select(0);
+
+    doc.addEventListener('pointerdown', function (event) {
+      viaKeys = false;
+      if (!preview.contains(event.target)) inPreview = false;
+    });
+    doc.addEventListener('focusin', function (event) {
+      inPreview = preview.contains(event.target);
+      if (inPreview && viaKeys && !handingOff && !preview.contains(event.relatedTarget) && pinned()) toProgress(0.48);
+    });
+    doc.addEventListener('keydown', function (event) {
+      if (event.key !== 'Tab') return;
+      viaKeys = true;
+      if (!pinned()) return;
+      var focused = doc.activeElement, target, progress;
+      var lost = (!focused || focused === doc.body) && inPreview && figure && figure.inert === true;
+      var firstReveal = reveal && reveal.querySelector(focusable);
+      if (event.shiftKey && (lost || focused === tabs[active])) {
+        var copyStops = copyEl && copyEl.querySelectorAll(focusable);
+        target = copyStops && copyStops[copyStops.length - 1]; progress = 0;
+      } else if (!event.shiftKey && (lost || focused === panels[active])) {
+        target = firstReveal; progress = 1;
+      } else if (event.shiftKey && firstReveal && focused === firstReveal) {
+        target = panels[active]; progress = 0.48;
+      }
+      if (!target) return;
+      event.preventDefault();
+      toProgress(progress);
+      handingOff = true;
+      target.focus({ preventScroll: true });
+      handingOff = false;
+    });
+
+    return function () {
+      row.setAttribute('aria-orientation', vertical() ? 'vertical' : 'horizontal');
+      placeIndicator(false);
+      scrollRow();
+    };
   }
+
+  // Keep the stacked hero if the preview would cover the copy at the start or clip at peak zoom.
+  var frameEl = seq && seq.querySelector('[data-seq="frame"]'), place;
+  if (hasWindow && window.SwScroll && sceneEl && copyEl && frameEl) {
+    var story = null, scale = 1.18;
+    var fits = function () {
+      var h = sceneEl.offsetHeight;
+      return h > 0 && 0.12 * h + copyEl.offsetHeight + 24 <= 0.92 * h &&
+        0.30 * h + frameEl.offsetHeight * (1 + scale) / 2 + 24 <= h;
+    };
+    // The preview rises as the copy fades and settles by 0.42, before the zoom at 0.55.
+    window.SwScroll.RANGES.rise = [0.12, 0.42];
+    place = function () {
+      if (!story) story = window.SwScroll.initSequence(seq, { scale: scale });
+      if (story && seq.hasAttribute('data-animated') && !fits()) { story.destroy(); story = null; }
+    };
+  }
+  if (place || refreshPreview) {
+    var refreshHero = function () {
+      if (place) place();
+      if (refreshPreview) refreshPreview();
+    };
+    refreshHero();
+    if (hasWindow) {
+      var settle = 0;
+      window.addEventListener('resize', function () { clearTimeout(settle); settle = setTimeout(refreshHero, 150); });
+    }
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(refreshHero);
+    if (previewWide && previewWide.addEventListener) previewWide.addEventListener('change', refreshHero);
+    // SwScroll re-pins on its own when reduced motion is switched off, so check the fit again after it has measured.
+    var motionPref = hasWindow && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motionPref && motionPref.addEventListener) motionPref.addEventListener('change', function () { setTimeout(refreshHero, 0); });
+  }
+  if (hasWindow && window.SwScroll) window.SwScroll.initReveal(doc.body);
 
   // Handover story: the step nearest the middle of the screen is current, and the record shows rows up to it.
   var scrolly = doc.querySelector('[data-scrolly]');
