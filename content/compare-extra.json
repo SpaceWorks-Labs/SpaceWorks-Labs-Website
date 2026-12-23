@@ -23,7 +23,7 @@
         "Space Works runs a machine job queue and a 3D print queue with a public print form; Fab Manager books machine time in calendar slots.",
         "One Space Works server hosts many makerspaces, each separate; Fab Manager presents each install as one fab lab.",
         "Space Works records charges in a ledger without any payment provider and can add Stripe or Razorpay; Fab Manager's online card payments use Stripe.",
-        "Fab Manager has a project gallery and French accounting compliance that Space Works does not offer."
+        "Fab Manager has a project gallery where members document their work and French accounting compliance; in Space Works, projects appear on member profiles and in hackathon galleries, and there is no French accounting feature."
       ],
       "best_for": "Fab labs, especially in France and other French-speaking regions, that mainly book machine time and workshops and want accounting-grade invoicing and a project gallery.",
       "sources": [

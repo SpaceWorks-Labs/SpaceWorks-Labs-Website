@@ -490,7 +490,7 @@
  "apps": {
   "eyebrow": "Apps independentes",
   "title": "Precisa de uma parte só? Leve só ela.",
-  "intro": "Apps independentes e focados em uma única tarefa estão em desenvolvimento, cada um com sua própria instalação e banco de dados; até serem lançados, a plataforma Space Works cobre todas essas áreas em uma única instalação. O Workspace é uma ferramenta interna separada para a sua equipe.",
+  "intro": "Há apps independentes e focados em uma única tarefa, cada um com sua própria instalação e banco de dados. Eles continuam em desenvolvimento, com versões públicas que você já pode testar; a plataforma Space Works cobre todas essas áreas em uma única instalação. O Workspace é uma ferramenta interna separada para a sua equipe.",
   "version": "Versão {v}",
   "cards": [
    "Um almoxarifado e balcão de empréstimos: catálogo, etiquetas QR, empréstimos com registro fotográfico, contagens de estoque e transferências entre espaços.",
@@ -676,7 +676,7 @@
    ],
    [
     "Como as pessoas entram no Space Works?",
-    "Por padrão, com nome de usuário e senha, além de chaves de acesso e um app autenticador para o login em duas etapas, obrigatório para quem tem uma função de equipe. Um espaço pode adicionar Google, Apple, login único via OpenID Connect, como Keycloak, Authentik, Azure AD ou Okta, e login por telefone com códigos SMS. Logins incomuns disparam um alerta com um link que encerra a sessão da pessoa em todos os lugares."
+    "Por padrão, com nome de usuário e senha, além de chaves de acesso e um app autenticador para o login em duas etapas, obrigatório para quem tem uma função de equipe. Quem opera o servidor pode adicionar, para o servidor inteiro, Google, Apple, GitHub, login único via OpenID Connect, como Keycloak, Authentik, Azure AD ou Okta, e login por telefone com códigos SMS. Logins incomuns disparam um alerta com um link que encerra a sessão da pessoa em todos os lugares."
    ],
    [
     "Qual é uma boa alternativa ao Fabman, ao Nexudus ou ao Skedda para um makerspace?",
@@ -697,6 +697,10 @@
    [
     "Existe um app móvel do Space Works?",
     "Apps nativos para Android e iOS, para membros e equipes do Space Works, estão em desenvolvimento. Eles se conectam ao seu próprio servidor Space Works, leem QR codes e tiram as fotos das entregas, e ainda não estão publicados em nenhuma loja de apps."
+   ],
+   [
+    "Em quais idiomas o Space Works está disponível?",
+    "O aplicativo Space Works está em inglês e alemão. Cada pessoa pode escolher o idioma, um espaço define o padrão e o que ainda não foi traduzido aparece em inglês. Um espaço também pode escrever seus próprios modelos de e-mail e chat em qualquer idioma. A documentação está em inglês."
    ],
    [
     "Onde meus dados ficam armazenados?",

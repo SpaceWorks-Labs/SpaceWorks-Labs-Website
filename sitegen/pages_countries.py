@@ -92,7 +92,7 @@ def world():
     table = ('<div class="table-wrap"><table class="table"><thead><tr><th scope="col">Country</th><th scope="col">Region</th>'
              '<th scope="col">Currency</th><th scope="col">Payments in Space Works</th><th scope="col">Local page</th></tr></thead>'
              f'<tbody>{"".join(rows)}</tbody></table></div>'
-             f'<p class="note">Countries from the <a href="{e(src["url"])}" rel="noopener">{e(src["name"])}</a>, as of {e(COUNTRIES["updated"])}. '
+             f'<p class="note">Countries from the <a href="{e(src["url"])}" rel="noopener">{e(src["name"])}</a>, as of {e(COUNTRIES["directory_checked"])}. '
              f'Stripe availability from <a href="https://stripe.com/global" rel="noopener">stripe.com/global</a>, checked {e(COUNTRIES["stripe_checked"])}. '
              'Desk payments (cash, bank transfer, card terminal) work everywhere, with a numbered receipt for every payment.</p>')
     local = COUNTRIES["pages"]

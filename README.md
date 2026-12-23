@@ -143,7 +143,7 @@ programmes and how the space uses Space Works, with its sources.
 The home page is published in ten more languages: `/es/ /pt/ /fr/ /de/ /it/ /ja/ /zh/ /hi/ /id/ /ml/`. Each one
 is the English home page, section for section. `/makerspace-software/` names every country and territory in the
 Make: Makerspace Directory. Each market also has a country page in its own language. The page gives the local
-currency, tax, payments and time zone, and states plainly that the app and docs are in English. Every language and
+currency, tax, payments and time zone, and states plainly that the app is in English and German and the docs are in English. Every language and
 country page shares one reciprocal hreflang cluster.
 
 ### Docs

@@ -126,7 +126,7 @@ class SiteTest(unittest.TestCase):
             html = self.html[url.removeprefix(URL)]
             for code, other in cluster.items():
                 self.assertIn(f'<link rel="alternate" hreflang="{code}" href="{other}">', html, f"{url}: {code}")
-        sitemap = (DIST / "sitemap.xml").read_text()
+        sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
         for p in COUNTRIES["pages"]:
             self.assertIn(f'hreflang="{p["hreflang"]}" href="{URL}{country_path(p)}"/>', sitemap)
 
@@ -134,7 +134,10 @@ class SiteTest(unittest.TestCase):
         from sitegen.pages_i18n import COUNTRIES, country_path
         from sitegen.core import SITE
         countries = {c["code"]: c for c in COUNTRIES["countries"]}
-        llms = (DIST / "llms.txt").read_text()
+        llms = (DIST / "llms.txt").read_text(encoding="utf-8")
+        year, _, day = COUNTRIES["updated"].split("-")
+        for code, words in COUNTRIES["languages"].items():  # the visible date must match the machine date
+            self.assertEqual({int(n) for n in re.findall(r"\d+", words["updated"])} - {int(COUNTRIES["updated"][5:7])}, {int(year), int(day)}, code)
         for p in COUNTRIES["pages"]:
             path, html = country_path(p), self.html[country_path(p)]
             page = next(x for x in self.pages if x.path == path)
@@ -241,30 +244,30 @@ class SiteTest(unittest.TestCase):
         for page in self.pages:
             if page.noindex:
                 continue
-            md = (DIST / page.path / "index.md").read_text()
+            md = (DIST / page.path / "index.md").read_text(encoding="utf-8")
             self.assertTrue(md.startswith(f"---\ntitle: {page.title}\n"), page.path)
             self.assertIn(f'href="/{page.path}index.md"', self.html[page.path], page.path)
-        robots = (DIST / "robots.txt").read_text()
+        robots = (DIST / "robots.txt").read_text(encoding="utf-8")
         for agent in ("GPTBot", "ClaudeBot", "PerplexityBot", "OAI-SearchBot"):
             self.assertIn(f"User-agent: {agent}", robots)
 
     def test_crawler_files(self):
-        sitemap = (DIST / "sitemap.xml").read_text()
+        sitemap = (DIST / "sitemap.xml").read_text(encoding="utf-8")
         locs = [n.text for n in ET.fromstring(sitemap).iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
         self.assertEqual(sorted(locs), sorted(URL + p.path for p in self.pages if not p.noindex))
-        self.assertIn(f"Sitemap: {URL}sitemap.xml", (DIST / "robots.txt").read_text())
-        self.assertIn("Content-Signal:", (DIST / "robots.txt").read_text())
-        llms = (DIST / "llms.txt").read_text()
+        self.assertIn(f"Sitemap: {URL}sitemap.xml", (DIST / "robots.txt").read_text(encoding="utf-8"))
+        self.assertIn("Content-Signal:", (DIST / "robots.txt").read_text(encoding="utf-8"))
+        llms = (DIST / "llms.txt").read_text(encoding="utf-8")
         self.assertTrue(llms.startswith("# Space Works\n\n> "))
         for p in PRODUCTS:
             self.assertIn(f"{URL}{p['slug']}/", llms)
-            self.assertIn(p["definition"], (DIST / "llms-full.txt").read_text())
-        self.assertIn('content="noindex, follow"', (DIST / "404.html").read_text())
-        index = json.loads((DIST / "docs/search-index.json").read_text())
+            self.assertIn(p["definition"], (DIST / "llms-full.txt").read_text(encoding="utf-8"))
+        self.assertIn('content="noindex, follow"', (DIST / "404.html").read_text(encoding="utf-8"))
+        index = json.loads((DIST / "docs/search-index.json").read_text(encoding="utf-8"))
         self.assertTrue(index and all(set(r) == {"t", "u", "p", "s", "d"} for r in index))
 
     def test_security_headers_allow_exactly_the_prepaint_script(self):
-        headers = (DIST / "_headers").read_text()
+        headers = (DIST / "_headers").read_text(encoding="utf-8")
         self.assertIn(f"'{PREPAINT_HASH}'", headers)
         self.assertIn("frame-ancestors 'none'", headers)
         for page in self.pages:
@@ -272,12 +275,12 @@ class SiteTest(unittest.TestCase):
             self.assertEqual(inline, [PREPAINT], page.path)
 
     def test_design_system_is_the_only_source_of_colour_type_and_motion(self):
-        css = (DIST / "assets/site.css").read_text()
-        tokens = (build.ROOT / "design/tokens/tokens.css").read_text().replace('url("../fonts/', 'url("/fonts/')
+        css = (DIST / "assets/site.css").read_text(encoding="utf-8")
+        tokens = (build.ROOT / "design/tokens/tokens.css").read_text(encoding="utf-8").replace('url("../fonts/', 'url("/fonts/')
         self.assertTrue(css.startswith(tokens))
         for font in re.findall(r'url\("/fonts/([^"]+)"\)', css):
             self.assertTrue((DIST / "fonts" / font).is_file(), font)
-        own = (build.ROOT / "src/site.css").read_text()
+        own = (build.ROOT / "src/site.css").read_text(encoding="utf-8")
         self.assertNotRegex(own, r"#[0-9a-fA-F]{3,8}\b", "src/site.css must take colours from design tokens")
         for asset in ("assets/box-open.css", "assets/scroll-reveal.js", "assets/theme-reveal.js", "brand/logo-sprite.svg", "brand/favicon.svg"):
             self.assertTrue((DIST / asset).is_file(), asset)

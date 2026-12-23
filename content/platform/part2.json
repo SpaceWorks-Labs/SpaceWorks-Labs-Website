@@ -48,7 +48,7 @@
           "summary": "Member accounts is the identity layer for the people your space serves. It is on by default for new spaces, because a space without it takes account-less requests from anyone with a confirmed email, which should be a deliberate choice. Staff sign-in is never switched off by this module, so a space can always be administered.",
           "items": [
             "People create their own account and choose a username, with a live availability check and a suggested name filled in for them.",
-            "Members sign in with a password, Google, Apple or GitHub, or a code sent by SMS to a verified phone number.",
+            "Members sign in with a password, Google, Apple, GitHub or Clerk, whichever the server offers, or a code sent by SMS to a verified phone number.",
             "Each person holds one account across every space on the server; staff roles are grants on that same account, never a second login.",
             "With the module off, people borrow by request or self-checkout using a name, phone number and an email confirmed by a one-time code.",
             "A generic OIDC identity provider and the member-facing APIs keep working even when built-in member sign-in is switched off.",
@@ -110,8 +110,10 @@
           "summary": "Memberships decides who belongs to your space, on which plan and for how long. It is off by default, needs Member accounts, and adds the join queue, plans, renewals and cards. Without it people can still borrow and book, staff can create walk-in records and waivers stay, but there is no enrolment layer.",
           "items": [
             "Plans can be rolling, financial year, fixed end date or lifetime, with separate new and renewal prices and a per-plan joining fee and rejoin rule.",
+            "A plan can be free, paid online or in hand, or paid in hand only with instructions the member reads.",
             "Each term freezes its price, joining fee, currency and type, and every standing change is written to an append-only term history.",
             "A renewal charge is raised before a term ends, with an online checkout attached when online payments for membership are on.",
+            "A renewal can wait for staff approval, ask the member to confirm their details again or send a current photo, or move them to another plan by age.",
             "An optional rule stops lapsed members from borrowing, while a promised grace period delays the lapse and never revokes anyone automatically.",
             "Members can be imported from CSV, Excel or a shared Google Sheet into pending memberships that link only when the person accepts with that verified email.",
             "Membership reports cover join-month cohorts, retention at 3, 6 and 12 months, MRR and ARR per currency and a renewal forecast."
@@ -156,9 +158,7 @@
           "related": [
             "member-accounts",
             "member-cards",
-            "guest-passes-and-waivers",
-            "minors-and-guardian-consent",
-            "id-programmes"
+            "member-groups"
           ],
           "key": "membership",
           "default": "off",
@@ -435,8 +435,10 @@
             "Quick mode sets style, colours, paper and logo in a few clicks, while Advanced mode opens a full canvas with layers, guides, snapping and rich text.",
             "Barcodes come in Code 128, Code 39, EAN-13, UPC-A, PDF417, Data Matrix and Aztec, drawn identically in the browser and on the server.",
             "Print-ready PDF adds bleed (3 mm when none is set) and crop marks, and a 300 dpi PNG with bleed suits online print services.",
+            "The print PDF puts front and back on two pages, and a brand kit keeps the space's fonts and colours ready for every design.",
             "Card numbers can follow a pattern such as {PREFIX}-{YYYY}-{SEQ:4}, frozen on the card and kept through reissue and renewal.",
             "Built-in templates come in light and dark, and a space can save, export and import its own templates while keeping its data-field bindings.",
+            "Many photos can be uploaded at once and matched to cards by card number, email or name. An optional background eraser needs a removal service you run yourself.",
             "Staff ID cards show each person's roles, end automatically when staff access ends and have a check page that never shows contact details.",
             "Scanning a card only identifies a person, needs its own permission and is never granted to the Inventory Manager."
           ],
@@ -680,6 +682,72 @@
           "default": "off",
           "depends": [
             "presence"
+          ]
+        },
+        {
+          "slug": "member-groups",
+          "name": "Member groups and smart groups",
+          "title": "Member groups and smart groups | Space Works",
+          "description": "Sort members by region, skill level or any list you define, save smart groups built from rules, and use them for filters, exports, bookings and renewals.",
+          "h1": "Member groups and smart groups",
+          "definition": "Member groups in Space Works are lists or trees a space defines itself, such as region or skill level, and smart groups are saved rules that always show the members who match right now.",
+          "summary": "Clubs, federations and larger workshops need more than one member list. With member groups on, a space sets up its own ways to sort people, members pick a value when they join, and staff can change it later. A smart group then combines those values with plan, status, dates and join answers, so nobody keeps a second list by hand. Both are off by default.",
+          "items": [
+            "A space can define up to twelve groupings, each a flat list or a tree up to four levels deep.",
+            "Members choose a value on the join form, and staff can edit it on the member's record.",
+            "Smart groups combine conditions with and, or and not over status, plan, unit, grouping, join answers, join and expiry dates, and age.",
+            "Sensitive join answers never match a smart group.",
+            "Smart groups filter the member register, bulk actions and exports.",
+            "Rules for who may book, borrow, join an event, use a machine or shop can point at a smart group.",
+            "A plan's automatic renewal can be limited to members of a smart group.",
+            "A second switch limits a staff member to people holding chosen values, and their reports and exports say they are narrowed."
+          ],
+          "how": [
+            "A Space Manager switches on Member groupings and creates a grouping with its values.",
+            "Members pick a value when they apply, or staff set it.",
+            "Staff build a smart group from conditions and save it with a name.",
+            "The group is used as a filter, or in a rule for bookings, events, loans, machines, the shop or automatic renewals."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Defines groupings and smart groups, and limits staff to chosen groupings."
+            },
+            {
+              "name": "Member",
+              "can": "Chooses their own values on the join form when the space asks."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "What is the difference between a grouping and a smart group?",
+              "a": "In Space Works a grouping is a value a member holds, such as a region. A smart group is a saved rule, and its members are worked out each time from the conditions you set."
+            },
+            {
+              "q": "What happens if I switch member groups off?",
+              "a": "Space Works keeps the data and hides the groupings. Turning off the staff limit lifts every narrowing it applied, so check who should see what first."
+            },
+            {
+              "q": "Can I decide who may book or borrow by group?",
+              "a": "Yes. Space Works rules for bookings, events, loans, machines and the shop can be set to everyone, signed-in people, members, chosen plans or a smart group."
+            }
+          ],
+          "keywords": [
+            "member segments",
+            "smart groups for members",
+            "member groups software",
+            "club region and chapter lists",
+            "filter members by plan"
+          ],
+          "related": [
+            "memberships",
+            "member-accounts",
+            "id-programmes"
+          ],
+          "key": "membership.groupings",
+          "default": "off",
+          "depends": [
+            "membership"
           ]
         }
       ]
@@ -1213,7 +1281,7 @@
         "Staff chat rooms in Telegram, Slack, Mattermost and Discord, narrowed by machine or category.",
         "Consent-based personal SMS through Twilio and WhatsApp through Twilio or Meta.",
         "Signed JSON webhooks to your own systems, with retries and a delivery log.",
-        "Notices written in each recipient's own language and delivered by a background worker."
+        "Built-in notices in English or German, by the reader's choice, delivered by a background worker."
       ],
       "faqs": [
         {
@@ -1239,14 +1307,15 @@
           "description": "The Space Works notifications module runs the in-app inbox and the rules that decide which event goes to which channel, with quiet hours, digests and web push.",
           "h1": "The in-app inbox and the notification matrix",
           "definition": "The notifications module is the Space Works in-app inbox and the shared system that every area uses to emit notices, routed by a matrix of events and channels.",
-          "summary": "Every area in Space Works emits notices through one notification system; areas emit, they do not send. The space decides per kind of event which channel carries it, and each person decides which of their own channels they want. Notices are written in the recipient's own language and delivered by the background worker, so a slow channel never holds anyone up.",
+          "summary": "Every area in Space Works emits notices through one notification system; areas emit, they do not send. The space decides per kind of event which channel carries it, and each person decides which of their own channels they want. Built-in notices are written in English or German, whichever the recipient uses, and delivered by the background worker, so a slow channel never holds anyone up.",
           "items": [
             "The matrix sets, for each event family and channel, whether it is on; for payments only the payer's receipt email is on by default.",
-            "Members can mute optional families per personal channel, use one-click unsubscribe and keep safety mail on.",
+            "Members can mute optional families per personal channel and use one-click unsubscribe. Security mail, such as a new-device sign-in or a password change, is always sent.",
             "Quiet hours defer non-urgent deliveries to the end of the window in the space's time zone, and a daily digest batches optional emails.",
             "Inbox messages can be snoozed for up to 30 days or archived, and opt-in browser notifications use standard Web Push.",
             "An urgent staff notice unseen for 30 minutes can re-ping the space's general rooms and opted-in browsers once.",
             "A chat room whose last five deliveries all failed is switched off automatically with a staff notice.",
+            "When a channel or integration fails, the space's managers hear about it at once, then no more than once per cooldown, six hours unless changed.",
             "A notice from an area that is switched off is never produced: no inbox row, post, email or push.",
             "Fresh installs send straight away, while an upgraded server holds sending until an operator activates the new system."
           ],
@@ -1277,7 +1346,7 @@
             },
             {
               "q": "Are notifications translated?",
-              "a": "Yes. Each Space Works notice is built in the recipient's language: their own choice, then the space default, then the system default."
+              "a": "Built-in notices come in English and German. Space Works uses the recipient's own choice, then the space's default, then English. A space can rewrite its email and chat templates in any language, with one version per kind of message."
             }
           ],
           "keywords": [
@@ -1378,7 +1447,7 @@
             "The notification number should be separate from any number used for sign-in codes, so a STOP reply never disables login or recovery.",
             "Consent binds the verified phone, the sender and the configuration; verifying a phone alone does not subscribe anyone.",
             "STOP replies are honoured, while START or YES typed at the provider never subscribes a person; only in-app consent does.",
-            "Each channel can set its own messages per day and messages per person per day, and a managed platform defaults to 100 per space per day.",
+            "Each channel can set its own messages per day and messages per person per day; there is no platform limit unless the operator sets one.",
             "The delivery log separates accepted from delivered, so accepted is never treated as proof of delivery.",
             "A space's own credentials always win, and incomplete own credentials refuse delivery instead of falling back to the platform."
           ],
@@ -2158,7 +2227,7 @@
             "The staff console's Audit log can be filtered by time, action, actor and target, and access follows your role in that space.",
             "A loan's request timeline also shows the audit events linked to that request.",
             "The platform superadmin can search the audit log across every space or show platform-level rows only.",
-            "A catalogue of more than 1,400 action keys gives each action a readable label and a reviewed list of fields that may be displayed.",
+            "A catalogue of more than 1,800 action keys gives each action a readable label and a reviewed list of fields that may be displayed.",
             "Database triggers block updates to append-only rows, and archiving a space keeps its audit trail.",
             "When the superadmin views a member's protected personal details, a reason is required and the space's managers can see the audit row.",
             "Restoring a space from backup keeps the live audit history rather than rolling it back.",
@@ -2470,8 +2539,8 @@
           "definition": "Sign-in and security in Space Works is the set of sign-in methods, the two-step sign-in every staff role requires and the protections against risky sign-ins.",
           "summary": "Space Works has one account per person, and whichever way someone signs in they land in the same account. The platform superadmin decides which methods the whole server offers, because sign-in happens before anyone picks a space. What a person can do depends on their roles, never on how they signed in.",
           "items": [
-            "Methods include password, email codes, passkeys, Google, Apple, GitHub, phone codes by SMS and your own OIDC identity provider such as Keycloak, Authentik, Azure AD or Okta.",
-            "Every staff role needs an authenticator app or a passkey; new staff get three days to set one up, and members can opt in.",
+            "Methods include password, email codes, passkeys, Google, Apple, GitHub, Clerk, phone codes by SMS, a Supabase or Firebase project, and your own OIDC identity provider such as Keycloak, Authentik, Azure AD or Okta.",
+            "Every staff role needs an authenticator app or a passkey; new staff get three days to set one up. Members and the platform superadmin can opt in.",
             "Each person who enables two-step sign-in gets ten one-time recovery codes to use if they lose their device.",
             "New passwords can be checked against a list of passwords known from public data breaches.",
             "A sign-in from a new device and network without two-step sign-in triggers an emailed code, valid for ten minutes with five tries.",
@@ -2539,7 +2608,7 @@
             "The Features page lists every area with its modules, whether each is always on, on in a new setup or off until turned on, and every feature switch.",
             "Each module has its own page under /features/<module> with its features, reports, analytics, limits and integrations.",
             "Because it comes from the app's feature catalogue, the Features page cannot drift from the software.",
-            "The help centre at /help shows member and organisation guides to everyone and staff sections that follow the reader's roles, with a Help link on every staff screen.",
+            "The help centre at /help, in English and German, shows member and organisation guides to everyone and staff sections that follow the reader's roles, with a Help link on every staff screen.",
             "With the front page off, the root opens the only public space, or the spaces directory when there are several or none."
           ],
           "how": [
@@ -2713,6 +2782,254 @@
             "many-spaces"
           ],
           "key": "platform.api",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "requests-page",
+          "name": "One Requests page",
+          "title": "One Requests page for every decision | Space Works",
+          "description": "See every decision waiting on your team on one page: borrow requests, bookings, event registrations, refunds and more, oldest first and easy to filter.",
+          "h1": "Every decision waiting on you, on one page",
+          "definition": "The Requests page in Space Works is one staff list of every decision that is waiting, from borrow requests and membership applications to bookings, machine jobs and refunds, oldest first.",
+          "summary": "Requests arrive from many areas, and a volunteer on shift should not have to open each one to find what is stuck. The Requests page gathers them in one place and shows each person only the kinds their role may decide. Simple ones are settled on the row, and the rest open the screen they belong to.",
+          "items": [
+            "The list covers loans, memberships, events, bookings, machine jobs, repairs, stocktakes, refunds, shop orders, incidents and more.",
+            "Filters narrow it by type, status, person assigned and date, with a switch for overdue ones.",
+            "Borrow requests, event registrations, bookings and refund cases can be decided on the row.",
+            "Other kinds open the screen that holds the details needed to decide.",
+            "Each role sees only the types its permissions cover.",
+            "A request from an area that is switched off never shows."
+          ],
+          "how": [
+            "Open Requests under Today in the staff console.",
+            "Filter to your own area, or leave it on everything you may decide.",
+            "Approve or decline on the row, with a reason where one is needed, or open the full screen.",
+            "The person is told, and the decision is written to the audit log."
+          ],
+          "roles": [
+            {
+              "name": "Area managers",
+              "can": "See and decide the requests for the areas they manage."
+            },
+            {
+              "name": "Space Manager",
+              "can": "Sees every request in the space."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Does Space Works still have separate request screens?",
+              "a": "Yes. Each area keeps its own screen; the Requests page brings what is waiting into one list and links back to them."
+            },
+            {
+              "q": "Who can see the Space Works Requests page?",
+              "a": "Staff can, and the server returns only the kinds of request their role is allowed to decide."
+            },
+            {
+              "q": "Can I see what is late?",
+              "a": "Yes. Turn on the overdue switch, and Space Works shows only the requests that are past their time."
+            }
+          ],
+          "keywords": [
+            "approval queue for makerspaces",
+            "staff request inbox",
+            "one list of approvals",
+            "borrow request approval",
+            "membership application queue"
+          ],
+          "related": [
+            "roles-and-permissions",
+            "audit-log",
+            "many-spaces"
+          ],
+          "key": "platform.requests_hub",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "languages",
+          "name": "Languages",
+          "title": "App languages: English and German | Space Works",
+          "description": "The Space Works app comes in English and German. Each person picks a language, a space sets its default, and untranslated text shows in English.",
+          "h1": "Space Works in English and German",
+          "definition": "Languages in Space Works is the setting that shows the whole app, its built-in notices and its help centre in English or German, chosen by each person with a default set by the space.",
+          "summary": "A space in Berlin and a space in Kochi can share one server, each with its own default language. Every person can still pick the one they read best. German covers the app, the messages from the server, the built-in notices and the help articles; a small part of the screens is not translated yet and shows in English.",
+          "items": [
+            "A language switcher sits in the header of public pages and in the account menu once you sign in.",
+            "A signed-in person's choice is kept on their account and also decides the language of their built-in emails.",
+            "Each space sets a default language for shared notices and for members who have not chosen.",
+            "Without a choice, the app follows the space's default, then English.",
+            "Text that has no German translation yet shows in English, so no screen is left blank.",
+            "Help articles come in English and German.",
+            "Email and chat templates can be rewritten by a space in any language it likes, with one version for each kind of message.",
+            "The documentation on this website is in English."
+          ],
+          "how": [
+            "A Space Manager sets the default language under Settings.",
+            "A visitor opens the space's page and sees it in that language, or picks another.",
+            "A member's choice stays with their account on every space on the server.",
+            "Notices are written in the reader's language when they are sent."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Sets the space's default language and edits its message templates."
+            },
+            {
+              "name": "Member and visitor",
+              "can": "Switches language in the header or the account menu at any time."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Which languages is Space Works available in?",
+              "a": "The Space Works app is in English and German. The documentation is in English."
+            },
+            {
+              "q": "Can we use Space Works in another language?",
+              "a": "The screens are in English and German only. A space can write its own page text, email templates and chat templates in any language, and contributors can add a language through the open translation files."
+            },
+            {
+              "q": "Is the German translation complete?",
+              "a": "Almost. A small share of the screens has no German text yet, and Space Works shows those parts in English."
+            }
+          ],
+          "keywords": [
+            "makerspace software in German",
+            "Makerspace Software Deutsch",
+            "multilingual makerspace software",
+            "language switcher",
+            "translated notifications"
+          ],
+          "related": [
+            "front-page-and-features",
+            "many-spaces",
+            "public-page-builder"
+          ],
+          "key": "platform.languages",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "public-page-builder",
+          "name": "Public page builder and colours",
+          "title": "Public page builder and colours | Space Works",
+          "description": "Build a public page for your space with a hero, live counts, a timeline, downloads and video, set your colours, and preview it before you publish.",
+          "h1": "A public page and colours of your own",
+          "definition": "The public page builder in Space Works lets a space compose its own public page from ready-made sections, and colour settings carry the space's look across screens, cards and displays.",
+          "summary": "People often meet a space online before they visit. The page builder gives them a page worth landing on without a separate website: start from a template, add sections, preview, publish. Colours are set once and shown on each surface with a contrast check, so the page stays easy to read.",
+          "items": [
+            "Sections include a hero with one button, about text, a gallery, the team, testimonials, links, location, a timeline, a picture with text, downloads and video.",
+            "Live counts can show members, items available and events this month, each switched on separately; a value under five shows as Fewer than 5.",
+            "Videos come from YouTube or Vimeo only and play from their privacy-enhanced players.",
+            "The page can be previewed in light and dark, and at phone and desktop size, before it goes live.",
+            "Changes stay in a draft until someone publishes them, and a history lists who saved each version and when.",
+            "Colour settings show live previews for the staff console, member area, public pages, cards and display screens.",
+            "A contrast check warns when text would be hard to read and suggests a colour that works."
+          ],
+          "how": [
+            "A Space Manager opens Settings, then Public page, and picks a template or starts empty.",
+            "They add, reorder and edit sections, and upload pictures.",
+            "They preview the page on phone and desktop, then publish it.",
+            "They set the space's colours, fix any contrast warning and save."
+          ],
+          "roles": [
+            {
+              "name": "Space Manager",
+              "can": "Builds and publishes the public page and sets the colours."
+            },
+            {
+              "name": "Visitor",
+              "can": "Reads the page and moves on to the catalogue, events, bookings or shop."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Does Space Works replace our website?",
+              "a": "It can for a simple site. Space Works gives each space one public page built from sections, plus public pages for its catalogue, events, bookings and shop. It is not a general website builder with any number of pages."
+            },
+            {
+              "q": "Can visitors see who our members are?",
+              "a": "No names come from live counts. Space Works shows only totals you switch on, and replaces any value under five with Fewer than 5."
+            },
+            {
+              "q": "Can we take the page down?",
+              "a": "Yes. A Space Manager can unpublish the page at any time. Space Works keeps the draft, so it can be published again later."
+            }
+          ],
+          "keywords": [
+            "makerspace website builder",
+            "public page for a makerspace",
+            "makerspace branding",
+            "theme colours with contrast check",
+            "fab lab web page"
+          ],
+          "related": [
+            "front-page-and-features",
+            "languages",
+            "many-spaces"
+          ],
+          "key": "platform.public_pages",
+          "default": "core",
+          "depends": []
+        },
+        {
+          "slug": "hosting-options",
+          "name": "Hosting options",
+          "title": "Hosting options for your own server | Space Works",
+          "description": "Run Space Works on one Linux server, move the database, files or email to outside services, or put it behind a Cloudflare Tunnel with no open ports.",
+          "h1": "Choose where each part of Space Works runs",
+          "definition": "Hosting options in Space Works are the choices the installer offers for where each part runs: all on your own server by default, or with the database, Redis, file storage or email at an outside service.",
+          "summary": "Most spaces should start with everything on one server, because that is the simplest setup to back up and update. When you already use a managed database or object storage, the full questionnaire lets you use it for that one part and tests it before anything starts. A server at home can sit behind a Cloudflare Tunnel, so no port on your router has to be open.",
+          "items": [
+            "By default the web app, database, Redis and file storage all run on one 64-bit Linux server with Docker Compose.",
+            "An outside database can be PostgreSQL 16 or 17, at a provider such as Supabase, Neon or Amazon RDS, or one you run.",
+            "Files can live in any S3-compatible storage, such as Cloudflare R2, Backblaze B2 or Amazon S3.",
+            "Redis and an SMTP server can be outside services too, each chosen on its own.",
+            "Setup checks every outside service first, and starts nothing if a check fails.",
+            "A Cloudflare Tunnel connects outwards, so the server needs no open inbound port; files must then use outside storage.",
+            "Later, a script switches Redis, email or storage. A database is moved with a backup and restore, never switched in place."
+          ],
+          "how": [
+            "Run the installer and choose quick setup to keep everything on the server.",
+            "Or choose the full questionnaire and pick an outside service for each part you want to move.",
+            "Setup tests each one, for example by writing and reading a file in your storage.",
+            "If all checks pass, it starts Space Works; if not, it says what to fix."
+          ],
+          "roles": [
+            {
+              "name": "Host operator",
+              "can": "Chooses where each part runs and keeps the keys and backups."
+            }
+          ],
+          "faqs": [
+            {
+              "q": "Do I need a cloud account to run Space Works?",
+              "a": "No. Space Works runs completely on one Linux server that you control. Outside services are optional."
+            },
+            {
+              "q": "Can I host Space Works at home without opening ports?",
+              "a": "Yes, with a Cloudflare Tunnel, which connects outwards from your server. You need a domain on Cloudflare and outside file storage such as R2. The Space Works docs say this route has not been tested against a live Cloudflare account, so try it before you rely on it."
+            },
+            {
+              "q": "Can I use Supabase or Neon as the database?",
+              "a": "Yes, with PostgreSQL 16 or 17 and a direct or session connection. Space Works refuses a transaction pooler, because backups and upgrades cannot run through one."
+            }
+          ],
+          "keywords": [
+            "self-host behind Cloudflare Tunnel",
+            "makerspace software on a home server",
+            "external PostgreSQL",
+            "S3-compatible storage",
+            "Docker Compose hosting"
+          ],
+          "related": [
+            "editions-and-install-profiles",
+            "backups-and-restore",
+            "updates"
+          ],
+          "key": "platform.hosting",
           "default": "core",
           "depends": []
         }

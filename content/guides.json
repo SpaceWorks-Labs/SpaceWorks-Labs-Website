@@ -1508,7 +1508,7 @@
         },
         {
           "heading": "What does Space Works cost a school?",
-          "body": "Nothing for the software. Space Works is free and open source under AGPL-3.0-or-later, with no licence fee and no fee on payments, and runs on a 64-bit Linux server with Docker Compose that the school, a partner college or a district team controls. One install can serve several labs or schools, each with its own staff and records. The app and its documentation are in English.",
+          "body": "Nothing for the software. Space Works is free and open source under AGPL-3.0-or-later, with no licence fee and no fee on payments, and runs on a 64-bit Linux server with Docker Compose that the school, a partner college or a district team controls. One install can serve several labs or schools, each with its own staff and records. The app is in English and German, and the documentation is in English.",
           "links": [
             {"label": "University and school lab equipment tracking", "href": "/guides/university-and-school-lab-equipment-tracking/"},
             {"label": "Many spaces on one server", "href": "/platform/operations/many-spaces/"},

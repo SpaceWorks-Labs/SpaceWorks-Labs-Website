@@ -490,7 +490,7 @@
  "apps": {
   "eyebrow": "Aplikasi mandiri",
   "title": "Butuh satu bagian? Ambil itu saja.",
-  "intro": "Aplikasi mandiri yang fokus pada satu tugas sedang dalam pengembangan, masing-masing dengan instalasi dan database sendiri; sampai aplikasi itu dirilis, platform Space Works mencakup semua area ini dalam satu instalasi. Workspace adalah alat internal terpisah untuk tim Anda.",
+  "intro": "Aplikasi mandiri yang fokus pada satu tugas masing-masing punya instalasi dan database sendiri. Semuanya masih dalam pengembangan, dengan versi publik yang sudah bisa Anda coba; platform Space Works mencakup semua area ini dalam satu instalasi. Workspace adalah alat internal terpisah untuk tim Anda.",
   "version": "Versi {v}",
   "cards": [
    "Gudang stok dan meja peminjaman: katalog, label QR, peminjaman dengan bukti foto, penghitungan stok, dan transfer antarruang.",
@@ -676,7 +676,7 @@
    ],
    [
     "Bagaimana cara masuk ke Space Works?",
-    "Secara bawaan dengan nama pengguna dan kata sandi, ditambah passkey dan aplikasi autentikator untuk masuk dua langkah, yang wajib bagi siapa pun yang memiliki peran staf. Ruang dapat menambahkan Google, Apple, single sign-on OpenID Connect seperti Keycloak, Authentik, Azure AD, atau Okta, serta masuk lewat ponsel dengan kode SMS. Upaya masuk yang tidak biasa memicu peringatan berisi tautan yang mengeluarkan orang tersebut dari semua sesi di mana pun."
+    "Secara bawaan dengan nama pengguna dan kata sandi, ditambah passkey dan aplikasi autentikator untuk masuk dua langkah, yang wajib bagi siapa pun yang memiliki peran staf. Pengelola server dapat menambahkan Google, Apple, GitHub, single sign-on OpenID Connect seperti Keycloak, Authentik, Azure AD, atau Okta, serta masuk lewat ponsel dengan kode SMS. Upaya masuk yang tidak biasa memicu peringatan berisi tautan yang mengeluarkan orang tersebut dari semua sesi di mana pun."
    ],
    [
     "Apa alternatif yang bagus untuk Fabman, Nexudus, atau Skedda bagi makerspace?",
@@ -697,6 +697,10 @@
    [
     "Apakah ada aplikasi seluler Space Works?",
     "Aplikasi native Android dan iOS untuk anggota dan staf Space Works sedang dalam pengembangan. Aplikasi ini terhubung ke server Space Works Anda sendiri, memindai kode QR, dan mengambil foto serah terima, dan belum diterbitkan di toko aplikasi mana pun."
+   ],
+   [
+    "Space Works tersedia dalam bahasa apa saja?",
+    "Aplikasi Space Works tersedia dalam bahasa Inggris dan Jerman. Setiap orang dapat memilih bahasanya, sebuah ruang menentukan bahasa bawaan, dan bagian yang belum diterjemahkan tampil dalam bahasa Inggris. Ruang juga dapat menulis templat email dan chat sendiri dalam bahasa apa pun. Dokumentasinya berbahasa Inggris."
    ],
    [
     "Di mana data saya disimpan?",

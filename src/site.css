@@ -718,13 +718,15 @@ h3, .card h3, .tile h3, .panel h3, .area-panel h3, .mobile-one h3 { font-size: 1
 .foot-langs a[aria-current] { font-weight: 700; color: rgb(var(--color-accent-ink)); }
 :lang(ja) h1, :lang(ja) h2, :lang(zh-Hans) h1, :lang(zh-Hans) h2, :lang(hi) h1, :lang(hi) h2, :lang(ml) h1, :lang(ml) h2 { letter-spacing: 0; line-height: 1.25; }
 :lang(ja), :lang(zh-Hans) { line-break: strict; word-break: normal; overflow-wrap: anywhere; }
+:lang(ml) { overflow-wrap: anywhere; } /* long Malayalam words must not widen a grid column on a phone */
 
 /* Narrow phones and long translated words (visual audit 2026-11-29): grids never grow past the screen, buttons and headings wrap instead of overflowing. */
 .home-hero, .sw-hub-intro, .explorer { grid-template-columns: minmax(0, 1fr); }
 .area-panel > * { min-width: 0; }
 h1, h2, h3 { overflow-wrap: break-word; }
+:lang(ml) :is(h1, h2, h3) { overflow-wrap: anywhere; }
 .actions .btn, .more .btn { max-width: 100%; padding-block: 8px; white-space: normal; text-align: center; line-height: 1.25; }
-:lang(ml) .home-hero h1 { font-size: clamp(2rem, 0.9rem + 4.4vw, 5.25rem); }
+:lang(ml) .home-hero h1 { font-size: clamp(1.7rem, 0.6rem + 4.4vw, 5.25rem); }
 .para + .para { margin-top: 16px; }
 .sources-note { margin-top: 24px; max-width: 60rem; color: rgb(var(--color-muted)); font-size: 0.875rem; }
 .legend-item { display: inline-flex; align-items: center; gap: 6px; }

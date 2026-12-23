@@ -55,7 +55,7 @@
   },
   {
     "q": "How do people sign in to Space Works?",
-    "a": "With a username and password out of the box, plus passkeys and an authenticator app for two-step sign-in, which is required for anyone with a staff role. A space can add Google, Apple, OpenID Connect single sign-on such as Keycloak, Authentik, Azure AD or Okta, and phone sign-in with SMS codes. Unusual sign-ins trigger an alert with a link that signs the person out everywhere.",
+    "a": "With a username and password out of the box, plus passkeys and an authenticator app for two-step sign-in, which is required for anyone with a staff role. The server's operator can add Google, Apple, GitHub, OpenID Connect single sign-on such as Keycloak, Authentik, Azure AD or Okta, and phone sign-in with SMS codes for the whole server. Unusual sign-ins trigger an alert with a link that signs the person out everywhere.",
     "llms": true
   },
   {
@@ -78,6 +78,10 @@
   {
     "q": "Is there a Space Works mobile app?",
     "a": "Native Android and iOS apps for Space Works members and staff are in development. They connect to your own Space Works server, scan QR codes and capture handover photos, and are not yet published in any app store."
+  },
+  {
+    "q": "Which languages does Space Works speak?",
+    "a": "The Space Works app comes in English and German. Each person can pick a language, a space sets its default, and anything not yet translated shows in English. A space can also write its own email and chat templates in any language. The documentation is in English."
   },
   {
     "q": "Where is my data stored?",

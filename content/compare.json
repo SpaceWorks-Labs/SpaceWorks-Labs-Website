@@ -663,7 +663,7 @@
       "differences": [
         "Wild Apricot is cloud-based with pricing by contacts; Space Works is free, open source under AGPL-3.0-or-later and self-hosted.",
         "Space Works includes tool lending with photo evidence, machines and 3D print queues and room bookings; Wild Apricot's site does not describe these.",
-        "Wild Apricot includes a website builder, email campaigns and donations; Space Works has public pages for each space but no website builder.",
+        "Wild Apricot includes a full website builder; Space Works has a page builder for each space's own public page, not for a whole website. Both take donations.",
         "Wild Apricot runs multi-chapter groups as separate accounts; one Space Works server hosts many spaces.",
         "Wild Apricot has admin and member mobile apps today; the Space Works mobile apps are in development and not in stores."
       ],
@@ -685,7 +685,7 @@
           },
           {
             "heading": "How do the features compare side by side?",
-            "body": "Both products run membership plans and renewals, events with registration and check-in, online payments and a shop. Wild Apricot goes further on association work, with a website builder, email campaigns, newsletters, donations, a member directory and integrations such as QuickBooks and Mailchimp. Space Works goes further on the physical space, with QR tool lending that needs a photo at issue and return, machine access grants, a 3D print queue, room and resource bookings, member cards and a front-desk point of sale. Wild Apricot's site does not describe lending, machines or room bookings."
+            "body": "Both products run membership plans and renewals, events with registration and check-in, online payments and a shop. Wild Apricot goes further on association work, with a full website builder, newsletters and integrations such as QuickBooks and Mailchimp. Space Works goes further on the physical space, with QR tool lending that needs a photo at issue and return, machine access grants, a 3D print queue, room and resource bookings, member cards and a front-desk point of sale. Wild Apricot's site does not describe lending, machines or room bookings."
           },
           {
             "heading": "How do pricing and hosting differ?",
@@ -701,7 +701,7 @@
           },
           {
             "heading": "How do you switch from Wild Apricot to Space Works?",
-            "body": "Wild Apricot exports financial data to QuickBooks or CSV, exports store orders and donation records to spreadsheets, and offers admin and member APIs for retrieving your data. Space Works supports member imports, so export your contacts and membership levels first. There is no direct Wild Apricot importer, and Space Works has no website builder, so keep your existing site or link to the public pages Space Works gives each space."
+            "body": "Wild Apricot exports financial data to QuickBooks or CSV, exports store orders and donation records to spreadsheets, and offers admin and member APIs for retrieving your data. Space Works supports member imports, so export your contacts and membership levels first. There is no direct Wild Apricot importer, and Space Works builds a public page for each space rather than a whole website, so keep your existing site and link to that page."
           }
         ],
         "verdict": "Wild Apricot is the more complete tool for associations that live on email, events and a website. Space Works is the better fit for makerspaces, where memberships connect to tool lending, machines, bookings and a shop in one free, self-hosted install.",
@@ -716,7 +716,7 @@
           },
           {
             "q": "Does Space Works have a website builder like Wild Apricot?",
-            "a": "No. Space Works gives each space public pages for its catalogue, events, bookings, shop and stats, but it does not include a general website builder or email campaigns."
+            "a": "Not for a whole website. Space Works has a page builder for each space's public page, with sections such as a hero, live counts, a timeline, downloads and video, plus ready-made public pages for the catalogue, events, bookings and shop. Keep a separate site if you need more than that."
           }
         ]
       }

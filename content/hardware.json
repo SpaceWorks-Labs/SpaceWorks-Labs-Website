@@ -520,7 +520,7 @@
     {
       "slug": "shelf-pointer",
       "name": "Shelf pointer",
-      "status": "planned",
+      "status": "shipped",
       "products": [
         "hub"
       ],

@@ -84,7 +84,7 @@ def english():
                       "hw_text": "Camera QR scanning, label sheets, card printing, kiosks and the Device Adapter API for printers, label printers and shelf pointers.",
                       "link": "How it all fits together"},
         "apps": {"eyebrow": "Standalone apps", "title": "Need one part? Take just that.",
-                 "intro": "Focused standalone apps for single jobs are in development, each with its own install and database; until they are released, the Space Works platform covers all of these areas in one installation. Workspace is a separate internal tool for your team.",
+                 "intro": "Focused standalone apps do single jobs, each with its own install and database. They are still in development, with public versions you can try today; the Space Works platform covers all of these areas in one installation. Workspace is a separate internal tool for your team.",
                  "version": "Version {v}", "cards": [p["card"] for p in PRODUCTS], "mobile_meta": "Android and iOS"},
         "hardware": {"eyebrow": "Hardware", "title": "Works with the hardware you have",
                      "intro": "One universal Device Adapter API lets a small signed bridge connect any 3D printer, laser cutter, CNC router, door, scanner or sensor you have to Space Works.",

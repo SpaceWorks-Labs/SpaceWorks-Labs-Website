@@ -1,5 +1,6 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-12-23",
+ "directory_checked": "2026-11-28",
  "stripe_checked": "2026-11-28",
  "source": {
   "name": "Make: Makerspace Directory",
@@ -54,14 +55,14 @@
     ],
     [
      "Is Space Works available in my language?",
-     "The Space Works website has pages in English, Spanish, Portuguese, French, German, Italian, Japanese, Chinese, Hindi, Indonesian and Malayalam. The app and docs are in English today, and notification texts can be translated per member."
+     "The Space Works app is in English and German: each person picks a language, a space sets its default, and anything not yet translated shows in English. The docs are in English. A space can write its own email and chat templates in any language. This website has pages in English, Spanish, Portuguese, French, German, Italian, Japanese, Chinese, Hindi, Indonesian and Malayalam."
     ],
     [
      "How many countries have makerspaces?",
      "At least 81. The Make: Makerspace Directory, a community-curated list at makerspace.com, lists makerspaces in 81 countries and territories as of November 2026, led by the United States, Canada, the United Kingdom, Germany and India. Other directories, such as fablabs.io for fab labs, list more."
     ]
    ],
-   "updated": "Updated 28 November 2026"
+   "updated": "Updated 23 December 2026"
   },
   "de": {
    "labels": {
@@ -103,7 +104,7 @@
     "Viele Makerspaces auf einem Server, eine Rolle für jede Aufgabe, ein unveränderliches Audit-Log und verschlüsselte Backups"
    ],
    "crumbs": "Brotkrümelpfad",
-   "updated": "Aktualisiert am 28. November 2026"
+   "updated": "Aktualisiert am 23. Dezember 2026"
   },
   "es": {
    "labels": {
@@ -145,7 +146,7 @@
     "Muchos makerspaces en un servidor, un rol para cada tarea, un registro de auditoría inalterable y copias de seguridad cifradas"
    ],
    "crumbs": "Ruta de navegación",
-   "updated": "Actualizado el 28 de noviembre de 2026"
+   "updated": "Actualizado el 23 de diciembre de 2026"
   },
   "fr": {
    "labels": {
@@ -187,7 +188,7 @@
     "Plusieurs makerspaces sur un serveur, un rôle pour chaque tâche, un journal d’audit inaltérable et des sauvegardes chiffrées"
    ],
    "crumbs": "Fil d’Ariane",
-   "updated": "Mis à jour le 28 novembre 2026"
+   "updated": "Mis à jour le 23 décembre 2026"
   },
   "pt": {
    "labels": {
@@ -229,7 +230,7 @@
     "Vários makerspaces em um servidor, um papel para cada tarefa, um registro de auditoria imutável e backups criptografados"
    ],
    "crumbs": "Trilha de navegação",
-   "updated": "Atualizado em 28 de novembro de 2026"
+   "updated": "Atualizado em 23 de dezembro de 2026"
   },
   "it": {
    "labels": {
@@ -271,7 +272,7 @@
     "Molti makerspace su un server, un ruolo per ogni compito, un registro di audit inalterabile e backup cifrati"
    ],
    "crumbs": "Percorso di navigazione",
-   "updated": "Aggiornato il 28 novembre 2026"
+   "updated": "Aggiornato il 23 dicembre 2026"
   },
   "id": {
    "labels": {
@@ -313,7 +314,7 @@
     "Banyak makerspace dalam satu server, peran untuk setiap tugas, log audit yang tidak bisa diubah, dan cadangan terenkripsi"
    ],
    "crumbs": "Navigasi remah roti",
-   "updated": "Diperbarui 28 November 2026"
+   "updated": "Diperbarui 23 Desember 2026"
   },
   "zh": {
    "labels": {
@@ -355,7 +356,7 @@
     "一台服务器运行多个创客空间，每项工作都有对应角色，只增不改的审计日志和加密备份"
    ],
    "crumbs": "面包屑导航",
-   "updated": "更新于 2026 年 11 月 28 日"
+   "updated": "更新于 2026 年 12 月 23 日"
   },
   "hi": {
    "labels": {
@@ -397,7 +398,7 @@
     "एक सर्वर पर कई मेकरस्पेस, हर काम के लिए एक भूमिका, केवल जोड़ा जा सकने वाला ऑडिट लॉग और एन्क्रिप्टेड बैकअप"
    ],
    "crumbs": "ब्रेडक्रंब नेविगेशन",
-   "updated": "28 नवंबर 2026 को अपडेट किया गया"
+   "updated": "23 दिसंबर 2026 को अपडेट किया गया"
   },
   "ml": {
    "labels": {
@@ -439,7 +440,7 @@
     "ഒരു സെർവറിൽ പല മേക്കർസ്പേസുകൾ, ഓരോ ജോലിക്കും ഒരു റോൾ, മാറ്റാനാകാത്ത ഓഡിറ്റ് ലോഗ്, എൻക്രിപ്റ്റ് ചെയ്ത ബാക്കപ്പുകൾ"
    ],
    "crumbs": "ബ്രെഡ്ക്രംബ് നാവിഗേഷൻ",
-   "updated": "2026 നവംബർ 28-ന് പുതുക്കിയത്"
+   "updated": "2026 ഡിസംബർ 23-ന് പുതുക്കിയത്"
   }
  },
  "countries": [
@@ -1033,7 +1034,7 @@
     "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
     "time": "Each space picks its own time zone, from Eastern to Hawaii. Bookings and openings stay correct across daylight saving changes.",
     "data": "Self-hosted: data stays on the server you choose. State privacy law duties stay with your organisation.",
-    "language": "English. Notification texts can be translated per member."
+    "language": "App in English and German; docs in English. A space can write its own email and chat templates in its language."
    },
    "eco_title": "Makerspace networks in the United States",
    "ecosystem": [
@@ -1119,7 +1120,7 @@
     "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
     "time": "One time zone (GMT and BST). Bookings and openings stay correct across daylight saving changes.",
     "data": "Self-hosted: data stays on the server you choose. UK GDPR duties stay with your organisation.",
-    "language": "English. Notification texts can be translated per member."
+    "language": "App in English and German; docs in English. A space can write its own email and chat templates in its language."
    },
    "eco_title": "Makerspace networks in the UK",
    "ecosystem": [
@@ -1204,7 +1205,7 @@
     "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
     "time": "Each space picks its own time zone, from Newfoundland to Pacific. Bookings and openings stay correct across daylight saving changes.",
     "data": "Self-hosted: data stays on the server you choose. PIPEDA and provincial privacy law duties stay with your organisation.",
-    "language": "English. Notification texts can be translated per member."
+    "language": "App in English and German; docs in English. A space can write its own email and chat templates in its language."
    },
    "eco_title": "Makerspace networks in Canada",
    "ecosystem": [
@@ -1251,7 +1252,7 @@
     ],
     [
      "Can Space Works run a French and English space in Quebec?",
-     "The Space Works app and docs are in English today. Notification texts can be translated per member, so French-speaking members can get their emails and messages in French, and a French landing page explains Space Works at spaceworkslabs.tech/fr/."
+     "Partly. The Space Works app is in English and German today, not French, and the docs are in English. A space can write its own email and chat templates in French, and a French landing page explains Space Works at spaceworkslabs.tech/fr/."
     ],
     [
      "Is Space Works really free?",
@@ -1289,7 +1290,7 @@
     "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
     "time": "Each space picks its own zone (AWST, ACST or AEST). Bookings and openings stay correct across daylight saving changes.",
     "data": "Self-hosted: data stays on the server you choose. Privacy Act 1988 duties stay with your organisation.",
-    "language": "English. Notification texts can be translated per member."
+    "language": "App in English and German; docs in English. A space can write its own email and chat templates in its language."
    },
    "eco_title": "Makerspace networks in Australia",
    "ecosystem": [
@@ -1374,7 +1375,7 @@
     "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
     "time": "NZST and NZDT on the mainland; the Chatham Islands can set their own zone. Bookings and openings stay correct across daylight saving changes.",
     "data": "Self-hosted: data stays on the server you choose. Privacy Act 2020 duties stay with your organisation.",
-    "language": "English. Notification texts can be translated per member."
+    "language": "App in English and German; docs in English. A space can write its own email and chat templates in its language."
    },
    "eco_title": "Makerspace networks in New Zealand",
    "ecosystem": [
@@ -1459,7 +1460,7 @@
     "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
     "time": "One time zone (GMT and Irish Standard Time). Bookings and openings stay correct across daylight saving changes.",
     "data": "Self-hosted: data stays on the server you choose. GDPR duties stay with your organisation.",
-    "language": "English. Notification texts can be translated per member."
+    "language": "App in English and German; docs in English. A space can write its own email and chat templates in its language."
    },
    "eco_title": "Makerspace networks in Ireland",
    "ecosystem": [
@@ -1542,7 +1543,7 @@
     "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
     "time": "One time zone (SAST).",
     "data": "Self-hosted: data stays on the server you choose. POPIA duties stay with your organisation.",
-    "language": "English. Notification texts can be translated per member."
+    "language": "App in English and German; docs in English. A space can write its own email and chat templates in its language."
    },
    "eco_title": "Makerspace networks in South Africa",
    "ecosystem": [
@@ -1621,7 +1622,7 @@
     "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
     "time": "One time zone (WAT).",
     "data": "Self-hosted: data stays on the server you choose. the Nigeria Data Protection Act 2023 duties stay with your organisation.",
-    "language": "English. Notification texts can be translated per member."
+    "language": "App in English and German; docs in English. A space can write its own email and chat templates in its language."
    },
    "eco_title": "Makerspace networks in Nigeria",
    "ecosystem": [
@@ -1705,7 +1706,7 @@
     "desk": "Cash, bank transfer or a card terminal at the desk, each settled with a numbered receipt sent by email.",
     "time": "One time zone (SGT).",
     "data": "Self-hosted: data stays on the server you choose. PDPA duties stay with your organisation.",
-    "language": "English. Notification texts can be translated per member."
+    "language": "App in English and German; docs in English. A space can write its own email and chat templates in its language."
    },
    "eco_title": "Makerspace networks in Singapore",
    "ecosystem": [
@@ -1789,7 +1790,7 @@
     "desk": "Cash, UPI through a QR code for the exact amount, bank transfer, cheque or a card terminal, each settled with a numbered receipt sent by email.",
     "time": "One time zone (IST).",
     "data": "Self-hosted: data stays on the server you choose. DPDP Act 2023 duties stay with your organisation.",
-    "language": "English. Notification texts can be translated per member."
+    "language": "App in English and German; docs in English. A space can write its own email and chat templates in its language."
    },
    "eco_title": "Makerspace networks in India",
    "ecosystem": [
@@ -1879,7 +1880,7 @@
     "desk": "Bar, Überweisung oder Kartenterminal am Tresen, jeweils mit nummerierter Quittung per E-Mail.",
     "time": "Mitteleuropäische Zeit (MEZ/MESZ). Buchungen bleiben bei der Zeitumstellung korrekt.",
     "data": "Selbst gehostet: Die Daten bleiben auf Ihrem Server. Die Pflichten nach DSGVO liegen bei Ihrer Organisation.",
-    "language": "Website auf Deutsch, App und Dokumentation auf Englisch. Benachrichtigungen pro Mitglied übersetzbar."
+    "language": "Website und App auf Deutsch, noch nicht übersetzte Stellen und die Dokumentation auf Englisch."
    },
    "eco_title": "Maker-Netzwerke in Deutschland",
    "ecosystem": [
@@ -1936,7 +1937,7 @@
     ],
     [
      "Gibt es Space Works auf Deutsch?",
-     "Die Website hat deutsche Seiten. Die App und die Dokumentation sind heute auf Englisch; Benachrichtigungen lassen sich pro Mitglied übersetzen, sodass E-Mails und Nachrichten auf Deutsch ankommen können."
+     "Ja. Die Website hat deutsche Seiten, und die App gibt es auf Deutsch: Jede Person wählt ihre Sprache selbst, und ein Space kann Deutsch als Standard festlegen. Noch nicht übersetzte Stellen erscheinen auf Englisch, und die Dokumentation ist auf Englisch. Die mitgelieferten Benachrichtigungen kommen ebenfalls auf Deutsch."
     ]
    ],
    "keywords": [
@@ -1970,7 +1971,7 @@
     "desk": "Bar, Überweisung oder Kartenterminal am Tresen, jeweils mit nummerierter Quittung per E-Mail.",
     "time": "Mitteleuropäische Zeit (MEZ/MESZ). Buchungen bleiben bei der Zeitumstellung korrekt.",
     "data": "Selbst gehostet: Die Daten bleiben auf Ihrem Server. Die Pflichten nach DSGVO liegen bei Ihrer Organisation.",
-    "language": "Website auf Deutsch, App und Dokumentation auf Englisch. Benachrichtigungen pro Mitglied übersetzbar."
+    "language": "Website und App auf Deutsch, noch nicht übersetzte Stellen und die Dokumentation auf Englisch."
    },
    "eco_title": "Maker-Netzwerke in Österreich",
    "ecosystem": [
@@ -2021,7 +2022,7 @@
     ],
     [
      "Gibt es Space Works auf Deutsch?",
-     "Die Website hat deutsche Seiten. Die App und die Dokumentation sind heute auf Englisch; Benachrichtigungen lassen sich pro Mitglied übersetzen, sodass E-Mails und Nachrichten auf Deutsch ankommen können."
+     "Ja. Die Website hat deutsche Seiten, und die App gibt es auf Deutsch: Jede Person wählt ihre Sprache selbst, und ein Space kann Deutsch als Standard festlegen. Noch nicht übersetzte Stellen erscheinen auf Englisch, und die Dokumentation ist auf Englisch. Die mitgelieferten Benachrichtigungen kommen ebenfalls auf Deutsch."
     ]
    ],
    "keywords": [
@@ -2054,7 +2055,7 @@
     "desk": "Bar, Überweisung oder Kartenterminal am Tresen, jeweils mit nummerierter Quittung per E-Mail.",
     "time": "Mitteleuropäische Zeit (MEZ/MESZ). Buchungen bleiben bei der Zeitumstellung korrekt.",
     "data": "Selbst gehostet: Die Daten bleiben auf Ihrem Server. Die Pflichten nach DSG liegen bei Ihrer Organisation.",
-    "language": "Website auf Deutsch, App und Dokumentation auf Englisch. Benachrichtigungen pro Mitglied übersetzbar."
+    "language": "Website und App auf Deutsch, noch nicht übersetzte Stellen und die Dokumentation auf Englisch."
    },
    "eco_title": "Maker-Netzwerke in der Schweiz",
    "ecosystem": [
@@ -2110,7 +2111,7 @@
     ],
     [
      "Gibt es Space Works auf Deutsch?",
-     "Die Website hat deutsche Seiten. Die App und die Dokumentation sind heute auf Englisch; Benachrichtigungen lassen sich pro Mitglied übersetzen, sodass E-Mails und Nachrichten auf Deutsch ankommen können."
+     "Ja. Die Website hat deutsche Seiten, und die App gibt es auf Deutsch: Jede Person wählt ihre Sprache selbst, und ein Space kann Deutsch als Standard festlegen. Noch nicht übersetzte Stellen erscheinen auf Englisch, und die Dokumentation ist auf Englisch. Die mitgelieferten Benachrichtigungen kommen ebenfalls auf Deutsch."
     ]
    ],
    "keywords": [
@@ -2143,7 +2144,7 @@
     "desk": "Efectivo, transferencia o terminal de tarjeta en el mostrador, cada pago con un recibo numerado por correo.",
     "time": "Hora peninsular y hora de Canarias: cada espacio elige su zona. Las reservas siguen siendo correctas con el cambio de hora.",
     "data": "Autoalojado: los datos quedan en tu servidor. Las obligaciones de la LOPDGDD y el RGPD son de tu organización.",
-    "language": "Sitio en español; aplicación y documentación en inglés. Notificaciones traducibles por socio."
+    "language": "Sitio en español; aplicación en inglés y alemán; documentación en inglés. Plantillas de correo y chat editables en español."
    },
    "eco_title": "Redes maker en España",
    "ecosystem": [
@@ -2199,7 +2200,7 @@
     ],
     [
      "¿Space Works está en español?",
-     "El sitio tiene páginas en español. La aplicación y la documentación están hoy en inglés; las notificaciones se pueden traducir por socio, así que los correos y mensajes pueden llegar en español."
+     "El sitio tiene páginas en español. La aplicación está hoy en inglés y alemán, y la documentación en inglés. Un espacio puede escribir en español sus propias plantillas de correo y de chat; los avisos que no edite llegan en inglés o alemán."
     ]
    ],
    "keywords": [
@@ -2233,7 +2234,7 @@
     "desk": "Efectivo, transferencia o terminal de tarjeta en el mostrador, cada pago con un recibo numerado por correo.",
     "time": "Cada espacio elige su zona horaria (Centro, Pacífico, Noroeste o Sureste).",
     "data": "Autoalojado: los datos quedan en tu servidor. Las obligaciones de la LFPDPPP son de tu organización.",
-    "language": "Sitio en español; aplicación y documentación en inglés. Notificaciones traducibles por socio."
+    "language": "Sitio en español; aplicación en inglés y alemán; documentación en inglés. Plantillas de correo y chat editables en español."
    },
    "eco_title": "Redes maker en México",
    "ecosystem": [
@@ -2279,7 +2280,7 @@
     ],
     [
      "¿Space Works está en español?",
-     "El sitio tiene páginas en español. La aplicación y la documentación están hoy en inglés; las notificaciones se pueden traducir por socio, así que los correos y mensajes pueden llegar en español."
+     "El sitio tiene páginas en español. La aplicación está hoy en inglés y alemán, y la documentación en inglés. Un espacio puede escribir en español sus propias plantillas de correo y de chat; los avisos que no edite llegan en inglés o alemán."
     ]
    ],
    "keywords": [
@@ -2313,7 +2314,7 @@
     "desk": "Efectivo, transferencia o terminal de tarjeta en el mostrador, cada pago con un recibo numerado por correo.",
     "time": "Una zona horaria (hora de Colombia).",
     "data": "Autoalojado: los datos quedan en tu servidor. Las obligaciones de la Ley 1581 de 2012 son de tu organización.",
-    "language": "Sitio en español; aplicación y documentación en inglés. Notificaciones traducibles por socio."
+    "language": "Sitio en español; aplicación en inglés y alemán; documentación en inglés. Plantillas de correo y chat editables en español."
    },
    "eco_title": "Redes maker en Colombia",
    "ecosystem": [
@@ -2359,7 +2360,7 @@
     ],
     [
      "¿Space Works está en español?",
-     "El sitio tiene páginas en español. La aplicación y la documentación están hoy en inglés; las notificaciones se pueden traducir por socio, así que los correos y mensajes pueden llegar en español."
+     "El sitio tiene páginas en español. La aplicación está hoy en inglés y alemán, y la documentación en inglés. Un espacio puede escribir en español sus propias plantillas de correo y de chat; los avisos que no edite llegan en inglés o alemán."
     ]
    ],
    "keywords": [
@@ -2393,7 +2394,7 @@
     "desk": "Efectivo, transferencia o terminal de tarjeta en el mostrador, cada pago con un recibo numerado por correo.",
     "time": "Una zona horaria (hora de Argentina).",
     "data": "Autoalojado: los datos quedan en tu servidor. Las obligaciones de la Ley 25.326 son de tu organización.",
-    "language": "Sitio en español; aplicación y documentación en inglés. Notificaciones traducibles por socio."
+    "language": "Sitio en español; aplicación en inglés y alemán; documentación en inglés. Plantillas de correo y chat editables en español."
    },
    "eco_title": "Redes maker en Argentina",
    "ecosystem": [
@@ -2444,7 +2445,7 @@
     ],
     [
      "¿Space Works está en español?",
-     "El sitio tiene páginas en español. La aplicación y la documentación están hoy en inglés; las notificaciones se pueden traducir por socio, así que los correos y mensajes pueden llegar en español."
+     "El sitio tiene páginas en español. La aplicación está hoy en inglés y alemán, y la documentación en inglés. Un espacio puede escribir en español sus propias plantillas de correo y de chat; los avisos que no edite llegan en inglés o alemán."
     ]
    ],
    "keywords": [
@@ -2478,7 +2479,7 @@
     "desk": "Efectivo, transferencia o terminal de tarjeta en el mostrador, cada pago con un recibo numerado por correo.",
     "time": "Hora de Chile continental y de Magallanes; cada espacio elige su zona. Las reservas siguen siendo correctas con el cambio de hora.",
     "data": "Autoalojado: los datos quedan en tu servidor. Las obligaciones de la Ley 19.628 son de tu organización.",
-    "language": "Sitio en español; aplicación y documentación en inglés. Notificaciones traducibles por socio."
+    "language": "Sitio en español; aplicación en inglés y alemán; documentación en inglés. Plantillas de correo y chat editables en español."
    },
    "eco_title": "Redes maker en Chile",
    "ecosystem": [
@@ -2529,7 +2530,7 @@
     ],
     [
      "¿Space Works está en español?",
-     "El sitio tiene páginas en español. La aplicación y la documentación están hoy en inglés; las notificaciones se pueden traducir por socio, así que los correos y mensajes pueden llegar en español."
+     "El sitio tiene páginas en español. La aplicación está hoy en inglés y alemán, y la documentación en inglés. Un espacio puede escribir en español sus propias plantillas de correo y de chat; los avisos que no edite llegan en inglés o alemán."
     ]
    ],
    "keywords": [
@@ -2563,7 +2564,7 @@
     "desk": "Espèces, virement ou terminal de paiement au comptoir, chaque paiement avec un reçu numéroté envoyé par e-mail.",
     "time": "Heure d’Europe centrale (CET/CEST). Les réservations restent justes au changement d’heure.",
     "data": "Auto-hébergé : les données restent sur votre serveur. Les obligations du RGPD incombent à votre structure.",
-    "language": "Site en français ; application et documentation en anglais. Notifications traduisibles par membre."
+    "language": "Site en français ; application en anglais et en allemand ; documentation en anglais. Modèles d’e-mail et de chat modifiables en français."
    },
    "eco_title": "Réseaux de fablabs en France",
    "ecosystem": [
@@ -2615,7 +2616,7 @@
     ],
     [
      "Space Works est-il en français ?",
-     "Le site a des pages en français. L’application et la documentation sont aujourd’hui en anglais ; les notifications peuvent être traduites pour chaque membre, pour que les e-mails et messages arrivent en français."
+     "Le site a des pages en français. L’application est aujourd’hui en anglais et en allemand, et la documentation en anglais. Un lieu peut rédiger en français ses propres modèles d’e-mail et de chat ; les notifications qu’il ne modifie pas arrivent en anglais ou en allemand."
     ]
    ],
    "keywords": [
@@ -2649,7 +2650,7 @@
     "desk": "Espèces, virement ou terminal de paiement au comptoir, chaque paiement avec un reçu numéroté envoyé par e-mail.",
     "time": "Heure d’Europe centrale (CET/CEST). Les réservations restent justes au changement d’heure.",
     "data": "Auto-hébergé : les données restent sur votre serveur. Les obligations du RGPD incombent à votre structure.",
-    "language": "Site en français ; application et documentation en anglais. Notifications traduisibles par membre."
+    "language": "Site en français ; application en anglais et en allemand ; documentation en anglais. Modèles d’e-mail et de chat modifiables en français."
    },
    "eco_title": "Réseaux de fablabs en Belgique",
    "ecosystem": [
@@ -2700,7 +2701,7 @@
     ],
     [
      "Space Works est-il en français ?",
-     "Le site a des pages en français. L’application et la documentation sont aujourd’hui en anglais ; les notifications peuvent être traduites pour chaque membre, pour que les e-mails et messages arrivent en français."
+     "Le site a des pages en français. L’application est aujourd’hui en anglais et en allemand, et la documentation en anglais. Un lieu peut rédiger en français ses propres modèles d’e-mail et de chat ; les notifications qu’il ne modifie pas arrivent en anglais ou en allemand."
     ]
    ],
    "keywords": [
@@ -2733,7 +2734,7 @@
     "desk": "Dinheiro, transferência ou maquininha no balcão, cada pagamento com recibo numerado por e-mail.",
     "time": "Cada espaço escolhe o seu fuso (Brasília, Amazonas, Acre ou Fernando de Noronha).",
     "data": "Auto-hospedado: os dados ficam no seu servidor. As obrigações da LGPD são da sua organização.",
-    "language": "Site em português; aplicativo e documentação em inglês. Notificações traduzíveis por membro."
+    "language": "Site em português; aplicativo em inglês e alemão; documentação em inglês. Modelos de e-mail e chat editáveis em português."
    },
    "eco_title": "Redes maker no Brasil",
    "ecosystem": [
@@ -2779,7 +2780,7 @@
     ],
     [
      "O Space Works está em português?",
-     "O site tem páginas em português. O aplicativo e a documentação estão hoje em inglês; as notificações podem ser traduzidas por membro, para que e-mails e mensagens cheguem em português."
+     "O site tem páginas em português. O aplicativo está hoje em inglês e alemão, e a documentação em inglês. Um espaço pode escrever em português os seus próprios modelos de e-mail e de chat; os avisos que não editar chegam em inglês ou alemão."
     ]
    ],
    "keywords": [
@@ -2813,7 +2814,7 @@
     "desk": "Numerário, transferência ou terminal de pagamento no balcão, cada pagamento com recibo numerado por e-mail.",
     "time": "Hora de Portugal continental e dos Açores: cada espaço escolhe o seu fuso. As reservas mantêm-se certas na mudança de hora.",
     "data": "Auto-alojado: os dados ficam no seu servidor. As obrigações do RGPD são da sua organização.",
-    "language": "Site em português; aplicação e documentação em inglês. Notificações traduzíveis por membro."
+    "language": "Site em português; aplicação em inglês e alemão; documentação em inglês. Modelos de e-mail e chat editáveis em português."
    },
    "eco_title": "Redes maker em Portugal",
    "ecosystem": [
@@ -2858,7 +2859,7 @@
     ],
     [
      "O Space Works está em português?",
-     "O site tem páginas em português. A aplicação e a documentação estão hoje em inglês; as notificações podem ser traduzidas por membro, para que e-mails e mensagens cheguem em português."
+     "O site tem páginas em português. A aplicação está hoje em inglês e alemão, e a documentação em inglês. Um espaço pode escrever em português os seus próprios modelos de e-mail e de chat; os avisos que não editar chegam em inglês ou alemão."
     ]
    ],
    "keywords": [
@@ -2892,7 +2893,7 @@
     "desk": "Contanti, bonifico o POS al banco, ogni pagamento con una ricevuta numerata via e-mail.",
     "time": "Ora dell’Europa centrale (CET/CEST). Le prenotazioni restano corrette al cambio dell’ora.",
     "data": "Self-hosted: i dati restano sul tuo server. Gli obblighi del GDPR restano alla tua organizzazione.",
-    "language": "Sito in italiano; app e documentazione in inglese. Notifiche traducibili per socio."
+    "language": "Sito in italiano; app in inglese e tedesco; documentazione in inglese. Modelli di e-mail e chat modificabili in italiano."
    },
    "eco_title": "Fablab e reti maker in Italia",
    "ecosystem": [
@@ -2938,7 +2939,7 @@
     ],
     [
      "Space Works è in italiano?",
-     "Il sito ha pagine in italiano. L’app e la documentazione oggi sono in inglese; le notifiche si possono tradurre per ogni socio, così e-mail e messaggi possono arrivare in italiano."
+     "Il sito ha pagine in italiano. L’app oggi è in inglese e tedesco, e la documentazione in inglese. Uno spazio può scrivere in italiano i propri modelli di e-mail e di chat; gli avvisi che non modifica arrivano in inglese o tedesco."
     ]
    ],
    "keywords": [
@@ -2972,7 +2973,7 @@
     "desk": "Tunai, transfer bank, atau terminal kartu di meja, setiap pembayaran dengan kuitansi bernomor lewat email.",
     "time": "Setiap ruang memilih zona waktunya (WIB, WITA, atau WIT).",
     "data": "Self-hosted: data tetap di server Anda. Kewajiban UU PDP tetap menjadi tanggung jawab organisasi Anda.",
-    "language": "Situs dalam bahasa Indonesia; aplikasi dan dokumentasi dalam bahasa Inggris. Notifikasi dapat diterjemahkan per anggota."
+    "language": "Situs dalam bahasa Indonesia; aplikasi dalam bahasa Inggris dan Jerman; dokumentasi dalam bahasa Inggris. Templat email dan chat dapat ditulis dalam bahasa Indonesia."
    },
    "eco_title": "Jaringan maker di Indonesia",
    "ecosystem": [
@@ -3023,7 +3024,7 @@
     ],
     [
      "Apakah Space Works tersedia dalam bahasa Indonesia?",
-     "Situs ini memiliki halaman berbahasa Indonesia. Aplikasi dan dokumentasinya saat ini berbahasa Inggris; notifikasi dapat diterjemahkan per anggota, sehingga email dan pesan bisa sampai dalam bahasa Indonesia."
+     "Situs ini memiliki halaman berbahasa Indonesia. Aplikasinya saat ini tersedia dalam bahasa Inggris dan Jerman, dan dokumentasinya dalam bahasa Inggris. Sebuah ruang dapat menulis templat email dan chat sendiri dalam bahasa Indonesia; pemberitahuan yang tidak diubah dikirim dalam bahasa Inggris atau Jerman."
     ]
    ],
    "keywords": [
@@ -3057,7 +3058,7 @@
     "desk": "现金、银行转账或刷卡终端在柜台收款，每笔都有编号收据并通过邮件发送。",
     "time": "一个时区（北京时间）。",
     "data": "自行部署：数据保存在你选择的服务器上，包括中国境内。《个人信息保护法》义务由你的机构承担。",
-    "language": "网站有中文页面；应用和文档为英文。通知可按会员翻译。"
+    "language": "网站有中文页面；应用提供英文和德文，文档为英文。空间可以用中文编写自己的邮件和聊天模板。"
    },
    "eco_title": "中国的创客生态",
    "ecosystem": [
@@ -3103,7 +3104,7 @@
     ],
     [
      "Space Works 有中文版吗？",
-     "网站有中文页面。应用和文档目前为英文；通知可以按会员翻译，因此邮件和消息可以用中文发送。"
+     "网站有中文页面。应用目前提供英文和德文，文档为英文。空间可以用中文编写自己的邮件和聊天模板；未修改的通知会以英文或德文发送。"
     ]
    ],
    "keywords": [
@@ -3137,7 +3138,7 @@
     "desk": "नकद, सही रकम वाले QR कोड से UPI, बैंक ट्रांसफ़र, चेक या कार्ड टर्मिनल, हर भुगतान की क्रमांकित रसीद ईमेल पर।",
     "time": "एक समय क्षेत्र (IST)।",
     "data": "सेल्फ़-होस्टेड: डेटा आपके चुने सर्वर पर रहता है। DPDP अधिनियम की ज़िम्मेदारियाँ आपकी संस्था की हैं।",
-    "language": "वेबसाइट हिंदी में; ऐप और दस्तावेज़ अंग्रेज़ी में। सूचनाएँ हर सदस्य के लिए अनुवाद की जा सकती हैं।"
+    "language": "वेबसाइट हिंदी में; ऐप अंग्रेज़ी और जर्मन में; दस्तावेज़ अंग्रेज़ी में। ईमेल और चैट टेम्पलेट हिंदी में लिखे जा सकते हैं।"
    },
    "eco_title": "भारत का मेकर इकोसिस्टम",
    "ecosystem": [
@@ -3188,7 +3189,7 @@
     ],
     [
      "क्या Space Works हिंदी में है?",
-     "वेबसाइट के पेज हिंदी में हैं। ऐप और दस्तावेज़ अभी अंग्रेज़ी में हैं; सूचनाएँ हर सदस्य के लिए अनुवाद की जा सकती हैं, ताकि ईमेल और संदेश हिंदी में पहुँचें।"
+     "वेबसाइट के पेज हिंदी में हैं। ऐप अभी अंग्रेज़ी और जर्मन में है, और दस्तावेज़ अंग्रेज़ी में। कोई स्पेस अपने ईमेल और चैट टेम्पलेट हिंदी में लिख सकता है; जिन सूचनाओं को वह नहीं बदलता, वे अंग्रेज़ी या जर्मन में पहुँचती हैं।"
     ]
    ],
    "keywords": [
@@ -3222,7 +3223,7 @@
     "desk": "പണം, കൃത്യ തുകയുള്ള QR കോഡ് വഴി UPI, ബാങ്ക് ട്രാൻസ്ഫർ, ചെക്ക്, കാർഡ് ടെർമിനൽ; ഓരോ പേയ്‌മെന്റിനും നമ്പറിട്ട രസീത് ഇമെയിലിൽ.",
     "time": "ഒരു സമയമേഖല (IST).",
     "data": "സ്വയം ഹോസ്റ്റ് ചെയ്യുന്നത്: ഡാറ്റ നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന സെർവറിൽ. DPDP ആക്ട് പ്രകാരമുള്ള ബാധ്യതകൾ നിങ്ങളുടെ സ്ഥാപനത്തിന്.",
-    "language": "വെബ്സൈറ്റ് മലയാളത്തിൽ; ആപ്പും ഡോക്യുമെന്റേഷനും ഇംഗ്ലീഷിൽ. അറിയിപ്പുകൾ ഓരോ അംഗത്തിനും വിവർത്തനം ചെയ്യാം."
+    "language": "വെബ്സൈറ്റ് മലയാളത്തിൽ; ആപ്പ് ഇംഗ്ലീഷിലും ജർമനിലും; ഡോക്യുമെന്റേഷൻ ഇംഗ്ലീഷിൽ. ഇമെയിൽ, ചാറ്റ് ടെംപ്ലേറ്റുകൾ മലയാളത്തിൽ എഴുതാം."
    },
    "eco_title": "കേരളത്തിലെയും ഇന്ത്യയിലെയും മേക്കർ സമൂഹം",
    "ecosystem": [
@@ -3273,7 +3274,7 @@
     ],
     [
      "Space Works മലയാളത്തിലുണ്ടോ?",
-     "വെബ്സൈറ്റിന് മലയാളം പേജുകളുണ്ട്. ആപ്പും ഡോക്യുമെന്റേഷനും ഇപ്പോൾ ഇംഗ്ലീഷിലാണ്; അറിയിപ്പുകൾ ഓരോ അംഗത്തിനും വിവർത്തനം ചെയ്യാം, അതിനാൽ ഇമെയിലുകളും സന്ദേശങ്ങളും മലയാളത്തിൽ എത്താം."
+     "വെബ്സൈറ്റിന് മലയാളം പേജുകളുണ്ട്. ആപ്പ് ഇപ്പോൾ ഇംഗ്ലീഷിലും ജർമനിലുമാണ്, ഡോക്യുമെന്റേഷൻ ഇംഗ്ലീഷിലും. ഒരു സ്പേസിന് സ്വന്തം ഇമെയിൽ, ചാറ്റ് ടെംപ്ലേറ്റുകൾ മലയാളത്തിൽ എഴുതാം; മാറ്റം വരുത്താത്ത അറിയിപ്പുകൾ ഇംഗ്ലീഷിലോ ജർമനിലോ എത്തും."
     ]
    ],
    "keywords": [

@@ -490,7 +490,7 @@
  "apps": {
   "eyebrow": "Applications autonomes",
   "title": "Besoin d’une seule partie ? Prenez-la seule.",
-  "intro": "Des applications autonomes dédiées chacune à une tâche sont en développement, chacune avec sa propre installation et sa base de données ; d’ici leur sortie, la plateforme Space Works couvre tous ces domaines dans une seule installation. Workspace est un outil interne distinct pour votre équipe.",
+  "intro": "Des applications autonomes, dédiées chacune à une tâche, ont leur propre installation et leur base de données. Elles sont encore en développement, avec des versions publiques que vous pouvez déjà essayer ; la plateforme Space Works couvre tous ces domaines dans une seule installation. Workspace est un outil interne distinct pour votre équipe.",
   "version": "Version {v}",
   "cards": [
    "Une réserve et un comptoir de prêt : catalogue, étiquettes QR, prêts avec photos à l’appui, comptages de stock et transferts entre lieux.",
@@ -676,7 +676,7 @@
    ],
    [
     "Comment se connecte-t-on à Space Works ?",
-    "Par défaut avec un nom d’utilisateur et un mot de passe, plus les clés d’accès et une application d’authentification pour la connexion en deux étapes, obligatoire pour toute personne ayant un rôle dans l’équipe. Un lieu peut ajouter Google, Apple, l’authentification unique OpenID Connect comme Keycloak, Authentik, Azure AD ou Okta, et la connexion par téléphone avec codes SMS. Une connexion inhabituelle déclenche une alerte avec un lien qui déconnecte la personne partout."
+    "Par défaut avec un nom d’utilisateur et un mot de passe, plus les clés d’accès et une application d’authentification pour la connexion en deux étapes, obligatoire pour toute personne ayant un rôle dans l’équipe. La personne qui exploite le serveur peut ajouter, pour tout le serveur, Google, Apple, GitHub, l’authentification unique OpenID Connect comme Keycloak, Authentik, Azure AD ou Okta, et la connexion par téléphone avec codes SMS. Une connexion inhabituelle déclenche une alerte avec un lien qui déconnecte la personne partout."
    ],
    [
     "Quelle bonne alternative à Fabman, Nexudus ou Skedda pour un makerspace ?",
@@ -697,6 +697,10 @@
    [
     "Existe-t-il une application mobile Space Works ?",
     "Des applications natives Android et iOS pour les adhérents et l’équipe Space Works sont en développement. Elles se connectent à votre propre serveur Space Works, scannent les QR codes et prennent les photos de remise, et ne sont encore publiées dans aucun store."
+   ],
+   [
+    "Dans quelles langues Space Works est-il disponible ?",
+    "L’application Space Works existe en anglais et en allemand. Chaque personne peut choisir sa langue, un lieu définit la langue par défaut, et ce qui n’est pas encore traduit s’affiche en anglais. Un lieu peut aussi rédiger ses propres modèles d’e-mail et de chat dans n’importe quelle langue. La documentation est en anglais."
    ],
    [
     "Où sont stockées mes données ?",

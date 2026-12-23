@@ -11,8 +11,8 @@
   },
   "machines": {
     "version": "0.6.0",
-    "released": "2026-10-29",
-    "tag": "v0.6.0-main.15.b60fee1002f7"
+    "released": "2026-11-28",
+    "tag": "v0.6.0-main.16.9038d8c19373"
   },
   "events": {
     "version": "0.12.0",
@@ -21,13 +21,13 @@
   },
   "bookings": {
     "version": "0.6.0",
-    "released": "2026-10-29",
-    "tag": "v0.6.0-main.12.37a2113a8d81"
+    "released": "2026-11-28",
+    "tag": "v0.6.0-main.13.e9b07a8e67b3"
   },
   "organization": {
     "version": "0.11.0",
-    "released": "2026-11-21",
-    "tag": "v0.11.0-main.48.7cd144183855"
+    "released": "2026-11-28",
+    "tag": "v0.11.0-main.49.e7cfaaf09e2a"
   },
   "workspace": {
     "version": "0.11.0",
