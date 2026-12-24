@@ -35,6 +35,8 @@ to `main` deploys and notifies IndexNow (`.github/workflows/deploy-cloudflare.ym
   auto-redirects. Docs stay English and say so. The hero lead of every home page is the first sentence of
   `summary.definition` (answer-first, right below the H1; `pages_home.definition`). Change a home string in English and update every
   `content/home/<code>.json` in the same commit.
+- The one English-only home content is the row of category comparison links under the learn cards
+  (`pages_home.HOME_COMPARISONS`): those pages exist in English only, so language home pages keep just the `/compare/` card.
 - Country pages: `content/countries.json` holds the worldwide page (`/makerspace-software/`, every country and territory
   in the Make: Makerspace Directory, names only, no listings copied) and one page per market in its language
   (`/makerspace-software/<country>/` for English, `/<lang>/<country>/` otherwise, built by `sitegen/pages_countries.py`).

@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 from . import blocks as b, schema
 from .brand import box_markup
 from .content import AREAS, PRODUCTS, HARDWARE, MOBILE, DEPLOYMENTS, GITHUB
-from .core import ROOT, SITE, e, gh, pill, Page
+from .core import ROOT, SITE, e, gh, load, pill, Page
 from .home_strings import strings
 from .layout import gh_count_text
 from .icons import icon
@@ -19,6 +19,9 @@ MEMBERS = {"de": "1.000+", "es": "1000+", "pt": "1.000+", "it": "1.000+", "fr": 
 ORDER = ["hero", "what", "deployed", "lending", "areas", "built-in", "install", "ecosystem", "apps", "hardware", "mobile",
          "foundations", "learn", "story", "faq"]
 PREVIEW_IDS = ["inventory", "requests", "machines", "events", "bookings", "shop"]
+# Category comparisons linked from the English home page; the pages are English only, so language home pages skip them.
+HOME_COMPARISONS = ["makerspace-management-software", "open-source-makerspace-software", "fab-lab-software",
+                    "equipment-checkout-software", "booking-software-for-makerspaces", "membership-software-for-makerspaces"]
 # Tile number, tile colour class, sample code and status pill class, in each view's row order.
 PREVIEW_META = {
     "inventory": [
@@ -304,7 +307,10 @@ def sections(T, lang="en", hero_over=None, faq_items=None):
                          eyebrow=B["eyebrow"], intro=B["intro"])
     Ln = T["learn"]
     learn_meta = [("/docs/", "teal"), ("/guides/makerspace-management-software/", "sky"), ("/compare/", "orange"), ("/design-system/", "citron")]
-    learn = b.section("learn", Ln["title"], b.cards([{"href": h, "title": t, "text": d, "tone": tone} for (h, tone), (t, d) in zip(learn_meta, Ln["cards"])], "cards-3", more),
+    names = {c["slug"]: c["name"] for c in load("categories.json")["categories"]}
+    compared = "".join(f'<a class="text-link" href="/compare/{s}/">{e(names[s])} compared{icon("arrow-right", 18)}</a>' for s in HOME_COMPARISONS)
+    compared = f'<p class="more link-row">{compared}</p>' if lang == "en" else ""
+    learn = b.section("learn", Ln["title"], b.cards([{"href": h, "title": t, "text": d, "tone": tone} for (h, tone), (t, d) in zip(learn_meta, Ln["cards"])], "cards-3", more) + compared,
                       eyebrow=Ln["eyebrow"])
     S = T["story"]
     story = b.section("story", S["title"],
@@ -331,7 +337,8 @@ def home():
     s = sections(T)
     page = Page(path="", title="Space Works: open-source makerspace management software",
                 description="Free, open-source, self-hosted makerspace software: QR tool lending, machines and 3D printing, events, bookings, memberships, a shop and hardware.",
-                body="\n".join(s[k] for k in ORDER), body_class="home", styles=["/assets/box-open.css"], splash=True, alternates=alternates())
+                body="\n".join(s[k] for k in ORDER), body_class="home", styles=["/assets/box-open.css"], splash=True, alternates=alternates(),
+                lastmod=max("2026-12-24", SITE["updated"]))  # the day the home page last changed
     page.graph = [hub_node(), schema.item_list(page.url + "#apps", "Space Works apps", [(p["name"], f"{p['slug']}/") for p in PRODUCTS]),
                   schema.faq(faq_items(T), page.url)]
     return page

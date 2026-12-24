@@ -200,6 +200,16 @@ class SiteTest(unittest.TestCase):
                 self.assertEqual(set(re.findall(r"\{\w+\}", a)), set(re.findall(r"\{\w+\}", b)), f'{l["code"]}: {a}')
             self.assertEqual(order(f'{l["code"]}/'), home, l["code"])
 
+    def test_only_the_english_home_page_links_the_category_comparisons(self):
+        from sitegen.content import LANGS
+        from sitegen.pages_home import HOME_COMPARISONS
+        def learn(path):
+            return self.html[path].split('aria-labelledby="learn-title"', 1)[1].split("</section>", 1)[0]
+        for slug in HOME_COMPARISONS:
+            self.assertIn(f'href="/compare/{slug}/"', learn(""))
+            for l in LANGS:
+                self.assertNotIn(f'href="/compare/{slug}/"', learn(f'{l["code"]}/'), l["code"])
+
     def test_home_hero_preview_tabs_have_the_static_markup(self):
         class PreviewParser(HTMLParser):
             def __init__(self):
