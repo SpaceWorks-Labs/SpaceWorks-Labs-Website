@@ -129,7 +129,7 @@ def local_footer(page: Page):
     return f'''<footer class="foot">
   <div class="wrap closing" data-reveal>
     <div><p class="accent-phrase">{e(t["closing_phrase"])}</p><h2 class="closing-title">{e(t["closing_title"])}</h2></div>
-    <div class="actions"><a class="btn btn-primary" href="#install">{e(t["cta"])}{icon("arrow-right")}</a>
+    <div class="actions"><a class="btn btn-primary" href="{t["root"]}#install">{e(t["cta"])}{icon("arrow-right")}</a>
       <a class="btn btn-neutral" href="/docs/" hreflang="en">{e(t["cta2"])}</a></div>
   </div>
   <div class="wrap foot-grid">

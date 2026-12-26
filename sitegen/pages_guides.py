@@ -31,23 +31,23 @@ def guide_page(g, all_guides):
         f'<section class="guide-sec" aria-labelledby="s-{i}"><h2 id="s-{i}">{e(s["heading"])}</h2>'
         f'<p class="para">{e(s["body"])}</p>{section_table(s)}{links(s.get("links"))}</section>'
         for i, s in enumerate(g.get("sections", [])))
-    rel = [by[r] for r in g.get("related", []) if r in by][:6]
+    rel = [by[r] for r in g.get("related", []) if r in by][:9]
     body = [b.hero(g["h1"], g["definition"], eyebrow="Guide", para=g.get("summary", ""),
                    actions=b.btn("Install Space Works", "/platform/#install") + b.btn("Explore the platform", "/platform/", "neutral")),
             f'<div class="wrap guide-body" data-reveal>{secs}</div>']
     if g.get("faqs"):
-        body.append(b.section("faq", f"{g['name']}: questions and answers", b.faq(g["faqs"]), eyebrow="FAQ", alt=True))
+        body.append(b.section("faq", f"{g['name'].rstrip('?')}: questions and answers", b.faq(g["faqs"]), eyebrow="FAQ", alt=True))
     from .pages_compare import categories
     cat = next((k for k in categories() if k["guide"] == f"/guides/{g['slug']}/"), None)
     if cat:
-        body.append(b.section("compare", f"{cat['name']}, side by side", f'<p class="para">{e(cat["intro"])}</p><p class="more"><a class="btn btn-primary" href="/compare/{cat["slug"]}/">See the comparison{icon("arrow-right", 18)}</a></p>', eyebrow="Compare"))
+        body.append(b.section("compare", f"{cat['name']}, side by side", f'<p class="para">{e(cat["intro"])}</p><p class="more"><a class="btn btn-primary" href="/compare/{cat["slug"]}/">{e(cat.get("compare_label", "See the comparison"))}{icon("arrow-right", 18)}</a></p>', eyebrow="Compare"))
     if rel:
         body.append(b.section("related", "Related guides", b.cards([{"href": f"/guides/{r['slug']}/", "title": r["name"], "text": r["definition"]} for r in rel]), eyebrow="Keep reading"))
-    page = Page(path=f"guides/{g['slug']}/", title=g["title"], description=g["description"], body="\n".join(body), og_type="article",
+    page = Page(path=f"guides/{g['slug']}/", title=g["title"], description=g["description"], body="\n".join(body), og_type="article", lastmod=max(g.get("updated", ""), SITE["updated"]),
                 crumbs=[("Guides", "guides/"), (g["name"], f"guides/{g['slug']}/")])
     page.graph = [hub_node(), {"@type": "Article", "@id": page.url + "#article", "headline": g["h1"], "description": g["description"],
                                "about": {"@id": hub_node()["@id"]}, "author": {"@id": SITE["url"] + "#founder"},
-                               "publisher": {"@id": SITE["url"] + "#organization"}, "dateModified": SITE["updated"],
+                               "publisher": {"@id": SITE["url"] + "#organization"}, "dateModified": page.lastmod,
                                "keywords": ", ".join(g.get("keywords", [])), "mainEntityOfPage": {"@id": page.url + "#webpage"}}]
     if g.get("faqs"):
         page.graph.append(schema.faq(g["faqs"], page.url))

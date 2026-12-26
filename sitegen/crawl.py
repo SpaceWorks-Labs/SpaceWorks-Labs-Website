@@ -39,6 +39,12 @@ def headers():
            + (" https://cloudflareinsights.com" if beacon else "") + (" https://*.clarity.ms" if clarity else "")
            + "; manifest-src 'self'; frame-ancestors 'none'; "
            "base-uri 'self'; form-action 'self'; object-src 'none'")
+    # Each page's Markdown copy (<page>/index.md) names its HTML page as canonical, so search engines fold the copy into
+    # the page instead of reporting it as a crawled, unindexed duplicate. ":splat" expands to the matched path.
+    # Markdown copies declare UTF-8 so non-English text is not misread. The workers.dev host keeps the site off search
+    # results; host placeholders stop at a dot, and preview URLs (<version>-<worker>.<account>.workers.dev, also aliases)
+    # have the same three labels, so this one rule covers the production workers.dev copy and every preview.
+    # /assets/box-open.html is the logo box's bare SVG markup, fetched by site.js and docs-search.js; it is not a page.
     return f"""/*
   Content-Security-Policy: {csp}
   X-Content-Type-Options: nosniff
@@ -68,11 +74,29 @@ def headers():
 
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
+
+/assets/box-open.html
+  X-Robots-Tag: noindex
+
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+
+/index.md
+  Link: <{URL}>; rel="canonical"
+
+/*/index.md
+  Link: <{URL}:splat/>; rel="canonical"
+
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
 """
 
 
 REDIRECTS = {"/hardware/device-adapter-api/": "/hardware/universal-device-adapters/",
-             "/hardware/3d-printer-connections/": "/hardware/universal-device-adapters/"}
+             "/hardware/3d-printer-connections/": "/hardware/universal-device-adapters/",
+             # Retired certification articles (sitegen/docs.py skips them): machine access replaced them.
+             "/docs/space-works/member-certifications/": "/docs/space-works/member-machine-access/",
+             "/docs/space-works/machine-manager-certifications/": "/docs/space-works/machine-manager-machine-access/"}
 
 
 def redirects():
@@ -106,8 +130,8 @@ def llms():
     mobile = f"- [{MOBILE['name']}]({URL}mobile/): {MOBILE['definition']}\n" if MOBILE else ""
     faqs = "\n".join(f"- {i['q']} {i['a']}" for i in FAQ[:5] + [i for i in FAQ[5:] if i.get("llms")])
     langs = "\n".join(f"- [{l['name']}]({URL}{l['code']}/) ({l['hreflang']}): {l['description']}" for l in LANGS)
-    from .pages_i18n import COUNTRIES, country_path
-    countries = "\n".join([f"- [Makerspace software for every country]({URL}makerspace-software/): {COUNTRIES['languages']['en']['world_description']}"] +
+    from .pages_i18n import COUNTRIES, country_path, world_text
+    countries = "\n".join([f"- [Makerspace software for every country]({URL}makerspace-software/): {world_text('world_description')}"] +
                            [f"- [{p['name']}]({URL}{country_path(p)}) ({p['hreflang']}): {p['description']}" for p in COUNTRIES["pages"]])
     return f"""# Space Works
 
@@ -201,7 +225,7 @@ def llms_full():
         out += [_feature_block(f, f"{URL}mobile/{f['slug']}/") for f in MOBILE["features"]]
     out.append(f"## Hardware\n\nPage: {URL}hardware/\n\n{HARDWARE.get('definition', '')}\n")
     out += [_feature_block(i, f"{URL}hardware/{i['slug']}/") + f"Status: {i['status']}. {i.get('status_note', '')}\n" for i in HARDWARE["items"]]
-    from .pages_i18n import COUNTRIES, country_path
+    from .pages_i18n import COUNTRIES, country_path, world_text
     for c in COUNTRIES["pages"]:
         out.append(f"## Space Works in {next(x['name'] for x in COUNTRIES['countries'] if x['code'] == c['country'])} ({c['hreflang']})\n\nPage: {URL}{country_path(c)}\n\n{c['lead']}\n\n"
                    + "".join(f"- {v}\n" for v in c["facts"].values()) + "".join(f"\nQ: {q}\nA: {a}\n" for q, a in c["faq"]))

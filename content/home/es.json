@@ -15,9 +15,10 @@
   "choose_app": "Elegir una app independiente"
  },
  "preview": {
-  "aria": "Pantalla de inventario de ejemplo con datos de muestra",
-  "caption": "Space Works / Inventario",
+  "aria": "Pantallas de ejemplo de Space Works con datos de muestra",
+  "caption": "Space Works",
   "sample": "Datos de muestra",
+  "tabs": "Áreas de Space Works",
   "side": [
    "Inventario",
    "Solicitudes",
@@ -26,34 +27,241 @@
    "Reservas",
    "Tienda"
   ],
-  "title": "Inventario",
-  "search": "Piezas, herramientas, materiales",
-  "cols": [
-   "Artículo",
-   "Estante",
-   "Estado"
-  ],
-  "rows": [
-   [
-    "Arduino Uno",
-    "Electrónica",
-    "12 disponibles"
-   ],
-   [
-    "Raspberry Pi 4",
-    "Electrónica",
-    "Quedan 2"
-   ],
-   [
-    "Protoboard",
-    "Componentes",
-    "24 disponibles"
-   ],
-   [
-    "Taladro inalámbrico 07",
-    "Herramientas",
-    "Prestado"
-   ]
+  "views": [
+   {
+    "search": "Piezas, herramientas, materiales",
+    "cols": [
+     "Artículo",
+     "Estante",
+     "Estado"
+    ],
+    "rows": [
+     [
+      "Arduino Uno",
+      "Electrónica",
+      "A-03",
+      "12 disponibles"
+     ],
+     [
+      "Raspberry Pi 4",
+      "Electrónica",
+      "A-04",
+      "Quedan 2"
+     ],
+     [
+      "Protoboard",
+      "Componentes",
+      "B-01",
+      "24 disponibles"
+     ],
+     [
+      "Taladro inalámbrico 07",
+      "Herramientas",
+      "C-12",
+      "Prestado"
+     ]
+    ],
+    "features": [
+     "Escaneo QR y foto en cada entrega",
+     "Catálogo público con control de stock",
+     "Autopréstamo para socios"
+    ]
+   },
+   {
+    "search": "Socios, artículos, préstamos",
+    "cols": [
+     "Solicitud",
+     "Hora",
+     "Estado"
+    ],
+    "rows": [
+     [
+      "Taladro inalámbrico 07",
+      "Préstamo de 3 días",
+      "10:14",
+      "Solicitado"
+     ],
+     [
+      "Estación de soldadura 2",
+      "Préstamo de 1 día",
+      "11:30",
+      "Aceptado"
+     ],
+     [
+      "Osciloscopio",
+      "Préstamo de 1 semana",
+      "14:02",
+      "Entregado"
+     ],
+     [
+      "Multímetro 04",
+      "Préstamo de 2 días",
+      "17:41",
+      "Devuelto"
+     ]
+    ],
+    "features": [
+     "Revisión de solicitudes de una en una",
+     "Al aceptar se reserva el stock",
+     "La entrega exige escaneo QR y foto"
+    ]
+   },
+   {
+    "search": "Máquinas, trabajos, materiales",
+    "cols": [
+     "Máquina",
+     "Cola",
+     "Estado"
+    ],
+    "rows": [
+     [
+      "Impresora 3D 01",
+      "Impresión 3D",
+      "3 trabajos",
+      "Imprimiendo"
+     ],
+     [
+      "Cortadora láser",
+      "Corte láser",
+      "2 trabajos",
+      "Presupuesto enviado"
+     ],
+     [
+      "Fresadora CNC",
+      "Fresado",
+      "Orden de trabajo 12",
+      "Bloqueada"
+     ],
+     [
+      "Cortadora de vinilo",
+      "Corte",
+      "Sin trabajos",
+      "Disponible"
+     ]
+    ],
+    "features": [
+     "Cola de trabajos con presupuestos y códigos de recogida",
+     "Acceso por máquina o tipo",
+     "Mantenimiento, bloqueos y órdenes de trabajo"
+    ]
+   },
+   {
+    "search": "Eventos, entradas, asistentes",
+    "cols": [
+     "Evento",
+     "Entradas",
+     "Estado"
+    ],
+    "rows": [
+     [
+      "Taller básico de Arduino",
+      "Gratuito",
+      "18 de 24",
+      "Inscripción abierta"
+     ],
+     [
+      "Hackatón de fin de semana",
+      "Equipos de cuatro",
+      "32 equipos",
+      "Evaluación del jurado"
+     ],
+     [
+      "Introducción al corte láser",
+      "De pago, dos tarifas",
+      "24 de 24",
+      "6 en lista de espera"
+     ],
+     [
+      "Café de reparación",
+      "Serie mensual",
+      "Abono para la serie",
+      "Registro de llegada abierto"
+     ]
+    ],
+    "features": [
+     "Entradas, listas de espera y abonos para series",
+     "Registro de llegada con QR y sin conexión",
+     "Hackatones con equipos y evaluación del jurado"
+    ]
+   },
+   {
+    "search": "Salas, bancos de trabajo, horarios",
+    "cols": [
+     "Recurso",
+     "Horario",
+     "Estado"
+    ],
+    "rows": [
+     [
+      "Banco de electrónica 2",
+      "Banco de trabajo",
+      "14:00–16:00",
+      "Confirmada"
+     ],
+     [
+      "Sala de reuniones",
+      "Sala, requiere aprobación",
+      "10:00–11:00",
+      "Pendiente de aprobación"
+     ],
+     [
+      "Estudio fotográfico",
+      "Estudio, horas del plan",
+      "16:00–18:00",
+      "Llegada registrada"
+     ],
+     [
+      "Puesto de costura",
+      "Puesto",
+      "11:00–12:00",
+      "Salida registrada"
+     ]
+    ],
+    "features": [
+     "Reglas, precios y aprobación opcional",
+     "Confirmaciones con QR y enlaces de calendario",
+     "Registro de llegada y salida"
+    ]
+   },
+   {
+    "search": "Kits, consumibles, productos de marca",
+    "cols": [
+     "Producto",
+     "Stock",
+     "Estado"
+    ],
+    "rows": [
+     [
+      "Kit de iniciación a Arduino",
+      "Kits",
+      "14",
+      "En stock"
+     ],
+     [
+      "Filamento PLA 1 kg",
+      "Consumibles",
+      "3",
+      "Stock bajo"
+     ],
+     [
+      "Camiseta del makerspace",
+      "Productos de marca, de S a XL",
+      "22",
+      "Pedido en línea"
+     ],
+     [
+      "Kit de soldadura",
+      "Kits",
+      "6",
+      "Reservado para recogida"
+     ]
+    ],
+    "features": [
+     "Punto de venta con recibos al instante",
+     "Pedidos en línea para recogida",
+     "Alertas de stock bajo"
+    ]
+   }
   ]
  },
  "summary": {

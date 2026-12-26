@@ -56,7 +56,8 @@ def tokens_css():
 
 def motion_css():
     parts = [DESIGN / "motion/scroll-reveal/scroll-reveal.css", DESIGN / "motion/theme-reveal/theme-reveal.css",
-             DESIGN / "motion/page-enter/page-enter.css", DESIGN / "motion/route-transition/route-transition.css"]
+             DESIGN / "motion/page-enter/page-enter.css", DESIGN / "motion/route-transition/route-transition.css",
+             DESIGN / "motion/sidebar/sidebar.css"]
     return "\n".join(p.read_text(encoding="utf-8") for p in parts)
 
 

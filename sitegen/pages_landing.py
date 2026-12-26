@@ -39,6 +39,7 @@ def box():
 
 def hero(T):
     h = L["hero"]
+    picture = preview(T).replace(" data-preview", "")  # decorative here: site.js must not add tabs to an aria-hidden stage
     phone = f'''<div class="lp-phone"><div class="lp-phone-screen">
           <strong class="lp-phone-title">{e(h["scan_title"])}</strong>
           <div class="lp-scan">{icon("qr-code", 96)}<i></i><i></i><i></i><i></i><b></b></div>
@@ -57,7 +58,7 @@ def hero(T):
       <div class="lp-command"><code>{e(HUB["install"])}</code><button class="copy" type="button" data-copy-text="{e(HUB["install"])}">{icon("copy", 16)}<span>{e(h["copy"])}</span></button></div>
     </div>
     <div class="lp-stage" data-lp-stage aria-hidden="true">
-      <div class="lp-layer lp-layer-window">{preview(T)}</div>
+      <div class="lp-layer lp-layer-window">{picture}</div>
       <div class="lp-layer lp-layer-phone">{phone}</div>
     </div>
   </div>
@@ -205,7 +206,8 @@ def home():
          "yours": yours(), "ecosystem": ecosystem(T), "what": what(T), "faq": faq(T), "closing": closing()}
     page = Page(path="", title="Space Works: open-source makerspace management software",
                 description="Free, open-source, self-hosted makerspace software: QR tool lending, machines and 3D printing, events, bookings, memberships, a shop and hardware.",
-                body="\n".join(s[k] for k in ORDER), body_class="home landing", styles=["/assets/box-open.css"], splash=True, alternates=alternates())
+                body="\n".join(s[k] for k in ORDER), body_class="home landing", styles=["/assets/box-open.css"], splash=True, alternates=alternates(),
+                lastmod=max("2026-12-26", SITE["updated"]))  # the day the home page last changed
     page.graph = [hub_node(), schema.item_list(page.url + "#apps", "Space Works apps", [(p["name"], f"{p['slug']}/") for p in PRODUCTS]),
                   schema.faq(faq_items(T), page.url)]
     return page

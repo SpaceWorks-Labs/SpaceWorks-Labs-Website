@@ -15,9 +15,10 @@
   "choose_app": "Pilih aplikasi mandiri"
  },
  "preview": {
-  "aria": "Contoh layar inventaris dengan data sampel",
-  "caption": "Space Works / Inventaris",
+  "aria": "Contoh layar Space Works dengan data sampel",
+  "caption": "Space Works",
   "sample": "Data sampel",
+  "tabs": "Area Space Works",
   "side": [
    "Inventaris",
    "Permintaan",
@@ -26,34 +27,241 @@
    "Pemesanan",
    "Toko"
   ],
-  "title": "Inventaris",
-  "search": "Komponen, alat, bahan",
-  "cols": [
-   "Barang",
-   "Rak",
-   "Status"
-  ],
-  "rows": [
-   [
-    "Arduino Uno",
-    "Elektronik",
-    "12 tersedia"
-   ],
-   [
-    "Raspberry Pi 4",
-    "Elektronik",
-    "Sisa 2"
-   ],
-   [
-    "Breadboard",
-    "Komponen",
-    "24 tersedia"
-   ],
-   [
-    "Bor tanpa kabel 07",
-    "Alat",
-    "Sedang dipinjam"
-   ]
+  "views": [
+   {
+    "search": "Komponen, alat, bahan",
+    "cols": [
+     "Barang",
+     "Rak",
+     "Status"
+    ],
+    "rows": [
+     [
+      "Arduino Uno",
+      "Elektronik",
+      "A-03",
+      "12 tersedia"
+     ],
+     [
+      "Raspberry Pi 4",
+      "Elektronik",
+      "A-04",
+      "Sisa 2"
+     ],
+     [
+      "Breadboard",
+      "Komponen",
+      "B-01",
+      "24 tersedia"
+     ],
+     [
+      "Bor tanpa kabel 07",
+      "Alat",
+      "C-12",
+      "Sedang dipinjam"
+     ]
+    ],
+    "features": [
+     "Pindaian QR dan foto setiap serah terima",
+     "Katalog publik dengan kendali stok",
+     "Peminjaman mandiri oleh anggota"
+    ]
+   },
+   {
+    "search": "Anggota, barang, pinjaman",
+    "cols": [
+     "Permintaan",
+     "Waktu",
+     "Status"
+    ],
+    "rows": [
+     [
+      "Bor tanpa kabel 07",
+      "Pinjaman, 3 hari",
+      "10:14",
+      "Diminta"
+     ],
+     [
+      "Stasiun solder 2",
+      "Pinjaman, 1 hari",
+      "11:30",
+      "Diterima"
+     ],
+     [
+      "Osiloskop",
+      "Pinjaman, 1 minggu",
+      "14:02",
+      "Diserahkan"
+     ],
+     [
+      "Multimeter 04",
+      "Pinjaman, 2 hari",
+      "17:41",
+      "Dikembalikan"
+     ]
+    ],
+    "features": [
+     "Permintaan ditinjau satu per satu",
+     "Stok dicadangkan saat permintaan diterima",
+     "Penyerahan memerlukan pindaian QR dan foto"
+    ]
+   },
+   {
+    "search": "Mesin, pekerjaan, bahan",
+    "cols": [
+     "Mesin",
+     "Antrean",
+     "Status"
+    ],
+    "rows": [
+     [
+      "Printer 3D 01",
+      "Cetak 3D",
+      "3 pekerjaan",
+      "Sedang mencetak"
+     ],
+     [
+      "Pemotong laser",
+      "Potong laser",
+      "2 pekerjaan",
+      "Penawaran dikirim"
+     ],
+     [
+      "Router CNC",
+      "Frais",
+      "Perintah kerja 12",
+      "Akses dikunci"
+     ],
+     [
+      "Pemotong vinil",
+      "Pemotongan",
+      "Tidak ada pekerjaan",
+      "Tersedia"
+     ]
+    ],
+    "features": [
+     "Antrean pekerjaan dengan penawaran harga dan kode pengambilan",
+     "Akses diberikan per mesin atau jenis mesin",
+     "Perawatan, penguncian akses, dan perintah kerja"
+    ]
+   },
+   {
+    "search": "Acara, tiket, peserta",
+    "cols": [
+     "Acara",
+     "Tiket",
+     "Status"
+    ],
+    "rows": [
+     [
+      "Lokakarya dasar Arduino",
+      "Gratis",
+      "18 dari 24",
+      "Pendaftaran dibuka"
+     ],
+     [
+      "Hackathon akhir pekan",
+      "Tim berisi 4 orang",
+      "32 tim",
+      "Penjurian"
+     ],
+     [
+      "Pengenalan potong laser",
+      "Berbayar, 2 tingkat",
+      "24 dari 24",
+      "Daftar tunggu: 6"
+     ],
+     [
+      "Kafe reparasi",
+      "Seri bulanan",
+      "Tiket seri",
+      "Check-in dibuka"
+     ]
+    ],
+    "features": [
+     "Tiket, daftar tunggu, dan tiket seri",
+     "Check-in QR dan luring",
+     "Hackathon dengan tim dan penjurian"
+    ]
+   },
+   {
+    "search": "Ruangan, meja kerja, slot",
+    "cols": [
+     "Sumber daya",
+     "Slot",
+     "Status"
+    ],
+    "rows": [
+     [
+      "Meja kerja elektronik 2",
+      "Meja kerja",
+      "14:00–16:00",
+      "Dikonfirmasi"
+     ],
+     [
+      "Ruang rapat",
+      "Ruangan, perlu persetujuan",
+      "10:00–11:00",
+      "Menunggu persetujuan"
+     ],
+     [
+      "Studio foto",
+      "Studio, jam dalam paket",
+      "16:00–18:00",
+      "Sudah check-in"
+     ],
+     [
+      "Stasiun jahit",
+      "Stasiun",
+      "11:00–12:00",
+      "Sudah check-out"
+     ]
+    ],
+    "features": [
+     "Aturan, harga, dan persetujuan opsional",
+     "Konfirmasi QR dan tautan kalender",
+     "Check-in saat tiba dan check-out saat selesai"
+    ]
+   },
+   {
+    "search": "Kit, bahan habis pakai, merchandise",
+    "cols": [
+     "Produk",
+     "Stok",
+     "Status"
+    ],
+    "rows": [
+     [
+      "Kit Arduino pemula",
+      "Kit",
+      "14",
+      "Tersedia"
+     ],
+     [
+      "Filamen PLA 1 kg",
+      "Bahan habis pakai",
+      "3",
+      "Stok menipis"
+     ],
+     [
+      "Kaos makerspace",
+      "Merchandise, S hingga XL",
+      "22",
+      "Pesanan daring"
+     ],
+     [
+      "Kit solder",
+      "Kit",
+      "6",
+      "Disisihkan untuk diambil"
+     ]
+    ],
+    "features": [
+     "Kasir dengan kuitansi instan",
+     "Pesanan daring untuk diambil",
+     "Peringatan stok menipis"
+    ]
+   }
   ]
  },
  "summary": {

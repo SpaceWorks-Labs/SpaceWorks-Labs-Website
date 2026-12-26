@@ -2,20 +2,20 @@
   "space-works": {
     "repo": "SpaceWorks",
     "ref": "dev",
-    "sha": "c447a11e657ba3979b594cf855dbb7aa5195412d",
-    "date": "2026-11-16"
+    "sha": "6d570c635126b0de2e8207377652267779a709b7",
+    "date": "2026-12-02"
   },
   "inventory": {
     "repo": "SpaceWorks-Inventory",
     "ref": "main",
-    "sha": "ff466bc89c1db0268f08715cd24de4d096191a58",
-    "date": "2026-10-29"
+    "sha": "bc6e662a3951de13a1701baa679652beebd1d8f3",
+    "date": "2026-11-28"
   },
   "machines": {
     "repo": "SpaceWorks-Machines",
     "ref": "main",
-    "sha": "b60fee1002f713b8c045e5eca202ac17565a11ab",
-    "date": "2026-10-29"
+    "sha": "9038d8c19373bbb7c1afeba0ed998360053e365c",
+    "date": "2026-11-28"
   },
   "events": {
     "repo": "SpaceWorks-Events",
@@ -26,20 +26,20 @@
   "bookings": {
     "repo": "SpaceWorks-Bookings",
     "ref": "main",
-    "sha": "37a2113a8d811e9ad3a4d73b16195176d5d11a37",
-    "date": "2026-10-29"
+    "sha": "e9b07a8e67b3a528f4ff4bb63ddc40201d712b8d",
+    "date": "2026-11-28"
   },
   "organization": {
     "repo": "SpaceWorks-Organization",
     "ref": "main",
-    "sha": "7cd1441838559f323c26e5ddbab0e72181b4bc4d",
-    "date": "2026-11-21"
+    "sha": "e7cfaaf09e2a86e2f1b2195ad9954ff596a967f2",
+    "date": "2026-11-28"
   },
   "workspace": {
     "repo": "SpaceWorks-Workspace",
     "ref": "main",
-    "sha": "95081f02383e0b81e13cf963b905d99ad5868713",
-    "date": "2026-11-12"
+    "sha": "db5ddb6da6c9fec24886d4385ec168230cbaea6c",
+    "date": "2026-11-28"
   },
   "android": {
     "repo": "SpaceWorks-Android",
