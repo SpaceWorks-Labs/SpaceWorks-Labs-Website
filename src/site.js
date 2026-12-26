@@ -192,6 +192,91 @@
     });
   }
 
+  // Landing page (sitegen/pages_landing.py): decorative, once each, never under reduced motion.
+  var stage = doc.querySelector('[data-lp-stage]');
+  if (stage && hasWindow && !reduced() && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var queued = false;
+    stage.closest('section').addEventListener('pointermove', function (event) {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        stage.style.setProperty('--px', (event.clientX / window.innerWidth * 2 - 1).toFixed(3));
+        stage.style.setProperty('--py', (event.clientY / window.innerHeight * 2 - 1).toFixed(3));
+      });
+    });
+  }
+
+  var canPlay = hasWindow && typeof IntersectionObserver === 'function' && !reduced() && !!Element.prototype.animate;
+  function onceVisible(el, threshold, callback) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (entry) { return entry.isIntersecting; })) { io.disconnect(); callback(); }
+    }, { threshold: threshold });
+    io.observe(el);
+  }
+
+  // The drill's journey: it hops from slot to slot, and each step lights up as it lands.
+  var route = doc.querySelector('[data-lp-route]');
+  if (route && canPlay) {
+    var drill = route.querySelector('[data-lp-drill]'), replay = doc.querySelector('[data-lp-replay]');
+    var stops = Array.prototype.slice.call(route.querySelectorAll('[data-lp-step]'));
+    var slots = Array.prototype.slice.call(route.querySelectorAll('[data-lp-slot]'));
+    var travelling = false;
+    var lit = function (n) {
+      stops.forEach(function (el, i) { el.toggleAttribute('data-on', i <= n); el.toggleAttribute('data-next', i < n); });
+    };
+    var travel = function () {
+      if (travelling) return;
+      travelling = true;
+      replay.setAttribute('aria-disabled', 'true');
+      var end = slots[3].getBoundingClientRect();
+      var at = slots.map(function (slot) { var r = slot.getBoundingClientRect(); return [r.left - end.left, r.top - end.top]; });
+      var move = function (p, scale) { return 'translate3d(' + p[0] + 'px,' + p[1] + 'px,0) scale(' + scale + ')'; };
+      var hop = function (i) {
+        if (i > 3) {
+          drill.style.transform = '';
+          route.removeAttribute('data-at');
+          replay.removeAttribute('aria-disabled');
+          travelling = false;
+          return;
+        }
+        setTimeout(function () {
+          var from = at[i - 1], to = at[i];
+          var mid = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2 - 48];
+          lit(i);
+          drill.style.transform = move(to, 1);
+          drill.animate([{ transform: move(from, 1) }, { transform: move(mid, 1.15) }, { transform: move(to, 1) }],
+            { duration: 620, easing: 'cubic-bezier(0.4,0,0.2,1)' }).finished.then(function () { hop(i + 1); }, function () { hop(4); });
+        }, 700);
+      };
+      route.setAttribute('data-at', '');
+      lit(0);
+      drill.style.transform = move(at[0], 1);
+      hop(1);
+    };
+    onceVisible(route, 0.25, travel);
+    replay.hidden = false;
+    replay.addEventListener('click', travel);
+  }
+
+  // Closing scene: the tiles drop back into the box, then it folds shut and stays shut. The hover cycle
+  // (box-open.css .hov) is shut 600 ms in, so it is held there.
+  var packing = doc.querySelector('[data-lp-packing]');
+  if (packing && canPlay) onceVisible(packing, 0.6, function () {
+    var pieces = Array.prototype.slice.call(packing.querySelectorAll('.lp-tile')).reverse();
+    Promise.all(pieces.map(function (tile, i) {
+      var css = getComputedStyle(tile), x = -parseFloat(css.getPropertyValue('--x')), y = -parseFloat(css.getPropertyValue('--y'));
+      return tile.animate([{ transform: 'none', opacity: 1 }, { opacity: 1, offset: 0.7 }, { transform: 'translate3d(' + x + 'px,' + y + 'px,0) scale(0.2)', opacity: 0 }],
+        { duration: 620, delay: 700 + i * 110, easing: 'cubic-bezier(0.4,0,0.6,1)', fill: 'forwards' }).finished;
+    })).then(function () {
+      var lid = packing.querySelector('.sw-box');
+      lid.classList.add('hov');
+      setTimeout(function () {
+        lid.getAnimations({ subtree: true }).forEach(function (a) { a.pause(); a.currentTime = 600; });
+      }, 590);
+    }, function () {});
+  });
+
   // Copy buttons.
   doc.querySelectorAll('[data-copy-text]').forEach(function (button) {
     var labelNode = (button.querySelector && button.querySelector('span')) || button;

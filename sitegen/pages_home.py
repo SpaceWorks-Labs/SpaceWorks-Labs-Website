@@ -1,22 +1,23 @@
-"""The landing page: the design-system scroll story, then one section per part of the ecosystem. Every string comes from
-home_strings (English from the content files, other languages from content/home/<code>.json), so the language home
-pages and the country pages share this exact order and layout."""
+"""The language home pages and the country pages: the design-system scroll story, then one section per part of the
+ecosystem. Every string comes from home_strings (English from the content files, other languages from
+content/home/<code>.json), so these pages share this exact order and layout. The English home page is pages_landing."""
 import xml.etree.ElementTree as ET
-from . import blocks as b, schema
+from . import blocks as b
 from .brand import box_markup
 from .content import AREAS, PRODUCTS, HARDWARE, MOBILE, DEPLOYMENTS, GITHUB
-from .core import ROOT, SITE, e, gh, pill, Page
-from .home_strings import strings
+from .core import ROOT, SITE, e, gh, pill
 from .layout import gh_count_text
 from .icons import icon
-from .pages_i18n import alternates
-from .pages_platform import hub_node
 
 HUB = SITE["hub"]
 AREA_DOTS = ["c-sky", "c-citron", "c-yellow", "c-orange", "c-teal"]
 MEMBERS = {"de": "1.000+", "es": "1000+", "pt": "1.000+", "it": "1.000+", "fr": "1 000+", "id": "1.000+"}
 ORDER = ["hero", "what", "deployed", "lending", "areas", "built-in", "install", "ecosystem", "apps", "hardware", "mobile",
          "foundations", "learn", "story", "faq"]
+
+BUILT_IN = ["/platform/events/ticketing/", "/platform/events/hackathons/", "/platform/events/certificates-and-badges/", "/platform/membership/member-cards/",
+            "/platform/membership/wallet-passes/", "/platform/notifications/", "/platform/operations/sign-in-and-security/",
+            "/platform/membership/member-profiles/", "/platform/payments/donations-and-sponsors/"]
 
 
 def qr_path():
@@ -87,14 +88,19 @@ def hero(T, lang, over=None):
 </div>'''
 
 
-def summary(T, lang):
+def facts_rows(T, lang):
     s = T["summary"]
     founder = f'<a href="{e(SITE["founder"]["url"])}" rel="author">{e(SITE["founder"]["name"])}</a>'
     sites = f'<a href="/tinkerspace/">{e(s["sites"])}</a>'
     source = f'<a href="{gh(HUB["repo"])}">github.com/SpaceWorks-Labs/SpaceWorks</a>' + (f", {e(counts(lang))}" if counts(lang) else "")
     values = [e(s["what"]), e(s["for"]), e(s["covers"]), e(s["runs"]), e(s["licence"]), e(s["made_by"]).replace("{founder}", founder),
               e(s["used_at"]).replace("{sites}", sites).replace("{members}", e(members(lang))), source]
-    return b.section("what", s["title"], f'<p class="lead answer">{e(s["definition"])}</p>' + b.facts(list(zip(s["labels"], values))), eyebrow=s["eyebrow"])
+    return list(zip(s["labels"], values))
+
+
+def summary(T, lang):
+    s = T["summary"]
+    return b.section("what", s["title"], f'<p class="lead answer">{e(s["definition"])}</p>' + b.facts(facts_rows(T, lang)), eyebrow=s["eyebrow"])
 
 
 def deployments(T, lang):
@@ -163,15 +169,20 @@ def explorer(T):
 </div></section>'''
 
 
-def picker(T):
-    P = T["picker"]
+def picker(T, icons=None):
+    """icons: {area key: icon name} for the landing page, which also leaves out the "after install" links."""
+    P, icons = T["picker"], icons or {}
     areas = [("inventory", True), ("machines", True), ("events", False), ("bookings", False)]
     addons = [("membership", True), ("payments", False), ("reports", True), ("chat", False)]
     later = ["/platform/shop/", "/platform/membership/presence-check-in/", "/platform/payments/donations-and-sponsors/"]
     def box(key, label, small, on, cls="area"):
-        return (f'<label class="{cls}"><span class="aname">{e(label)}<small>{e(small)}</small></span>'
+        mark = f'<span class="area-icon">{icon(icons[key], 22)}</span>' if key in icons else ""
+        return (f'<label class="{cls}">{mark}<span class="aname">{e(label)}<small>{e(small)}</small></span>'
                 f'<input type="checkbox" data-area="{key}" data-label="{e(label)}"{" checked" if on else ""}></label>')
     presets = ["inventory,membership,reports", "inventory,machines,events,membership,reports", "events,reports", "bookings,reports"]
+    after = "" if icons else f'''      <div class="areas"><h3 class="small-title" id="after-install">{e(P["after"])}</h3>
+        <ul class="area-links" aria-labelledby="after-install">{"".join(f'<li><a class="area" href="{h}"><span class="aname">{e(t)}<small>{e(s)}</small></span>{icon("arrow-right", 18)}</a></li>' for h, (t, s) in zip(later, P["later"]))}</ul></div>
+'''
     return f'''<section id="install" class="section" aria-labelledby="install-title"><div class="wrap" data-reveal>
   <div class="section-head"><p class="eyebrow">{e(P["eyebrow"])}</p><h2 id="install-title">{e(P["title"])}</h2>
     <p class="para">{e(P["intro"])}</p></div>
@@ -180,9 +191,7 @@ def picker(T):
       <div class="segmented" role="group" aria-label="{e(P["start_from"])}">{"".join(f'<button type="button" data-preset="{v}">{e(t)}</button>' for t, v in zip(P["presets"], presets))}</div>
       <fieldset class="areas"><legend class="small-title">{e(P["areas_legend"])}</legend>{"".join(box(k, l, s, on) for (k, on), (l, s) in zip(areas, P["areas"]))}</fieldset>
       <fieldset class="areas"><legend class="small-title">{e(P["addons_legend"])}</legend>{"".join(box(k, l, s, on, cls="area addon") for (k, on), (l, s) in zip(addons, P["addons"]))}</fieldset>
-      <div class="areas"><h3 class="small-title" id="after-install">{e(P["after"])}</h3>
-        <ul class="area-links" aria-labelledby="after-install">{"".join(f'<li><a class="area" href="{h}"><span class="aname">{e(t)}<small>{e(s)}</small></span>{icon("arrow-right", 18)}</a></li>' for h, (t, s) in zip(later, P["later"]))}</ul></div>
-      <p class="note">{e(P["note"])}</p>
+{after}      <p class="note">{e(P["note"])}</p>
     </div>
     <div class="stage">
       <div class="terminal">
@@ -230,10 +239,7 @@ def sections(T, lang="en", hero_over=None, faq_items=None):
         f'<ul class="mobile-feats">' + "".join(f'<li><a href="/mobile/{f["slug"]}/"><strong>{e(n)}</strong><span>{e(d)}</span></a></li>' for f, (n, d) in zip(MOBILE["features"], M["features"])) + "</ul></div>"),
         eyebrow=M["eyebrow"], alt=True) if MOBILE else ""
     B = T["built_in"]
-    built_hrefs = ["/platform/events/ticketing/", "/platform/events/hackathons/", "/platform/events/certificates-and-badges/", "/platform/membership/member-cards/",
-                   "/platform/membership/wallet-passes/", "/platform/notifications/", "/platform/operations/sign-in-and-security/",
-                   "/platform/membership/member-profiles/", "/platform/payments/donations-and-sponsors/"]
-    built_in = b.section("built-in", B["title"], b.cards([{"href": h, "title": t, "text": d} for h, (t, d) in zip(built_hrefs, B["cards"])], "cards-3", more),
+    built_in = b.section("built-in", B["title"], b.cards([{"href": h, "title": t, "text": d} for h, (t, d) in zip(BUILT_IN, B["cards"])], "cards-3", more),
                          eyebrow=B["eyebrow"], intro=B["intro"])
     Ln = T["learn"]
     learn_meta = [("/docs/", "teal"), ("/guides/makerspace-management-software/", "sky"), ("/compare/", "orange"), ("/design-system/", "citron")]
@@ -257,14 +263,3 @@ def sections(T, lang="en", hero_over=None, faq_items=None):
 
 def faq_items(T):
     return [{"q": q, "a": a} for q, a in T["faq"]["items"]]
-
-
-def home():
-    T = strings("en")
-    s = sections(T)
-    page = Page(path="", title="Space Works: open-source makerspace management software",
-                description="Free, open-source, self-hosted makerspace software: QR tool lending, machines and 3D printing, events, bookings, memberships, a shop and hardware.",
-                body="\n".join(s[k] for k in ORDER), body_class="home", styles=["/assets/box-open.css"], splash=True, alternates=alternates())
-    page.graph = [hub_node(), schema.item_list(page.url + "#apps", "Space Works apps", [(p["name"], f"{p['slug']}/") for p in PRODUCTS]),
-                  schema.faq(faq_items(T), page.url)]
-    return page

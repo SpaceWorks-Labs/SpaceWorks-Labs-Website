@@ -191,6 +191,40 @@ class SiteTest(unittest.TestCase):
         for p in COUNTRIES["pages"]:
             self.assertEqual(order(country_path(p)), home, country_path(p))
 
+    def test_landing_page_keeps_what_search_and_answer_engines_read(self):
+        """The short landing page still carries the definition, the facts, every FAQ and a link to every area."""
+        import json, re
+        from html import unescape
+        from sitegen import pages_landing
+        from sitegen.home_strings import english
+        T, html = english(), self.html[""]
+        main = html.split("<main", 1)[1].split("</main>", 1)[0]
+        text = unescape(re.sub(r"<[^>]+>", " ", main))
+        self.assertEqual(main.count("<h1"), 1)
+        self.assertIn(T["summary"]["definition"], text)
+        for fact in ("licence", "runs", "for", "covers"):
+            self.assertIn(T["summary"][fact], text)
+        graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))["@graph"]
+        faq = next(n for n in graph if n["@type"] == "FAQPage")
+        self.assertEqual([q["name"] for q in faq["mainEntity"]], [q for q, _ in T["faq"]["items"]])
+        for q, a in T["faq"]["items"]:
+            self.assertIn(q, text)
+            self.assertIn(a, text)
+        for a in AREAS:
+            self.assertIn(f'href="/platform/{a["slug"]}/"', main)
+            for m in a.get("modules", []) if len(a.get("modules", [])) > 1 else []:
+                self.assertIn(f'href="/platform/{a["slug"]}/{m["slug"]}/"', main)
+        from sitegen.pages_compare import categories
+        for c in categories():
+            self.assertIn(f'href="/compare/{c["slug"]}/"', main)
+        for term in ("laser cutter", "cnc", "3d print", "fab lab software", "hackerspace", "tool librar", "self-hosted", "open-source"):
+            self.assertIn(term, text.lower())
+        for href in ("/platform/", "/apps/", "/ecosystem/", "/compare/", "/docs/", "/hardware/", "/mobile/", "/tinkerspace/", "/guides/makerspace-management-software/"):
+            self.assertIn(f'href="{href}"', main)
+        for t in pages_landing.L["areas"]["tabs"]:  # tabs are a layout: every panel is in the HTML
+            self.assertIn(t["text"], text)
+        self.assertIn(T["summary"]["definition"], (DIST / "index.md").read_text(encoding="utf-8"))
+
     def test_every_page_meets_the_search_snippet_and_image_rules(self):
         import re
         for page in self.pages:
@@ -285,7 +319,8 @@ class SiteTest(unittest.TestCase):
         for asset in ("assets/box-open.css", "assets/scroll-reveal.js", "assets/theme-reveal.js", "brand/logo-sprite.svg", "brand/favicon.svg"):
             self.assertTrue((DIST / asset).is_file(), asset)
         self.assertIn('data-logo', self.html[""])
-        self.assertIn('data-hero-seq', self.html[""])
+        self.assertIn('data-hero-seq', self.html["es/"])
+        self.assertIn('data-lp-stage', self.html[""])
 
 class SanitiseTest(unittest.TestCase):
     def test_vendored_docs_html_is_allowlisted(self):

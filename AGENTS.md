@@ -26,6 +26,15 @@ to `main` deploys and notifies IndexNow (`.github/workflows/deploy-cloudflare.ym
 - Write titles in sentence case: `Page` headline-cases them (`title_case` in `sitegen/core.py`, "Open Source"), keeping
   acronyms and mixed-case names (3D, API, iOS). Pages are `lang="en"` with hreflang `en` and `x-default` for every
   region; the brand also answers to "SpaceWorks" through schema `alternateName` and the first FAQ.
+- English landing page (`sitegen/pages_landing.py`, copy in `content/landing.json`, `.lp-*` in `src/site.css`): one idea per
+  section, two-tone headlines, the box as the story (tiles come out beside it in the hero and go back in at the end). No icons
+  over the hero screens. Check it from 320 px to 3440 px: type, column and hero scale up at 1680 and 2200 px. Keep it short,
+  but keep the definition and facts (`#what`), every FAQ, a link to every area, module and comparison (folded in
+  `<details>`) and the JSON-LD: a test checks them. The h1 is
+  painted in the first frame (no opacity entrance). Motion plays once, tilts only screens and tiles (never the logo box)
+  and rests in its final place without JavaScript or under reduced motion. App screens come from `vendor/docs/` and say
+  which app they show. The language and country pages still use `pages_home.sections` until the design is translated, so
+  the language-parity test fails until then: do not deploy before it passes.
 - Localisation: every language home page (`/es/ /pt/ /fr/ /de/ /it/ /ja/ /zh/ /hi/ /id/ /ml/`) is the English home
   page, section for section and in the same order (`pages_home.ORDER`, rendered by `pages_home.sections`). English
   strings come from the content files via `sitegen/home_strings.py`; each language is `content/home/<code>.json` with

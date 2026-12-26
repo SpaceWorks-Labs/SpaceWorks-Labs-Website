@@ -161,12 +161,14 @@ def footer(page: Page):
                ("Design system", SITE["design"]), ("Licence (AGPL-3.0)", "https://www.gnu.org/licenses/agpl-3.0.html"),
                ("Made by " + SITE["founder"]["name"], SITE["founder"]["url"]), ("TinkerHub", SITE["tinkerhub"]["url"]),
                ("For AI tools: llms.txt", "/llms.txt")]
-    return f'''<footer class="foot">
+    # The landing page ends with its own closing scene (pages_landing.closing), so its footer starts at the links.
+    closing = "" if page.path == "" else f'''
   <div class="wrap closing" data-reveal>
     <div><p class="accent-phrase">Let’s get making.</p><h2 class="closing-title">Your space, in working order.</h2></div>
     <div class="actions"><a class="btn btn-primary" href="/#install">Set up your space{icon("arrow-right")}</a>
       <a class="btn btn-neutral" href="/docs/">Read the docs</a></div>
-  </div>
+  </div>'''
+    return f'''<footer class="foot">{closing}
   <div class="wrap foot-grid">
     <div class="foot-brand"><a class="brand" href="/" aria-label="Space Works home">{lockup()}</a>
       <p class="foot-tagline">Run the space. Not the spreadsheets.</p>

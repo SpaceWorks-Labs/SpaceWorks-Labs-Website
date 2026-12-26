@@ -1,0 +1,155 @@
+{
+  "hero": {
+    "eyebrow": "Free, open-source makerspace software",
+    "h1": "Run the space.",
+    "h1b": "Not the spreadsheets.",
+    "lead": "Lend tools with a scan, run the machines, host events and take bookings. One install, on a server you control.",
+    "cta": "Set up your space",
+    "source": "View the source",
+    "copy": "Copy command",
+    "scan_title": "Scan to borrow",
+    "scan_item": "Cordless drill 07",
+    "scan_place": "Shelf C-12",
+    "scan_wait": "Point at the label",
+    "scan_done": "Label matched"
+  },
+  "proof": {
+    "title": "Built in a makerspace.",
+    "title_b": "Running in two."
+  },
+  "route": {
+    "title": "Out into the world.",
+    "title_b": "Back where it belongs.",
+    "intro": "Follow one drill. Every request, scan and photo joins a record that nobody can edit after the fact.",
+    "lanes": ["Member’s phone", "Staff desk", "The shelf"],
+    "steps": [
+      ["Requested", "A member asks for the drill", "From the public catalogue, signed in with their own account."],
+      ["Accepted", "Staff say yes", "The drill is reserved, so nobody else can borrow the same one."],
+      ["Issued", "No scan, no handover", "Staff scan the box label and take a photo before it leaves the desk."],
+      ["Returned", "Back on the shelf", "A return photo and a remark close the loan."]
+    ],
+    "replay": "Play again"
+  },
+  "areas": {
+    "title": "One box.",
+    "title_b": "The whole workshop.",
+    "tabs": [
+      {
+        "name": "Lend tools",
+        "text": "Requests, QR handovers, photos and returns, with every loan on record.",
+        "area": "inventory",
+        "app": "inventory",
+        "image": "inventory/docs/screenshots/loan-issue.webp",
+        "size": [1440, 900],
+        "alt": "A loan being handed over: scan, check the lines, photos and remarks, done",
+        "heading": "Inventory and QR tool lending"
+      },
+      {
+        "name": "Run machines",
+        "text": "3D printers, laser cutters and CNC: who may use what, fair queues, consumables and maintenance.",
+        "area": "machines",
+        "app": "machines",
+        "image": "machines/docs/screenshots/jobs.png",
+        "size": [1440, 900],
+        "alt": "Machine jobs on a board: submitted, approved, running and awaiting collection",
+        "heading": "Machine access and 3D print queues"
+      },
+      {
+        "name": "Host events",
+        "text": "Tickets, hackathons, QR check-in that works offline, badges and certificates.",
+        "area": "events",
+        "app": "events",
+        "image": "events/docs/readme/screens/organiser-dashboard.webp",
+        "size": [1280, 800],
+        "alt": "An organiser’s dashboard with the next event, sign-ups and a calendar",
+        "heading": "Events, tickets and hackathons"
+      },
+      {
+        "name": "Take bookings",
+        "text": "Rooms, benches and studios with live availability and your own rules.",
+        "area": "bookings",
+        "app": "bookings",
+        "image": "bookings/docs/screenshots/calendar.webp",
+        "size": [1440, 900],
+        "alt": "A week of bookings for a laser studio, meeting room, hot desks and build hall",
+        "heading": "Room and resource bookings"
+      },
+      {
+        "name": "Keep members",
+        "text": "One account per person, plans, renewals and member cards.",
+        "area": "membership",
+        "app": "organization",
+        "image": "organization/docs/readme/screens/members-light.webp",
+        "size": [1440, 900],
+        "alt": "A member list with roles, units and membership status",
+        "heading": "Memberships and member cards"
+      }
+    ],
+    "explore": "See {name}",
+    "caption": "Screen from the {app} app, with sample data.",
+    "more": "Everything that comes in the box",
+    "all": "See every module in one table",
+    "open": "All of {name}",
+    "platform": "Explore the platform"
+  },
+  "quote": {
+    "parts": [
+      ["I never had to buy every component and tool ", 0],
+      ["to learn hardware.", 1],
+      [" I learned on ", 0],
+      ["shared equipment,", 1],
+      [" by ", 0],
+      ["borrowing parts, breaking things and fixing them.", 1]
+    ],
+    "by": "Shaan, who started Space Works"
+  },
+  "yours": {
+    "title": "Your server. Your data.",
+    "title_b": "Your code.",
+    "text": "No licence fee, no payment fee and nothing held back. Read it, change it, run it.",
+    "points": [
+      ["refresh-cw", "Safe updates", "A backup first, and a rollback if the new version fails its health check."],
+      ["lock-keyhole", "Sealed backups", "Encrypted to each space’s own keys, signed, and checked before a restore."],
+      ["truck", "Free to move", "Export a space with its records, photos and money, and import it elsewhere."],
+      ["git-fork", "Open source", "Every line is on GitHub under AGPL-3.0-or-later."]
+    ],
+    "cta": "Take it apart",
+    "docs": "Read the docs"
+  },
+  "ecosystem": {
+    "title": "Need one part?",
+    "title_b": "Take just that.",
+    "apps_title": "Standalone apps",
+    "apps_text": "One job each, with its own install and database. Most are still in development, with public versions to try today.",
+    "hw_title": "Your hardware",
+    "hw_text": "QR scanners, label printers, kiosks, and any machine through the Device Adapter API.",
+    "hw_link": "See the hardware",
+    "mobile_title": "On your phone",
+    "mobile_text": "Native Android and iOS apps are being built. Until then, Space Works runs in the phone’s browser.",
+    "apps_link": "All standalone apps",
+    "link": "How it all fits together",
+    "compare": "Compare by need",
+    "mobile_link": "About the mobile apps",
+    "learn": [
+      ["book-open", "Documentation", "/docs/"],
+      ["clipboard-check", "Makerspace software guide", "/guides/makerspace-management-software/"],
+      ["scale", "Compare the options", "/compare/"],
+      ["palette", "Design system", "/design-system/"]
+    ]
+  },
+  "faq": {
+    "title": "Questions,",
+    "title_b": "answered.",
+    "more": "{n} more questions"
+  },
+  "closing": {
+    "title": "Your space,",
+    "title_b": "in working order.",
+    "cta": "Set up your space",
+    "docs": "Read the docs"
+  },
+  "what": {
+    "title": "What is",
+    "title_b": "Space Works?"
+  }
+}
